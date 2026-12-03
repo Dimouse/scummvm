@@ -88,6 +88,8 @@ private:
 	GUI::PopUpWidget *_orientationMenusPopUp;
 	GUI::StaticTextWidget *_orientationGamesDesc;
 	GUI::PopUpWidget *_orientationGamesPopUp;
+	GUI::StaticTextWidget *_keyboardLayoutDesc;
+	GUI::PopUpWidget *_keyboardLayoutPopUp;
 
 	bool _enabled;
 
@@ -128,6 +130,8 @@ enum {
 	kOrientationPortrait,
 	kOrientationLandscape,
 };
+
+enum { kKeyboardLayoutDefault = -1, kKeyboardLayoutEnglish = 0, kKeyboardLayoutRussian = 1 };
 
 AndroidOptionsWidget::AndroidOptionsWidget(GuiObject *boss, const Common::String &name, const Common::String &domain) :
 		OptionsContainerWidget(boss, name, "AndroidOptionsDialog", domain), _enabled(true) {
@@ -190,6 +194,12 @@ AndroidOptionsWidget::AndroidOptionsWidget(GuiObject *boss, const Common::String
 	_orientationGamesPopUp->appendEntry(_("Portrait"), kOrientationPortrait);
 	_orientationGamesPopUp->appendEntry(_("Landscape"), kOrientationLandscape);
 
+	_keyboardLayoutDesc = new GUI::StaticTextWidget(widgetsBoss(), "AndroidOptionsDialog.KeyboardLayoutText", _("On-screen keyboard layout:"));
+	_keyboardLayoutPopUp = new GUI::PopUpWidget(widgetsBoss(), "AndroidOptionsDialog.KeyboardLayout");
+	if (!inAppDomain) _keyboardLayoutPopUp->appendEntry(_("<default>"), kKeyboardLayoutDefault);
+	_keyboardLayoutPopUp->appendEntry(_("English"), kKeyboardLayoutEnglish);
+	_keyboardLayoutPopUp->appendEntry(_("Russian (ЙЦУКЕН)"), kKeyboardLayoutRussian);
+
 	if (inAppDomain) {
 		// Only show these buttons in Options (via Options... in the launcher), and not at game domain level (via Edit Game...)
 		(new GUI::ButtonWidget(widgetsBoss(), "AndroidOptionsDialog.ExportDataButton", _("Export backup"), _("Export a backup of the configuration and save files"), kExportBackupCmd))->setTarget(this);
@@ -213,6 +223,12 @@ void AndroidOptionsWidget::defineLayout(GUI::ThemeEval &layouts, const Common::S
 	            .addWidget("OnScreenControl", "Checkbox")
 	            .addWidget("IgnoreGameSafeArea", "Checkbox")
 	            .addWidget("PreferredTouchModeText", "", -1, layouts.getVar("Globals.Line.Height"));
+
+	layouts.addLayout(GUI::ThemeLayout::kLayoutHorizontal)
+		.addPadding(16, 16, 0, 0)
+		.addWidget("KeyboardLayoutText", "OptionsLabel")
+		.addWidget("KeyboardLayout", "PopUp")
+	.closeLayout();
 
 	if (inAppDomain) {
 		layouts.addLayout(GUI::ThemeLayout::kLayoutHorizontal)
@@ -377,6 +393,9 @@ void AndroidOptionsWidget::load() {
 		_orientationMenusPopUp->setSelectedTag(loadOrientation("orientation_menus", !inAppDomain, kOrientationAuto));
 	}
 	_orientationGamesPopUp->setSelectedTag(loadOrientation("orientation_games", !inAppDomain, kOrientationAuto));
+	if (inAppDomain || ConfMan.hasKey("android_keyboard_layout", _domain)) {
+		_keyboardLayoutPopUp->setSelectedTag(ConfMan.get("android_keyboard_layout", _domain) == "russian" ? kKeyboardLayoutRussian : kKeyboardLayoutEnglish);
+	} else { _keyboardLayoutPopUp->setSelectedTag(kKeyboardLayoutDefault); }
 }
 
 void AndroidOptionsWidget::saveTouchMode(const Common::String &setting, uint32 touchMode) {
@@ -432,6 +451,11 @@ bool AndroidOptionsWidget::save() {
 			saveOrientation("orientation_menus", _orientationMenusPopUp->getSelectedTag());
 		}
 		saveOrientation("orientation_games", _orientationGamesPopUp->getSelectedTag());
+		switch (_keyboardLayoutPopUp->getSelectedTag()) {
+		case kKeyboardLayoutRussian: ConfMan.set("android_keyboard_layout", "russian", _domain); break;
+		case kKeyboardLayoutEnglish: ConfMan.set("android_keyboard_layout", "english", _domain); break;
+		default: ConfMan.removeKey("android_keyboard_layout", _domain); break;
+		}
 	} else {
 		ConfMan.removeKey("onscreen_control", _domain);
 		ConfMan.removeKey("ignore_game_safe_area", _domain);
@@ -446,6 +470,7 @@ bool AndroidOptionsWidget::save() {
 			ConfMan.removeKey("orientation_menus", _domain);
 		}
 		ConfMan.removeKey("orientation_games", _domain);
+		ConfMan.removeKey("android_keyboard_layout", _domain);
 	}
 
 	return true;
@@ -458,7 +483,8 @@ bool AndroidOptionsWidget::hasKeys() {
 	       ConfMan.hasKey("touch_mode_2d_games", _domain) ||
 	       ConfMan.hasKey("touch_mode_3d_games", _domain) ||
 	       (_domain.equalsIgnoreCase(Common::ConfigManager::kApplicationDomain) && ConfMan.hasKey("orientation_menus", _domain)) ||
-	       ConfMan.hasKey("orientation_games", _domain);
+	       ConfMan.hasKey("orientation_games", _domain) ||
+	       ConfMan.hasKey("android_keyboard_layout", _domain);
 }
 
 void AndroidOptionsWidget::setEnabled(bool e) {
@@ -483,6 +509,8 @@ void AndroidOptionsWidget::setEnabled(bool e) {
 	}
 	_orientationGamesDesc->setEnabled(e);
 	_orientationGamesPopUp->setEnabled(e);
+	_keyboardLayoutDesc->setEnabled(e);
+	_keyboardLayoutPopUp->setEnabled(e);
 }
 
 

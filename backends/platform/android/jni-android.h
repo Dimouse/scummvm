@@ -88,7 +88,7 @@ public:
 	static Common::U32String getTextFromClipboard();
 	static bool setTextInClipboard(const Common::U32String &text);
 	static bool isConnectionLimited();
-	static void showVirtualKeyboard(bool enable);
+	static void showVirtualKeyboard(bool enable, bool russianLayout);
 	static void showOnScreenControls(int enableMask);
 	static void setTouchMode(int touchMode);
 	static int getTouchMode();

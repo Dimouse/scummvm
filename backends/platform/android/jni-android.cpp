@@ -43,6 +43,8 @@
 #include "backends/platform/android/jni-android.h"
 #include "backends/platform/android/asset-archive.h"
 
+#include "backends/networking/basic/android/jni.h"
+
 #include "base/main.h"
 #include "base/version.h"
 #include "common/config-manager.h"
@@ -411,10 +413,10 @@ void JNI::setWindowCaption(const Common::U32String &caption) {
 	env->DeleteLocalRef(java_caption);
 }
 
-void JNI::showVirtualKeyboard(bool enable) {
+void JNI::showVirtualKeyboard(bool enable, bool russianLayout) {
 	JNIEnv *env = JNI::getEnv();
 
-	env->CallVoidMethod(_jobj, _MID_showVirtualKeyboard, enable);
+	env->CallVoidMethod(_jobj, _MID_showVirtualKeyboard, enable, russianLayout);
 
 	if (env->ExceptionCheck()) {
 		LOGE("Error trying to show virtual keyboard");
@@ -765,7 +767,7 @@ void JNI::create(JNIEnv *env, jobject self, jobject asset_manager,
 	FIND_METHOD(, getTextFromClipboard, "()Ljava/lang/String;");
 	FIND_METHOD(, setTextInClipboard, "(Ljava/lang/String;)Z");
 	FIND_METHOD(, isConnectionLimited, "()Z");
-	FIND_METHOD(, showVirtualKeyboard, "(Z)V");
+	FIND_METHOD(, showVirtualKeyboard, "(ZZ)V");
 	FIND_METHOD(, showOnScreenControls, "(I)V");
 	FIND_METHOD(, setTouchMode, "(I)V");
 	FIND_METHOD(, getTouchMode, "()I");
@@ -814,6 +816,11 @@ void JNI::create(JNIEnv *env, jobject self, jobject asset_manager,
 #undef FIND_METHOD
 
 	assets_updated = assets_updated_;
+
+	// Initialize network bindings here in a Java thread
+	// If net called gets called for the first time in a timer thread,
+	// the class loader is lost and can't find our classes.
+	Networking::NetJNI::init(env);
 
 	pause = false;
 	// initial value of zero!

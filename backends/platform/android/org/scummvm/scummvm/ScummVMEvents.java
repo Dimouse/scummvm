@@ -380,6 +380,20 @@ public class ScummVMEvents implements
 		_currentView = v;
 		final int action = e.getAction();
 
+		// Custom on-screen keys can deliver literal Unicode text. This avoids
+		// relying on the device's physical keyboard map (which is often US-only).
+		if (action == KeyEvent.ACTION_MULTIPLE && keyCode == KeyEvent.KEYCODE_UNKNOWN
+			&& e.getCharacters() != null) {
+			String chars = e.getCharacters();
+			for (int i = 0; i < chars.length(); ) {
+				int cp = chars.codePointAt(i);
+				_scummvm.pushEvent(JE_KEY, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_UNKNOWN, cp, 0, 0, 0);
+				_scummvm.pushEvent(JE_KEY, KeyEvent.ACTION_UP, KeyEvent.KEYCODE_UNKNOWN, cp, 0, 0, 0);
+				i += Character.charCount(cp);
+			}
+			return true;
+		}
+
 		int eventUnicodeChar = e.getUnicodeChar();
 		if (e.getDeviceId() != 0) {
 			// getDeviceId: Gets the id for the device that this event came from.

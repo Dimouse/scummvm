@@ -83,7 +83,7 @@ public abstract class ScummVM implements SurfaceHolder.Callback,
 	abstract protected boolean setTextInClipboard(String text);
 	abstract protected boolean isConnectionLimited();
 	abstract protected void setWindowCaption(String caption);
-	abstract protected void showVirtualKeyboard(boolean enable);
+	abstract protected void showVirtualKeyboard(boolean enable, boolean russianLayout);
 	abstract protected void showOnScreenControls(int enableMask);
 	abstract protected void setTouchMode(int touchMode);
 	abstract protected int getTouchMode();
@@ -150,8 +150,12 @@ public abstract class ScummVM implements SurfaceHolder.Callback,
 			_sem_surface.notifyAll();
 		}
 
-		// clear values for the native code
-		setSurface(0, 0, 0);
+		// Don't call when EGL is not init:
+		// this avoids polluting the static variables with obsolete values
+		if (_egl != null) {
+			// clear values for the native code
+			setSurface(0, 0, 0);
+		}
 	}
 
 	final public void setAssetsUpdated(boolean assetsUpdated) {

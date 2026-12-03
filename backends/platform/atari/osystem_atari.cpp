@@ -217,6 +217,7 @@ OSystem_Atari::OSystem_Atari() {
 #endif
 
 	Supexec(atari_200hz_init);
+	_startTime = counter_200hz;
 	_timerInitialized = true;
 
 	// protect against sudden exit()
@@ -327,25 +328,16 @@ void OSystem_Atari::initBackend() {
 	atariEventSource->setGraphicsManager(atariGraphicsManager);
 
 #ifdef DISABLE_FANCY_THEMES
-	// On the lite build force "STMIDI" as the audio driver, i.e. do not attempt
-	// to emulate anything by default. That prevents mixing silence and enable
-	// us to stop DMA playback which takes unnecessary cycles.
+	// On the lite build force "null" as the audio driver, i.e. do not attempt
+	// to emulate anything by default.
 	if (!ConfMan.hasKey("music_driver")) {
-		ConfMan.set("music_driver", "stmidi");
-	}
-	if (!ConfMan.hasKey("gm_device")) {
-		ConfMan.set("gm_device", "auto");
-	}
-	if (!ConfMan.hasKey("mt32_device")) {
-		ConfMan.set("mt32_device", "auto");
+		ConfMan.set("music_driver", "null");
 	}
 #endif
 
 	_mixerManager = new AtariMixerManager();
 	// Setup and start mixer
 	_mixerManager->init();
-
-	_startTime = counter_200hz;
 
 	BaseBackend::initBackend();
 }
@@ -466,6 +458,9 @@ void OSystem_Atari::addSysArchivesToSearchSet(Common::SearchSet &s, int priority
 		}
 	}
 #endif
+	// Add the current dir as a very last resort (cf. bug #3984).
+	// TODO: check if it's really needed
+	s.addDirectory(".", ".", priority - 1);
 }
 
 Common::Path OSystem_Atari::getDefaultConfigFileName() {
