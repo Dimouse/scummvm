@@ -1,3 +1,5 @@
+WINPATH = $(if $(shell command -v cygpath 2>/dev/null),$(shell cygpath -m "$(1)"),$(1))
+
 # Android specific build targets
 PATH_DIST = $(srcdir)/dists/android
 
@@ -37,10 +39,10 @@ $(PATH_BUILD)/gradle.properties: $(PATH_DIST)/gradle.properties | $(PATH_BUILD)
 	$(INSTALL) -c -m 644 $< $@
 
 $(PATH_BUILD)/local.properties: configure.stamp | $(PATH_BUILD)
-	$(ECHO) "sdk.dir=$(realpath $(ANDROID_SDK_ROOT))\n" > $(PATH_BUILD)/local.properties
+	$(ECHO) "sdk.dir=$(call WINPATH,$(or $(realpath $(ANDROID_SDK_ROOT)),$(ANDROID_SDK_ROOT)))\n" > $(PATH_BUILD)/local.properties
 
 $(PATH_BUILD)/src.properties: configure.stamp | $(PATH_BUILD)
-	$(ECHO) "srcdir=$(realpath $(srcdir))\n" > $(PATH_BUILD)/src.properties
+	$(ECHO) "srcdir=$(call WINPATH,$(realpath $(srcdir)))\n" > $(PATH_BUILD)/src.properties
 
 $(PATH_BUILD)/mainAssets/build.gradle: $(PATH_DIST)/mainAssets.gradle | $(PATH_BUILD_ASSETS)/MD5SUMS
 	$(INSTALL) -c -m 644 $< $@
