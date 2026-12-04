@@ -39,6 +39,7 @@ namespace Freescape {
 
 FreescapeEngine *g_freescape;
 
+<<<<<<< Updated upstream
 #ifdef IPHONE
 static const char *const kIOSGamepadControllerKey = "gamepad_controller";
 static const char *const kIOSGamepadControllerMinimalLayoutKey = "gamepad_controller_minimal_layout";
@@ -83,6 +84,8 @@ uint8 decodeCPCDirectColor(uint8 index) {
 	return index - 64;
 }
 
+=======
+>>>>>>> Stashed changes
 byte getCPCPixelMode1(byte cpc_byte, int index) {
 	if (index == 0)
 		return ((cpc_byte & 0x08) >> 2) | ((cpc_byte & 0x80) >> 7);
@@ -329,6 +332,7 @@ FreescapeEngine::FreescapeEngine(OSystem *syst, const ADGameDescription *gd)
 
 bool FreescapeEngine::isTouchscreenActive() const {
 	return _debugSimulateTouchscreen || g_system->hasFeature(OSystem::kFeatureTouchscreen);
+<<<<<<< Updated upstream
 }
 
 void FreescapeEngine::setIOSGamepadControllerEnabled(bool enabled) {
@@ -375,6 +379,8 @@ void FreescapeEngine::restoreIOSGamepadControllerSettings() {
 	_iosGamepadControllerDomain.clear();
 	_iosGamepadControllerSettingsSaved = false;
 #endif
+=======
+>>>>>>> Stashed changes
 }
 
 FreescapeEngine::~FreescapeEngine() {
@@ -1175,6 +1181,10 @@ Common::Error FreescapeEngine::run() {
 	//_screenW = g_system->getWidth();
 	//_screenH = g_system->getHeight();
 	_gfx = createRenderer(_screenW, _screenH, _renderMode, ConfMan.getBool("authentic_graphics"));
+<<<<<<< Updated upstream
+=======
+	_speaker = new SizedPCSpeaker();
+>>>>>>> Stashed changes
 	_crossairPosition.x = _screenW / 2;
 	_crossairPosition.y = _screenH / 2;
 
@@ -1192,7 +1202,11 @@ Common::Error FreescapeEngine::run() {
 	loadAssets();
 	loadColorPalette();
 
+<<<<<<< Updated upstream
 	CursorMan.showMouse(false);
+=======
+	g_system->showMouse(false);
+>>>>>>> Stashed changes
 	g_system->lockMouse(true);
 
 	// Simple main event loop

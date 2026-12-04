@@ -159,6 +159,7 @@ const ADExtraGuiOptionsMap optionsList[] = {
 			0
 		}
 	},
+<<<<<<< Updated upstream
 	{
 		GAMEOPTION_OPL_MUSIC,
 		{
@@ -183,6 +184,8 @@ const ADExtraGuiOptionsMap optionsList[] = {
 			0
 		}
 	},
+=======
+>>>>>>> Stashed changes
 	AD_EXTRA_GUI_OPTIONS_TERMINATOR
 };
 

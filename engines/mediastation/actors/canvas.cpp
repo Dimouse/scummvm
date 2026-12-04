@@ -160,13 +160,25 @@ void CanvasActor::stampImage(const Common::Point &dest, uint actorId) {
 	// Set up the display context to draw to the canvas's image surface.
 	if (_image != nullptr) {
 		_displayContext._destImage = &_image->bitmap->_image;
+<<<<<<< Updated upstream
 		_displayContext.verifyClipSize();
+=======
+		if (_displayContext._destImage == nullptr) {
+			_displayContext.deleteClips();
+		} else {
+			_displayContext.verifyClipSize();
+		}
+>>>>>>> Stashed changes
 	}
 
 	// Although this method is named stampImage, it can actually stamp other spatial entities too.
 	debugC(5, kDebugGraphics, "[%s] %s: %s at (%d, %d)",
 		debugName(), __func__, g_engine->formatActorName(actorId).c_str(), dest.x, dest.y);
+<<<<<<< Updated upstream
 	SpatialEntity *imageToStamp = g_engine->getImtGod()->getSpatialEntityById(actorId);
+=======
+	SpatialEntity *imageToStamp = g_engine->getSpatialEntityById (actorId);
+>>>>>>> Stashed changes
 	Common::Point imageToStampOriginalBoundsOrigin = imageToStamp->getBbox().origin();
 	imageToStamp->moveTo(dest.x, dest.y);
 

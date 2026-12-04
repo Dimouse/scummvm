@@ -180,9 +180,15 @@ void WhaleSurvivorPuzzle::readData(Common::SeekableReadStream &stream) {
 	_sound5.readNormal(stream);       // 0x9ea (unused/silence)
 
 	// Scenes and remaining sounds
+<<<<<<< Updated upstream
 	_solveScene.readData(stream);       // 0xa1b  (25 bytes)
 	stream.skip(1);                // 0xa34  padding byte
 	_solveSound.readNormal(stream);     // 0xa35
+=======
+	_winScene.readData(stream);       // 0xa1b  (25 bytes)
+	stream.skip(1);                // 0xa34  padding byte
+	_winSound.readNormal(stream);     // 0xa35
+>>>>>>> Stashed changes
 	_lossScene.readData(stream);      // 0xa66  (25 bytes)
 	stream.skip(1);                // 0xa7f  padding byte
 	_gameOverSound.readNormal(stream); // 0xa80
@@ -220,9 +226,12 @@ void WhaleSurvivorPuzzle::init() {
 	if (_breathFreq < 1)
 		_breathFreq = 1;
 
+<<<<<<< Updated upstream
 	float multiplierDenom = (float)_oxygenTickMs * 8.0f;
 	_deplPerMs = (multiplierDenom > 0.0f) ? _oxygenDeplSpeed / multiplierDenom : 0.0f;
 
+=======
+>>>>>>> Stashed changes
 	_lastMs    = g_nancy->getTotalPlayTime();
 	_gameState = kStartScreen;
 	_score     = 0;
@@ -248,9 +257,12 @@ void WhaleSurvivorPuzzle::initRound() {
 	_oxygenStage      = 0;
 	_oxygenNextTickMs = 0;
 
+<<<<<<< Updated upstream
 	_underwaterMultiplier = 1.0f;
 	_diveStartMs          = 0;
 
+=======
+>>>>>>> Stashed changes
 	_porpoiseAnim      = kPorpoiseSwim;
 	_breathFrame       = 0;
 	_nextBubbleMs      = 0;
@@ -401,10 +413,14 @@ void WhaleSurvivorPuzzle::execute() {
 
 		switch (_gameState) {
 		case kStartScreen:
+<<<<<<< Updated upstream
 		case kHitAnimation:
 			// Keep the start screen or the "Oh no! Try again" overlay visible
 			// until the player clicks Start (full restart via kTryAgain) or
 			// Quit (loss scene). Both are handled in handleInput().
+=======
+			// Waiting for the player to click – keep start screen visible.
+>>>>>>> Stashed changes
 			redraw();
 			break;
 
@@ -415,17 +431,38 @@ void WhaleSurvivorPuzzle::execute() {
 
 		case kRoundWon:
 			// Play win sound once, then start the countdown
+<<<<<<< Updated upstream
 			playSolveSound();
+=======
+			if (_winSound.name != "NO SOUND") {
+				g_nancy->_sound->loadSound(_winSound);
+				g_nancy->_sound->playSound(_winSound);
+			}
+>>>>>>> Stashed changes
 			_countdownEndMs = nowMs + _tryAgainDelayMs;
 			_executeWin     = true;
 			_gameState      = kCountdown;
 			redraw();
 			break;
 
+<<<<<<< Updated upstream
 		case kTryAgain:
 			_score     = 0;
 			_prevScore = -1;
 			_lives     = kMaxLives;
+=======
+		case kHitAnimation:
+			// Waiting for player to click – handled in handleInput.
+			// If no lives remain, proceed directly to game over.
+			if (_lives <= 0) {
+				_gameState = kWinScreen;
+			}
+			redraw();
+			break;
+
+		case kTryAgain:
+			// Reset entities; entities and score are preserved between lives.
+>>>>>>> Stashed changes
 			initRound();
 			_gameState = kPlaying;
 			_lastMs    = nowMs;
@@ -453,12 +490,20 @@ void WhaleSurvivorPuzzle::execute() {
 		g_nancy->_sound->stopSound(_eatSound);
 		g_nancy->_sound->stopSound(_hurtSound);
 		g_nancy->_sound->stopSound(_breatheSound);
+<<<<<<< Updated upstream
 		g_nancy->_sound->stopSound(_solveSound);
+=======
+		g_nancy->_sound->stopSound(_winSound);
+>>>>>>> Stashed changes
 		g_nancy->_sound->stopSound(_tryAgainSound);
 		g_nancy->_sound->stopSound(_gameOverSound);
 
 		if (_executeWin)
+<<<<<<< Updated upstream
 			_solveScene.execute();
+=======
+			_winScene.execute();
+>>>>>>> Stashed changes
 		else
 			_lossScene.execute();
 
@@ -544,6 +589,7 @@ void WhaleSurvivorPuzzle::updateGame(uint32 nowMs) {
 	bool moved = false;
 
 	if (_porpoiseAnim == kPorpoiseSwim) {
+<<<<<<< Updated upstream
 		// Movement keys are mutually exclusive in the original — only one
 		// direction processed per frame. The upward drift and breath-trigger
 		// only when no movement key is held.
@@ -553,11 +599,16 @@ void WhaleSurvivorPuzzle::updateGame(uint32 nowMs) {
 				_porpX = (float)_playfieldRect.left;
 			moved = true;
 		} else if (_inputFlags & NancyInput::kMoveRight) {
+=======
+		// Horizontal movement
+		if (_inputFlags & NancyInput::kMoveRight) {
+>>>>>>> Stashed changes
 			_porpX += (float)deltaMs * _speedX;
 			int maxLeft = _playfieldRect.right - _porpWidth;
 			if ((int)_porpX > maxLeft)
 				_porpX = (float)maxLeft;
 			moved = true;
+<<<<<<< Updated upstream
 		} else if (_inputFlags & NancyInput::kMoveDown) {
 			_porpY += (float)deltaMs * _speedY;
 			int maxTop = _maxY - _porpHeight + 1;
@@ -574,6 +625,18 @@ void WhaleSurvivorPuzzle::updateGame(uint32 nowMs) {
 			moved = true;
 		} else if (_inputFlags & NancyInput::kMoveUp) {
 			// Manual surface – move up at full speed
+=======
+		} else if (_inputFlags & NancyInput::kMoveLeft) {
+			_porpX -= (float)deltaMs * _speedX;
+			if ((int)_porpX < _playfieldRect.left)
+				_porpX = (float)_playfieldRect.left;
+			moved = true;
+		}
+
+		// Vertical movement
+		if (_inputFlags & NancyInput::kMoveUp) {
+			// Manual surface – move up faster
+>>>>>>> Stashed changes
 			_porpY -= (float)deltaMs * _speedY;
 			if ((int)_porpY <= _surfaceY) {
 				_porpY = (float)_surfaceY;
@@ -582,10 +645,31 @@ void WhaleSurvivorPuzzle::updateGame(uint32 nowMs) {
 				_oxygenNextTickMs = 0;
 			}
 			moved = true;
+<<<<<<< Updated upstream
 		} else {
 			// Natural upward drift, with breath check on surface arrival
 			_porpY -= (float)deltaMs * _breathSpeed;
 			if ((int)_porpY <= _surfaceY) {
+=======
+		} else if (_inputFlags & NancyInput::kMoveDown) {
+			// Always sink, regardless of current Y
+			_porpY += (float)deltaMs * _speedY;
+			int maxTop = _maxY - _porpHeight + 1;
+			if ((int)_porpY > maxTop)
+				_porpY = (float)maxTop;
+			// Start oxygen depletion on first move below surface
+			if (!_oxygenDepleting && (int)_porpY > _surfaceY) {
+				_oxygenDepleting  = true;
+				_oxygenStage      = 0;
+				_oxygenNextTickMs = nowMs + _oxygenTickMs;
+			}
+			moved = true;
+		} else {
+			// Natural upward drift
+			_porpY -= (float)deltaMs * _breathSpeed;
+			if ((int)_porpY <= _surfaceY) {
+				// Just surfaced – trigger breath if we were diving
+>>>>>>> Stashed changes
 				bool wasBelow = _oxygenDepleting;
 				_porpY            = (float)_surfaceY;
 				_oxygenDepleting  = false;
@@ -607,6 +691,7 @@ void WhaleSurvivorPuzzle::updateGame(uint32 nowMs) {
 			moved = true;
 		}
 
+<<<<<<< Updated upstream
 		// Update the underwater multiplier each frame the porpoise is below
 		// the surface.
 		if (_oxygenDepleting) {
@@ -615,6 +700,8 @@ void WhaleSurvivorPuzzle::updateGame(uint32 nowMs) {
 				_underwaterMultiplier = 1.0f;
 		}
 
+=======
+>>>>>>> Stashed changes
 	} else if (_porpoiseAnim == kPorpoiseSurface) {
 		// Breath animation – advance frames at bubble interval
 		if (nowMs >= _nextBubbleMs) {
@@ -646,7 +733,11 @@ void WhaleSurvivorPuzzle::updateGame(uint32 nowMs) {
 		if ((int)_porpY <= _surfaceY) {
 			_porpY        = (float)_surfaceY;
 			_porpoiseAnim = kPorpoiseSwim;
+<<<<<<< Updated upstream
 			loseLife();
+=======
+			loseLife(nowMs);
+>>>>>>> Stashed changes
 		}
 		moved = true;
 	}
@@ -749,10 +840,19 @@ void WhaleSurvivorPuzzle::checkCollisions() {
 		_needsRedraw = true;
 
 		if (e.kind == kEntityFish) {
+<<<<<<< Updated upstream
 			// Fish – eaten! Score scales with the underwater multiplier.
 			--_fishCount;
 			int divisor = _scoreDivisor > 0 ? (int)_scoreDivisor : 500;
 			_score += (int)((float)divisor * _underwaterMultiplier);
+=======
+			// Fish – eaten!
+			--_fishCount;
+			_score += _scoreDivisor > 0 ? (int)_scoreDivisor : 500;
+			if (_prevScore != _score)
+				_needsRedraw = true;
+
+>>>>>>> Stashed changes
 			_porpoiseAnim = kPorpoiseEat;
 
 			if (_eatSound.name != "NO SOUND")
@@ -794,6 +894,7 @@ void WhaleSurvivorPuzzle::updateOxygen(uint32 nowMs) {
 	}
 }
 
+<<<<<<< Updated upstream
 void WhaleSurvivorPuzzle::loseLife() {
 	--_lives;
 	_needsRedraw = true;
@@ -809,6 +910,20 @@ void WhaleSurvivorPuzzle::loseLife() {
 		// All lives gone -> show OH NO / try-again screen and wait for click.
 		// Click START in handleInput resets the game (kTryAgain); click QUIT
 		// fires the loss scene.
+=======
+void WhaleSurvivorPuzzle::loseLife(uint32 nowMs) {
+	--_lives;
+	_needsRedraw = true;
+
+	if (_lives <= 0) {
+		_lives = 0;
+		// No lives left -> go to loss scene after countdown
+		_gameState      = kWinScreen;
+		_executeWin     = false;
+		_countdownEndMs = nowMs;
+	} else {
+		// Still have lives -> show "try again" screen
+>>>>>>> Stashed changes
 		_gameState = kHitAnimation;
 		if (_tryAgainSound.name != "NO SOUND") {
 			g_nancy->_sound->loadSound(_tryAgainSound);
@@ -828,10 +943,13 @@ void WhaleSurvivorPuzzle::redraw() {
 		_drawSurface.blitFrom(_imageStart, Common::Point(_overlayRect.left, _overlayRect.top));
 		_drawSurface.blitFrom(_imageMain, _startButtonHeld ? _startButtonSrcRects[1] : _startButtonSrcRects[0],
 		                      Common::Point(_startButtonDestRect.left, _startButtonDestRect.top));
+<<<<<<< Updated upstream
 
 		// Draw quit button (pressed variant while mouse held)
 		_drawSurface.blitFrom(_imageMain, _quitButtonHeld ? _quitButtonSrcRects[1] : _quitButtonSrcRects[0],
 		                      Common::Point(_quitButtonDestRect.left, _quitButtonDestRect.top));
+=======
+>>>>>>> Stashed changes
 		return;
 
 	case kHitAnimation:
@@ -948,6 +1066,7 @@ void WhaleSurvivorPuzzle::redraw() {
 		_drawSurface.blitFrom(_imageMain, *porpSrc,
 		                      Common::Point(_porpLeft, _porpTop));
 
+<<<<<<< Updated upstream
 	// Draw bubble animation frame above the porpoise's blowhole when
 	// surfacing. Centered horizontally on the porpoise.
 	if (_porpoiseAnim == kPorpoiseSurface && _breathFrame < kOxygenStages) {
@@ -956,6 +1075,13 @@ void WhaleSurvivorPuzzle::redraw() {
 		bubbleSrc.bottom -= 2;	// trim top and bottom of bubble animation frame
 		int bubbleX = _porpLeft + (_porpWidth - bubbleSrc.width()) / 2;
 		int bubbleY = _porpTop  - bubbleSrc.height();
+=======
+	// Draw bubble animation frame on top of porpoise when surfacing.
+	if (_porpoiseAnim == kPorpoiseSurface && _breathFrame < kOxygenStages) {
+		const Common::Rect &bubbleSrc = _bubbleSrcRects[_breathFrame];
+		int bubbleX = _porpLeft - 5 + (_porpWidth - bubbleSrc.width()) / 2;
+		int bubbleY = _porpTop + 9 - bubbleSrc.height();
+>>>>>>> Stashed changes
 		_drawSurface.transBlitFrom(_imageMain, bubbleSrc,
 		                           Common::Point(bubbleX, bubbleY),
 		                           g_nancy->_graphics->getTransColor());
@@ -968,10 +1094,17 @@ void WhaleSurvivorPuzzle::redraw() {
 		                                    _livesDestRects[i].top));
 	}
 
+<<<<<<< Updated upstream
 	// Draw score – display as 5 digits.
 	_prevScore = _score;
 	int divisor = _scoreDivisor > 0 ? (int)_scoreDivisor : 1;
 	int displayScore = _score / divisor;
+=======
+	// Draw score – display as 5 digits
+	_prevScore = _score;
+	// Score is raw points; display with zero-padding to 5 digits
+	int displayScore = _score;
+>>>>>>> Stashed changes
 	const int kDigits = 5;
 	int digits[kDigits];
 	for (int d = kDigits - 1; d >= 0; --d) {

@@ -19,8 +19,11 @@
  *
  */
 
+<<<<<<< Updated upstream
 #include "common/config-manager.h"
 
+=======
+>>>>>>> Stashed changes
 #include "mediastation/actors/screen.h"
 #include "mediastation/debugchannels.h"
 #include "mediastation/clients.h"
@@ -64,6 +67,7 @@ bool ImtDeviceOwner::attemptToReadFromStream(Chunk &chunk, uint sectionType) {
 	return handledParam;
 }
 
+<<<<<<< Updated upstream
 bool ImtDeviceOwner::hasExclusiveAccessTo(ImtDeviceType type) {
 	switch (type) {
 	case kImtDeviceTypeSound:
@@ -149,6 +153,8 @@ void ImtDeviceOwner::forceReleaseDevice(ImtDeviceType type) {
 	_deviceUsers[type].clear();
 }
 
+=======
+>>>>>>> Stashed changes
 bool Document::attemptToReadFromStream(Chunk &chunk, uint sectionType) {
 	bool handledParam = true;
 	switch (sectionType) {
@@ -167,20 +173,30 @@ bool Document::attemptToReadFromStream(Chunk &chunk, uint sectionType) {
 	return handledParam;
 }
 
+<<<<<<< Updated upstream
 bool Document::giveUpDevice() {
 	return true;
 }
 
+=======
+>>>>>>> Stashed changes
 void Document::readStartupInformation(Chunk &chunk) {
 	DocumentSectionType sectionType = static_cast<DocumentSectionType>(chunk.readTypedUint16());
 	debugC(5, kDebugLoading, "%s: sectionType = 0x%x", __func__, static_cast<uint>(sectionType));
 	switch (sectionType) {
 	case kDocumentEntryScreen: {
+<<<<<<< Updated upstream
 		uint originalEntryPointScreenId = chunk.readTypedUint16();
 		if (_entryPointScreenId == 0) {
 			// We don't want to reset the overridden screen entry point,
 			// so only actually set the entry point if it has not already been set.
 			_entryPointScreenId = originalEntryPointScreenId;
+=======
+		uint entryPointScreenId = chunk.readTypedUint16();
+		if (_entryPointScreenId == 0) {
+			// We don't want to reset the overridden screen entry point.
+			_entryPointScreenId = entryPointScreenId;
+>>>>>>> Stashed changes
 		}
 		break;
 	}
@@ -205,6 +221,7 @@ void Document::readContextLoadComplete(Chunk &chunk) {
 	}
 }
 
+<<<<<<< Updated upstream
 void Document::beginTitle() {
 	_entryPointStreamId = MediaStationEngine::BOOT_STREAM_ID;
 	if (ConfMan.hasKey("entry_context")) {
@@ -215,16 +232,32 @@ void Document::beginTitle() {
 		warning("%s: Starting at user-requested context %d", __func__, _entryPointScreenId);
 	}
 
+=======
+void Document::beginTitle(uint overriddenEntryPointScreenId) {
+	_entryPointStreamId = MediaStationEngine::BOOT_STREAM_ID;
+	if (overriddenEntryPointScreenId != 0) {
+		// This lets us override the default entry screen for development purposes.
+		_entryPointScreenId = overriddenEntryPointScreenId;
+		_entryPointScreenIdWasOverridden = true;
+	}
+>>>>>>> Stashed changes
 	startFeed(_entryPointStreamId);
 }
 
 
 void Document::startContextLoad(uint contextId) {
 	debugC(5, kDebugLoading, "%s: Loading context %d", __func__, contextId);
+<<<<<<< Updated upstream
 	Context *existingContext = g_engine->getImtGod()->getContextById(contextId);
 	if (existingContext == nullptr) {
 		if (_loadingContextId == 0) {
 			const ContextReference &contextRef = g_engine->getImtGod()->contextRefWithId(contextId);
+=======
+	Context *existingContext = g_engine->_loadedContexts.getValOrDefault(contextId);
+	if (existingContext == nullptr) {
+		if (_loadingContextId == 0) {
+			const ContextReference &contextRef = g_engine->contextRefWithId(contextId);
+>>>>>>> Stashed changes
 			if (contextRef._contextId != 0) {
 				_loadingContextId = contextId;
 				startFeed(contextRef._streamId);
@@ -234,10 +267,17 @@ void Document::startContextLoad(uint contextId) {
 		}
 	} else {
 		if (_currentScreenActorId != 0 && contextId != _loadingContextId) {
+<<<<<<< Updated upstream
 			ScriptValue arg;
 			arg.setToActorId(contextId);
 			ActorEvent event(_currentScreenActorId, kContextAlreadyLoadedEvent, arg);
 			g_engine->getEventLoop()->queueEvent(event);
+=======
+			Actor *currentScreen = g_engine->getActorById(_currentScreenActorId);
+			ScriptValue arg;
+			arg.setToActorId(contextId);
+			currentScreen->runScriptResponseIfExists(kContextLoadCompleteEvent2, arg);
+>>>>>>> Stashed changes
 		}
 
 		if (_loadingContextId == 0) {
@@ -256,7 +296,27 @@ bool Document::isContextLoadInProgress(uint contextId) {
 	}
 }
 
+<<<<<<< Updated upstream
 void Document::branchToScreen(uint screenId, bool disableScreenAutoUpdate) {
+=======
+void Document::branchToScreen() {
+	if (_loadingScreenActorId == 0) {
+		_loadingScreenActorId = _requestedScreenBranchId;
+		_requestedScreenBranchId = 0;
+		uint contextId = contextIdForScreenActorId(_loadingScreenActorId);
+
+		blowAwayCurrentScreen();
+		preloadParentContexts(contextId);
+		addToContextLoadQueue(contextId);
+
+		if (_loadingContextId == 0) {
+			checkQueuedContextLoads();
+		}
+	}
+}
+
+void Document::scheduleScreenBranch(uint screenActorId) {
+>>>>>>> Stashed changes
 	// This is to support not immediately branching to the wrong screen
 	// when we are starting at a user-defined context. This is because the click
 	// handler usually points to the main menu screen rather than the screen
@@ -266,6 +326,7 @@ void Document::branchToScreen(uint screenId, bool disableScreenAutoUpdate) {
 	// so we need to run another screen entry event to bring things back in again.)
 	if (_entryPointScreenIdWasOverridden) {
 		_entryPointScreenIdWasOverridden = false;
+<<<<<<< Updated upstream
 		screenId = _entryPointScreenId;
 	}
 
@@ -288,6 +349,17 @@ void Document::branchToScreen(uint screenId, bool disableScreenAutoUpdate) {
 		if (_loadingContextId == 0) {
 			checkQueuedContextLoads();
 		}
+=======
+		screenActorId = _currentScreenActorId;
+	}
+
+	_requestedScreenBranchId = screenActorId;
+}
+
+void Document::scheduleContextRelease(uint contextId) {
+	if (!g_engine->contextIsLocked(contextId)) {
+		_requestedContextReleaseId.push_back(contextId);
+>>>>>>> Stashed changes
 	}
 }
 
@@ -305,7 +377,12 @@ void Document::streamDidFinish(uint streamId) {
 	if (currentStreamIsTargetStream) {
 		stopFeed();
 		if (streamId == _entryPointStreamId) {
+<<<<<<< Updated upstream
 			branchToScreen(_entryPointScreenId, false);
+=======
+			_requestedScreenBranchId = _entryPointScreenId;
+			branchToScreen();
+>>>>>>> Stashed changes
 		} else {
 			checkQueuedContextLoads();
 		}
@@ -316,14 +393,22 @@ void Document::contextLoadDidComplete() {
 	if (_currentScreenActorId != 0) {
 		ScriptValue arg;
 		arg.setToActorId(_loadingContextId);
+<<<<<<< Updated upstream
 		ActorEvent event(_currentScreenActorId, kContextLoadCompleteEvent, arg);
 		g_engine->getEventLoop()->queueEvent(event);
+=======
+		Actor *currentScreen = g_engine->getActorById(_currentScreenActorId);
+		if (currentScreen != nullptr) {
+			currentScreen->runScriptResponseIfExists(kContextLoadCompleteEvent, arg);
+		}
+>>>>>>> Stashed changes
 	}
 	_loadingContextId = 0;
 }
 
 void Document::screenLoadDidComplete() {
 	_currentScreenActorId = _loadingScreenActorId;
+<<<<<<< Updated upstream
 	ActorEvent event(_currentScreenActorId, kScreenEntryEvent);
 	g_engine->getEventLoop()->queueEvent(event);
 	_loadingScreenActorId = 0;
@@ -331,6 +416,23 @@ void Document::screenLoadDidComplete() {
 	if (_disabledScreenAutoUpdateToken != 0) {
 		g_engine->getDisplayUpdateManager()->enableAutoUpdate(_disabledScreenAutoUpdateToken);
 		_disabledScreenAutoUpdateToken = 0;
+=======
+	Actor *currentScreen = g_engine->getActorById(_loadingScreenActorId);
+	currentScreen->runScriptResponseIfExists(kScreenEntryEvent);
+	_loadingScreenActorId = 0;
+}
+
+void Document::process() {
+	if (!_requestedContextReleaseId.empty()) {
+		for (uint contextId : _requestedContextReleaseId) {
+			g_engine->destroyContext(contextId);
+		}
+		_requestedContextReleaseId.clear();
+	}
+
+	if (_requestedScreenBranchId != 0) {
+		branchToScreen();
+>>>>>>> Stashed changes
 	}
 }
 
@@ -338,6 +440,7 @@ void Document::blowAwayCurrentScreen() {
 	if (_currentScreenActorId != 0) {
 		uint contextId = contextIdForScreenActorId(_currentScreenActorId);
 		if (contextId != 0) {
+<<<<<<< Updated upstream
 			ScreenActor *screenActor = static_cast<ScreenActor *>(g_engine->getImtGod()->getActorByIdAndType(_currentScreenActorId, kActorTypeScreen));
 			if (screenActor != nullptr) {
 				ActorEvent event(_currentScreenActorId, kScreenExitEvent);
@@ -348,11 +451,21 @@ void Document::blowAwayCurrentScreen() {
 			// does OS-specific memory management which we don't need to replicate.
 		}
 		_currentScreenActorId = 0;
+=======
+			Actor *currentScreen = g_engine->getActorById(_currentScreenActorId);
+			currentScreen->runScriptResponseIfExists(kScreenExitEvent);
+			g_engine->destroyContext(contextId);
+		}
+>>>>>>> Stashed changes
 	}
 }
 
 uint Document::contextIdForScreenActorId(uint screenActorId) {
+<<<<<<< Updated upstream
 	ScreenReference screenRef = g_engine->getImtGod()->screenRefWithId(screenActorId);
+=======
+	ScreenReference screenRef = g_engine->screenRefWithId(screenActorId);
+>>>>>>> Stashed changes
 	return screenRef._contextId;
 }
 
@@ -370,15 +483,25 @@ void Document::stopFeed() {
 }
 
 void Document::preloadParentContexts(uint contextId) {
+<<<<<<< Updated upstream
 	ContextReference contextReference = g_engine->getImtGod()->contextRefWithId(contextId);
 	for (uint parentContextId : contextReference._parentContextIds) {
 		if (parentContextId != 0) {
 			Context *existingContext = g_engine->getImtGod()->getContextById(parentContextId);
+=======
+	ContextReference contextReference = g_engine->contextRefWithId(contextId);
+	for (uint parentContextId : contextReference._parentContextIds) {
+		if (parentContextId != 0) {
+			Context *existingContext = g_engine->_loadedContexts.getValOrDefault(parentContextId);
+>>>>>>> Stashed changes
 			if (existingContext == nullptr && parentContextId != contextId) {
 				debugC(5, kDebugLoading, "%s: Loading parent context %d", __func__, parentContextId);
 				addToContextLoadQueue(parentContextId);
 			}
+<<<<<<< Updated upstream
 			g_engine->getImtGod()->lockContext(parentContextId);
+=======
+>>>>>>> Stashed changes
 		}
 	}
 }
@@ -391,6 +514,7 @@ void Document::addToContextLoadQueue(uint contextId) {
 	}
 }
 
+<<<<<<< Updated upstream
 void Document::removeFromContextLoadQueue(uint contextId) {
 	for (uint i = 0; i < _contextLoadQueue.size(); i++) {
 		if (_contextLoadQueue[i] == contextId) {
@@ -400,6 +524,8 @@ void Document::removeFromContextLoadQueue(uint contextId) {
 	}
 }
 
+=======
+>>>>>>> Stashed changes
 bool Document::isContextLoadQueued(uint contextId) {
 	for (uint queuedContextId : _contextLoadQueue) {
 		if (queuedContextId == contextId) {
@@ -417,6 +543,7 @@ void Document::checkQueuedContextLoads() {
 	}
 }
 
+<<<<<<< Updated upstream
 void Document::contextReleaseComplete(uint contextId) {
 	if (_currentScreenActorId != 0) {
 		ScriptValue arg;
@@ -448,4 +575,6 @@ Common::String Document::getDebugString() {
 	);
 }
 
+=======
+>>>>>>> Stashed changes
 } // End of namespace MediaStation

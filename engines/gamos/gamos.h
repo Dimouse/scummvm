@@ -144,13 +144,22 @@ typedef Common::Array<ImagePos> ImageSeq;
 struct Sprite {
 	uint32 index = 0;
 
+<<<<<<< Updated upstream
 	byte field_0 = 0;
+=======
+	byte field_0;
+>>>>>>> Stashed changes
 	union {
 		byte flags;
 		byte startChar; // if it's font
 	};
+<<<<<<< Updated upstream
 	byte lastChar = 0;
 	byte frameCount = 0;
+=======
+	byte lastChar;
+	byte frameCount;
+>>>>>>> Stashed changes
 
 	Common::Array<ImageSeq *> sequences;
 };
@@ -383,8 +392,11 @@ private:
 	Common::String _errMessage;
 
 	GameFile _gameFile;
+<<<<<<< Updated upstream
 	
 	VM _vm;
+=======
+>>>>>>> Stashed changes
 
 	byte _cmdByte = 0;
 
@@ -596,6 +608,11 @@ private:
 
 	Common::Array<Common::Rect> _dirtyRects;
 
+<<<<<<< Updated upstream
+=======
+	VM _vm;
+
+>>>>>>> Stashed changes
 	bool _needReload = false;
 
 	uint32 _engineVersion = 0x18;

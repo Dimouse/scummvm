@@ -282,9 +282,14 @@ public:
 		return _curtainTimer >= 0;
 	}
 
+<<<<<<< Updated upstream
 	int version() const;
 	bool versionAtLeast(int target) const;
 	Common::Language language() const;
+=======
+	bool v2() const;
+	int version() const;
+>>>>>>> Stashed changes
 
 private:
 	void stopAmbientSound();

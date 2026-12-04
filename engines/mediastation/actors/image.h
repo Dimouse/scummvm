@@ -53,7 +53,11 @@ public:
 
 private:
 	Common::SharedPtr<ImageAsset> _asset;
+<<<<<<< Updated upstream
 	bool _decompressInPlace = false;
+=======
+	bool _decompressImmediately = false;
+>>>>>>> Stashed changes
 	int _xOffset = 0;
 	int _yOffset = 0;
 	uint _actorReference = 0;

@@ -99,6 +99,10 @@ extern int NewestSavedGame();
 
 // in SCENE.CPP
 extern void setshowpos();
+<<<<<<< Updated upstream
+=======
+extern void ResetDw1Intro();
+>>>>>>> Stashed changes
 
 // in TINSEL.CPP
 extern void SetCdChangeScene(SCNHANDLE hScene);

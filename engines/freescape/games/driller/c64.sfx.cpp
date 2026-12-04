@@ -78,11 +78,19 @@ void DrillerC64SFXPlayer::onTimer() {
 	sfxTick();
 }
 
+<<<<<<< Updated upstream
 bool DrillerC64SFXPlayer::isPlayingSound(Type type) const {
 	return (_v1Counter != 0xFF) || (_v3Counter != 0xFF) || (_noiseTimer != 0) || (_sfxPhase != 0);
 }
 
 void DrillerC64SFXPlayer::stopSound(Type type) {
+=======
+bool DrillerC64SFXPlayer::isSfxActive() const {
+	return (_v1Counter != 0xFF) || (_v3Counter != 0xFF) || (_noiseTimer != 0) || (_sfxPhase != 0);
+}
+
+void DrillerC64SFXPlayer::stopAllSfx() {
+>>>>>>> Stashed changes
 	_v1Counter = 0xFF;
 	_v3Counter = 0xFF;
 	_noiseTimer = 0;
@@ -279,7 +287,11 @@ void DrillerC64SFXPlayer::tickPhase() {
 
 // --- SFX dispatch ---
 
+<<<<<<< Updated upstream
 void DrillerC64SFXPlayer::playSound(int sfxIndex, Type type) {
+=======
+void DrillerC64SFXPlayer::playSfx(int sfxIndex) {
+>>>>>>> Stashed changes
 	debugC(1, kFreescapeDebugMedia, "DrillerC64SFX: Playing SFX %d", sfxIndex);
 
 	// Stop any ongoing SFX state before starting new one

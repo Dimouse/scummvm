@@ -58,9 +58,15 @@ public:
 	AudioSequence(SoundClient *client) : _client(client) {};
 	~AudioSequence();
 
+<<<<<<< Updated upstream
 	void start();
 	void pause();
 	void resume();
+=======
+	void play();
+	void pause();
+	void resume(); // Unpause
+>>>>>>> Stashed changes
 	void stop();
 	void sleep();
 	void awake();

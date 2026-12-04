@@ -19,16 +19,23 @@
  *
  */
 
+<<<<<<< Updated upstream
 #ifndef FREESCAPE_C64_MUSIC_H
 #define FREESCAPE_C64_MUSIC_H
 
+=======
+>>>>>>> Stashed changes
 #include "audio/sid.h"
 #include "common/debug.h"
 #include "freescape/music.h"
 
 namespace Freescape {
 
+<<<<<<< Updated upstream
 class DrillerSIDPlayer : public MusicPlayer {
+=======
+class DrillerSIDPlayer {
+>>>>>>> Stashed changes
 
 	// --- Voice State Structure ---
 	struct VoiceState {
@@ -225,6 +232,7 @@ class DrillerSIDPlayer : public MusicPlayer {
 	// Gate mask is now per-voice (v.gateMask) matching assembly's control3
 
 public:
+<<<<<<< Updated upstream
 	DrillerSIDPlayer(int tuneIndex = 1);
 	~DrillerSIDPlayer();
 	void startMusic() override;
@@ -234,16 +242,34 @@ public:
 private:
 	void initSID();
 	void destroySID();
+=======
+	DrillerSIDPlayer();
+	~DrillerSIDPlayer();
+	void startMusic(int tuneIndex = 1);
+	void stopMusic();
+	void initSID();
+	void destroySID();
+
+private:
+>>>>>>> Stashed changes
 	void SID_Write(int reg, uint8_t data);
 	void onTimer();
 	void handleChangeTune(int tuneIndex);
 	void handleResetVoices();
 	void playVoice(int voiceIndex);
+<<<<<<< Updated upstream
 	void applyNote(VoiceState &v, int sidOffset, const uint8_t *instA0);
 	ContinuousEffectEntry postNoteEffectSetup(VoiceState &v, const uint8_t *instA0, const uint8_t *instA1);
 	void applyContinuousEffects(VoiceState &v, int sidOffset, const uint8_t *instA0, const uint8_t *instA1, bool startAtPortamento);
 	void applyHardRestart(VoiceState &v, int sidOffset, const uint8_t *instA1);
 	};
+=======
+	void applyNote(VoiceState &v, int sidOffset, const uint8_t *instA0, const uint8_t *instA1, int voiceIndex);
+	void postNoteEffectSetup(VoiceState &v, int sidOffset, const uint8_t *instA0, const uint8_t *instA1);
+	void applyContinuousEffects(VoiceState &v, int sidOffset, const uint8_t *instA0, const uint8_t *instA1);
+	void applyHardRestart(VoiceState &v, int sidOffset, const uint8_t *instA0, const uint8_t *instA1);
+};
+>>>>>>> Stashed changes
 
 } // namespace Freescape
 

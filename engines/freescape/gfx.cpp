@@ -78,6 +78,7 @@ void Renderer::applyStereoTint(uint8 &r, uint8 &g, uint8 &b) const {
 	if (_stereoEye == kStereoEyeNone)
 		return;
 
+<<<<<<< Updated upstream
 	uint8 lum = (uint8)((r * 77 + g * 150 + b * 29) >> 8);
 	if (_stereoEye == kStereoEyeLeft) {
 		r = lum;
@@ -124,6 +125,8 @@ float Renderer::getStereoFrustumOffset(float nearClipPlane, bool mirroredProject
 
 Renderer::~Renderer() {}
 
+=======
+>>>>>>> Stashed changes
 byte getCPCStipple(byte cpc_byte, int back, int fore) {
 	int c0 = getCPCPixel(cpc_byte, 0, true);
 	assert(c0 == back || c0 == fore);
@@ -642,6 +645,7 @@ bool Renderer::getRGBAt(uint8 index, uint8 ecolor, uint8 &r1, uint8 &g1, uint8 &
 		return true;
 	}
 
+<<<<<<< Updated upstream
 	if (_renderMode == Common::kRenderVGA) {
 		readFromPalette(index, r1, g1, b1);
 		r2 = r1;
@@ -649,6 +653,9 @@ bool Renderer::getRGBAt(uint8 index, uint8 ecolor, uint8 &r1, uint8 &g1, uint8 &
 		b2 = b1;
 		return true;
 	} else if (_renderMode == Common::kRenderAmiga || _renderMode == Common::kRenderAtariST) {
+=======
+	if (_renderMode == Common::kRenderAmiga || _renderMode == Common::kRenderAtariST) {
+>>>>>>> Stashed changes
 		// Hardware palette cycling: if the main color index matches the cycling
 		// palette entry and cycling is active, use the cycling color directly.
 		// This must happen BEFORE color pair resolution since on real hardware

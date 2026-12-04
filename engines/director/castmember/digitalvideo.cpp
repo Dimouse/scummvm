@@ -878,6 +878,7 @@ void DigitalVideoCastMember::setField(int field, const Datum &d) {
 		// Update the filename, then force the video to be replaced.
 		// Channel dimensions are replaced by the video.
 		CastMember::setField(field, d);
+<<<<<<< Updated upstream
 		if (_needsReload) {
 			_needsReload = false;
 			_useLinkedPath = true;
@@ -887,6 +888,12 @@ void DigitalVideoCastMember::setField(int field, const Datum &d) {
 				_channel->setWidth(rect.width());
 				_channel->setHeight(rect.height());
 			}
+=======
+		loadVideoFromCast();
+		if (_channel) {
+			_channel->setWidth(_initialRect.width());
+			_channel->setHeight(_initialRect.height());
+>>>>>>> Stashed changes
 		}
 		return;
 	case kTheFrameRate:

@@ -16,8 +16,16 @@
 #define SCUMMVM_REVISION
 #endif
 
+<<<<<<< Updated upstream
 #define SCUMMVM_VERSION "2026.4.1git"
 
 #define SCUMMVM_VER_MAJOR 2026
 #define SCUMMVM_VER_MINOR 4
 #define SCUMMVM_VER_PATCH 1
+=======
+#define SCUMMVM_VERSION "2026.2.0"
+
+#define SCUMMVM_VER_MAJOR 2026
+#define SCUMMVM_VER_MINOR 2
+#define SCUMMVM_VER_PATCH 0
+>>>>>>> Stashed changes

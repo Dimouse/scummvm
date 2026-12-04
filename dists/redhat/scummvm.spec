@@ -7,7 +7,11 @@
 #   Prologue information
 #------------------------------------------------------------------------------
 Name		: scummvm
+<<<<<<< Updated upstream
 Version		: 2026.4.1git
+=======
+Version		: 2026.2.0
+>>>>>>> Stashed changes
 Release		: 1
 Summary		: Graphic adventure game interpreter
 Group		: Interpreters

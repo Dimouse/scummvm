@@ -259,7 +259,10 @@ void DirectorEngine::setVersion(uint16 version) {
 namespace DT {
 bool isMouseInputIgnored() { return false; }
 void setSelectedChannel(int channel) { }
+<<<<<<< Updated upstream
 void renderPendingWindow() { }
+=======
+>>>>>>> Stashed changes
 }
 #endif
 

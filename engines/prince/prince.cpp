@@ -826,10 +826,14 @@ void PrinceEngine::showTexts(Graphics::Surface *screen) {
 				if (drawY < 0) {
 					drawY = 0;
 				}
+<<<<<<< Updated upstream
 				Common::String line = lines[i];
 				if (getLanguage() == Common::HE_ISR)
 					line = Common::convertBiDiString(line, Common::kWindows1255);
 				_font->drawString(screen, line, drawX, drawY, screen->w, text._color);
+=======
+				_font->drawString(screen, lines[i], drawX, drawY, screen->w, text._color);
+>>>>>>> Stashed changes
 			}
 		}
 

@@ -67,8 +67,13 @@ uint16 HGA_CalcXY(uint16 x, uint16 y) {
 	return HGA_CalcXY_p(x / 4, y);
 }
 
+<<<<<<< Updated upstream
 extern byte backbuffer[0xFA00]; ///< CGA/HGA: 0xB800, EGA: 0xFA00 (64000)
 byte SCREENBUFFER[0xFA00]; ///< CGA/HGA: 0xB800, EGA: 0xFA00 (64000)
+=======
+extern byte backbuffer[0xB800]; ///< CGA: 0x4000, HGS: 0xB800
+byte CGA_SCREENBUFFER[0xB800];
+>>>>>>> Stashed changes
 Graphics::Surface *mainSurface = nullptr;
 
 extern byte *scratch_mem2;
@@ -123,11 +128,17 @@ static const uint8 PALETTE_CGA2[4 * 3] = {
 /*
   Switch to CGA 320x200x2bpp mode
 */
+<<<<<<< Updated upstream
 void CGARenderer::switchToGraphicsMode() {
 	if (g_vm->_renderMode == Common::kRenderHercG) {
 		g_system->getPaletteManager()->setPalette(Graphics::HGC_G_PALETTE, 0, 2);
 	} else if (g_vm->_renderMode == Common::kRenderHercA) {
 		g_system->getPaletteManager()->setPalette(Graphics::HGC_A_PALETTE, 0, 2);
+=======
+void switchToGraphicsMode(void) {
+	if (g_system->getWidth() == 720) {
+		g_system->getPaletteManager()->setPalette(Graphics::HGC_G_PALETTE, 0, 2);
+>>>>>>> Stashed changes
 	} else {
 		g_system->getPaletteManager()->setPalette(PALETTE_CGA, 0, 4);
 	}
@@ -148,6 +159,7 @@ void waitVBlank(void) {
 	g_system->updateScreen();
 }
 
+<<<<<<< Updated upstream
 void CGARenderer::colorSelect(byte csel) {
 	// TODO: Replace use of cursor palettes
 	if (g_vm->_renderMode == Common::kRenderHercG) {
@@ -156,6 +168,12 @@ void CGARenderer::colorSelect(byte csel) {
 	} else if (g_vm->_renderMode == Common::kRenderHercA) {
 		g_system->getPaletteManager()->setPalette(Graphics::HGC_A_PALETTE, 0, 2);
 		CursorMan.replaceCursorPalette(Graphics::HGC_A_PALETTE, 0, 2);
+=======
+void cga_ColorSelect(byte csel) {
+	if (g_system->getWidth() == 720) {
+		g_system->getPaletteManager()->setPalette(Graphics::HGC_G_PALETTE, 0, 2);
+		g_system->setCursorPalette(Graphics::HGC_G_PALETTE, 0, 2);
+>>>>>>> Stashed changes
 	} else {
 		const byte *pal;
 		if (csel & 0x10)
@@ -164,6 +182,7 @@ void CGARenderer::colorSelect(byte csel) {
 			pal = PALETTE_CGA2;
 
 		g_system->getPaletteManager()->setPalette(pal, 0, 4);
+<<<<<<< Updated upstream
 		CursorMan.replaceCursorPalette(pal, 0, 4);
 	}
 }
@@ -173,6 +192,17 @@ void CGARenderer::blitToScreen(int16 dx, int16 dy, int16 w, int16 h) {
 		mainSurface = new Graphics::Surface();
 	}
 	if (g_vm->_renderMode != Common::kRenderHercG && g_vm->_renderMode != Common::kRenderHercA) {
+=======
+		g_system->setCursorPalette(pal, 0, 4);
+	}
+}
+
+void cga_blitToScreen(int16 dx, int16 dy, int16 w, int16 h) {
+	if (!mainSurface) {
+		mainSurface = new Graphics::Surface();
+	}
+	if (g_system->getWidth() != 720) {
+>>>>>>> Stashed changes
 		if (mainSurface->w != g_vm->_screenW) {
 			mainSurface->free();
 			mainSurface->create(g_vm->_screenW, g_vm->_screenH, Graphics::PixelFormat::createFormatCLUT8());
@@ -194,8 +224,13 @@ void CGARenderer::blitToScreen(int16 dx, int16 dy, int16 w, int16 h) {
 		w = (w + (0x8 / g_vm->_screenBits - 1)) / (0x8 / g_vm->_screenBits);
 
 		for (int16 y = 0; y < h; y++) {
+<<<<<<< Updated upstream
 			uint16 line_start = calcXY(dx, dy + y);
 			byte *src = SCREENBUFFER + line_start;
+=======
+			uint16 line_start = cga_CalcXY(dx, dy + y);
+			byte *src = CGA_SCREENBUFFER + line_start;
+>>>>>>> Stashed changes
 			byte *dst = (byte *)mainSurface->getBasePtr(dx, y + dy);
 
 			for (int16 x = 0; x < w; x++) {
@@ -203,6 +238,7 @@ void CGARenderer::blitToScreen(int16 dx, int16 dy, int16 w, int16 h) {
 				for (int16 c = 0; c < 4; c++) {
 					byte color = (colors & 0xC0) >> 6;
 					colors <<= 2;
+<<<<<<< Updated upstream
 					*dst++ = color;
 				}
 			}
@@ -245,15 +281,73 @@ void CGARenderer::blitToScreen(int16 dx, int16 dy, int16 w, int16 h) {
 				byte finalColor = (color == 0) ? 0 : 1;
 				*dst++ = finalColor;
 				*dst++ = finalColor;
+=======
+					*dst++ = color;	
+				}
+>>>>>>> Stashed changes
+			}
+        }
+
+		g_system->copyRectToScreen((const byte *)mainSurface->getBasePtr(dx, dy), mainSurface->pitch, dx, dy, w * (0x8 / g_vm->_screenBits), h);
+		g_system->updateScreen();
+		return;
+	} 
+	dx = 0;
+	dy = 0;
+	w = 320;
+	h = 200;
+
+	if (mainSurface->w != 720) {
+		mainSurface->free();
+		mainSurface->create(720, 348, Graphics::PixelFormat::createFormatCLUT8());
+		memset(mainSurface->getPixels(), 0, 720 * 348); 
+	}
+
+	int16 startY = dy;
+	int16 endY = dy + h;
+
+	if (endY > 200) 
+		endY = 200;
+
+	int16 startX_bytes = dx / 4; 
+	int16 endX_bytes = (dx + w + 3) / 4; 
+		
+	if (endX_bytes > 80) 
+		endX_bytes = 80;
+
+	for (int y = startY; y < endY; y++) {
+		uint16 bank = (y % 2) * 8192;
+		uint16 line = (y / 2) * 80;
+		
+		int destY = y + 74; 
+		int destX = 40 + (startX_bytes * 8);
+		
+		byte *dst = (byte *)mainSurface->getBasePtr(destX, destY); 
+		
+		for (int x_bytes = startX_bytes; x_bytes < endX_bytes; x_bytes++) {
+			byte cga_byte = CGA_SCREENBUFFER[bank + line + x_bytes];
+			for (int p = 0; p < 4; p++) {
+				byte color = (cga_byte >> (6 - p * 2)) & 3;
+				byte finalColor = (color == 0) ? 0 : 1;
+				*dst++ = finalColor;
+				*dst++ = finalColor; 
 			}
 		}
 	}
+<<<<<<< Updated upstream
 
+=======
+		
+>>>>>>> Stashed changes
 	int renderX = 40 + (startX_bytes * 8);
 	int renderY = startY + 74;
 	int renderW = (endX_bytes - startX_bytes) * 8;
 	int renderH = endY - startY;
+<<<<<<< Updated upstream
 
+=======
+	
+>>>>>>> Stashed changes
 	g_system->copyRectToScreen((const byte *)mainSurface->getBasePtr(renderX, renderY), mainSurface->pitch, renderX, renderY, renderW, renderH);
 	g_system->updateScreen();
 	return;
@@ -294,7 +388,11 @@ void CGARenderer::backBufferToRealFull() {
 
 		byte *srcPtr = tempBackbuffer;
 		for (int16 row = 0; row < CGA_HEIGHT; row++) {
+<<<<<<< Updated upstream
 			byte *destPtr = SCREENBUFFER + HGA_CalcXY(0, row);
+=======
+			byte *destPtr = CGA_SCREENBUFFER + HGA_CalcXY(0, row);
+>>>>>>> Stashed changes
 			memmove(destPtr, srcPtr, CGA_BYTES_PER_LINE);
 			srcPtr += CGA_BYTES_PER_LINE;
 		}
@@ -616,7 +714,11 @@ void CGARenderer::printChar(byte c, byte *target) {
 
 	} else if (g_vm->_videoMode == Common::RenderMode::kRenderHercG) {
 		const int16 START_X = char_draw_coords_x++;
+<<<<<<< Updated upstream
 		const int16 START_Y = char_draw_coords_y;
+=======
+		const int16 START_Y = char_draw_coords_y;           
+>>>>>>> Stashed changes
 		for (i = 0; i < g_vm->_fontHeight; i++) {
 			uint16 ofs = HGA_CalcXY_p(START_X, START_Y + i);
 			c = *font++;

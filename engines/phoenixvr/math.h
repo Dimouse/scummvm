@@ -22,12 +22,17 @@
 #ifndef PHOENIXVR_MATH_H
 #define PHOENIXVR_MATH_H
 
+<<<<<<< Updated upstream
 #include "common/scummsys.h"
+=======
+#include <math.h>
+>>>>>>> Stashed changes
 
 namespace PhoenixVR {
 static constexpr auto kTau = static_cast<float>(M_PI * 2);
 static constexpr auto kPi = static_cast<float>(M_PI);
 static constexpr auto kPi2 = static_cast<float>(M_PI_2);
+<<<<<<< Updated upstream
 
 inline float toRadian(float deg) {
 	return kPi * deg / 180;
@@ -45,6 +50,8 @@ inline int fromAngle(float a) {
 	return static_cast<int>(floatToAngle * a);
 }
 
+=======
+>>>>>>> Stashed changes
 } // namespace PhoenixVR
 
 #endif

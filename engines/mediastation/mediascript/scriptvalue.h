@@ -34,7 +34,11 @@ class Actor;
 
 class ScriptValue {
 public:
+<<<<<<< Updated upstream
 	ScriptValue() : _type(kScriptValueTypeEmpty), _u{}, _collection(nullptr) {}
+=======
+	ScriptValue() : _type(kScriptValueTypeEmpty), _collection(nullptr) {}
+>>>>>>> Stashed changes
 	ScriptValue(ParameterReadStream *stream);
 	ScriptValue(const ScriptValue &other);
 	~ScriptValue();
@@ -73,7 +77,11 @@ public:
 	void setToMethodId(BuiltInMethod methodId);
 	BuiltInMethod asMethodId() const;
 
+<<<<<<< Updated upstream
 	Common::String getDebugString(bool includeDefaultName = true) const;
+=======
+	Common::String getDebugString() const;
+>>>>>>> Stashed changes
 
 	void operator=(const ScriptValue &other);
 	bool operator==(const ScriptValue &other) const;

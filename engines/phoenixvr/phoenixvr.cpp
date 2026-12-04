@@ -23,6 +23,7 @@
 #include "audio/audiostream.h"
 #include "audio/decoders/wave.h"
 #include "audio/mixer.h"
+<<<<<<< Updated upstream
 #include "common/archive.h"
 #include "common/config-manager.h"
 #include "common/events.h"
@@ -33,6 +34,14 @@
 #include "common/savefile.h"
 #include "common/scummsys.h"
 #include "common/str-enc.h"
+=======
+#include "common/config-manager.h"
+#include "common/events.h"
+#include "common/file.h"
+#include "common/memstream.h"
+#include "common/savefile.h"
+#include "common/scummsys.h"
+>>>>>>> Stashed changes
 #include "common/system.h"
 #include "engines/util.h"
 #include "graphics/font.h"
@@ -43,7 +52,10 @@
 #include "graphics/palette.h"
 #include "image/gif.h"
 #include "image/pcx.h"
+<<<<<<< Updated upstream
 #include "image/tga.h"
+=======
+>>>>>>> Stashed changes
 #include "phoenixvr/arn.h"
 #include "phoenixvr/console.h"
 #include "phoenixvr/game_state.h"
@@ -51,9 +63,13 @@
 #include "phoenixvr/pakf.h"
 #include "phoenixvr/region_set.h"
 #include "phoenixvr/script.h"
+<<<<<<< Updated upstream
 #include "phoenixvr/subtitles.h"
 #include "phoenixvr/vr.h"
 #include "phoenixvr/wise.h"
+=======
+#include "phoenixvr/vr.h"
+>>>>>>> Stashed changes
 #include "video/4xm_decoder.h"
 #include "video/smk_decoder.h"
 
@@ -61,6 +77,7 @@ namespace PhoenixVR {
 
 PhoenixVREngine *g_engine;
 
+<<<<<<< Updated upstream
 static Common::CodePage getTextCodePage(Common::Language language) {
 	switch (language) {
 	case Common::JA_JPN:
@@ -284,22 +301,30 @@ static void projectSaveCard(Graphics::ManagedSurface &faceSurface, const Graphic
 	rasterizeTriangle(vertices[0], vertices[2], vertices[3]);
 }
 
+=======
+>>>>>>> Stashed changes
 PhoenixVREngine::PhoenixVREngine(OSystem *syst, const ADGameDescription *gameDesc) : Engine(syst),
 																					 _frameLimiter(g_system, kFPSLimit),
 																					 _gameDescription(gameDesc),
 																					 _randomSource("PhoenixVR"),
 																					 _rgb565(2, 5, 6, 5, 0, 11, 5, 0, 0),
+<<<<<<< Updated upstream
 																					 _thumbnail(isAmerzoneGame(gameDesc) ? 232 : 139, isAmerzoneGame(gameDesc) ? 174 : 103, _rgb565),
 																					 _lockKey(13),
 																					 _state(256),
 																					 _loadedCursors(16),
 																					 _sprites(16),
 																					 _lenses(16),
+=======
+																					 _thumbnail(139, 103, _rgb565),
+																					 _lockKey(13),
+>>>>>>> Stashed changes
 																					 _fov(kPi2),
 																					 _angleX(0),
 																					 _angleY(-kPi2),
 																					 _mixer(syst->getMixer()) {
 	g_engine = this;
+<<<<<<< Updated upstream
 
 	const Common::FSNode gameDataDir(ConfMan.getPath("path"));
 	SearchMan.addDirectory(gameDataDir, 0, 4);
@@ -355,6 +380,28 @@ PhoenixVREngine::PhoenixVREngine(OSystem *syst, const ADGameDescription *gameDes
 
 int PhoenixVREngine::version() const {
 	return (_gameDescription->flags & PHOENIXVR_V2) ? 2 : 1;
+=======
+	bool pixelFormatFound = false;
+	for (auto format : g_system->getSupportedFormats()) {
+		debug("supported format: %s", format.toString().c_str());
+		if (format.bytesPerPixel >= 2) {
+			pixelFormatFound = true;
+			_pixelFormat = format;
+			break;
+		}
+	}
+	if (!pixelFormatFound)
+		error("Couldn't find 16/32-bit pixel format");
+
+	if (gameIdMatches("amerzone")) {
+		_levels.push_back("01VR_PHARE");
+		_levels.push_back("02VR_ILE");
+		_levels.push_back("03VR_PUEBLO");
+		_levels.push_back("04VR_FLEUVE");
+		_levels.push_back("05VR_VILLAGEMARAIS");
+		_levels.push_back("07VRTEMPLE_VOLCAN");
+	}
+>>>>>>> Stashed changes
 }
 
 void PhoenixVREngine::resetState() {
@@ -362,15 +409,26 @@ void PhoenixVREngine::resetState() {
 	_angleX.set(0);
 	_angleY.resetRange();
 	_angleY.set(-kPi2);
+<<<<<<< Updated upstream
 	_imageOverlay.reset();
 	_lensflareActive = false;
 	_lightEffect.clear();
 	_cibleActive = false;
 	_cibleBounds.clear();
+=======
+>>>>>>> Stashed changes
 }
 
 PhoenixVREngine::~PhoenixVREngine() {
 	_system->lockMouse(false);
+<<<<<<< Updated upstream
+=======
+	for (auto it = _cursorCache.begin(); it != _cursorCache.end(); ++it) {
+		auto *s = it->_value;
+		s->free();
+		delete s;
+	}
+>>>>>>> Stashed changes
 	delete _screen;
 }
 
@@ -386,6 +444,7 @@ bool PhoenixVREngine::gameIdMatches(const char *gameId) const {
 	return strcmp(_gameDescription->gameId, gameId) == 0;
 }
 
+<<<<<<< Updated upstream
 uint PhoenixVREngine::currentLevel() const {
 	uint index = 0;
 	for (const auto &level : _levels) {
@@ -397,6 +456,8 @@ uint PhoenixVREngine::currentLevel() const {
 	error("currentLevel: can't find current script");
 }
 
+=======
+>>>>>>> Stashed changes
 Common::String PhoenixVREngine::removeDrive(const Common::String &path) {
 	if (path.size() < 2 || path[1] != ':')
 		return path;
@@ -404,17 +465,23 @@ Common::String PhoenixVREngine::removeDrive(const Common::String &path) {
 		return path.substr(2);
 }
 
+<<<<<<< Updated upstream
 static bool isSimpleFilename(const Common::String &filename) {
 	return !filename.contains('/') && !filename.contains('\\');
 }
 
+=======
+>>>>>>> Stashed changes
 Common::SeekableReadStream *PhoenixVREngine::tryOpen(const Common::Path &name, Common::String *origName) {
 	Common::ScopedPtr<Common::File> s(new Common::File());
 	if (s->open(name)) {
 		auto nameStr = name.toString();
 		debug("opened %s", nameStr.c_str());
+<<<<<<< Updated upstream
 		if (nameStr.hasSuffixIgnoreCase(".pak"))
 			return unpack(*s, origName);
+=======
+>>>>>>> Stashed changes
 		return s.release();
 	}
 	auto pakName = name.toString();
@@ -432,6 +499,7 @@ Common::SeekableReadStream *PhoenixVREngine::tryOpen(const Common::Path &name, C
 
 Common::SeekableReadStream *PhoenixVREngine::open(const Common::String &filename, Common::String *origName) {
 	debug("open %s", filename.c_str());
+<<<<<<< Updated upstream
 	Common::SeekableReadStream *stream = nullptr;
 
 	auto sep = filename.contains('/') ? '/' : '\\';
@@ -452,12 +520,20 @@ Common::SeekableReadStream *PhoenixVREngine::open(const Common::String &filename
 	}
 
 	stream = tryOpen(Common::Path{filename, sep}, origName);
+=======
+	auto *stream = tryOpen(_currentScriptPath.append(filename, '\\').normalize(), origName);
+	if (stream)
+		return stream;
+
+	stream = tryOpen(Common::Path{filename}, origName);
+>>>>>>> Stashed changes
 	if (stream)
 		return stream;
 
 	return nullptr;
 }
 
+<<<<<<< Updated upstream
 Common::String PhoenixVREngine::getLevelScript(const Level &level) const {
 	auto mainScript = gameIdMatches("amerzone") ? "amerzone" : "script";
 	Common::String script = Common::String::format("%s\\%s.lst", level.path.c_str(), mainScript);
@@ -489,6 +565,17 @@ bool PhoenixVREngine::setNextLevel() {
 
 		// reset flag or interface.vr will skip menu
 		if (_nextLevel == 1)
+=======
+bool PhoenixVREngine::setNextLevel() {
+	if (_currentLevel < _levels.size()) {
+		auto &level = _levels[_currentLevel++];
+		debug("next level is %s", level.c_str());
+		setNextScript(Common::String::format("%s\\%s.lst", level.c_str(), _gameDescription->gameId));
+		_loaded = true;
+
+		// reset flag or interface.vr will skip menu
+		if (_currentLevel == 1)
+>>>>>>> Stashed changes
 			_loaded = false;
 		return true;
 	} else
@@ -498,6 +585,7 @@ bool PhoenixVREngine::setNextLevel() {
 void PhoenixVREngine::setNextScript(const Common::String &nextScript) {
 	debug("setNextScript %s", nextScript.c_str());
 	_contextScript = nextScript;
+<<<<<<< Updated upstream
 	const Common::String scriptPath = removeDrive(nextScript);
 	if (scriptPath.find('\\') == scriptPath.npos) {
 		// simple filename, e.g. "script.lst"
@@ -506,6 +594,15 @@ void PhoenixVREngine::setNextScript(const Common::String &nextScript) {
 	}
 
 	auto nextPath = Common::Path(scriptPath, '\\');
+=======
+	if (nextScript.find('\\') == nextScript.npos) {
+		// simple filename, e.g. "script.lst"
+		_nextScript = nextScript;
+		return;
+	}
+
+	auto nextPath = Common::Path(removeDrive(nextScript), '\\');
+>>>>>>> Stashed changes
 	_currentScriptPath = nextPath.getParent();
 	debug("changed script directory to %s", _currentScriptPath.toString().c_str());
 	_nextScript = nextPath.getLastComponent().toString();
@@ -520,6 +617,7 @@ void PhoenixVREngine::loadNextScript() {
 	if (!s)
 		error("can't open script file %s", nextScript.c_str());
 
+<<<<<<< Updated upstream
 	auto ver = version();
 	_script.reset(Script::load(*s, ver));
 	for (auto &var : _script->getVars()) {
@@ -531,6 +629,13 @@ void PhoenixVREngine::loadNextScript() {
 		declareVariable("P_Alliance"); // Referenced by 0M1Script.lst, declared by 0M2Script.lst
 		declareVariable("reloaddone"); // Referenced by InsertCD.lst, declared by chapter scripts
 	}
+=======
+	_script.reset(new Script(*s));
+	for (auto &var : _script->getVarNames())
+		declareVariable(var);
+	if (gameIdMatches("amerzone"))
+		declareVariable("oeuf_pose"); // crash in chapter 7
+>>>>>>> Stashed changes
 
 	int numWarps = _script->numWarps();
 	_cursors.clear();
@@ -593,7 +698,10 @@ void PhoenixVREngine::interpolateAngle(float x, float y, float speed, float zoom
 				break;
 			}
 			default:
+<<<<<<< Updated upstream
 				processGenericEvents(event);
+=======
+>>>>>>> Stashed changes
 				break;
 			}
 		}
@@ -650,7 +758,10 @@ void PhoenixVREngine::fade(int start, int stop, int speed) {
 			}
 
 			default:
+<<<<<<< Updated upstream
 				processGenericEvents(event);
+=======
+>>>>>>> Stashed changes
 				break;
 			}
 		}
@@ -667,6 +778,7 @@ void PhoenixVREngine::fade(int start, int stop, int speed) {
 	}
 }
 
+<<<<<<< Updated upstream
 static uint32 transFadePixel(const Graphics::PixelFormat &format, uint32 left, int leftAmount, uint32 right, int rightAmount) {
 	uint8 lr, lg, lb, rr, rg, rb;
 	format.colorToRGB(left, lr, lg, lb);
@@ -730,6 +842,8 @@ void PhoenixVREngine::transFade(int speed) {
 	runTransition(0, -1);
 }
 
+=======
+>>>>>>> Stashed changes
 void PhoenixVREngine::until(const Common::String &var, int value) {
 	debug("until %s %d", var.c_str(), value);
 	unsigned frameDuration = 0;
@@ -739,14 +853,20 @@ void PhoenixVREngine::until(const Common::String &var, int value) {
 		while (g_system->getEventManager()->pollEvent(event)) {
 			switch (event.type) {
 			default:
+<<<<<<< Updated upstream
 				processGenericEvents(event);
+=======
+>>>>>>> Stashed changes
 				break;
 			}
 		}
 
 		// Delay for a bit. All events loops should have a delay
 		// to prevent the system being unduly loaded
+<<<<<<< Updated upstream
 		drawAudioSubtitles();
+=======
+>>>>>>> Stashed changes
 		_frameLimiter.delayBeforeSwap();
 		_screen->update();
 		frameDuration = _frameLimiter.startFrame();
@@ -764,15 +884,29 @@ void PhoenixVREngine::wait(float seconds) {
 		renderVR(frameDuration / 1000.0f);
 		while (g_system->getEventManager()->pollEvent(event)) {
 			switch (event.type) {
+<<<<<<< Updated upstream
 			default:
 				processGenericEvents(event);
+=======
+			case Common::EVENT_KEYDOWN: {
+				if (event.kbd.ascii == ' ') {
+					waiting = false;
+				}
+				break;
+			}
+
+			default:
+>>>>>>> Stashed changes
 				break;
 			}
 		}
 
 		// Delay for a bit. All events loops should have a delay
 		// to prevent the system being unduly loaded
+<<<<<<< Updated upstream
 		drawAudioSubtitles();
+=======
+>>>>>>> Stashed changes
 		_frameLimiter.delayBeforeSwap();
 		_screen->update();
 		frameDuration = _frameLimiter.startFrame();
@@ -783,18 +917,25 @@ void PhoenixVREngine::restart() {
 	debug("restart");
 	resetState();
 	_restarted = true;
+<<<<<<< Updated upstream
 	_nextLevel = 0;
+=======
+	_currentLevel = 0;
+>>>>>>> Stashed changes
 	setNextLevel();
 	_prevWarp = -1;
 	_loaded = false;
 }
 
+<<<<<<< Updated upstream
 void PhoenixVREngine::saveThumbnail() {
 	// saving thumbnail
 	Common::ScopedPtr<Graphics::ManagedSurface> screenshot(_screen->scale(_thumbnail.w, _thumbnail.h, true, Graphics::FLIP_V));
 	_thumbnail.simpleBlitFrom(*screenshot);
 }
 
+=======
+>>>>>>> Stashed changes
 bool PhoenixVREngine::goToWarp(const Common::String &warp, bool savePrev) {
 	debug("gotowarp %s, save prev: %d", warp.c_str(), savePrev);
 	if (_warp && _warp->vrFile == warp) {
@@ -809,6 +950,7 @@ bool PhoenixVREngine::goToWarp(const Common::String &warp, bool savePrev) {
 		_nextWarp = _script->getWarp(warp);
 
 	_hoverIndex = -1;
+<<<<<<< Updated upstream
 	_hoverLeaveIndex = -1;
 	_messengerInventoryHover = -1;
 	if (savePrev) {
@@ -825,10 +967,20 @@ bool PhoenixVREngine::goToWarp(const Common::String &warp, bool savePrev) {
 			_prevWarp = _warpIdx;
 			saveThumbnail();
 		}
+=======
+	if (savePrev) {
+		assert(_warpIdx >= 0);
+		_prevWarp = _warpIdx;
+		// saving thumbnail
+		Common::ScopedPtr<Graphics::ManagedSurface> screenshot(_screen->scale(_thumbnail.w, _thumbnail.h, true));
+		screenshot->convertToInPlace(_rgb565);
+		_thumbnail.simpleBlitFrom(*screenshot, Graphics::FLIP_V);
+>>>>>>> Stashed changes
 	}
 	return true;
 }
 
+<<<<<<< Updated upstream
 void PhoenixVREngine::goToLevel(const Common::String &name) {
 	debug("goto level %s", name.c_str());
 	_nextLevel = 0;
@@ -861,6 +1013,15 @@ void PhoenixVREngine::returnToWarp() {
 		_nextWarp = _prevWarp;
 		_prevWarp = -1;
 	}
+=======
+void PhoenixVREngine::returnToWarp() {
+	if (_prevWarp < 0) {
+		warning("return: no previous warp");
+	}
+	debug("returning to previous warp: %d", _prevWarp);
+	_nextWarp = _prevWarp;
+	_prevWarp = -1;
+>>>>>>> Stashed changes
 }
 
 const Region *PhoenixVREngine::getRegion(int idx) const {
@@ -877,11 +1038,14 @@ void PhoenixVREngine::setCursorDefault(int idx, const Common::String &path) {
 		warning("only 2 default cursors supported, got %d", idx);
 }
 
+<<<<<<< Updated upstream
 void PhoenixVREngine::setCursorDefault(int idx, int cursorIdx) {
 	auto &desc = _loadedCursors[cursorIdx];
 	setCursorDefault(idx, desc.path);
 }
 
+=======
+>>>>>>> Stashed changes
 void PhoenixVREngine::setCursor(const Common::String &path, const Common::String &wname, int idx) {
 	debug("setCursor %s %s:%d", path.c_str(), wname.c_str(), idx);
 	auto warp = _script->getWarp(wname);
@@ -891,7 +1055,11 @@ void PhoenixVREngine::setCursor(const Common::String &path, const Common::String
 	}
 	auto &cursors = _cursors[warp];
 	if (idx >= 0 && idx < static_cast<int>(cursors.size()))
+<<<<<<< Updated upstream
 		cursors[idx].name = path;
+=======
+		cursors[idx] = path;
+>>>>>>> Stashed changes
 	else
 		debug("index %d is out of range", idx);
 }
@@ -905,12 +1073,17 @@ void PhoenixVREngine::hideCursor(const Common::String &wname, int idx) {
 	}
 	auto &cursors = _cursors[warp];
 	if (idx >= 0 && idx < static_cast<int>(cursors.size()))
+<<<<<<< Updated upstream
 		cursors[idx].hidden = true;
+=======
+		cursors[idx].clear();
+>>>>>>> Stashed changes
 	else
 		debug("index %d is out of range", idx);
 }
 
 void PhoenixVREngine::declareVariable(const Common::String &name) {
+<<<<<<< Updated upstream
 	_variables.declare(name);
 }
 
@@ -929,6 +1102,21 @@ int PhoenixVREngine::getVariable(const Common::String &name) const {
 static int8 panToBalance(int pan) {
 	pan = CLIP(pan, 0, 255);
 	return static_cast<int8>((pan * 254 + 127) / 255 - 127);
+=======
+	if (!_variables.contains(name))
+		_variables.setVal(name, 0);
+}
+
+void PhoenixVREngine::setVariable(const Common::String &name, int value) {
+	debug("set %s %d", name.c_str(), value);
+	_variables.setVal(name, value);
+}
+
+int PhoenixVREngine::getVariable(const Common::String &name) const {
+	if (gameIdMatches("lochness") && name == "tumuAccpet")
+		return _variables.getVal("tumuAccept");
+	return _variables.getVal(name);
+>>>>>>> Stashed changes
 }
 
 void PhoenixVREngine::playSound(const Common::String &sound, Audio::Mixer::SoundType type, uint8 volume, int loops, bool spatial, float angle) {
@@ -952,6 +1140,7 @@ void PhoenixVREngine::playSound(const Common::String &sound, Audio::Mixer::Sound
 		_currentMusicVolume = volume;
 	}
 
+<<<<<<< Updated upstream
 	_mixer->playStream(type, &h, Audio::makeWAVStream(stream.release(), DisposeAfterUse::YES), -1, volume, spatial ? 0 : panToBalance(_globalPan));
 	if (loops < 0 || music)
 		_mixer->loopChannel(h);
@@ -970,6 +1159,12 @@ void PhoenixVREngine::playRandomSound(const Common::String &sound, Audio::Mixer:
 		volume,
 		probability,
 		loops});
+=======
+	_mixer->playStream(type, &h, Audio::makeWAVStream(stream.release(), DisposeAfterUse::YES), -1, volume);
+	if (loops < 0 || music)
+		_mixer->loopChannel(h);
+	_sounds[sound] = Sound{h, spatial, angle, volume, loops};
+>>>>>>> Stashed changes
 }
 
 void PhoenixVREngine::stopSound(const Common::String &sound) {
@@ -979,13 +1174,17 @@ void PhoenixVREngine::stopSound(const Common::String &sound) {
 	auto it = _sounds.find(sound);
 	if (it != _sounds.end()) {
 		_mixer->stopHandle(it->_value.handle);
+<<<<<<< Updated upstream
 		if (it->_value.subtitles)
 			it->_value.subtitles->clearSubtitle();
+=======
+>>>>>>> Stashed changes
 		_sounds.erase(it);
 	}
 }
 
 void PhoenixVREngine::stopAllSounds() {
+<<<<<<< Updated upstream
 	debug("stop all sounds");
 	_mixer->stopAll();
 	_currentMusic.clear();
@@ -1046,6 +1245,11 @@ void PhoenixVREngine::setupSubtitles(Subtitles &subtitles) const {
 	subtitles.setColor(0xff, 0xff, 0x80);
 	subtitles.setFont("LiberationSans-Regular.ttf", fontSize, Subtitles::kFontStyleRegular);
 	subtitles.setFont("LiberationSans-Italic.ttf", fontSize, Subtitles::kFontStyleItalic);
+=======
+	_mixer->stopAll();
+	_currentMusic.clear();
+	_sounds.clear();
+>>>>>>> Stashed changes
 }
 
 void PhoenixVREngine::playMovie(const Common::String &movie) {
@@ -1070,6 +1274,7 @@ void PhoenixVREngine::playMovie(const Common::String &movie) {
 		return;
 	}
 
+<<<<<<< Updated upstream
 	g_system->fillScreen(0);
 	_system->lockMouse(false);
 	dec->start();
@@ -1079,6 +1284,14 @@ void PhoenixVREngine::playMovie(const Common::String &movie) {
 	bool playing = true;
 	Common::ScopedPtr<Graphics::Palette> palette;
 	const Graphics::Surface *frame = nullptr;
+=======
+	_mixer->pauseAll(true);
+	_system->lockMouse(false);
+	dec->start();
+
+	bool playing = true;
+	Common::ScopedPtr<Graphics::Palette> palette;
+>>>>>>> Stashed changes
 	while (!shouldQuit() && playing && !dec->endOfVideo()) {
 		Common::Event event;
 		while (g_system->getEventManager()->pollEvent(event)) {
@@ -1091,11 +1304,15 @@ void PhoenixVREngine::playMovie(const Common::String &movie) {
 			}
 
 			default:
+<<<<<<< Updated upstream
 				processGenericEvents(event);
+=======
+>>>>>>> Stashed changes
 				break;
 			}
 		}
 		if (dec->needsUpdate()) {
+<<<<<<< Updated upstream
 			frame = dec->decodeNextFrame();
 			if (dec->hasDirtyPalette()) {
 				palette.reset(new Graphics::Palette(dec->getPalette(), 256));
@@ -1104,18 +1321,35 @@ void PhoenixVREngine::playMovie(const Common::String &movie) {
 		if (frame && (!frame->format.isCLUT8() || palette)) {
 			Common::Point dstPos((g_system->getWidth() - frame->w) / 2, (g_system->getHeight() - frame->h) / 2);
 			_screen->simpleBlitFrom(*frame, dstPos, Graphics::FLIP_NONE, false, 0xff, palette.get());
+=======
+			auto *s = dec->decodeNextFrame();
+			if (dec->hasDirtyPalette()) {
+				palette.reset(new Graphics::Palette(dec->getPalette(), 256));
+			}
+			if (s) {
+				if (!s->format.isCLUT8() || palette)
+					_screen->simpleBlitFrom(*s, Graphics::FLIP_NONE, false, 0xff, palette.get());
+			}
+>>>>>>> Stashed changes
 		}
 
 		// Delay for a bit. All events loops should have a delay
 		// to prevent the system being unduly loaded
 		_frameLimiter.delayBeforeSwap();
+<<<<<<< Updated upstream
 		if (subtitles && !dec->isPaused())
 			subtitles->drawSubtitle(dec->getTime());
+=======
+>>>>>>> Stashed changes
 		_screen->update();
 		_frameLimiter.startFrame();
 	}
 	_system->lockMouse(_vr.isVR());
+<<<<<<< Updated upstream
 	_currentDecoder = nullptr;
+=======
+	_mixer->pauseAll(false);
+>>>>>>> Stashed changes
 }
 
 void PhoenixVREngine::playAnimation(const Common::String &name, const Common::String &var, int varValue, float speed) {
@@ -1131,6 +1365,7 @@ void PhoenixVREngine::resetLockKey() {
 	_prevWarp = -1; // original game does only this o_O
 }
 
+<<<<<<< Updated upstream
 const Graphics::Surface *PhoenixVREngine::findArchiveImage(const Common::String &image) const {
 	const Graphics::Surface *surface = _arn ? _arn->get(image) : nullptr;
 	if (!surface && !image.contains('.'))
@@ -1247,6 +1482,13 @@ void PhoenixVREngine::lockKey(int idx, const Common::String &warp) {
 }
 
 Graphics::ManagedSurface *PhoenixVREngine::loadSurface(const Common::String &path) {
+=======
+void PhoenixVREngine::lockKey(int idx, const Common::String &warp) {
+	_lockKey[idx] = warp;
+}
+
+Graphics::Surface *PhoenixVREngine::loadSurface(const Common::String &path) {
+>>>>>>> Stashed changes
 	Common::String filename = path;
 	Common::ScopedPtr<Common::SeekableReadStream> stream(open(path, &filename));
 	if (!stream) {
@@ -1258,8 +1500,11 @@ Graphics::ManagedSurface *PhoenixVREngine::loadSurface(const Common::String &pat
 		dec.reset(new Image::PCXDecoder);
 	} else if (filename.hasSuffixIgnoreCase(".gif")) {
 		dec.reset(new Image::GIFDecoder);
+<<<<<<< Updated upstream
 	} else if (filename.hasSuffixIgnoreCase(".cur") || filename.hasSuffixIgnoreCase(".spr") || filename.hasSuffixIgnoreCase(".tga")) {
 		dec.reset(new Image::TGADecoder);
+=======
+>>>>>>> Stashed changes
 	} else {
 		warning("can't find decoder for %s", filename.c_str());
 		return nullptr;
@@ -1268,6 +1513,7 @@ Graphics::ManagedSurface *PhoenixVREngine::loadSurface(const Common::String &pat
 		warning("decoding %s failed", filename.c_str());
 		return nullptr;
 	}
+<<<<<<< Updated upstream
 	auto *s = new Graphics::ManagedSurface();
 	s->copyFrom(*dec->getSurface());
 	if (dec->hasPalette())
@@ -1278,15 +1524,27 @@ Graphics::ManagedSurface *PhoenixVREngine::loadSurface(const Common::String &pat
 		s->setTransparentColor(s->format.RGBToColor(0, 0, 0));
 	} else if (_pixelFormat.aBits() >= s->format.aBits()) {
 		s->convertToInPlace(_pixelFormat);
+=======
+	auto *palette = dec->hasPalette() ? dec->getPalette().data() : nullptr;
+	auto *s = dec->getSurface()->convertTo(Graphics::BlendBlit::getSupportedPixelFormat(), palette);
+	if (s) {
+		byte r = 0, g = 0, b = 0;
+		s->applyColorKey(r, g, b);
+>>>>>>> Stashed changes
 	}
 	return s;
 }
 
+<<<<<<< Updated upstream
 PhoenixVREngine::CachedCursor *PhoenixVREngine::loadCursor(const Common::String &path, int offsetX, int offsetY) {
+=======
+Graphics::Surface *PhoenixVREngine::loadCursor(const Common::String &path) {
+>>>>>>> Stashed changes
 	if (path.empty())
 		return nullptr;
 	auto it = _cursorCache.find(path);
 	if (it != _cursorCache.end())
+<<<<<<< Updated upstream
 		return &it->_value;
 	Common::ScopedPtr<Graphics::ManagedSurface> s(loadSurface(path));
 	if (!s) {
@@ -1371,6 +1629,14 @@ void PhoenixVREngine::startLight(const Common::String &path) {
 
 void PhoenixVREngine::stopLight() {
 	_lightEffect.clear();
+=======
+		return it->_value;
+	auto s = loadSurface(path);
+	if (!s)
+		error("can't load cursor from %s", path.c_str());
+	_cursorCache[path] = s;
+	return s;
+>>>>>>> Stashed changes
 }
 
 void PhoenixVREngine::scheduleTest(int idx) {
@@ -1382,12 +1648,17 @@ void PhoenixVREngine::executeTest(int idx) {
 	debug("execute test %d", idx);
 	auto test = _warp->getTest(idx);
 	if (test) {
+<<<<<<< Updated upstream
 		ExecutionContext ctx;
+=======
+		Script::ExecutionContext ctx;
+>>>>>>> Stashed changes
 		test->scope.exec(ctx);
 	} else
 		warning("invalid test id %d", idx);
 }
 
+<<<<<<< Updated upstream
 void PhoenixVREngine::startTimer(float seconds, bool showTimer) {
 	startTimer(seconds, showTimer, Common::String());
 }
@@ -1398,6 +1669,12 @@ void PhoenixVREngine::startTimer(float seconds, bool showTimer, const Common::St
 	_timerFlags = 5;
 	_showTimer = showTimer;
 	_timerWarp = warp;
+=======
+void PhoenixVREngine::startTimer(float seconds) {
+	_timer = seconds;
+	_initialTimer = seconds;
+	_timerFlags = 5;
+>>>>>>> Stashed changes
 }
 
 void PhoenixVREngine::pauseTimer(bool pause, bool deactivate) {
@@ -1415,8 +1692,11 @@ void PhoenixVREngine::pauseTimer(bool pause, bool deactivate) {
 
 void PhoenixVREngine::killTimer() {
 	_timerFlags = 0;
+<<<<<<< Updated upstream
 	_showTimer = false;
 	_timerWarp.clear();
+=======
+>>>>>>> Stashed changes
 }
 
 void PhoenixVREngine::tickTimer(float dt) {
@@ -1432,25 +1712,35 @@ void PhoenixVREngine::tickTimer(float dt) {
 		if (_timerFlags & 4) {
 			if (_timer <= 0) {
 				debug("timer trigger");
+<<<<<<< Updated upstream
 				Common::String timerWarp = _timerWarp;
 				killTimer();
 				if (!timerWarp.empty())
 					goToWarp(timerWarp);
 				else
 					scheduleTest(99);
+=======
+				killTimer();
+				scheduleTest(99);
+>>>>>>> Stashed changes
 			}
 		}
 	}
 }
 
 void PhoenixVREngine::renderTimer() {
+<<<<<<< Updated upstream
 	if ((_timerFlags & 4) == 0 || !_showTimer || !_arn)
+=======
+	if (_timerFlags == 0 || !_arn)
+>>>>>>> Stashed changes
 		return;
 	auto timerBg = _arn->get("cadre.bmp");
 	auto timerFg = _arn->get("cadreB.bmp");
 	if (!timerBg || !timerFg)
 		return;
 
+<<<<<<< Updated upstream
 	// Necronomicon has timer in scripts, but does not contain bitmaps for timers.
 	Common::Rect bgRect{320, 16, 632, 44};
 	Common::Rect fgRect{333, 23, 619, 38};
@@ -1579,10 +1869,25 @@ void PhoenixVREngine::renderSprites() {
 		auto &src = *it->_value;
 		_screen->copyRectToSurface(src, sprite.x, sprite.y, src.getBounds());
 	}
+=======
+	// Loch-Ness rectangle for now.
+	// Necronomicon has timer in scripts, but does not contain bitmaps for timers.
+	Common::Rect bgRect{320, 16, 632, 44};
+	Common::Rect fgRect{333, 23, 619, 38};
+	assert(_initialTimer > 0);
+	auto timeLeft = _timer / _initialTimer;
+	fgRect.right = fgRect.left + fgRect.width() * timeLeft;
+	Common::Rect fgSrcRect{static_cast<short>(timerFg->w * timeLeft), timerFg->h};
+	if (!fgRect.isValidRect() || !fgSrcRect.isValidRect())
+		return;
+	_screen->blitFrom(*timerBg, bgRect.origin());
+	_screen->blitFrom(*timerFg, fgSrcRect, fgRect.origin());
+>>>>>>> Stashed changes
 }
 
 void PhoenixVREngine::renderVR(float dt) {
 	_vr.render(_screen, _angleX.angle(), _angleY.angle(), _fov, dt, _showRegions ? _regSet.get() : nullptr);
+<<<<<<< Updated upstream
 	renderLightEffect();
 	renderLensflare();
 	renderSprites();
@@ -1643,15 +1948,44 @@ void PhoenixVREngine::renderImageOverlay() {
 void PhoenixVREngine::saveVariables() {
 	debug("SaveVariable() - saving variable state");
 	_variables.save();
+=======
+	if (_text) {
+		int16 x = _textRect.left + (_textRect.width() - _text->w) / 2;
+		int16 y = _textRect.top + (_textRect.height() - _text->h) / 2;
+		_screen->blitFrom(*_text, {x, y});
+	}
+	renderTimer();
+}
+
+void PhoenixVREngine::saveVariables() {
+	debug("SaveVariable() - saving variable state");
+	_variableSnapshot.resize(_variableOrder.size());
+	for (uint i = 0, n = _variableOrder.size(); i != n; ++i) {
+		_variableSnapshot[i] = _variables.getVal(_variableOrder[i]);
+	}
+>>>>>>> Stashed changes
 }
 
 void PhoenixVREngine::loadVariables() {
 	debug("LoadVariable() - loading variable state");
+<<<<<<< Updated upstream
 	_variables.load();
+=======
+	if (_variableSnapshot.empty()) {
+		debug("skipping, no snapshot");
+		return;
+	}
+	assert(_variableSnapshot.size() == _variableOrder.size());
+	for (uint i = 0, n = _variableOrder.size(); i != n; ++i) {
+		_variables.setVal(_variableOrder[i], _variableSnapshot[i]);
+	}
+	_variableSnapshot.clear();
+>>>>>>> Stashed changes
 }
 
 const Graphics::Font *PhoenixVREngine::getFont(int size, bool bold) const {
 #ifdef USE_FREETYPE2
+<<<<<<< Updated upstream
 	const int fontMaxSizes[] = {10, 12, 14, 16, 18, INT_MAX};
 
 	for (uint i = 0; i < ARRAYSIZE(fontMaxSizes); ++i) {
@@ -1662,6 +1996,14 @@ const Graphics::Font *PhoenixVREngine::getFont(int size, bool bold) const {
 	}
 
 	return _regularFonts[ARRAYSIZE(fontMaxSizes) - 1].get();
+=======
+	if (size < 14)
+		return _font12.get();
+	else if (size < 18)
+		return _font14.get();
+	else
+		return _font18.get();
+>>>>>>> Stashed changes
 #else
 	return FontMan.getFontByUsage(Graphics::FontManager::kBigGUIFont);
 #endif
@@ -1710,10 +2052,15 @@ void PhoenixVREngine::rollover(int textId, RolloverType type) {
 	}
 
 	auto *font = getFont(size, bold);
+<<<<<<< Updated upstream
+=======
+
+>>>>>>> Stashed changes
 	if (!font)
 		return;
 
 	if (!_textes.contains(textId)) {
+<<<<<<< Updated upstream
 		debug("text cleared");
 		_rolloverText = TextState();
 		return;
@@ -1726,6 +2073,40 @@ void PhoenixVREngine::rollover(int textId, RolloverType type) {
 
 void PhoenixVREngine::clearText() {
 	_rolloverText = TextState();
+=======
+		debug("rollover reset");
+		_text.reset();
+		return;
+	}
+	auto &text = _textes.getVal(textId);
+	debug("rollover %s, %s font size: %d, bold: %d, color: %02x", dstRect.toString().c_str(), text.c_str(), size, bold, color);
+
+	Common::Array<Common::String> lines;
+	font->wordWrapText(text, dstRect.width(), lines, Graphics::kWordWrapDefault);
+
+	auto fontH = font->getFontHeight();
+	int textW = 0;
+	Common::Array<int> widths(lines.size());
+	for (uint i = 0, n = lines.size(); i != n; ++i) {
+		auto w = font->getStringWidth(lines[i]);
+		widths[i] = w;
+		textW = MAX(textW, w);
+	}
+
+	auto numLines = static_cast<int>(lines.size());
+	auto textH = fontH * numLines;
+	debug("text %dx%d", textW, textH);
+	_text.reset(new Graphics::ManagedSurface(textW, textH, Graphics::BlendBlit::getSupportedPixelFormat()));
+	_text->clear();
+	byte r, g, b;
+	_rgb565.colorToRGB(color, r, g, b);
+	auto textColor = _text->format.RGBToColor(r, g, b);
+	for (int i = 0; i != numLines; ++i) {
+		int dw = (textW - widths[i]) / 2;
+		font->drawAlphaString(_text.get(), lines[i], dw, i * fontH, textW, textColor, Graphics::kTextAlignLeft);
+	}
+	_textRect = dstRect;
+>>>>>>> Stashed changes
 }
 
 void PhoenixVREngine::tick(float dt) {
@@ -1758,6 +2139,7 @@ void PhoenixVREngine::tick(float dt) {
 	}
 	for (auto &sound : finishedSounds) {
 		debug("sound %s stopped", sound.c_str());
+<<<<<<< Updated upstream
 		auto it = _sounds.find(sound);
 		if (it != _sounds.end()) {
 			if (it->_value.subtitles)
@@ -1775,43 +2157,61 @@ void PhoenixVREngine::tick(float dt) {
 				playSound(sound.sound, sound.type, sound.volume, sound.loops);
 			}
 		}
+=======
+		_sounds.erase(sound);
+>>>>>>> Stashed changes
 	}
 
 	if (!_nextScript.empty()) {
 		loadNextScript();
 		goToWarp(_script->getInitScript()->vrFile);
 	}
+<<<<<<< Updated upstream
 	while (_nextWarp >= 0) {
 		_rolloverText = TextState();
 		_archiveImages.clear();
 		_archiveTexts.clear();
 		_hoverIndex = -1;
 		_hoverLeaveIndex = -1;
+=======
+	if (_nextWarp >= 0) {
+		_text.reset();
+>>>>>>> Stashed changes
 		_warpIdx = _nextWarp;
 		_warp = _script->getWarp(_nextWarp);
 		debug("warp %d -> %s %s", _nextWarp, _warp->vrFile.c_str(), _warp->testFile.c_str());
 		_nextWarp = -1;
+<<<<<<< Updated upstream
 		_randomSounds.clear();
 		auto &cursors = _cursors[_warpIdx];
 		for (auto &cursor : cursors)
 			cursor.hidden = false;
+=======
+>>>>>>> Stashed changes
 
 		{
 			Common::String origName;
 			Common::ScopedPtr<Common::SeekableReadStream> stream(open(_warp->vrFile, &origName));
 			bool isVr = origName.empty() || origName.hasSuffixIgnoreCase(".vr");
 			if (stream && isVr) {
+<<<<<<< Updated upstream
 				_vr = VR::loadStatic(_rgb565, *stream);
 				if (_pixelFormat != _rgb565)
 					_vr.getSurface().convertToInPlace(_pixelFormat);
+=======
+				_vr = VR::loadStatic(_pixelFormat, *stream);
+>>>>>>> Stashed changes
 				if (_vr.isVR()) {
 					_mousePos = _screenCenter;
 					_mouseRel = {};
 				}
 				_system->lockMouse(_vr.isVR());
+<<<<<<< Updated upstream
 				if (version() >= 2 && _vr.isVR()) {
 					_vrWarpIdx = _warpIdx;
 				}
+=======
+>>>>>>> Stashed changes
 			} else
 				debug("can't find vr file %s", _warp->vrFile.c_str());
 		}
@@ -1819,12 +2219,20 @@ void PhoenixVREngine::tick(float dt) {
 		{
 			Common::ScopedPtr<Common::SeekableReadStream> stream(!_warp->testFile.empty() ? open(_warp->testFile) : nullptr);
 			if (stream)
+<<<<<<< Updated upstream
 				_regSet.reset(new RegionSet(*stream, _vr.isVR()));
+=======
+				_regSet.reset(new RegionSet(*stream));
+>>>>>>> Stashed changes
 			else
 				debug("no region %s", _warp->testFile.c_str());
 		}
 
+<<<<<<< Updated upstream
 		ExecutionContext ctx;
+=======
+		Script::ExecutionContext ctx;
+>>>>>>> Stashed changes
 		debug("execute warp script %s", _warp->vrFile.c_str());
 		auto test = _warp->getDefaultTest();
 		if (test)
@@ -1832,6 +2240,10 @@ void PhoenixVREngine::tick(float dt) {
 		else
 			warning("no default script!");
 		_restarted = false;
+<<<<<<< Updated upstream
+=======
+		return;
+>>>>>>> Stashed changes
 	}
 
 	if (_nextTest >= 0) {
@@ -1840,6 +2252,7 @@ void PhoenixVREngine::tick(float dt) {
 		executeTest(nextTest);
 	}
 
+<<<<<<< Updated upstream
 	// Render VR only if we're not switching scripts or warping anywhere.
 	if (_nextWarp < 0 && _nextScript.empty())
 		renderVR(dt);
@@ -1852,11 +2265,20 @@ void PhoenixVREngine::tick(float dt) {
 	int hoverLeaveIndex = -1;
 	int regionCount = _regSet ? _regSet->size() : 0;
 	for (int i = 0, n = MAX<int>(regionCount, cursors.size()); i != n; ++i) {
+=======
+	renderVR(dt);
+
+	Graphics::Surface *cursor = nullptr;
+	auto &cursors = _cursors[_warpIdx];
+	bool anyMatched = false;
+	for (int i = 0, n = cursors.size(); i != n; ++i) {
+>>>>>>> Stashed changes
 		auto *region = getRegion(i);
 		if (!region)
 			continue;
 
 		if (_vr.isVR() ? region->contains3D(currentVRPos()) : region->contains2D(_mousePos.x, _mousePos.y)) {
+<<<<<<< Updated upstream
 			const bool validTestIdx = i < static_cast<int>(cursors.size());
 			anyMatched = !(validTestIdx && cursors[i].hidden);
 			if (gameIdMatches("messenger") && _warp && _warp->vrFile.equalsIgnoreCase("portef.vr") && i >= 0 && i < 12)
@@ -1934,10 +2356,38 @@ void PhoenixVREngine::drawAudioSubtitles() {
 		auto &sound = kv._value;
 		if (sound.subtitles && _mixer->isSoundHandleActive(sound.handle))
 			sound.subtitles->drawSubtitle(_mixer->getElapsedTime(sound.handle).msecs());
+=======
+			anyMatched = true;
+			auto test = _warp->getTest(i);
+			if (test && test->hover == 1 && _hoverIndex < 0) {
+				debug("executing hover test %d", i);
+				_hoverIndex = i;
+				executeTest(i);
+			}
+
+			auto &name = cursors[i];
+			if (!cursor) {
+				cursor = loadCursor(name);
+			}
+		} else if (i == _hoverIndex) {
+			debug("leaving hover region");
+			auto leave = _warp->getTest(i + 1);
+			if (leave && leave->hover == 2) {
+				executeTest(i + 1);
+			}
+			_hoverIndex = -1;
+		}
+	}
+	if (!cursor)
+		cursor = loadCursor(anyMatched ? _defaultCursor[1] : _defaultCursor[0]);
+	if (cursor) {
+		paint(*cursor, _mousePos - Common::Point(cursor->w / 2, cursor->h / 2));
+>>>>>>> Stashed changes
 	}
 }
 
 Common::Error PhoenixVREngine::run() {
+<<<<<<< Updated upstream
 	if (version() == 1) {
 		Common::List<Graphics::PixelFormat> formats;
 		formats.push_back(_rgb565);
@@ -1981,6 +2431,15 @@ Common::Error PhoenixVREngine::run() {
 		if (isJapanese && !_boldFonts[i])
 			_boldFonts[i].reset(Graphics::loadTTFFontFromArchive("VL-Gothic-Regular.ttf", fontSizes[i], Graphics::kTTFSizeModeCell));
 	}
+=======
+	_arn.reset(ARN::create());
+	initGraphics(640, 480, &_pixelFormat);
+#ifdef USE_FREETYPE2
+	static const Common::String family("NotoSerif-Bold.ttf");
+	_font12.reset(Graphics::loadTTFFontFromArchive(family, 12));
+	_font14.reset(Graphics::loadTTFFontFromArchive(family, 14));
+	_font18.reset(Graphics::loadTTFFontFromArchive(family, 18));
+>>>>>>> Stashed changes
 #endif
 
 	setCursorDefault(0, "Cursor1.pcx");
@@ -1988,6 +2447,7 @@ Common::Error PhoenixVREngine::run() {
 
 	_screen = new Graphics::Screen();
 	_screenCenter = _screen->getBounds().center();
+<<<<<<< Updated upstream
 
 	// Set the engine's debugger console before declaring script variables.
 	setDebugger(new Console());
@@ -1999,6 +2459,26 @@ Common::Error PhoenixVREngine::run() {
 			Common::CodePage textCodePage = getTextCodePage(_gameDescription->language);
 			while (!textes->eos()) {
 				auto text = textes->readLine();
+=======
+	{
+		Common::File vars;
+		if (vars.open(Common::Path("variable.txt"))) {
+			while (!vars.eos()) {
+				auto var = vars.readLine();
+				if (var == "*")
+					break;
+				declareVariable(var);
+				_variableOrder.push_back(Common::move(var));
+			}
+		} else
+			debug("no variables.txt");
+	}
+	{
+		Common::File textes;
+		if (textes.open(Common::Path("textes.txt"))) {
+			while (!textes.eos()) {
+				auto text = textes.readLine();
+>>>>>>> Stashed changes
 				if (text.empty() || text[0] != '*')
 					continue;
 				uint pos = 1;
@@ -2009,13 +2489,18 @@ Common::Error PhoenixVREngine::run() {
 					++pos;
 				while (pos < text.size() && Common::isSpace(text[pos]))
 					++pos;
+<<<<<<< Updated upstream
 				_textes.setVal(textId, Common::convertToU32String(text.c_str() + pos, textCodePage));
+=======
+				_textes.setVal(textId, text.substr(pos));
+>>>>>>> Stashed changes
 			}
 			debug("loaded %u textes", _textes.size());
 		}
 	}
 
 	// try load level-specific script first (amerzone)
+<<<<<<< Updated upstream
 	if (gameIdMatches("amerzone"))
 		setNextScript("intro.lst");
 	else if (gameIdMatches("lochness"))
@@ -2025,6 +2510,18 @@ Common::Error PhoenixVREngine::run() {
 	else
 		setNextScript("script.lst");
 
+=======
+	if (gameIdMatches("amerzone")) {
+		setNextScript("intro.lst");
+	} else if (gameIdMatches("lochness"))
+		setNextScript("first.lst");
+	else
+		setNextScript("script.lst");
+
+	// Set the engine's debugger console
+	setDebugger(new Console());
+
+>>>>>>> Stashed changes
 	// If a savegame was selected from the launcher, load it
 	int saveSlot = ConfMan.getInt("save_slot");
 	if (saveSlot != -1) {
@@ -2096,12 +2593,17 @@ Common::Error PhoenixVREngine::run() {
 				}
 			} break;
 			case Common::EVENT_RBUTTONUP: {
+<<<<<<< Updated upstream
 				if (!_hasFocus)
 					break;
 				if (_prevWarp != -1 && version() == 1) {
 					returnToWarp();
 					break;
 				}
+=======
+				if (_prevWarp != -1)
+					break;
+>>>>>>> Stashed changes
 				debug("right click");
 				auto &rclick = _lockKey[12];
 				if (!rclick.empty())
@@ -2125,8 +2627,12 @@ Common::Error PhoenixVREngine::run() {
 				if (_warpIdx < 0)
 					break;
 				auto &cursors = _cursors[_warpIdx];
+<<<<<<< Updated upstream
 				int regionCount = _regSet ? _regSet->size() : 0;
 				for (uint i = 0, n = MAX<int>(regionCount, cursors.size()); i != n; ++i) {
+=======
+				for (uint i = 0, n = cursors.size(); i != n; ++i) {
+>>>>>>> Stashed changes
 					auto *region = getRegion(i);
 					if (!region)
 						continue;
@@ -2137,17 +2643,31 @@ Common::Error PhoenixVREngine::run() {
 
 					if (_vr.isVR() ? region->contains3D(vrPos) : region->contains2D(event.mouse.x, event.mouse.y)) {
 						debug("click region %u", i);
+<<<<<<< Updated upstream
 						if (auto clickTest = _warp->getLastTest(i)) {
 							ExecutionContext ctx;
 							clickTest->scope.exec(ctx);
 						} else
 							warning("invalid test id %u", i);
+=======
+						executeTest(i);
+>>>>>>> Stashed changes
 						break;
 					}
 				}
 			} break;
+<<<<<<< Updated upstream
 			default:
 				processGenericEvents(event);
+=======
+			case Common::EVENT_FOCUS_GAINED:
+				_hasFocus = true;
+				break;
+			case Common::EVENT_FOCUS_LOST:
+				_hasFocus = false;
+				break;
+			default:
+>>>>>>> Stashed changes
 				break;
 			}
 		}
@@ -2158,7 +2678,10 @@ Common::Error PhoenixVREngine::run() {
 
 		// Delay for a bit. All events loops should have a delay
 		// to prevent the system being unduly loaded
+<<<<<<< Updated upstream
 		drawAudioSubtitles();
+=======
+>>>>>>> Stashed changes
 		_frameLimiter.delayBeforeSwap();
 		_screen->update();
 		frameDuration = _frameLimiter.startFrame();
@@ -2167,6 +2690,7 @@ Common::Error PhoenixVREngine::run() {
 	return Common::kNoError;
 }
 
+<<<<<<< Updated upstream
 void PhoenixVREngine::processGenericEvents(const Common::Event &event) {
 	switch (event.type) {
 	case Common::EVENT_FOCUS_GAINED:
@@ -2194,10 +2718,22 @@ void PhoenixVREngine::pauseEngineIntern(bool pause) {
 		_currentDecoder->pauseVideo(pause);
 }
 
+=======
+void PhoenixVREngine::paint(Graphics::Surface &src, Common::Point dst) {
+	Common::Rect srcRect = src.getRect();
+	Common::Rect clip = _screen->getBounds();
+	if (Common::Rect::getBlitRect(dst, srcRect, clip)) {
+		Common::Rect dstRect(dst.x, dst.y, dst.x + srcRect.width(), dst.y + srcRect.height());
+		_screen->blitFrom(src, srcRect, dstRect);
+	}
+}
+
+>>>>>>> Stashed changes
 bool PhoenixVREngine::testSaveSlot(int idx) const {
 	return _saveFileMan->exists(getSaveStateName(idx));
 }
 
+<<<<<<< Updated upstream
 void PhoenixVREngine::loadSaveCardSprite(int idx, const Common::String &name) {
 	auto &sprite = _loadedSprites[name];
 	sprite.reset();
@@ -2213,6 +2749,8 @@ void PhoenixVREngine::loadSaveCardSprite(int idx, const Common::String &name) {
 	delete src;
 }
 
+=======
+>>>>>>> Stashed changes
 void PhoenixVREngine::captureContext() {
 	Common::MemoryWriteStreamDynamic ms(DisposeAfterUse::YES);
 
@@ -2224,25 +2762,40 @@ void PhoenixVREngine::captureContext() {
 			ms.writeByte(0);
 	};
 
+<<<<<<< Updated upstream
 	ms.writeSint32LE(fromAngle(kPi2 - _angleY.angle()));
+=======
+	ms.writeSint32LE(fromAngle(_angleY.angle() + kPi2));
+>>>>>>> Stashed changes
 	ms.writeSint32LE(fromAngle(_angleX.angle()));
 	ms.writeSint32LE(0);
 	ms.writeSint32LE(0);
 	ms.writeSint32LE(fromAngle(_angleY.rangeMax() + kPi2));
 	ms.writeSint32LE(fromAngle(_angleX.rangeMin()));
 	ms.writeSint32LE(fromAngle(_angleX.rangeMax()));
+<<<<<<< Updated upstream
 	auto warpIdx = version() >= 2 ? _vrWarpIdx : _warpIdx;
 	ms.writeSint32LE(warpIdx);
 	debug("captureContext: warpIdx: %d, prev: %d", warpIdx, _prevWarp);
+=======
+	ms.writeSint32LE(_warpIdx);
+>>>>>>> Stashed changes
 	ms.writeUint32LE(_warp->tests.size());
 	writeString({});
 	writeString({});
 	for (auto &warpCursors : _cursors)
 		for (auto &cursor : warpCursors)
+<<<<<<< Updated upstream
 			writeString(cursor.name);
 
 	for (auto &var : _script->getVars()) {
 		auto value = g_engine->getVariable(var.name);
+=======
+			writeString(cursor);
+
+	for (auto &name : _script->getVarNames()) {
+		auto value = g_engine->getVariable(name);
+>>>>>>> Stashed changes
 		ms.writeUint32LE(value);
 	}
 
@@ -2328,10 +2881,15 @@ bool PhoenixVREngine::enterScript() {
 	for (auto &warpCursors : _cursors) {
 		for (auto &warpCursor : warpCursors) {
 			auto cursor = ms.readString(0, 257);
+<<<<<<< Updated upstream
+=======
+			debug("cursor %s", cursor.c_str());
+>>>>>>> Stashed changes
 			if (cursor.hasSuffix(".VR") || cursor.hasSuffix(".vr")) {
 				debug("ignoring VR cursor, original engine saves `LOAD.VR` as a cursor name at loading screen");
 				cursor.clear();
 			}
+<<<<<<< Updated upstream
 			warpCursor.name = cursor;
 		}
 	}
@@ -2340,6 +2898,16 @@ bool PhoenixVREngine::enterScript() {
 		auto value = ms.readSint32LE();
 		debug("var %s: %d", var.name.c_str(), value);
 		g_engine->setVariable(var.name, value);
+=======
+			warpCursor = cursor;
+		}
+	}
+	debug("vars at %08x", (uint32)ms.pos());
+	for (auto &name : _script->getVarNames()) {
+		auto value = ms.readUint32LE();
+		debug("var %s: %u", name.c_str(), value);
+		g_engine->setVariable(name, value);
+>>>>>>> Stashed changes
 	}
 	debug("vars end at %08x", (uint32)ms.pos());
 	auto currentSubroutine = ms.readSint32LE();
@@ -2347,10 +2915,15 @@ bool PhoenixVREngine::enterScript() {
 	debug("currentSubroutine %d, prev warp %d", currentSubroutine, _prevWarp);
 	for (uint i = 0; i != 12; ++i) {
 		auto lockKey = ms.readString(0, 257);
+<<<<<<< Updated upstream
 		if (version() < 2) {
 			debug("lockKey %d %s", i, lockKey.c_str());
 			_lockKey[i] = lockKey;
 		}
+=======
+		debug("lockKey %d %s", i, lockKey.c_str());
+		_lockKey[i] = lockKey;
+>>>>>>> Stashed changes
 	}
 
 	stopAllSounds();
@@ -2387,9 +2960,12 @@ bool PhoenixVREngine::enterScript() {
 
 Common::Error PhoenixVREngine::loadGameStream(Common::SeekableReadStream *slot) {
 	auto state = GameState::load(*slot);
+<<<<<<< Updated upstream
 	while (!state.script.empty() &&
 		   (state.script.lastChar() == '\n' || state.script.lastChar() == '\r'))
 		state.script = state.script.substr(0, state.script.size() - 1);
+=======
+>>>>>>> Stashed changes
 
 	_loaded = true;
 	killTimer();
@@ -2398,9 +2974,15 @@ Common::Error PhoenixVREngine::loadGameStream(Common::SeekableReadStream *slot) 
 		uint i = 0, n = _levels.size();
 		for (; i != n; ++i) {
 			auto &level = _levels[i];
+<<<<<<< Updated upstream
 			if (state.script.hasPrefixIgnoreCase(level.path)) {
 				_nextLevel = i + 1;
 				debug("current level is %u", _nextLevel);
+=======
+			if (state.script.hasPrefixIgnoreCase(level)) {
+				debug("current level is %u", i);
+				_currentLevel = i + 1;
+>>>>>>> Stashed changes
 				break;
 			}
 		}
@@ -2415,7 +2997,11 @@ Common::Error PhoenixVREngine::loadGameStream(Common::SeekableReadStream *slot) 
 	_loadedState = state.state;
 	{
 		auto test = _script->getWarp(0)->getDefaultTest();
+<<<<<<< Updated upstream
 		ExecutionContext ctx;
+=======
+		Script::ExecutionContext ctx;
+>>>>>>> Stashed changes
 		test->scope.exec(ctx);
 	}
 	_loaded = false;
@@ -2427,6 +3013,7 @@ Common::Error PhoenixVREngine::saveGameStream(Common::WriteStream *slot, bool is
 	GameState state;
 	state.script = _contextScript;
 	state.game = _contextLabel;
+<<<<<<< Updated upstream
 	const bool isAmerzone = gameIdMatches("amerzone");
 	Common::String amerzoneLevelLabel;
 	if (!_levels.empty()) {
@@ -2437,6 +3024,16 @@ Common::Error PhoenixVREngine::saveGameStream(Common::WriteStream *slot, bool is
 	TimeDate td = {};
 	g_system->getTimeAndDate(td);
 	state.info = formatSaveInfo(td, isAmerzone, amerzoneLevelLabel);
+=======
+
+	static const char *wday[] = {
+		"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};
+
+	TimeDate td = {};
+	g_system->getTimeAndDate(td);
+	// Saturday 03 01 2026[\x00]23 h 17
+	state.info = Common::String::format("%s %02d %02d %04d%c%02d h %02d", wday[td.tm_wday], td.tm_mday, td.tm_mon + 1, td.tm_year + 1900, 0, td.tm_hour, td.tm_min);
+>>>>>>> Stashed changes
 
 	state.thumbWidth = _thumbnail.w;
 	state.thumbHeight = _thumbnail.h;
@@ -2465,12 +3062,18 @@ Common::Error PhoenixVREngine::saveGameStream(Common::WriteStream *slot, bool is
 	state.dibHeader.assign(dib.getData(), dib.getData() + dib.size());
 
 	state.thumbnail.assign(thumbnailPixels, thumbnailPixels + thumbnailSize);
+<<<<<<< Updated upstream
 	state.state = _capturedState;
+=======
+	state.state = Common::move(_capturedState);
+	_capturedState.clear();
+>>>>>>> Stashed changes
 
 	state.save(*slot);
 	return Common::kNoError;
 }
 
+<<<<<<< Updated upstream
 void PhoenixVREngine::drawSaveCard(int idx) {
 	if (!gameIdMatches("amerzone")) {
 		static const int faces[] = {4, 3, 5, 1};
@@ -2519,12 +3122,17 @@ void PhoenixVREngine::drawSaveCard(int idx) {
 	delete thumbnail;
 }
 
+=======
+>>>>>>> Stashed changes
 void PhoenixVREngine::drawSlot(int idx, int face, int x, int y) {
 	Common::ScopedPtr<Common::InSaveFile> slot(_saveFileMan->openForLoading(getSaveStateName(idx)));
 	if (!slot)
 		return;
 	auto state = GameState::load(*slot);
+<<<<<<< Updated upstream
 	const bool isAmerzone = gameIdMatches("amerzone");
+=======
+>>>>>>> Stashed changes
 
 	y += face * 4 * 256;
 	bool splitV = true;
@@ -2535,6 +3143,7 @@ void PhoenixVREngine::drawSlot(int idx, int face, int x, int y) {
 	}
 
 	auto &dst = _vr.getSurface();
+<<<<<<< Updated upstream
 	auto *src = state.getThumbnail(dst.format, isAmerzone ? 232 : 0);
 	int tileY = y / 256;
 	if (isAmerzone) {
@@ -2553,6 +3162,10 @@ void PhoenixVREngine::drawSlot(int idx, int face, int x, int y) {
 		y = cardY + 6;
 		tileY = y / 256;
 	}
+=======
+	auto *src = state.getThumbnail(dst.format);
+	int tileY = y / 256;
+>>>>>>> Stashed changes
 	auto srcRect = src->getRect();
 	short srcSplitY = MIN(y + src->h, (tileY + 1) * 256) - y;
 	if (splitV)
@@ -2563,6 +3176,7 @@ void PhoenixVREngine::drawSlot(int idx, int face, int x, int y) {
 		srcRect.bottom = src->h;
 		dst.copyRectToSurface(*src, x, (tileY + 3) * 256, srcRect);
 	}
+<<<<<<< Updated upstream
 	auto *font = getFont(isAmerzone ? 10 : 12, isAmerzone);
 	if (font) {
 		auto color = dst.format.RGBToColor(0, 0, 0);
@@ -2583,6 +3197,14 @@ void PhoenixVREngine::drawSlot(int idx, int face, int x, int y) {
 			drawSaveTextBlock(dst, font, state.game, textX, textY, textW, color, textAlign, lineHeight, splitV, tileY, true);
 			drawSaveTextBlock(dst, font, state.info, textX, textY + lineHeight, textW, color, textAlign, lineHeight, splitV, tileY);
 		}
+=======
+	auto *font = getFont(12, false);
+	static int kMargin = 14;
+	if (font) {
+		auto color = dst.format.RGBToColor(0, 0, 0);
+		auto dstY = splitV ? (tileY + 3) * 256 - srcSplitY : y;
+		font->drawString(&dst, state.info, x, dstY + kMargin + src->h, src->w, color, Graphics::TextAlign::kTextAlignCenter);
+>>>>>>> Stashed changes
 	}
 
 	src->free();
@@ -2595,6 +3217,7 @@ void PhoenixVREngine::setGlobalVolume(int volume) {
 	syncSoundSettings();
 }
 
+<<<<<<< Updated upstream
 void PhoenixVREngine::setGlobalPan(int pan) {
 	_globalPan = CLIP(pan, 0, 255);
 	int8 balance = panToBalance(_globalPan);
@@ -2605,6 +3228,8 @@ void PhoenixVREngine::setGlobalPan(int pan) {
 	}
 }
 
+=======
+>>>>>>> Stashed changes
 void PhoenixVREngine::syncSoundSettings() {
 	int musicVolume = ConfMan.getInt("music_volume");
 	int sfxVolume = ConfMan.getInt("sfx_volume");
@@ -2617,6 +3242,7 @@ void PhoenixVREngine::syncSoundSettings() {
 	_mixer->setVolumeForSoundType(Audio::Mixer::kSFXSoundType, muted ? 0 : sfxVolume);
 }
 
+<<<<<<< Updated upstream
 int PhoenixVREngine::retrieveState(int index) const {
 	return _state[index];
 }
@@ -2625,4 +3251,6 @@ void PhoenixVREngine::storeState(int index, int value) {
 	_state[index] = value;
 }
 
+=======
+>>>>>>> Stashed changes
 } // End of namespace PhoenixVR

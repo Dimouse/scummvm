@@ -20,6 +20,7 @@
  *
  */
 
+<<<<<<<< Updated upstream:engines/ultima/ultima1/core/strings.h
 #ifndef ULTIMA2_CORE_STRINGS_H
 #define ULTIMA2_CORE_STRINGS_H
 
@@ -33,4 +34,22 @@ extern bool isVowel(char c);
 } // namespace Ultima1
 } // namespace Ultima
 
+========
+#ifndef PHOENIXVR_BIGF_H
+#define PHOENIXVR_BIGF_H
+
+#include "common/str.h"
+
+namespace PhoenixVR {
+
+class BIGF {
+	Common::String _path;
+	size_t _dataPos;
+
+public:
+	BIGF(const Common::String &path);
+};
+} // namespace PhoenixVR
+
+>>>>>>>> Stashed changes:engines/phoenixvr/bigf.h
 #endif

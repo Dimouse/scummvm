@@ -33,6 +33,7 @@ static const ADGameDescription gameDescriptions[] = {
 		GUIO1(GUIO_NOASPECT)
 	},
 
+<<<<<<< Updated upstream
 	// Provided by gabberhead, ticket #16627
 	{
 		"waynesworld",
@@ -45,6 +46,8 @@ static const ADGameDescription gameDescriptions[] = {
 		 GUIO1(GUIO_NOASPECT)
 	},
 
+=======
+>>>>>>> Stashed changes
 	{
 		"waynesworld",
 		"Demo",
@@ -52,7 +55,11 @@ static const ADGameDescription gameDescriptions[] = {
 					"CAPSPIN.GXL", "b9d2cd46b4ebe49fcf634b221f11f8df", 281089),
 		Common::EN_ANY,
 		Common::kPlatformDOS,
+<<<<<<< Updated upstream
 		ADGF_DEMO | ADGF_UNSTABLE,
+=======
+		ADGF_UNSTABLE,
+>>>>>>> Stashed changes
 		GUIO1(GUIO_NOASPECT)
 	},
 
@@ -63,11 +70,19 @@ static const ADGameDescription gameDescriptions[] = {
 					"CAP.GXL", "4823b4ae534716b8ea115ab34b7eac6b", 87864),
 		Common::EN_ANY,
 		Common::kPlatformDOS,
+<<<<<<< Updated upstream
 	 ADGF_DEMO | ADGF_UNSTABLE,
 		GUIO1(GUIO_NOASPECT)
 	},
 
 	AD_TABLE_END_MARKER
 };
+=======
+		ADGF_UNSTABLE,
+		GUIO1(GUIO_NOASPECT)
+	},
+	
+	AD_TABLE_END_MARKER};
+>>>>>>> Stashed changes
 
 } // End of namespace WaynesWorld

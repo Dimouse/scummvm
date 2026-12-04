@@ -37,7 +37,11 @@ namespace Action {
 
 // Wall normals for collision types 0..16.
 // Each entry is {dx, dy, spin} matching original offsets at this+0x188 + type*0xc.
+<<<<<<< Updated upstream
 // Type 0 = paddle center (handled specially — normal not used here).
+=======
+// Type 0 = paddle center (handled specially by FUN_0044d03d — normal not used here).
+>>>>>>> Stashed changes
 // Positive dy = up in "math" coords, i.e. y -= dy*speed on screen.
 const float ArcadePuzzle::_wallNormals[17][3] = {
 	{  0.0f,  1.0f, 0.0f }, // 0  paddle center (placeholder — handled separately)
@@ -95,10 +99,17 @@ void ArcadePuzzle::readData(Common::SeekableReadStream &stream) {
 	for (int i = 0; i < 10; ++i)
 		readRect(stream, _timerDigitSrc[i]);
 
+<<<<<<< Updated upstream
 	readRect(stream, _timerColonSrc);              // 16 bytes, +0x265 (colon glyph source)
 	readRect(stream, _textSrc[0]);                 // 16 bytes, +0x275
 	readRect(stream, _textSrc[1]);                 // 16 bytes, +0x285
 	readRect(stream, _textSrc[2]);                 // 16 bytes, +0x295
+=======
+	readRect(stream, _timerDisplayDest);           // 16 bytes, +0x265
+	readRect(stream, _lifeSrc[0]);                 // 16 bytes, +0x275
+	readRect(stream, _lifeSrc[1]);                 // 16 bytes, +0x285
+	readRect(stream, _lifeSrc[2]);                 // 16 bytes, +0x295
+>>>>>>> Stashed changes
 
 	_stateDelayMs = stream.readUint32LE();               // 4 bytes,  +0x2a5
 
@@ -132,16 +143,27 @@ void ArcadePuzzle::readData(Common::SeekableReadStream &stream) {
 	_cumulativeScore  = stream.readByte() != 0;          // +0x303
 	stream.skip(1);                                // +0x304 (random seed flag, unused)
 
+<<<<<<< Updated upstream
 	_scoreStepSize    = stream.readSint32LE();           // +0x305 (score-tick sound interval)
 	_timeBonusMax     = stream.readSint32LE();           // +0x309
 	_timeLimitSec     = stream.readSint32LE();           // +0x30d
 	_pointsPerBrick   = stream.readSint32LE();           // +0x311 (per-brick score multiplier)
+=======
+	_scoreStepSize    = stream.readSint32LE();           // +0x305
+	_timeBonusMax     = stream.readSint32LE();           // +0x309
+	_timeLimitSec     = stream.readSint32LE();           // +0x30d
+	stream.skip(4);                                      // +0x311 (unused score param)
+>>>>>>> Stashed changes
 
 	for (int i = 0; i < 6; ++i)                          // 6×49 = 294 bytes, +0x315..+0x43a
 		_sounds[i].readNormal(stream);
 
 	_levelClearSound.readNormal(stream);              // 49 bytes, +0x43b..+0x46b
+<<<<<<< Updated upstream
 	_solveScene.readData(stream);                       // 25 bytes, +0x46c..+0x484
+=======
+	_winScene.readData(stream);                       // 25 bytes, +0x46c..+0x484
+>>>>>>> Stashed changes
 	stream.skip(1);                                // 1-byte gap, +0x485
 
 	_gameOverSound.readNormal(stream);                // 49 bytes, +0x486..+0x4b6
@@ -159,7 +181,12 @@ void ArcadePuzzle::init() {
 	setVisible(true);
 	moveTo(vpBounds);
 
+<<<<<<< Updated upstream
 	loadImage();
+=======
+	g_nancy->_resource->loadImage(_imageName, _image);
+	_image.setTransparentColor(_drawSurface.getTransparentColor());
+>>>>>>> Stashed changes
 
 	// Determine game field bounds within viewport
 	int vpDataWidth  = (vpBounds.right  - vpBounds.left);
@@ -176,7 +203,11 @@ void ArcadePuzzle::init() {
 	// Death line: ball dies when it passes this y coord
 	_deathY = _fieldBottom - _deathYDist;
 
+<<<<<<< Updated upstream
 	// Paddle dimensions from paddle src rect.
+=======
+	// Paddle dimensions from paddle src rect
+>>>>>>> Stashed changes
 	_paddleWidth  = _paddleSrc.width();
 	_paddleHeight = _paddleSrc.height();
 	_paddleHalfW  = _paddleWidth / 2;
@@ -197,6 +228,10 @@ void ArcadePuzzle::init() {
 	_ballSpeedPerMs   = (_ballSteps > 0)
 	    ? _ballPixPerStep   / (float)_ballSteps   : 1.0f;
 
+<<<<<<< Updated upstream
+=======
+	// Build angle table
+>>>>>>> Stashed changes
 	buildAngleTable();
 
 	// Score/timer display positions adjusted for field offset
@@ -249,7 +284,11 @@ void ArcadePuzzle::buildAngleTable() {
 		_angleTable[right * 6 + 2] = 0.0f;
 
 		// sub-entry 1: reflect across y-axis: (-dx, dy)
+<<<<<<< Updated upstream
 		// Reflection with no-negate: result = 2*(v·n)*n - v
+=======
+		// FUN_00447eb9 with no-negate: result = 2*(v·n)*n - v
+>>>>>>> Stashed changes
 		// n=(0,1), v=(dx,dy): result = (-dx, dy)
 		float dot  = dx * mirrorNx + dy * mirrorNy; // = dy
 		float rdx  = 2.0f * dot * mirrorNx - dx;    // = -dx
@@ -290,7 +329,10 @@ void ArcadePuzzle::resetRound() {
 	_lifeLost     = false;
 	_lifeLostBall = false;
 	_gameHalted   = false;
+<<<<<<< Updated upstream
 	_winGame      = false;
+=======
+>>>>>>> Stashed changes
 	_score        = 0;
 	_launchBall   = false;
 
@@ -466,9 +508,15 @@ void ArcadePuzzle::initSublevel() {
 			drawBrick(i);
 
 	drawPaddle();
+<<<<<<< Updated upstream
 	drawScore();
 	drawTimer();
 	drawBall();
+=======
+	drawBall();
+	drawScore();
+	drawTimer();
+>>>>>>> Stashed changes
 
 	_needsRedraw = true;
 }
@@ -480,13 +528,20 @@ void ArcadePuzzle::execute() {
 	case kBegin:
 		init();
 		registerGraphics();
+<<<<<<< Updated upstream
 		NancySceneState.setNoHeldItem();
+=======
+>>>>>>> Stashed changes
 
 		// Load sounds
 		for (int i = 0; i < 6; ++i)
 			g_nancy->_sound->loadSound(_sounds[i]);
 		// Dynamic sounds are loaded when needed
 
+<<<<<<< Updated upstream
+=======
+		_livesLeft    = 3;
+>>>>>>> Stashed changes
 		_state = kRun;
 		break;
 
@@ -499,11 +554,15 @@ void ArcadePuzzle::execute() {
 			updateTimer();
 			updateScore();
 
+<<<<<<< Updated upstream
 			if (_lifeLost) {
 				_winFlags[_currentLevel] = 0;
 				_levelScore[_currentLevel] = 0;
 				_gameSubState = kLifeLost;
 			} else if (_levelClear) {
+=======
+			if (_levelClear) {
+>>>>>>> Stashed changes
 				// Mark current level as won
 				_winFlags[_currentLevel] = 1;
 
@@ -521,6 +580,16 @@ void ArcadePuzzle::execute() {
 					_gameSubState = kLevelClear;
 				}
 			}
+<<<<<<< Updated upstream
+=======
+
+			if (_lifeLost) {
+				// Reset current level flags and score
+				_winFlags[_currentLevel] = 0;
+				_levelScore[_currentLevel] = 0;
+				_gameSubState = kLifeLost;
+			}
+>>>>>>> Stashed changes
 			break;
 
 		case kLevelClear:
@@ -533,13 +602,32 @@ void ArcadePuzzle::execute() {
 			break;
 
 		case kLifeLost:
+<<<<<<< Updated upstream
 			// Barnacle Blast has no lives — losing a ball just gives
 			// the player another try, indefinitely.
+=======
+			--_livesLeft;
+			if (_livesLeft <= 0) {
+				// No lives left: game over lose
+				_lifeLost     = false;
+				_winGame      = false;
+				if (_gameOverSound.name != "NO SOUND") {
+					g_nancy->_sound->loadSound(_gameOverSound);
+					g_nancy->_sound->playSound(_gameOverSound);
+				}
+				_stateWaitUntil = g_system->getMillis() + _stateDelayMs;
+				_gameSubState = kGameOverLose;
+				break;
+			}
+>>>>>>> Stashed changes
 			if (_lifeLostSound.name != "NO SOUND") {
 				g_nancy->_sound->loadSound(_lifeLostSound);
 				g_nancy->_sound->playSound(_lifeLostSound);
 			}
+<<<<<<< Updated upstream
 			drawTryAgain();
+=======
+>>>>>>> Stashed changes
 			_stateWaitUntil = g_system->getMillis() + _stateDelayMs;
 			_gameSubState = kWaitTimer;
 			break;
@@ -556,7 +644,10 @@ void ArcadePuzzle::execute() {
 				g_nancy->_sound->loadSound(_gameOverSound);
 				g_nancy->_sound->playSound(_gameOverSound);
 			}
+<<<<<<< Updated upstream
 			drawYouWin();
+=======
+>>>>>>> Stashed changes
 			_stateWaitUntil = g_system->getMillis() + _stateDelayMs;
 			_gameSubState = kWaitTimer;
 			break;
@@ -576,6 +667,14 @@ void ArcadePuzzle::execute() {
 			}
 			break;
 
+<<<<<<< Updated upstream
+=======
+		case kGameOverLose:
+			if (g_system->getMillis() > _stateWaitUntil)
+				_gameSubState = kFinish;
+			break;
+
+>>>>>>> Stashed changes
 		default:
 			break;
 		}
@@ -590,11 +689,22 @@ void ArcadePuzzle::execute() {
 		g_nancy->_sound->stopSound(_gameOverSound);
 		g_nancy->_sound->stopSound(_lifeLostSound);
 
+<<<<<<< Updated upstream
 		// The puzzle has no lose path — the player keeps retrying
 		// forever until they clear the required level(s). So
 		// kActionTrigger is only ever reached via kGameOverWin, and
 		// we just execute the win scene change + flag set.
 		_solveScene.execute();
+=======
+		if (_livesLeft > 0) {
+			_winScene.execute();
+		} else {
+			// Change to the same destination scene as winning, but without setting
+			// the win flag. The game script checks that flag to determine win/lose
+			// and will show the "you lost" message when it is absent.
+			NancySceneState.changeScene(_winScene._sceneChange);
+		}
+>>>>>>> Stashed changes
 
 		finishExecution();
 		break;
@@ -662,8 +772,13 @@ void ArcadePuzzle::paddleMovement() {
 		_paddleRight = _paddleLeft + _paddleWidth - 1;
 	}
 
+<<<<<<< Updated upstream
 	// The paddle only moves horizontally
 	if (_paddleLeft != _paddlePrevLeft || _paddleRight != _paddlePrevRight) {
+=======
+	if (_paddleLeft  != _paddlePrevLeft  || _paddleRight != _paddlePrevRight ||
+	    _paddleTop   != _paddlePrevTop   || _paddleBottom!= _paddlePrevBottom) {
+>>>>>>> Stashed changes
 		_paddleNeedsRedraw = true;
 	}
 }
@@ -816,12 +931,17 @@ void ArcadePuzzle::ballAndCollision() {
 	if (_ballNeedsRedraw) {
 		Common::Rect prevBallRect(_ballPrevLeft, _ballPrevTop, _ballPrevRight + 1, _ballPrevBottom + 1);
 		eraseBall();
+<<<<<<< Updated upstream
 
 		// Restore any brick pixels the ball erase may have cleared.
+=======
+		// Restore any brick pixels the ball erase may have cleared
+>>>>>>> Stashed changes
 		for (int i = 0; i < _totalBricks; ++i) {
 			if (_bricks[i].alive && _bricks[i].vpRect.intersects(prevBallRect))
 				drawBrick(i);
 		}
+<<<<<<< Updated upstream
 
 		// Restore the paddle if the previous ball rect overlapped it.
 		Common::Rect paddleRect(_paddleLeft, _paddleTop, _paddleRight + 1, _paddleBottom + 1);
@@ -834,6 +954,12 @@ void ArcadePuzzle::ballAndCollision() {
 		drawTimer();
 
 		drawBall();
+=======
+		drawBall();
+		// Restore HUD in case ball erase clipped into the score/timer area
+		drawScore();
+		drawTimer();
+>>>>>>> Stashed changes
 		_ballNeedsRedraw = false;
 	}
 }
@@ -941,13 +1067,21 @@ void ArcadePuzzle::wallAndPaddleCollision(int &ballLeft, int &ballTop, int &ball
 		brickCollision(ballLeft, ballTop, ballRight, ballBottom, ballCenterX, ballCenterY);
 	}
 
+<<<<<<< Updated upstream
 	// Sanity: if ball is still outside field after all corrections -> stuck
+=======
+	// Sanity: if ball is still outside field after all corrections → stuck
+>>>>>>> Stashed changes
 	if (ballTop < _fieldTop || _fieldBottom < ballBottom || ballLeft < _fieldLeft || _fieldRight < ballRight) {
 		_collisionType = 0x10;
 	}
 }
 
+<<<<<<< Updated upstream
 // ---- segmentsCross ----------------------------------------------------------
+=======
+// ---- segmentsCross (FUN_00450120 / FUN_0045022b) ----------------------------
+>>>>>>> Stashed changes
 // Returns true if segment P1->P2 crosses segment P3->P4 (including touching).
 // Uses the standard 2D cross-product orientation test.
 
@@ -968,10 +1102,17 @@ static bool segmentsCross(int p1x, int p1y, int p2x, int p2y,
 	return true;
 }
 
+<<<<<<< Updated upstream
 // ---- brickCollision ---------------------------------------------------------
 // Ball center is inside brick area. Find which brick is hit and set collision type.
 // Direct grid-index lookup (O(1)), neighbor-based face detection with line-segment
 // intersection test.
+=======
+// ---- brickCollision (FUN_0044cad5) ------------------------------------------
+// Ball center is inside brick area. Find which brick is hit and set collision type.
+// Direct grid-index lookup (O(1)), neighbor-based face detection with line-segment
+// intersection test (FUN_00450120).
+>>>>>>> Stashed changes
 
 bool ArcadePuzzle::brickCollision(int &ballLeft, int &ballTop, int &ballRight, int &ballBottom,
                                    int &ballCenterX, int &ballCenterY) {
@@ -980,7 +1121,11 @@ bool ArcadePuzzle::brickCollision(int &ballLeft, int &ballTop, int &ballRight, i
 	int col = (ballCenterX - _brickAreaLeft) / _brickWidth;
 	int i   = row * _brickCols + col;
 
+<<<<<<< Updated upstream
 	// Out of bounds or dead/pending -> ball passes through freely (leave collisionType = -2)
+=======
+	// Out of bounds or dead/pending → ball passes through freely (leave collisionType = -2)
+>>>>>>> Stashed changes
 	if (i < 0 || i >= _totalBricks)
 		return false;
 	Brick &b = _bricks[i];
@@ -992,7 +1137,11 @@ bool ArcadePuzzle::brickCollision(int &ballLeft, int &ballTop, int &ballRight, i
 	int prevCY = _ballPrevTop  + _ballHalfH;
 
 	// Check each exposed face using trajectory line-segment intersection.
+<<<<<<< Updated upstream
 	// Priority order matches original: top(8) -> bottom(10) -> left(7) -> right(9).
+=======
+	// Priority order matches original: top(8) → bottom(10) → left(7) → right(9).
+>>>>>>> Stashed changes
 	if (b.neighborUp == -1 &&
 	    segmentsCross(prevCX, prevCY, ballCenterX, ballCenterY,
 	                  b.vpRect.left, b.vpRect.top, b.vpRect.right, b.vpRect.top)) {
@@ -1026,12 +1175,19 @@ bool ArcadePuzzle::brickCollision(int &ballLeft, int &ballTop, int &ballRight, i
 		_collisionType = 0xf;
 	}
 
+<<<<<<< Updated upstream
 	// Queue brick for removal and accumulate score.
 	addToExplosionList(i, 125);
 
 	const float newScore = (float)_levelScore[_currentLevel]
 			+ (float)_pointsPerBrick * _timeBonusMultiplier;
 	_levelScore[_currentLevel] = (int32)newScore;
+=======
+	// Queue brick for removal and accumulate score
+	addToExplosionList(i, 125);
+
+	_levelScore[_currentLevel] += (int32)_timeBonusMultiplier;
+>>>>>>> Stashed changes
 	if (_cumulativeScore)
 		_score = _totalLevelScore + _levelScore[_currentLevel];
 	else
@@ -1047,6 +1203,7 @@ bool ArcadePuzzle::brickCollision(int &ballLeft, int &ballTop, int &ballRight, i
 void ArcadePuzzle::applyCollision() {
 	switch (_collisionType) {
 	case 0: {
+<<<<<<< Updated upstream
 		// Paddle-center bounce.
 		int hitPos = _ballCenterX - _paddleLeft;
 		hitPos = CLIP(hitPos, 0, _paddleWidth - 1);
@@ -1076,13 +1233,27 @@ void ArcadePuzzle::applyCollision() {
 			_ballDY /= len;
 		}
 
+=======
+		// Paddle center: look up angle table based on where ball hit paddle
+		int hitPos = _ballCenterX - _paddleLeft;
+		hitPos = CLIP(hitPos, 0, _paddleWidth - 1);
+		uint32 rbit = g_nancy->_randomSource->getRandomBit();
+		int idx = hitPos * 6 + rbit * 3;
+		_ballDX   = _angleTable[idx + 0];
+		_ballDY   = _angleTable[idx + 1];
+		_ballSpin = _angleTable[idx + 2];
+>>>>>>> Stashed changes
 		g_nancy->_sound->playSound(_sounds[0]); // bounce sound
 		break;
 	}
 
 	case 1: case 2:
+<<<<<<< Updated upstream
 	case 0x10:
 		// Paddle edge or catch-all out-of-bounds: negate both components
+=======
+		// Paddle edge: negate both components
+>>>>>>> Stashed changes
 		_ballDX = -_ballDX;
 		_ballDY = -_ballDY;
 		break;
@@ -1126,6 +1297,15 @@ void ArcadePuzzle::applyCollision() {
 		playBrickHitSound();
 		break;
 
+<<<<<<< Updated upstream
+=======
+	case 0x10:
+		// Catch-all out-of-bounds: negate
+		_ballDX = -_ballDX;
+		_ballDY = -_ballDY;
+		break;
+
+>>>>>>> Stashed changes
 	case -1:
 		// Ball died — handled in ballAndCollision
 		break;
@@ -1241,6 +1421,7 @@ void ArcadePuzzle::addToExplosionList(int brickIdx, uint32 delay) {
 
 	_explosionList.push_back(brickIdx);
 
+<<<<<<< Updated upstream
 	Brick &b = _bricks[brickIdx];
 	b.explosionTimer    = g_system->getMillis() + delay;
 	b.pendingExplosion  = true;
@@ -1263,11 +1444,19 @@ void ArcadePuzzle::addToExplosionList(int brickIdx, uint32 delay) {
 			_needsRedraw = true;
 		}
 	}
+=======
+	_bricks[brickIdx].explosionTimer    = g_system->getMillis() + delay;
+	_bricks[brickIdx].pendingExplosion = true;
+>>>>>>> Stashed changes
 }
 
 void ArcadePuzzle::playBrickHitSound() {
 	// Rotates through sounds[2], sounds[3], sounds[4] (brick hit A/B/C)
+<<<<<<< Updated upstream
 	int slot = _brickSoundRotator + 2; // maps 0->2, 1->3, 2->4
+=======
+	int slot = _brickSoundRotator + 2; // maps 0→2, 1→3, 2→4
+>>>>>>> Stashed changes
 	g_nancy->_sound->playSound(_sounds[slot]);
 	_brickSoundRotator = (_brickSoundRotator + 1) % 3;
 }
@@ -1280,6 +1469,10 @@ void ArcadePuzzle::updateTimer() {
 	uint32 mins = totalSecs / 60;
 	uint32 secs = totalSecs % 60;
 	if (mins > 59) mins = 59;
+<<<<<<< Updated upstream
+=======
+	if (secs > 59) secs = 59;
+>>>>>>> Stashed changes
 
 	if (mins != _timerMins || secs != _timerSecs) {
 		_timerMins = mins;
@@ -1289,6 +1482,7 @@ void ArcadePuzzle::updateTimer() {
 }
 
 void ArcadePuzzle::updateScore() {
+<<<<<<< Updated upstream
 	// Score-change branch — cap and redraw only when the displayed score
 	// actually moved.
 	if (_score != _prevScore) {
@@ -1299,6 +1493,17 @@ void ArcadePuzzle::updateScore() {
 	}
 
 	const uint32 elapsedSecs = _timerElapsedMs / 1000;
+=======
+	if (_score == _prevScore)
+		return;
+
+	// Cap at 12,000,000
+	if (_score > 12000000)
+		_score = 12000000;
+
+	// Update time bonus multiplier
+	uint32 elapsedSecs = _timerElapsedMs / 1000;
+>>>>>>> Stashed changes
 	if ((int32)elapsedSecs < _timeLimitSec) {
 		_timeBonusMultiplier =
 		    ((float)(_timeLimitSec - (int32)elapsedSecs)) *
@@ -1306,6 +1511,12 @@ void ArcadePuzzle::updateScore() {
 	} else {
 		_timeBonusMultiplier = 1.0f;
 	}
+<<<<<<< Updated upstream
+=======
+
+	drawScore();
+	_prevScore = _score;
+>>>>>>> Stashed changes
 }
 
 // ---- Drawing helpers --------------------------------------------------------
@@ -1317,6 +1528,7 @@ void ArcadePuzzle::drawBrick(int idx) {
 	_needsRedraw = true;
 }
 
+<<<<<<< Updated upstream
 void ArcadePuzzle::drawBanner(const Common::Rect &srcRect) {
 	if (srcRect.isEmpty())
 		return;
@@ -1334,6 +1546,8 @@ void ArcadePuzzle::drawYouWin() {
 	drawBanner(_textSrc[1]);
 }
 
+=======
+>>>>>>> Stashed changes
 void ArcadePuzzle::eraseBrick(int idx) {
 	_drawSurface.fillRect(_bricks[idx].vpRect, _drawSurface.getTransparentColor());
 	_needsRedraw = true;
@@ -1423,6 +1637,7 @@ void ArcadePuzzle::drawTimer() {
 	if (_timerDigitSrc[0].isEmpty())
 		return;
 
+<<<<<<< Updated upstream
 	const int digitW = _timerDigitSrc[0].width();
 	const int digitH = _timerDigitSrc[0].height();
 	const int colonW = _timerColonSrc.isEmpty() ? 0 : _timerColonSrc.width();
@@ -1459,6 +1674,29 @@ void ArcadePuzzle::drawTimer() {
 	Common::Rect d0(x, baseY, x + digitW, baseY + digitH);
 	drawDigit(d0, secs % 10, true);
 
+=======
+	int digitW = _timerDigitSrc[0].width();
+	int digitH = _timerDigitSrc[0].height();
+	int baseX  = _timerDisplayX + _fieldLeft;
+	int baseY  = _timerDisplayY + _fieldTop;
+
+	// Erase old digits
+	Common::Rect eraseR(baseX, baseY, baseX + 4 * digitW, baseY + digitH);
+	_drawSurface.fillRect(eraseR, _drawSurface.getTransparentColor());
+
+	// Draw MM:SS left-to-right: [mins_tens][mins_ones][secs_tens][secs_ones]
+	uint32 mins = _timerMins;
+	uint32 secs = _timerSecs;
+
+	Common::Rect d3(baseX,                baseY, baseX +     digitW, baseY + digitH);
+	drawDigit(d3, mins / 10, true);
+	Common::Rect d2(baseX +     digitW,   baseY, baseX + 2 * digitW, baseY + digitH);
+	drawDigit(d2, mins % 10, true);
+	Common::Rect d1(baseX + 2 * digitW,   baseY, baseX + 3 * digitW, baseY + digitH);
+	drawDigit(d1, secs / 10, true);
+	Common::Rect d0(baseX + 3 * digitW,   baseY, baseX + 4 * digitW, baseY + digitH);
+	drawDigit(d0, secs % 10, true);
+>>>>>>> Stashed changes
 	_needsRedraw = true;
 }
 

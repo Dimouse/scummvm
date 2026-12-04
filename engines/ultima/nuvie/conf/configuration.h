@@ -23,6 +23,10 @@
 #define NUVIE_CONF_CONFIGURATION_H
 
 #include "common/str.h"
+<<<<<<< Updated upstream
+=======
+#include "ultima/shared/std/containers.h"
+>>>>>>> Stashed changes
 #include "ultima/detection.h"
 
 namespace Ultima {

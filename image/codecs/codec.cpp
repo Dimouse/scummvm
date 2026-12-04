@@ -158,6 +158,7 @@ Codec *createBitmapCodec(uint32 tag, uint32 streamTag, int width, int height, in
 #else
 		missingCodec = "TrueMotion1";
 		break;
+<<<<<<< Updated upstream
 #endif
 	case MKTAG('T', 'M', '2', 'A'):
 #ifdef USE_TM2A
@@ -165,6 +166,8 @@ Codec *createBitmapCodec(uint32 tag, uint32 streamTag, int width, int height, in
 #else
 		missingCodec = "TrueMotion 2A";
 		break;
+=======
+>>>>>>> Stashed changes
 #endif
 	case MKTAG('m','p','g','2'):
 #ifdef USE_MPEG2

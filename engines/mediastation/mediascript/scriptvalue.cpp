@@ -132,7 +132,10 @@ void ScriptValue::copyFrom(const ScriptValue &other) {
 		break;
 
 	case kScriptValueTypeFloat:
+<<<<<<< Updated upstream
 	case kScriptValueTypeTime:
+=======
+>>>>>>> Stashed changes
 		_u.d = other._u.d;
 		break;
 
@@ -140,6 +143,13 @@ void ScriptValue::copyFrom(const ScriptValue &other) {
 		_u.b = other._u.b;
 		break;
 
+<<<<<<< Updated upstream
+=======
+	case kScriptValueTypeTime:
+		_u.d = other._u.d;
+		break;
+
+>>>>>>> Stashed changes
 	case kScriptValueTypeParamToken:
 		_u.paramToken = other._u.paramToken;
 		break;
@@ -190,6 +200,7 @@ double ScriptValue::asFloat() const {
 		return _u.d;
 	} else {
 		VALUETYPEMISMATCH(kScriptValueTypeFloat);
+<<<<<<< Updated upstream
 		return 0.0;
 	}
 }
@@ -201,6 +212,8 @@ double ScriptValue::asFloatOrTime() const {
 		// Times usually appear as floats (not the other way around), so
 		// for the one log we will use the time type.
 		VALUETYPEMISMATCH(kScriptValueTypeTime);
+=======
+>>>>>>> Stashed changes
 		return 0.0;
 	}
 }
@@ -317,6 +330,7 @@ BuiltInMethod ScriptValue::asMethodId() const {
 	}
 }
 
+<<<<<<< Updated upstream
 Common::String ScriptValue::getDebugString(bool includeDefaultName) const {
 	switch (getType()) {
 	case kScriptValueTypeEmpty:
@@ -378,10 +392,62 @@ bool ScriptValue::compare(Opcode op, const ScriptValue &lhs, const ScriptValue &
 	case kScriptValueTypeFloat:
 	case kScriptValueTypeTime:
 		result = compare(op, lhs.asFloatOrTime(), rhs.asFloatOrTime());
+=======
+Common::String ScriptValue::getDebugString() const {
+	switch (getType()) {
+	case kScriptValueTypeEmpty:
+		return "empty";
+
+	case kScriptValueTypeFloat:
+		return Common::String::format("float: %f", asFloat());
+
+	case kScriptValueTypeActorId: {
+		Common::String actorName = g_engine->formatActorName(asActorId(), true);
+		return Common::String::format("actor: %s", actorName.c_str());
+	}
+
+	case kScriptValueTypeTime:
+		return Common::String::format("time: %f", asTime());
+
+	case kScriptValueTypeParamToken: {
+		Common::String tokenName = g_engine->formatParamTokenName(asParamToken());
+		return Common::String::format("token: %s", tokenName.c_str());
+	}
+
+	case kScriptValueTypeString:
+		return Common::String::format("string: \"%s\"", asString().c_str());
+
+	default:
+		return Common::String::format("arg type %s", scriptValueTypeToStr(getType()));
+	}
+}
+
+bool ScriptValue::compare(Opcode op, const ScriptValue &lhs, const ScriptValue &rhs) {
+	if (lhs.getType() != rhs.getType()) {
+		warning("%s: Attempt to compare mismatched values: %s; %s",
+			__func__, lhs.getDebugString().c_str(), rhs.getDebugString().c_str());
+	}
+
+	bool result = false;
+	switch (lhs.getType()) {
+	case kScriptValueTypeEmpty:
+		result = compareEmptyValues(op);
+		break;
+
+	case kScriptValueTypeFloat:
+		result = compare(op, lhs.asFloat(), rhs.asFloat());
+>>>>>>> Stashed changes
 		break;
 
 	case kScriptValueTypeBool:
 		result = compare(op, lhs.asBool(), rhs.asBool());
+<<<<<<< Updated upstream
+=======
+		break;
+
+	case kScriptValueTypeTime:
+		result = compare(op, lhs.asTime(), rhs.asTime());
+>>>>>>> Stashed changes
 		break;
 
 	case kScriptValueTypeParamToken:

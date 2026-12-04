@@ -71,11 +71,21 @@ namespace Freescape {
  *     Byte 2: limit - ticks between each application
  */
 
+<<<<<<< Updated upstream
 // TODO: Remove direct inheritance from the mixer stream
 class CPCSound final : public Sound, private Audio::AY8912Stream {
 public:
 	CPCSound(Audio::Mixer *mixer, int rate = 44100)
 		: AY8912Stream(rate, 1000000), _mixer(mixer) {
+=======
+class CPCSfxStream : public Audio::AY8912Stream {
+public:
+	CPCSfxStream(int index, const byte *soundDefTable, int soundDefTableSize,
+	             const byte *toneTable, const byte *envelopeTable, int rate = 44100)
+		: AY8912Stream(rate, 1000000),
+		  _soundDefTable(soundDefTable), _soundDefTableSize(soundDefTableSize),
+		  _toneTable(toneTable), _envelopeTable(envelopeTable) {
+>>>>>>> Stashed changes
 		_finished = false;
 		_tickSampleCount = 0;
 
@@ -86,6 +96,7 @@ public:
 		setReg(6, 0x07);
 
 		memset(&_ch, 0, sizeof(_ch));
+<<<<<<< Updated upstream
 	}
 
 	void loadSounds(Common::SeekableReadStream *file, int offsetTone, int sizeTone, int offsetEnvelope, int sizeEnvelope, int offsetSoundDef, int sizeSoundDef) {
@@ -118,6 +129,9 @@ public:
 
 	bool isPlayingSound(Type type) const override {
 		return _mixer->isSoundHandleActive(_soundFxHandle);
+=======
+		setupSound(index);
+>>>>>>> Stashed changes
 	}
 
 	int readBuffer(int16 *buffer, const int numSamples) override {
@@ -155,6 +169,7 @@ public:
 	bool endOfStream() const override { return _finished; }
 
 private:
+<<<<<<< Updated upstream
 	Audio::Mixer *_mixer;
 	Audio::SoundHandle _soundFxHandle;
 
@@ -165,6 +180,16 @@ private:
 	Common::Array<byte> _soundDefTable;
 	Common::Array<byte> _toneTable;      // Volume envelope data
 	Common::Array<byte> _envelopeTable;  // Pitch sweep data
+=======
+	bool _finished;
+	int _tickSampleCount; // Samples generated in current tick
+
+	// Pointers to table data loaded from game binary (owned by FreescapeEngine)
+	const byte *_soundDefTable;
+	int _soundDefTableSize;      // Size in bytes (numSounds * 7)
+	const byte *_toneTable;      // Volume envelope data
+	const byte *_envelopeTable;  // Pitch sweep data
+>>>>>>> Stashed changes
 
 	/**
 	 * Channel state - mirrors the 23-byte per-channel structure
@@ -212,9 +237,14 @@ private:
 	}
 
 	void setupSound(int index) {
+<<<<<<< Updated upstream
 		int maxSounds = _soundDefTable.size() / 7;
 		if (index >= 1 && index <= maxSounds) {
 			_finished = false;
+=======
+		int maxSounds = _soundDefTableSize / 7;
+		if (index >= 1 && index <= maxSounds) {
+>>>>>>> Stashed changes
 			setupSub4760h(index);
 		} else {
 			_finished = true;
@@ -225,7 +255,11 @@ private:
 	 * Sound initialization - loads 7-byte entry and configures AY registers.
 	 */
 	void setupSub4760h(int soundNum) {
+<<<<<<< Updated upstream
 		int maxSounds = _soundDefTable.size() / 7;
+=======
+		int maxSounds = _soundDefTableSize / 7;
+>>>>>>> Stashed changes
 		if (soundNum < 1 || soundNum > maxSounds) {
 			_finished = true;
 			return;
@@ -324,8 +358,13 @@ private:
 			return;
 		}
 
+<<<<<<< Updated upstream
 		const byte *toneRaw = _toneTable.data();
 		const byte *envRaw = _envelopeTable.data();
+=======
+		const byte *toneRaw = _toneTable;
+		const byte *envRaw = _envelopeTable;
+>>>>>>> Stashed changes
 
 		// === PITCH UPDATE ===
 		_ch.pitchLimitCur--;
@@ -424,10 +463,23 @@ private:
 	}
 };
 
+<<<<<<< Updated upstream
 Sound *FreescapeEngine::loadSoundsCPC(Common::SeekableReadStream *file, int offsetTone, int sizeTone, int offsetEnvelope, int sizeEnvelope, int offsetSoundDef, int sizeSoundDef) {
 	CPCSound *sound = new CPCSound(_mixer);
 	sound->loadSounds(file, offsetTone, sizeTone, offsetEnvelope, sizeEnvelope, offsetSoundDef, sizeSoundDef);
 	return sound;
+=======
+void FreescapeEngine::playSoundCPC(int index, Audio::SoundHandle &handle) {
+	if (_soundsCPCSoundDefTable.empty()) {
+		debugC(1, kFreescapeDebugMedia, "CPC sound tables not loaded");
+		return;
+	}
+	debugC(1, kFreescapeDebugMedia, "Playing CPC sound %d", index);
+	CPCSfxStream *stream = new CPCSfxStream(index,
+		_soundsCPCSoundDefTable.data(), _soundsCPCSoundDefTable.size(),
+		_soundsCPCToneTable.data(), _soundsCPCEnvelopeTable.data());
+	_mixer->playStream(Audio::Mixer::kSFXSoundType, &handle, stream->toAudioStream(), -1, kFreescapeDefaultVolume, 0, DisposeAfterUse::YES);
+>>>>>>> Stashed changes
 }
 
 } // namespace Freescape

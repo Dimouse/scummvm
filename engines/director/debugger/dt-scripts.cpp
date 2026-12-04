@@ -36,6 +36,72 @@
 namespace Director {
 namespace DT {
 
+<<<<<<< Updated upstream
+=======
+static void renderCastScript(Symbol &sym) {
+	if (sym.type != HANDLER)
+		return;
+
+	Director::Lingo *lingo = g_director->getLingo();
+	Common::String handlerName;
+
+	if (sym.ctx && sym.ctx->_id)
+		handlerName = Common::String::format("%d:", sym.ctx->_id);
+
+	handlerName += lingo->formatFunctionName(sym);
+
+	ImGui::Text("%s", handlerName.c_str());
+
+	ImDrawList *dl = ImGui::GetWindowDrawList();
+
+	ImVec4 color;
+
+	uint pc = 0;
+	while (pc < sym.u.defn->size()) {
+		ImVec2 pos = ImGui::GetCursorScreenPos();
+		const ImVec2 mid(pos.x + 7, pos.y + 7);
+		Common::String bpName = Common::String::format("%s-%d", handlerName.c_str(), pc);
+
+		color = _state->theme->bp_color_disabled;
+
+		Director::Breakpoint *bp = getBreakpoint(handlerName, sym.ctx->_id, pc);
+		if (bp)
+			color = _state->theme->bp_color_enabled;
+
+		ImGui::PushID(pc);
+		ImGui::InvisibleButton("Line", ImVec2(16, ImGui::GetFontSize()));
+		if (ImGui::IsItemClicked(0)) {
+			if (bp) {
+				g_lingo->delBreakpoint(bp->id);
+				color = _state->theme->bp_color_disabled;
+			} else {
+				Director::Breakpoint newBp;
+				newBp.type = kBreakpointFunction;
+				newBp.funcName = handlerName;
+				newBp.funcOffset = pc;
+				g_lingo->addBreakpoint(newBp);
+				color = _state->theme->bp_color_enabled;
+			}
+		}
+
+		if (color == _state->theme->bp_color_disabled && ImGui::IsItemHovered()) {
+			color = _state->theme->bp_color_hover;
+		}
+
+		dl->AddCircleFilled(mid, 4.0f, ImColor(color));
+		dl->AddLine(ImVec2(pos.x + 16.0f, pos.y), ImVec2(pos.x + 16.0f, pos.y + 17), ImColor(_state->theme->line_color));
+
+		ImGui::SetItemTooltip("Click to add a breakpoint");
+
+		ImGui::SameLine();
+		ImGui::Text("[%5d] ", pc);
+		ImGui::SameLine();
+		ImGui::Text("%s", lingo->decodeInstruction(sym.u.defn, pc, &pc).c_str());
+		ImGui::PopID();
+	}
+}
+
+>>>>>>> Stashed changes
 static void renderScript(ImGuiScript &script, bool showByteCode, bool scrollTo) {
 	if (script.oldAst) {
 		renderOldScriptAST(script, showByteCode, scrollTo);
@@ -216,10 +282,19 @@ static void renderScriptContext(ScriptData &data, const Movie *movie) {
 	}
 }
 
+<<<<<<< Updated upstream
 void showScriptsWindow() {
 	ScriptData &data = _state->_openScripts;
 	if (!_state->_w.scripts || !data._showScript || data._scripts.empty())
 		return;
+=======
+static bool showHandler(ImGuiScript handler) {
+	ScriptContext *ctx = getScriptContext(handler.id);
+	Common::String wName;
+	if (ctx) {
+		wName = Common::String(ctx->asString());
+	}
+>>>>>>> Stashed changes
 
 	ImGui::SetNextWindowPos(ImVec2(20, 160), ImGuiCond_FirstUseEver);
 	ImGui::SetNextWindowSize(ImVec2(480, 540), ImGuiCond_FirstUseEver);
@@ -646,10 +721,127 @@ void showExecutionContext() {
 		Window *selectedWindow = windowListCombo(&_state->_executionContextWindow);
 		Movie *selectedMovie = selectedWindow->getCurrentMovie();
 
+<<<<<<< Updated upstream
 		if (!selectedMovie) {
 			ImGui::Text("No movie loaded");
 		} else {
 			g_director->setCurrentWindow(selectedWindow);
+=======
+		ImGui::BeginChild("Window##", ImVec2(500.0f, 700.0f));
+		ImGui::Text("%s", stage->asString().c_str());
+		ImGui::Text("%s", stage->getCurrentMovie()->getMacName().c_str());
+
+		ImGui::SeparatorText("Backtrace");
+		ImVec2 childSize = ImGui::GetContentRegionAvail();
+		childSize.y /= 3;
+		ImGui::BeginChild("##backtrace", childSize);
+		renderCallStack(lingo->_state->pc);
+		ImGui::EndChild();
+
+		ImGui::SeparatorText("Scripts");
+
+		ScriptData *scriptData = &_state->_functions._windowScriptData.getOrCreateVal(stage);
+		updateCurrentScript();
+
+		if (scriptData->_showScript) {
+			// disable highlighting while rendering scripts in Execution Context
+			bool oldSuppress = _state->_dbg._suppressHighlight;
+			_state->_dbg._suppressHighlight = true;
+
+			ImGuiScript &current = scriptData->_scripts[scriptData->_current];
+
+			// Get all the handlers from the script
+			ScriptContext* context = getScriptContext(current.id);
+
+			if (context) {
+				ImGui::Text("%d:%s type:%s", context->_id, context->getName().c_str(), scriptType2str(context->_scriptType));
+			}
+
+			ImGui::BeginDisabled(scriptData->_scripts.empty() || scriptData->_current == 0);
+			if (ImGui::Button(ICON_MS_ARROW_BACK)) {
+				scriptData->_current--;
+				_state->_dbg._goToDefinition = true;
+			}
+			ImGui::EndDisabled();
+			ImGui::SetItemTooltip("Backward");
+			ImGui::SameLine();
+
+			ImGui::BeginDisabled(scriptData->_current >= scriptData->_scripts.size() - 1);
+			if (ImGui::Button(ICON_MS_ARROW_FORWARD)) {
+				scriptData->_current++;
+				_state->_dbg._goToDefinition = true;
+			}
+			ImGui::EndDisabled();
+			ImGui::SetItemTooltip("Forward");
+			ImGui::SameLine();
+
+			const char *currentScript = nullptr;
+
+			if (scriptData->_current < scriptData->_scripts.size()) {
+				currentScript = scriptData->_scripts[scriptData->_current].handlerName.c_str();
+			}
+
+			if (ImGui::BeginCombo("##handlers", currentScript)) {
+				for (uint i = 0; i < scriptData->_scripts.size(); i++) {
+					auto &script = scriptData->_scripts[i];
+					bool selected = i == scriptData->_current;
+					ImGui::PushID(i);
+					if (ImGui::Selectable(script.handlerName.c_str(), &selected)) {
+						scriptData->_current = i;
+					}
+					ImGui::PopID();
+				}
+				ImGui::EndCombo();
+			}
+
+			if (!scriptData->_scripts[scriptData->_current].oldAst) {
+				ImGui::SameLine(0, 20);
+				ImGuiEx::toggleButton(ICON_MS_PACKAGE_2, &scriptData->_showByteCode, true); // Lingo
+				ImGui::SetItemTooltip("Lingo");
+				ImGui::SameLine();
+
+				ImGuiEx::toggleButton(ICON_MS_STACKS, &scriptData->_showByteCode); // Bytecode
+				ImGui::SetItemTooltip("Bytecode");
+			}
+
+			ImGui::Separator();
+			childSize = ImGui::GetContentRegionAvail();
+			ImGui::BeginChild("##script", childSize);
+
+			if (!context || context->_functionHandlers.size() == 1) {
+				renderScript(current, scriptData->_showByteCode, true);
+			} else {
+				for (auto &functionHandler : context->_functionHandlers) {
+					if (current.handlerId == functionHandler._key) {
+						renderScript(current, scriptData->_showByteCode, true);
+					} else {
+						ImGuiScript script = toImGuiScript(context->_scriptType, current.id, functionHandler._key);
+						script.byteOffsets = context->_functionByteOffsets[script.handlerId];
+						script.moviePath = movie->getArchive()->getPathName().toString();
+						script.handlerName = getHandlerName(functionHandler._value);
+						// Need to pass by reference in case of the current handler
+						renderScript(script, scriptData->_showByteCode, false);
+					}
+					ImGui::NewLine();
+				}
+			}
+			scriptsRendered = true;
+
+			ImGui::EndChild();
+			_state->_dbg._suppressHighlight = oldSuppress;
+		}
+
+		ImGui::EndChild();
+		ImGui::PopStyleColor();
+		ImGui::PopID();
+
+		ImGui::SameLine();
+
+		const Common::Array<Window *> *windowList = g_director->getWindowList();
+
+		for (auto window : (*windowList)) {
+			g_director->setCurrentWindow(window);
+>>>>>>> Stashed changes
 			g_lingo->switchStateFromWindow();
 
 			ImGui::PushStyleColor(ImGuiCol_ChildBg, ImGui::GetStyleColorVec4(ImGuiCol_FrameBg));
@@ -669,9 +861,16 @@ void showExecutionContext() {
 			ScriptData *scriptData = &_state->_functions._windowScriptData.getOrCreateVal(selectedWindow);
 			updateCurrentScript();
 
+<<<<<<< Updated upstream
 			if (scriptData->_showScript && !scriptData->_scripts.empty()) {
 				bool oldSuppress = _state->_dbg._suppressHighlight;
 				_state->_dbg._suppressHighlight = true;
+=======
+			if (scriptData->_showScript) {
+				bool oldSuppress = _state->_dbg._suppressHighlight;
+				_state->_dbg._suppressHighlight = true;
+				ImGuiScript &current = scriptData->_scripts[scriptData->_current];
+>>>>>>> Stashed changes
 
 				ScriptContext *context = getScriptContext(scriptData->_scripts[scriptData->_current].id);
 				if (context)
@@ -686,6 +885,76 @@ void showExecutionContext() {
 					scriptsRendered = true;
 				}
 
+<<<<<<< Updated upstream
+=======
+				ImGui::BeginDisabled(scriptData->_scripts.empty() || scriptData->_current == 0);
+				if (ImGui::Button(ICON_MS_ARROW_BACK)) {
+					scriptData->_current--;
+				}
+				ImGui::EndDisabled();
+				ImGui::SetItemTooltip("Backward");
+				ImGui::SameLine();
+
+				ImGui::BeginDisabled(scriptData->_current >= scriptData->_scripts.size() - 1);
+				if (ImGui::Button(ICON_MS_ARROW_FORWARD)) {
+					scriptData->_current++;
+				}
+				ImGui::EndDisabled();
+				ImGui::SetItemTooltip("Forward");
+				ImGui::SameLine();
+
+				const char *currentScript = nullptr;
+
+				if (scriptData->_current < scriptData->_scripts.size()) {
+					currentScript = scriptData->_scripts[scriptData->_current].handlerName.c_str();
+				}
+
+				if (ImGui::BeginCombo("##handlers", currentScript)) {
+					for (uint i = 0; i < scriptData->_scripts.size(); i++) {
+						auto &script = scriptData->_scripts[i];
+						bool selected = i == scriptData->_current;
+						if (ImGui::Selectable(script.handlerName.c_str(), &selected)) {
+							scriptData->_current = i;
+						}
+					}
+					ImGui::EndCombo();
+				}
+
+				if (!scriptData->_scripts[scriptData->_current].oldAst) {
+					ImGui::SameLine(0, 20);
+					ImGuiEx::toggleButton(ICON_MS_PACKAGE_2, &scriptData->_showByteCode, true); // Lingo
+					ImGui::SetItemTooltip("Lingo");
+					ImGui::SameLine();
+
+					ImGuiEx::toggleButton(ICON_MS_STACKS, &scriptData->_showByteCode); // Bytecode
+					ImGui::SetItemTooltip("Bytecode");
+				}
+
+				ImGui::Separator();
+				childSize = ImGui::GetContentRegionAvail();
+				ImGui::BeginChild("##script", childSize);
+
+				if (!context || context->_functionHandlers.size() == 1) {
+					renderScript(current, scriptData->_showByteCode, true);
+				} else {
+					for (auto &functionHandler : context->_functionHandlers) {
+						if (current.handlerId == functionHandler._key) {
+							renderScript(current, scriptData->_showByteCode, true);
+						} else {
+							ImGuiScript script = toImGuiScript(context->_scriptType, current.id, functionHandler._key);
+							script.byteOffsets = context->_functionByteOffsets[script.handlerId];
+							script.moviePath = movie->getArchive()->getPathName().toString();
+							script.handlerName = getHandlerName(functionHandler._value);
+							// Need to pass by reference in case of the current handler
+							renderScript(script, scriptData->_showByteCode, false);
+						}
+						ImGui::NewLine();
+					}
+				}
+
+				scriptsRendered = true;
+				ImGui::EndChild();
+>>>>>>> Stashed changes
 				_state->_dbg._suppressHighlight = oldSuppress;
 			}
 

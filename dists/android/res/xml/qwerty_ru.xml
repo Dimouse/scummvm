@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<!-- Russian JCUKEN layout. Each letter key sends the Android keycode of the
+     Latin key in the same position on a PC keyboard (й = Q, ф = A, б = comma, ...),
+     exactly like a physical keyboard. Games with Russian support (such as
+     Might and Magic: Xeen) turn these keycodes into Russian letters themselves.
+     Do not add keyOutputText: that would send Unicode text instead of keycodes -->
+<CustomKeyboard xmlns:scummvm="http://schemas.android.com/apk/res-auto" scummvm:keyWidth="10%p" scummvm:horizontalGap="0px" scummvm:verticalGap="0px" scummvm:keyHeight="10%p">
+ <CustomRow>
+  <CustomKey scummvm:codes="8" scummvm:isRepeatable="true" scummvm:keyLabel="1" scummvm:keyWidth="10%p" scummvm:keyEdgeFlags="left"/>
+  <CustomKey scummvm:codes="9" scummvm:isRepeatable="true" scummvm:keyLabel="2" scummvm:keyWidth="10%p"/>
+  <CustomKey scummvm:codes="10" scummvm:isRepeatable="true" scummvm:keyLabel="3" scummvm:keyWidth="10%p"/>
+  <CustomKey scummvm:codes="11" scummvm:isRepeatable="true" scummvm:keyLabel="4" scummvm:keyWidth="10%p"/>
+  <CustomKey scummvm:codes="12" scummvm:isRepeatable="true" scummvm:keyLabel="5" scummvm:keyWidth="10%p"/>
+  <CustomKey scummvm:codes="13" scummvm:isRepeatable="true" scummvm:keyLabel="6" scummvm:keyWidth="10%p"/>
+  <CustomKey scummvm:codes="14" scummvm:isRepeatable="true" scummvm:keyLabel="7" scummvm:keyWidth="10%p"/>
+  <CustomKey scummvm:codes="15" scummvm:isRepeatable="true" scummvm:keyLabel="8" scummvm:keyWidth="10%p"/>
+  <CustomKey scummvm:codes="16" scummvm:isRepeatable="true" scummvm:keyLabel="9" scummvm:keyWidth="10%p"/>
+  <CustomKey scummvm:codes="7" scummvm:isRepeatable="true" scummvm:keyLabel="0" scummvm:keyWidth="10%p" scummvm:keyEdgeFlags="right"/>
+ </CustomRow>
+ <CustomRow>
+  <CustomKey scummvm:codes="45" scummvm:isRepeatable="true" scummvm:keyLabel="й" scummvm:keyWidth="8.33%p" scummvm:keyEdgeFlags="left"/>
+  <CustomKey scummvm:codes="51" scummvm:isRepeatable="true" scummvm:keyLabel="ц" scummvm:keyWidth="8.33%p"/>
+  <CustomKey scummvm:codes="33" scummvm:isRepeatable="true" scummvm:keyLabel="у" scummvm:keyWidth="8.33%p"/>
+  <CustomKey scummvm:codes="46" scummvm:isRepeatable="true" scummvm:keyLabel="к" scummvm:keyWidth="8.33%p"/>
+  <CustomKey scummvm:codes="48" scummvm:isRepeatable="true" scummvm:keyLabel="е" scummvm:keyWidth="8.33%p"/>
+  <CustomKey scummvm:codes="53" scummvm:isRepeatable="true" scummvm:keyLabel="н" scummvm:keyWidth="8.33%p"/>
+  <CustomKey scummvm:codes="49" scummvm:isRepeatable="true" scummvm:keyLabel="г" scummvm:keyWidth="8.33%p"/>
+  <CustomKey scummvm:codes="37" scummvm:isRepeatable="true" scummvm:keyLabel="ш" scummvm:keyWidth="8.33%p"/>
+  <CustomKey scummvm:codes="43" scummvm:isRepeatable="true" scummvm:keyLabel="щ" scummvm:keyWidth="8.33%p"/>
+  <CustomKey scummvm:codes="44" scummvm:isRepeatable="true" scummvm:keyLabel="з" scummvm:keyWidth="8.33%p"/>
+  <CustomKey scummvm:codes="71" scummvm:isRepeatable="true" scummvm:keyLabel="х" scummvm:keyWidth="8.33%p"/>
+  <CustomKey scummvm:codes="72" scummvm:isRepeatable="true" scummvm:keyLabel="ъ" scummvm:keyWidth="8.33%p" scummvm:keyEdgeFlags="right"/>
+ </CustomRow>
+ <CustomRow>
+  <CustomKey scummvm:codes="29" scummvm:isRepeatable="true" scummvm:keyLabel="ф" scummvm:keyWidth="9.09%p" scummvm:keyEdgeFlags="left"/>
+  <CustomKey scummvm:codes="47" scummvm:isRepeatable="true" scummvm:keyLabel="ы" scummvm:keyWidth="9.09%p"/>
+  <CustomKey scummvm:codes="32" scummvm:isRepeatable="true" scummvm:keyLabel="в" scummvm:keyWidth="9.09%p"/>
+  <CustomKey scummvm:codes="34" scummvm:isRepeatable="true" scummvm:keyLabel="а" scummvm:keyWidth="9.09%p"/>
+  <CustomKey scummvm:codes="35" scummvm:isRepeatable="true" scummvm:keyLabel="п" scummvm:keyWidth="9.09%p"/>
+  <CustomKey scummvm:codes="36" scummvm:isRepeatable="true" scummvm:keyLabel="р" scummvm:keyWidth="9.09%p"/>
+  <CustomKey scummvm:codes="38" scummvm:isRepeatable="true" scummvm:keyLabel="о" scummvm:keyWidth="9.09%p"/>
+  <CustomKey scummvm:codes="39" scummvm:isRepeatable="true" scummvm:keyLabel="л" scummvm:keyWidth="9.09%p"/>
+  <CustomKey scummvm:codes="40" scummvm:isRepeatable="true" scummvm:keyLabel="д" scummvm:keyWidth="9.09%p"/>
+  <CustomKey scummvm:codes="74" scummvm:isRepeatable="true" scummvm:keyLabel="ж" scummvm:keyWidth="9.09%p"/>
+  <CustomKey scummvm:codes="75" scummvm:isRepeatable="true" scummvm:keyLabel="э" scummvm:keyWidth="9.09%p" scummvm:keyEdgeFlags="right"/>
+ </CustomRow>
+ <CustomRow>
+  <CustomKey scummvm:codes="-1" scummvm:keyLabel="⇧" scummvm:keyWidth="9.09%p" scummvm:keyEdgeFlags="left"/>
+  <CustomKey scummvm:codes="54" scummvm:isRepeatable="true" scummvm:keyLabel="я" scummvm:keyWidth="9.09%p"/>
+  <CustomKey scummvm:codes="52" scummvm:isRepeatable="true" scummvm:keyLabel="ч" scummvm:keyWidth="9.09%p"/>
+  <CustomKey scummvm:codes="31" scummvm:isRepeatable="true" scummvm:keyLabel="с" scummvm:keyWidth="9.09%p"/>
+  <CustomKey scummvm:codes="50" scummvm:isRepeatable="true" scummvm:keyLabel="м" scummvm:keyWidth="9.09%p"/>
+  <CustomKey scummvm:codes="30" scummvm:isRepeatable="true" scummvm:keyLabel="и" scummvm:keyWidth="9.09%p"/>
+  <CustomKey scummvm:codes="42" scummvm:isRepeatable="true" scummvm:keyLabel="т" scummvm:keyWidth="9.09%p"/>
+  <CustomKey scummvm:codes="41" scummvm:isRepeatable="true" scummvm:keyLabel="ь" scummvm:keyWidth="9.09%p"/>
+  <CustomKey scummvm:codes="55" scummvm:isRepeatable="true" scummvm:keyLabel="б" scummvm:keyWidth="9.09%p"/>
+  <CustomKey scummvm:codes="56" scummvm:isRepeatable="true" scummvm:keyLabel="ю" scummvm:keyWidth="9.09%p"/>
+  <CustomKey scummvm:codes="67" scummvm:keyLabel="⌫" scummvm:keyWidth="9.09%p" scummvm:isRepeatable="true" scummvm:keyEdgeFlags="right"/>
+ </CustomRow>
+ <CustomRow rowEdgeFlags="bottom">
+  <CustomKey scummvm:codes="-6" scummvm:keyLabel="123…" scummvm:keyWidth="15%p" scummvm:keyEdgeFlags="left"/>
+  <CustomKey scummvm:codes="68" scummvm:isRepeatable="true" scummvm:keyLabel="ё" scummvm:keyWidth="10%p"/>
+  <CustomKey scummvm:codes="69" scummvm:isRepeatable="true" scummvm:keyLabel="-" scummvm:keyWidth="10%p"/>
+  <CustomKey scummvm:codes="62" scummvm:isRepeatable="true" scummvm:keyLabel="Пробел" scummvm:keyWidth="45%p"/>
+  <CustomKey scummvm:codes="66" scummvm:isRepeatable="true" scummvm:keyLabel="Enter" scummvm:keyWidth="20%p" scummvm:keyEdgeFlags="right"/>
+ </CustomRow>
+</CustomKeyboard>

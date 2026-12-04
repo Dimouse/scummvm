@@ -5,7 +5,10 @@ MODULE_OBJS = \
 	actors/camera.o \
 	actors/canvas.o \
 	actors/cursor.o \
+<<<<<<< Updated upstream
 	actors/diskimage.o \
+=======
+>>>>>>> Stashed changes
 	actors/document.o \
 	actors/font.o \
 	actors/hotspot.o \
@@ -38,12 +41,15 @@ MODULE_OBJS = \
 	mediascript/scriptvalue.o \
 	mediastation.o \
 	metaengine.o \
+<<<<<<< Updated upstream
 	minigames/barbiemaze.o \
 	minigames/checkers.o \
 	minigames/dalmatiansmaze.o \
 	minigames/dotgame.o \
 	minigames/sophie.o \
 	minigames/stalkingzazu.o \
+=======
+>>>>>>> Stashed changes
 	profile.o
 
 # This module can be built as a plugin

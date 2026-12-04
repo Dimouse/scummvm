@@ -1136,12 +1136,11 @@ int TownPortal::execute() {
 			townNames[2].c_str()));
 	} else {
 		// Build up a lsit of the names of the towns on the current side of Xeen
+		// Map::getMazeName is used because Clouds of Xeen on its own has no
+		// xeen0NNN.txt files: there the names come from the engine's resources
 		for (int idx = 0; idx < 5; ++idx) {
-			Common::Path txtName(Common::String::format("%s%04d.txt", map._sideTownPortal ? "dark" : "xeen",
-				Res.TOWN_MAP_NUMBERS[map._sideTownPortal][idx]));
-			File f(txtName, 1);
-			townNames[idx] = f.readString();
-			f.close();
+			townNames[idx] = Map::getMazeName(Res.TOWN_MAP_NUMBERS[map._sideTownPortal][idx],
+				map._sideTownPortal);
 		}
 
 		w.writeString(Common::String::format(Res.TOWN_PORTAL,

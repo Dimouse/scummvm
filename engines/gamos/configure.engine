@@ -1,3 +1,7 @@
 # This file is included from the main "configure" script
 # add_engine [name] [desc] [build-by-default] [subengines] [base games] [deps] [components]
+<<<<<<< Updated upstream
 add_engine gamos "Gamos" yes "" "" "highres" "midi"
+=======
+add_engine gamos "Gamos" no "" "" "highres" "midi"
+>>>>>>> Stashed changes

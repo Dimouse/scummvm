@@ -71,7 +71,11 @@ GxlArchive::GxlArchive(const Common::String name) : _gxlFile(new Common::File())
 
 		_gxlFile->readUint32LE(); // date and time of the file
 
+<<<<<<< Updated upstream
 		// warning("file: %s offset: %d size: %d", header.filename, header.offset, header.size);
+=======
+		// warning("file: %s offset: %d  size: %d", header.filename, header.offset, header.size);
+>>>>>>> Stashed changes
 
 		_headers[header.filename].reset(new GxlHeader(header));
 	}
@@ -135,6 +139,7 @@ Image::PCXDecoder *GxlArchive::loadImage(const char *filename) {
 		error("loadImage() Could not find '%s'", searchName.c_str());
 
 	Image::PCXDecoder *pcx = new Image::PCXDecoder();
+<<<<<<< Updated upstream
 	if (pcx) {
 		Common::SeekableReadStream *pcxStr = createReadStreamForMember(pathName);
 		if (pcxStr) {
@@ -145,6 +150,24 @@ Image::PCXDecoder *GxlArchive::loadImage(const char *filename) {
 		}
 		delete pcxStr;
 	} else {
+=======
+	if (pcx)
+	{
+		Common::SeekableReadStream *pcxStr = createReadStreamForMember(pathName);
+		if (pcxStr)
+		{
+			if (!pcx->loadStream(*pcxStr))
+				error("loadImage() Could not process '%s'", searchName.c_str());
+		}
+		else
+		{
+			warning("loadImage() failed to create read stream for \"%s\"", searchName.c_str());
+		}
+		delete pcxStr;
+	}
+	else
+	{
+>>>>>>> Stashed changes
 		error("loadImage() failed to allocate PCX decoder!");
 	}
 
@@ -153,12 +176,22 @@ Image::PCXDecoder *GxlArchive::loadImage(const char *filename) {
 
 WWSurface *GxlArchive::loadSurfaceIntern(const char *filename) {
 	Image::PCXDecoder *imageDecoder = loadImage(filename);
+<<<<<<< Updated upstream
 	if (imageDecoder == nullptr) {
 		warning("%s() failed to load \"%s\"", __func__, filename);
 		return nullptr;
 	}
 
 	if (imageDecoder->getSurface() == nullptr) {
+=======
+	if (imageDecoder == nullptr)
+	{
+		warning("%s() failed to load \"%s\"", __func__, filename);
+		return nullptr;
+	}
+	if (imageDecoder->getSurface() == nullptr)
+	{
+>>>>>>> Stashed changes
 		warning("%s() failed to get surface data for \"%s\"", __func__, filename);
 		return nullptr;
 	}

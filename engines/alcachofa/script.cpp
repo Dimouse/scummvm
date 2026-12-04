@@ -80,7 +80,11 @@ Script::Script() {
 		String name = readVarString(*file);
 		uint32 offset = file->readUint32LE();
 		file->skip(sizeof(uint32));
+<<<<<<< Updated upstream
 		_procedures[name] = offset; 
+=======
+		_procedures[name] = offset - 1; // originally one-based, but let's not.
+>>>>>>> Stashed changes
 	}
 
 	uint32 behaviorCount = file->readUint32LE();
@@ -93,9 +97,13 @@ Script::Script() {
 			String name = behaviorName + readVarString(*file);
 			uint32 offset = file->readUint32LE();
 			file->skip(sizeof(uint32));
+<<<<<<< Updated upstream
 			uint32 &storedOffset = _procedures.getOrCreateVal(name);
 			if (storedOffset == 0) // keep the offset one-based so we can detect previous procedures and not override them
 				storedOffset = offset;
+=======
+			_procedures[name] = offset - 1;
+>>>>>>> Stashed changes
 		}
 	}
 
@@ -300,6 +308,7 @@ struct ScriptTask final : public Task {
 				if (instruction._op >= 0 && (uint32)instruction._op < opMap.size())
 					opName = ScriptOpNames[(int)opMap[(uint32)instruction._op]];
 
+<<<<<<< Updated upstream
 				debugN("%u: %5u %-12s %8d Stack(%u): ",
 					process().pid(), _pc - 1, opName, instruction._arg, _valueStack.size());
 				if (_valueStack.empty())
@@ -327,6 +336,30 @@ struct ScriptTask final : public Task {
 							debugN("INVALID");
 							break;
 						}
+=======
+				debugN("%u: %5u %-12s %8d Stack: ",
+					process().pid(), _pc - 1, opName, instruction._arg);
+				if (_valueStack.empty())
+					debug("empty");
+				else {
+					const auto &top = _valueStack.top();
+					switch (top._type) {
+					case StackEntryType::Number:
+						debug("Number %d", top._number);
+						break;
+					case StackEntryType::Variable:
+						debug("Var %u (%d)", top._index, _script._variables[top._index]);
+						break;
+					case StackEntryType::Instruction:
+						debug("Instr %u", top._index);
+						break;
+					case StackEntryType::String:
+						debug("String %u (\"%s\")", top._index, getStringArg(0));
+						break;
+					default:
+						debug("INVALID");
+						break;
+>>>>>>> Stashed changes
 					}
 					debug("%s", "");
 				}
@@ -514,7 +547,12 @@ private:
 
 		if (g_engine->isV1()) {
 			popN(g_engine->game().getKernelTaskArgCount(_lastKernelTaskI));
+<<<<<<< Updated upstream
 		} else {
+=======
+		}
+		else {
+>>>>>>> Stashed changes
 			scumm_assert(
 				_pc < _script._instructions.size() &&
 				g_engine->game().getScriptOpMap()[_script._instructions[_pc]._op] == ScriptOp::PopN);
@@ -609,6 +647,7 @@ private:
 
 	MainCharacterKind getMainCharacterKindArg(uint argI) {
 		int32 value = getNumberArg(argI);
+<<<<<<< Updated upstream
 		if (g_engine->isV1()) {
 			if (value < 0 || value > 1)
 				error("Unexpected value for main character kind: %d", value);
@@ -616,11 +655,24 @@ private:
 				? MainCharacterKind::Mortadelo
 				: MainCharacterKind::Filemon;
 		} else {
+=======
+		if (g_engine->isV3()) {
+>>>>>>> Stashed changes
 			if (value < 0 || value > 2)
 				error("Unexpected value for main character kind: %d", value);
 			else
 				return (MainCharacterKind)value;
 		}
+<<<<<<< Updated upstream
+=======
+		else {
+			if (value < 0 || value > 1)
+				error("Unexpected value for main character kind: %d", value);
+			return value == 0
+				? MainCharacterKind::Mortadelo
+				: MainCharacterKind::Filemon;
+		}
+>>>>>>> Stashed changes
 	}
 
 	const char *getStringArg(uint argI) {
@@ -749,8 +801,11 @@ private:
 			auto duration = g_engine->isV1() ? 60 : getNumberArg(0);
 			return TaskReturn::waitFor(new ScriptTimerTask(process(), duration));
 		}
+<<<<<<< Updated upstream
 		case ScriptKernelTask::WaitForMouseClick:
 			return TaskReturn::waitFor(g_engine->input().waitForInput(process()));
+=======
+>>>>>>> Stashed changes
 		case ScriptKernelTask::Fork:
 			g_engine->scheduler().createProcess<ScriptTask>(process().character(), *this);
 			return TaskReturn::finish(0); // 0 means this is the forking process
@@ -956,6 +1011,7 @@ private:
 				_character = g_engine->game().unknownSayTextCharacter(characterName, dialogId);
 			if (_character == nullptr)
 				return TaskReturn::finish(1);
+<<<<<<< Updated upstream
 			return TaskReturn::waitFor(_character->sayText(process(), dialogId, nullptr));
 		};
 		case ScriptKernelTask::SayTextOnlySound: {
@@ -966,6 +1022,9 @@ private:
 			if (_character == nullptr)
 				return TaskReturn::finish(1);
 			return TaskReturn::waitFor(_character->sayText(process(), -1, dialogSound));
+=======
+			return TaskReturn::waitFor(_character->sayText(process(), dialogId));
+>>>>>>> Stashed changes
 		};
 		case ScriptKernelTask::SetDialogLineReturn:
 			relatedCharacter().setLastDialogReturnValue(getNumberArg(0));
@@ -1052,46 +1111,90 @@ private:
 		case ScriptKernelTask::LerpCamToObjectKeepingZ: {
 			if (!process().isActiveForPlayer())
 				return TaskReturn::finish(0); // contrary to ...ResettingZ this one does not delay if not active
+<<<<<<< Updated upstream
 			auto target = getCamLerpTargetArg("LerpCamToObjectKeepingZ", 0);
 			if (target == kInvalidPoint)
 				return TaskReturn::finish(1);
 			return TaskReturn::waitFor(
 				g_engine->cameraV3().lerpPos(process(), as2D(target), getNumberArg(1), EasingType::Linear));
+=======
+			auto pointObject = getObjectArg<PointObject>(0);
+			if (pointObject == nullptr)
+				pointObject = g_engine->game().unknownCamLerpTarget("LerpCamToObjectKeepingZ", getStringArg(0));
+			if (pointObject == nullptr)
+				return TaskReturn::finish(1);
+			return TaskReturn::waitFor(g_engine->cameraV3().lerpPos(process(),
+				as2D(pointObject->position()),
+				getNumberArg(1), EasingType::Linear));
+>>>>>>> Stashed changes
 		}
 		case ScriptKernelTask::LerpCamToObjectResettingZ: {
 			if (!process().isActiveForPlayer())
 				return TaskReturn::waitFor(delay(getNumberArg(1)));
+<<<<<<< Updated upstream
 			auto target = getCamLerpTargetArg("LerpCamToObjectResettingZ", 0);
 			if (target == kInvalidPoint)
 				return TaskReturn::finish(1);
 			return TaskReturn::waitFor(
 				g_engine->cameraV3().lerpPos(process(), as3D(target), getNumberArg(1), (EasingType)getNumberArg(2)));
+=======
+			auto pointObject = getObjectArg<PointObject>(0);
+			if (pointObject == nullptr)
+				pointObject = g_engine->game().unknownCamLerpTarget("LerpCamToObjectResettingZ", getStringArg(0));
+			if (pointObject == nullptr)
+				return TaskReturn::finish(1);
+			return TaskReturn::waitFor(g_engine->cameraV3().lerpPos(process(),
+				as3D(pointObject->position()),
+				getNumberArg(1), (EasingType)getNumberArg(2)));
+>>>>>>> Stashed changes
 		}
 		case ScriptKernelTask::LerpCamToObjectWithScale: {
 			float targetScale = getNumberArg(1) * 0.01f;
 			if (!process().isActiveForPlayer())
 				// the scale will wait then snap the scale
 				return TaskReturn::waitFor(g_engine->cameraV3().lerpScale(process(), targetScale, getNumberArg(2), EasingType::Linear));
+<<<<<<< Updated upstream
 			auto target = getCamLerpTargetArg("LerpCamToObjectWithScale", 0);
 			if (target == kInvalidPoint)
 				return TaskReturn::finish(1);
 			return TaskReturn::waitFor(g_engine->cameraV3().lerpPosScale(process(),
 				as3D(target), targetScale,
+=======
+			auto pointObject = getObjectArg<PointObject>(0);
+			if (pointObject == nullptr)
+				pointObject = g_engine->game().unknownCamLerpTarget("LerpCamToObjectWithScale", getStringArg(0));
+			if (pointObject == nullptr)
+				return TaskReturn::finish(1);
+			return TaskReturn::waitFor(g_engine->cameraV3().lerpPosScale(process(),
+				as3D(pointObject->position()), targetScale,
+>>>>>>> Stashed changes
 				getNumberArg(2), (EasingType)getNumberArg(3), (EasingType)getNumberArg(4)));
 		}
 		case ScriptKernelTask::LerpOrSetCam: {
 			if (process().isActiveForPlayer()) {
+<<<<<<< Updated upstream
 				auto target = getCamLerpTargetArg("LerpOrSetCam", 0);
 				if (target == kInvalidPoint)
 					return TaskReturn::finish(1);
 				g_engine->cameraV1().lerpOrSet(target, getNumberArg(1));
 				// cameraV1 could also be the inherited cameraV2 here
+=======
+				auto pointObject = getObjectArg<PointObject>(0);
+				if (pointObject == nullptr)
+					pointObject = g_engine->game().unknownCamLerpTarget("LerpOrSetCam", getStringArg(0));
+				if (pointObject == nullptr)
+					return TaskReturn::finish(1);
+				g_engine->cameraV1().lerpOrSet(pointObject->position(), getNumberArg(1));
+>>>>>>> Stashed changes
 			}
 			return TaskReturn::finish(0);
 		}
 		case ScriptKernelTask::Disguise: {
 			// a somewhat bouncy vertical camera movement used in V1
+<<<<<<< Updated upstream
 			// in V2 this would be a linear vertical shake, but only the waitForInput part is used
+=======
+>>>>>>> Stashed changes
 			// or waiting for user to click
 			const auto duration = getNumberArg(0);
 			return TaskReturn::waitFor(duration == 0

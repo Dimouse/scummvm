@@ -33,6 +33,7 @@
 #include "common/textconsole.h"
 
 #ifdef DISABLE_FANCY_THEMES
+<<<<<<< Updated upstream
 #define DEFAULT_OUTPUT_RATE			11025
 #define DEFAULT_OUTPUT_CHANNELS		1
 #define DEFAULT_SAMPLES				512		// 2 * 46ms (52ms at 9834 Hz) latency
@@ -43,6 +44,15 @@
 #endif
 
 static USoundContext usoundContext;
+=======
+#define DEFAULT_OUTPUT_RATE 11025
+#else
+#define DEFAULT_OUTPUT_RATE 22050
+#endif
+
+#define DEFAULT_OUTPUT_CHANNELS 2
+#define DEFAULT_SAMPLES 2048	// 83ms
+>>>>>>> Stashed changes
 
 void AtariAudioShutdown() {
 	Jdisint(MFP_TIMERA);
@@ -143,6 +153,7 @@ void AtariMixerManager::init() {
 	_downsample = (obtained.format == USoundFormatSigned8);
 	_samples = obtained.samples;
 
+<<<<<<< Updated upstream
 	debug("setting %d Hz mixing frequency, %d-bit, %s",
 		_outputRate,
 		obtained.format == USoundFormatSigned8 ? 8 : 16,
@@ -152,6 +163,11 @@ void AtariMixerManager::init() {
 				? "mono (emulated)"
 				: "mono");
 	debug("audio buffer size: %d", _samples);
+=======
+	ConfMan.setInt("output_rate", _outputRate, Common::ConfigManager::kApplicationDomain);
+	ConfMan.setInt("output_channels", _outputChannels, Common::ConfigManager::kApplicationDomain);
+	ConfMan.setInt("audio_buffer_size", _samples, Common::ConfigManager::kApplicationDomain);
+>>>>>>> Stashed changes
 
 	_atariSampleBufferSize = obtained.size * 2;	// two buffers
 	_atariSampleBuffer = (byte *)Mxalloc(_atariSampleBufferSize, MX_STRAM);

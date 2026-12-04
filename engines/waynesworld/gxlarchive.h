@@ -19,8 +19,13 @@
  *
  */
 
+<<<<<<< Updated upstream
 #ifndef WAYNESWORLD_GXLARCHIVE_H
 #define WAYNESWORLD_GXLARCHIVE_H
+=======
+#ifndef WAYNESWORLD_GXLARCHIVE
+#define WAYNESWORLD_GXLARCHIVE
+>>>>>>> Stashed changes
 
 #include "common/archive.h"
 #include "waynesworld/gamelogic.h"
@@ -36,7 +41,11 @@ namespace WaynesWorld {
 struct GxlHeader {
 	int32 offset;
 	int32 size;
+<<<<<<< Updated upstream
 	char filename[GXL_FILENAME_MAX];
+=======
+	char  filename[GXL_FILENAME_MAX];
+>>>>>>> Stashed changes
 };
 
 typedef Common::HashMap<Common::Path, Common::ScopedPtr<GxlHeader>, Common::Path::IgnoreCase_Hash, Common::Path::IgnoreCase_EqualTo> GxlHeadersMap;

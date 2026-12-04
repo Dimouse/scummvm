@@ -139,7 +139,11 @@ public:
 	ParamTokenDeclaration() {};
 
 	Common::String _name;
+<<<<<<< Updated upstream
 	Common::String _id;
+=======
+	int _id = 0;
+>>>>>>> Stashed changes
 };
 
 enum BootSectionType {
@@ -149,8 +153,13 @@ enum BootSectionType {
 	kBootUnk1 = 0x0191,
 	kBootFunctionTableSize = 0x0192,
 	kBootUnk3 = 0x0193,
+<<<<<<< Updated upstream
 	kBootParamTokenDeclaration = 0x0bba,
 	kBootParamTokenValue = 0x0bbb,
+=======
+	kBootEngineResource = 0x0bba,
+	kBootEngineResourceId = 0x0bbb,
+>>>>>>> Stashed changes
 	kBootScreenReference = 0x0007,
 	kBootFileInfo = 0x000a,
 	kBootStreamInfo = 0x000b,

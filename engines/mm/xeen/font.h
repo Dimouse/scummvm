@@ -117,6 +117,7 @@ public:
 	 *		justification is set, the message will be written at _writePos
 	 */
 	const char *writeString(const Common::String &s, const Common::Rect &clipRect, bool ttsVoiceText = true, Common::String *ttsMessage = nullptr);
+<<<<<<< Updated upstream
 
 	/**
 	 * Returns the tail of a plain text string, dropping as many leading
@@ -127,6 +128,8 @@ public:
 	 * @returns			Pointer within s to the portion that fits
 	 */
 	const char *fitToWidth(const char *s, int maxWidth);
+=======
+>>>>>>> Stashed changes
 	bool isSpace(char c);
 	/**
 	 * Write a charcter to the window

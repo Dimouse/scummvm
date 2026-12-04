@@ -22,16 +22,22 @@
 #include "mediastation/audio.h"
 #include "mediastation/debugchannels.h"
 #include "mediastation/actors/sound.h"
+<<<<<<< Updated upstream
 #include "mediastation/clients.h"
+=======
+>>>>>>> Stashed changes
 #include "mediastation/mediastation.h"
 
 namespace MediaStation {
 
 SoundActor::~SoundActor() {
+<<<<<<< Updated upstream
 	if (_playState == kSoundPlayStatePlaying) {
 		stop();
 	}
 
+=======
+>>>>>>> Stashed changes
 	unregisterWithStreamManager();
 	if (_streamFeed != nullptr) {
 		g_engine->getStreamFeedManager()->closeStreamFeed(_streamFeed);
@@ -82,6 +88,7 @@ void SoundActor::readParameter(Chunk &chunk, ActorHeaderSectionType paramType) {
 	}
 }
 
+<<<<<<< Updated upstream
 void SoundActor::readChunk(Chunk &chunk) {
 	_isLoadedFromChunk = true;
 	_sequence.readChunk(chunk);
@@ -137,7 +144,23 @@ void SoundActor::soundPlayStateChanged(SoundPlayState state, SoundStopReason sto
 	default:
 		// Other cases are explicitly not handled.
 		break;
+=======
+void SoundActor::process() {
+	if (_playState != kSoundPlaying) {
+		return;
 	}
+
+	processTimeScriptResponses();
+	if (!_sequence.isActive()) {
+		_playState = kSoundStopped;
+		_sequence.stop();
+		runScriptResponseIfExists(kSoundEndEvent);
+>>>>>>> Stashed changes
+	}
+}
+void SoundActor::readChunk(Chunk &chunk) {
+	_isLoadedFromChunk = true;
+	_sequence.readChunk(chunk);
 }
 
 ScriptValue SoundActor::callMethod(BuiltInMethod methodId, Common::Array<ScriptValue> &args) {
@@ -162,12 +185,20 @@ ScriptValue SoundActor::callMethod(BuiltInMethod methodId, Common::Array<ScriptV
 		stop();
 		break;
 
+<<<<<<< Updated upstream
 	case kTimePauseMethod:
+=======
+	case kPauseMethod:
+>>>>>>> Stashed changes
 		ARGCOUNTCHECK(0);
 		pause();
 		break;
 
+<<<<<<< Updated upstream
 	case kTimeResumeMethod: {
+=======
+	case kResumeMethod: {
+>>>>>>> Stashed changes
 		ARGCOUNTRANGE(0, 1);
 		bool shouldRestart = false;
 		if (args.size() == 1) {
@@ -178,11 +209,19 @@ ScriptValue SoundActor::callMethod(BuiltInMethod methodId, Common::Array<ScriptV
 	}
 
 	case kIsPlayingMethod:
+<<<<<<< Updated upstream
 		returnValue.setToBool(_playState == kSoundPlayStatePlaying || _playState == kSoundPlayStatePaused);
 		break;
 
 	case kIsPausedMethod:
 		returnValue.setToBool(_playState == kSoundPlayStatePaused);
+=======
+		returnValue.setToBool(_playState == kSoundPlaying || _playState == kSoundPaused);
+		break;
+
+	case kIsPausedMethod:
+		returnValue.setToBool(_playState == kSoundPaused);
+>>>>>>> Stashed changes
 		break;
 
 	default:
@@ -191,6 +230,7 @@ ScriptValue SoundActor::callMethod(BuiltInMethod methodId, Common::Array<ScriptV
 	return returnValue;
 }
 
+<<<<<<< Updated upstream
 void SoundActor::onEvent(const ActorEvent &event) {
 	switch (event.type) {
 	case kSoundEndEvent:
@@ -250,28 +290,57 @@ void SoundActor::start() {
 			warning("[%s] %s: Device grant failed", debugName(), __func__);
 		}
 
+=======
+void SoundActor::start() {
+	if (_loadIsComplete) {
+		if (_playState == kSoundPlaying || _playState == kSoundPaused) {
+			stop();
+		}
+
+		openStream();
+		_playState = kSoundPlaying;
+		_startTime = g_system->getMillis();
+		_lastProcessedTime = 0;
+		_sequence.play();
+		runScriptResponseIfExists(kSoundBeginEvent);
+>>>>>>> Stashed changes
 	} else {
 		warning("[%s] %s: Attempted to play sound before it was loaded", debugName(), __func__);
 	}
 }
 
 void SoundActor::stop() {
+<<<<<<< Updated upstream
 	if (_playState == kSoundPlayStatePlaying || _playState == kSoundPlayStatePaused) {
 		_sequence.stop();
 		g_engine->getTimerService()->stopTimer(_timer);
+=======
+	if (_playState == kSoundPlaying || _playState == kSoundPaused) {
+		_playState = kSoundStopped;
+		_sequence.stop();
+		runScriptResponseIfExists(kSoundStoppedEvent);
+>>>>>>> Stashed changes
 	}
 }
 
 void SoundActor::pause() {
+<<<<<<< Updated upstream
 	if (_playState == kSoundPlayStatePlaying) {
 		_sequence.pause();
 		_sequence.sleep();
 		// There don't seem to be script events to trigger in this instance.
 		g_engine->getDeviceOwner()->releaseDevice(this, kImtDeviceTypeSound);
+=======
+	if (_playState == kSoundPlaying) {
+		_sequence.pause();
+		_playState = kSoundPaused;
+		// There don't seem to be script events to trigger in this instance.
+>>>>>>> Stashed changes
 	}
 }
 
 void SoundActor::resume(bool restart) {
+<<<<<<< Updated upstream
 	if (_playState == kSoundPlayStatePaused) {
 		bool deviceGrantFailed = g_engine->getDeviceOwner()->grantDevice(this, kImtDeviceTypeSound);
 		if (!deviceGrantFailed) {
@@ -280,6 +349,10 @@ void SoundActor::resume(bool restart) {
 		} else {
 			warning("[%s] %s: Device grant failed", debugName(), __func__);
 		}
+=======
+	if (_playState == kSoundPaused) {
+		_sequence.resume();
+>>>>>>> Stashed changes
 	} else if (restart) {
 		start();
 	}

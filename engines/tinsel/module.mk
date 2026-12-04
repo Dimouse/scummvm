@@ -36,7 +36,10 @@ MODULE_OBJS := \
 	play.o \
 	polygons.o \
 	psx_archive.o \
+<<<<<<< Updated upstream
 	psx_japan_font.o \
+=======
+>>>>>>> Stashed changes
 	saveload.o \
 	savescn.o \
 	scene.o \

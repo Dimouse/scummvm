@@ -656,6 +656,7 @@ void VideoPlayer::liveVideosLoop() {
 	}
 }
 
+<<<<<<< Updated upstream
 void VideoPlayer::setAutoUpdate(int slot, bool value) {
 	Video *video = getVideoBySlot(slot);
 	if (!video)
@@ -664,6 +665,8 @@ void VideoPlayer::setAutoUpdate(int slot, bool value) {
 	video->autoUpdate = value;
 }
 
+=======
+>>>>>>> Stashed changes
 void VideoPlayer::updateVideos(bool force, int exceptSlot) {
 	liveVideosLoop();
 
@@ -678,7 +681,11 @@ void VideoPlayer::updateVideos(bool force, int exceptSlot) {
 
 			Video *video = getVideoBySlot(i);
 			if (video) {
+<<<<<<< Updated upstream
 				WRITE_VAR(53 + i, video->decoder->getCurFrame() + video->decoder->getNbFramesPastEnd() + 1);
+=======
+				WRITE_VAR(53 + i, video->decoder->getCurFrame() + video->decoder->getNbFramesPastEnd());
+>>>>>>> Stashed changes
 			}
 		}
 

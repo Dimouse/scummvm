@@ -27,7 +27,11 @@ namespace Ultima0 {
 namespace Views {
 
 Status::Status(const Common::String &name, UIElement *parent) : View(name, parent) {
+<<<<<<< Updated upstream
 	_bounds = Common::Rect(0, DEFAULT_SCY - 4 * Gfx::GLYPH_HEIGHT, DEFAULT_SCX, DEFAULT_SCY);
+=======
+	setBounds(Common::Rect(0, DEFAULT_SCY - 4 * Gfx::GLYPH_HEIGHT, DEFAULT_SCX, DEFAULT_SCY));
+>>>>>>> Stashed changes
 }
 
 bool Status::msgFocus(const FocusMessage &msg) {

@@ -94,15 +94,25 @@ DrillerEngine::DrillerEngine(OSystem *syst, const ADGameDescription *gd) : Frees
 
 	_borderExtra = nullptr;
 	_borderExtraTexture = nullptr;
+<<<<<<< Updated upstream
 	_playerMusic = nullptr;
+=======
+	_playerSid = nullptr;
+>>>>>>> Stashed changes
 	_playerC64Sfx = nullptr;
 	_c64UseSFX = false;
 }
 
 DrillerEngine::~DrillerEngine() {
+<<<<<<< Updated upstream
 	delete _playerMusic;
 	if (_sound != _playerC64Sfx)
 		delete _playerC64Sfx;
+=======
+	delete _playerSid;
+	delete _playerC64Sfx;
+	delete _drillBase;
+>>>>>>> Stashed changes
 
 	if (_borderExtra) {
 		delete _borderExtra;
@@ -264,6 +274,7 @@ void DrillerEngine::gotoArea(uint16 areaID, int entranceID) {
 
 	if (areaID == _startArea && entranceID == _startEntrance) {
 		if (isC64()) {
+<<<<<<< Updated upstream
 			if (!_c64UseSFX && _playerMusic)
 				_playerMusic->startMusic();
 			playSound(_soundIndexStart, true);
@@ -273,6 +284,15 @@ void DrillerEngine::gotoArea(uint16 areaID, int entranceID) {
 				_playerMusic->startMusic();
 			else
 				playMusic("Matt Gray - The Best Of Reformation - 07 Driller Theme");
+=======
+			if (!_c64UseSFX && _playerSid)
+				_playerSid->startMusic();
+			playSound(_soundIndexStart, true, _soundFxHandle);
+		} else {
+			playSound(_soundIndexStart, true, _soundFxHandle);
+			// Start playing music, if any, in any supported format
+			playMusic("Matt Gray - The Best Of Reformation - 07 Driller Theme");
+>>>>>>> Stashed changes
 		}
 
 	} else if (areaID == 127) {
@@ -969,15 +989,40 @@ bool DrillerEngine::checkIfGameEnded() {
 		if (_demoData[_demoIndex + 1] == 0x5f)
 			return true;
 
+<<<<<<< Updated upstream
 	if (_currentArea && _currentArea->getAreaID() == _endArea && 
 	    _gameStateControl == kFreescapeGameStatePlaying       &&
 		_gameStateVars[32] == 18
 	) { 
+=======
+	if ((isAmiga() || isAtariST()) && _gameStateControl == kFreescapeGameStatePlaying &&
+		_currentArea && _currentArea->getAreaID() == _endArea) {
+		stopMovement();
+		_endGameDelayTicks = 0;
+		_endGameKeyPressed = false;
+		_endGamePlayerEndArea = false;
+		_amigaAtariEndGameStep = -1;
+>>>>>>> Stashed changes
 		_gameStateControl = kFreescapeGameStateEnd;
 		return true;
 	}
 
+<<<<<<< Updated upstream
 	return FreescapeEngine::checkIfGameEnded();
+}
+
+bool DrillerEngine::triggerWinCondition() {
+	_gameStateVars[32] = 18;
+
+	stopMovement();
+	if (!_currentArea || _currentArea->getAreaID() != 18)
+		gotoArea(18, 20);
+
+	return true;
+=======
+	FreescapeEngine::checkIfGameEnded();
+	return false;
+>>>>>>> Stashed changes
 }
 
 bool DrillerEngine::triggerWinCondition() {
@@ -991,6 +1036,7 @@ bool DrillerEngine::triggerWinCondition() {
 }
 
 void DrillerEngine::endGame() {
+<<<<<<< Updated upstream
 	if (!_currentArea || _currentArea->getAreaID() != _endArea)
 		gotoArea(_endArea, _endEntrance);
 
@@ -1024,6 +1070,50 @@ void DrillerEngine::endGame() {
 		}
 	} else {
 		waitInLoop(100);
+=======
+	if (isAmiga() || isAtariST()) {
+		_shootingFrames = 0;
+		_delayedShootObject = nullptr;
+
+		if (_amigaAtariEndGameStep < 0) {
+			stopMovement();
+			if (!_currentArea || _currentArea->getAreaID() != _endArea)
+				gotoArea(_endArea, _endEntrance);
+
+			// ENDGAME on Amiga/Atari ST switches to set 127 and then runs a 21-step
+			// flythrough. The original Amiga coordinates are stored at twice the engine
+			// position scale, so convert the CMVY/CMVZ deltas before applying them.
+			// The original routine is blocking, so keep the redraw pacing in the
+			// engine's wait loop instead of stretching it across separate frames.
+			const int areaScale = MAX<int>(_currentArea ? _currentArea->getScale() : 1, 1);
+			playSound(11, false, _soundFxHandle);
+			_position.z() -= 8000.0f / areaScale;
+			_position.y() += 3000.0f / areaScale;
+			_lastPosition = _position;
+			_endGamePlayerEndArea = false;
+			_amigaAtariEndGameStep = 0;
+
+			for (int step = 0; step < 21; step++) {
+				_position.z() += 400.0f / areaScale;
+				_position.y() -= 140.0f / areaScale;
+				_lastPosition = _position;
+				waitInLoop(5);
+			}
+
+			waitInLoop(0); // Final BT01 before LIFTUP
+			waitInLoop(102);
+			_endGamePlayerEndArea = true;
+			waitInLoop(500);
+			_gameStateControl = kFreescapeGameStateRestart;
+		}
+		_endGameKeyPressed = false;
+		return;
+	} else {
+		FreescapeEngine::endGame();
+
+		if (!_endGamePlayerEndArea)
+			return;
+>>>>>>> Stashed changes
 	}
 
 	_gameStateControl = kFreescapeGameStateRestart;

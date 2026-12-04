@@ -52,6 +52,7 @@ const char *actorTypeToStr(ActorType type) {
 		return "Cursor";
 	case kActorTypeSprite:
 		return "Sprite";
+<<<<<<< Updated upstream
 	case kActorTypeStalkingZazu:
 		return "StalkingZazu";
 	case kActorTypeDotGame:
@@ -59,6 +60,15 @@ const char *actorTypeToStr(ActorType type) {
 	case kActorTypeDocument:
 		return "Document";
 	case kActorTypeDiskImage:
+=======
+	case kActorTypeLKZazu:
+		return "LKZazu";
+	case kActorTypeLKConstellations:
+		return "LKConstellations";
+	case kActorTypeDocument:
+		return "Document";
+	case kActorTypeImageSet:
+>>>>>>> Stashed changes
 		return "ImageSet";
 	case kActorTypeMovie:
 		return "Movie";
@@ -89,6 +99,7 @@ const char *actorTypeToStr(ActorType type) {
 	}
 }
 
+<<<<<<< Updated upstream
 void Polygon::loadFromParameterStream(Chunk & chunk) {
 	uint16 totalPoints = chunk.readTypedUint16();
 	for (uint16 i = 0; i < totalPoints; i++) {
@@ -127,6 +138,14 @@ bool Polygon::containsPoint(const Common::Point &point) const {
 
 void Actor::setId(uint id) {
 	_id = id;
+=======
+void Actor::setId(uint id) {
+	_id = id;
+	updateDebugName();
+}
+
+void Actor::updateDebugName() {
+>>>>>>> Stashed changes
 	_debugName = g_engine->formatActorName(this);
 }
 
@@ -167,7 +186,11 @@ void Actor::readParameter(Chunk &chunk, ActorHeaderSectionType paramType) {
 		// This is not a hashmap because we don't want to have to hash ScriptValues.
 		for (ScriptResponse *existingScriptResponse : scriptResponsesForType) {
 			if (existingScriptResponse->_argumentValue == scriptResponse->_argumentValue) {
+<<<<<<< Updated upstream
 				warning("[%s] %s: Script response for %s (%s) already exists", debugName(), __func__,
+=======
+				error("[%s] %s: Script response for %s (%s) already exists", debugName(), __func__,
+>>>>>>> Stashed changes
 					eventTypeToStr(scriptResponse->_type), scriptResponse->_argumentValue.getDebugString().c_str());
 			}
 		}
@@ -197,6 +220,7 @@ ScriptValue Actor::callMethod(BuiltInMethod methodId, Common::Array<ScriptValue>
 	return ScriptValue();
 }
 
+<<<<<<< Updated upstream
 void Actor::onEvent(const ActorEvent &event) {
 	warning("[%s] %s: No handler for engine event %s", debugName(), __func__, eventTypeToStr(event.type));
 }
@@ -208,22 +232,50 @@ ScriptResponse *Actor::findNextTimeScriptResponseAfter(uint32 after) const {
 		uint32 timeEventInMilliseconds = static_cast<uint32>(timeEventInFractionalSeconds * 1000);
 		if (timeEventInMilliseconds >= after) {
 			return timeEvent;
+=======
+void Actor::processTimeScriptResponses() {
+	// TODO: Replace with a queue.
+	uint currentTime = g_system->getMillis();
+	const Common::Array<ScriptResponse *> &_timeResponses = _scriptResponses.getValOrDefault(kTimerEvent);
+	for (ScriptResponse *timeEvent : _timeResponses) {
+		// Indeed float, not time.
+		double timeEventInFractionalSeconds = timeEvent->_argumentValue.asFloat();
+		uint timeEventInMilliseconds = timeEventInFractionalSeconds * 1000;
+		bool timeEventAlreadyProcessed = timeEventInMilliseconds < _lastProcessedTime;
+		bool timeEventNeedsToBeProcessed = timeEventInMilliseconds < currentTime - _startTime;
+		if (!timeEventAlreadyProcessed && timeEventNeedsToBeProcessed) {
+			debugC(5, kDebugScript, "%s: Running On Time response for time %d ms (lastProcessedTime: %d, currentTime: %d)",
+				__func__, timeEventInMilliseconds, _lastProcessedTime, currentTime);
+			timeEvent->execute(_id);
+>>>>>>> Stashed changes
 		}
 	}
 
 	return nullptr;
 }
 
+<<<<<<< Updated upstream
 bool Actor::hasScriptResponse(EventType eventType, const ScriptValue &arg) const {
 	const Common::Array<ScriptResponse *> &scriptResponses = _scriptResponses.getValOrDefault(eventType);
 	for (const ScriptResponse *scriptResponse : scriptResponses) {
 		const ScriptValue &argToCheck = scriptResponse->_argumentValue;
 
 		if (arg.getType() != argToCheck.getType()) {
+=======
+void Actor::runScriptResponseIfExists(EventType eventType, const ScriptValue &arg) {
+	const Common::Array<ScriptResponse *> &scriptResponses = _scriptResponses.getValOrDefault(eventType);
+	for (ScriptResponse *scriptResponse : scriptResponses) {
+		const ScriptValue &argToCheck = scriptResponse->_argumentValue;
+
+		if (arg.getType() != argToCheck.getType()) {
+			warning("[%s] %s: Got script response arg type %s, expected %s", debugName(), __func__,
+				scriptValueTypeToStr(arg.getType()), scriptValueTypeToStr(argToCheck.getType()));
+>>>>>>> Stashed changes
 			continue;
 		}
 
 		if (arg == argToCheck) {
+<<<<<<< Updated upstream
 			return true;
 		}
 	}
@@ -242,6 +294,8 @@ void Actor::runScriptResponseIfExists(EventType eventType, const ScriptValue &ar
 		}
 
 		if (arg == argToCheck) {
+=======
+>>>>>>> Stashed changes
 			debugC(5, kDebugScript, "[%s] %s: Executing response for event type %s", debugName(), __func__, eventTypeToStr(eventType));
 			scriptResponse->execute(_id);
 			return;
@@ -256,6 +310,7 @@ void Actor::runScriptResponseIfExists(EventType eventType) {
 	runScriptResponseIfExists(eventType, scriptValue);
 }
 
+<<<<<<< Updated upstream
 void Actor::processTimeScriptResponses() {
 	// The original had this logic duplicated across several actors, but it made more sense
 	// to consolidate it into the main Actor in the reimplementation. This does NOT set up the
@@ -326,6 +381,8 @@ void Actor::triggerRemainingTimerEvents() {
 	}
 }
 
+=======
+>>>>>>> Stashed changes
 SpatialEntity::~SpatialEntity() {
 	if (_parentStage != nullptr) {
 		_parentStage->removeChildSpatialEntity(this);
@@ -453,6 +510,7 @@ ScriptValue SpatialEntity::callMethod(BuiltInMethod methodId, Common::Array<Scri
 		break;
 	}
 
+<<<<<<< Updated upstream
 	case kGetParallaxFactorXMethod1:
 	case kGetParallaxFactorXMethod2:
 		ARGCOUNTCHECK(0);
@@ -460,25 +518,47 @@ ScriptValue SpatialEntity::callMethod(BuiltInMethod methodId, Common::Array<Scri
 		break;
 
 	case kSetParallaxFactorMethod:
+=======
+	case kGetXScaleMethod1:
+	case kGetXScaleMethod2:
+		ARGCOUNTCHECK(0);
+		returnValue.setToFloat(_scaleX);
+		break;
+
+	case kSetScaleMethod:
+>>>>>>> Stashed changes
 		ARGCOUNTCHECK(1);
 		invalidateLocalBounds();
 		_parallaxFactorX = _parallaxFactorY = args[0].asFloat();
 		invalidateLocalBounds();
 		break;
 
+<<<<<<< Updated upstream
 	case kSetParallaxFactorXMethod:
+=======
+	case kSetXScaleMethod:
+>>>>>>> Stashed changes
 		ARGCOUNTCHECK(1);
 		invalidateLocalBounds();
 		_parallaxFactorX = args[0].asFloat();
 		invalidateLocalBounds();
 		break;
 
+<<<<<<< Updated upstream
 	case kGetParallaxFactorYMethod:
 		ARGCOUNTCHECK(0);
 		returnValue.setToFloat(_parallaxFactorY);
 		break;
 
 	case kSetParallaxFactorYMethod:
+=======
+	case kGetYScaleMethod:
+		ARGCOUNTCHECK(0);
+		returnValue.setToFloat(_scaleY);
+		break;
+
+	case kSetYScaleMethod:
+>>>>>>> Stashed changes
 		ARGCOUNTCHECK(1);
 		invalidateLocalBounds();
 		_parallaxFactorY = args[0].asFloat();
@@ -536,7 +616,11 @@ void SpatialEntity::readParameter(Chunk &chunk, ActorHeaderSectionType paramType
 void SpatialEntity::loadIsComplete() {
 	Actor::loadIsComplete();
 	if (_stageId != 0) {
+<<<<<<< Updated upstream
 		StageActor *pendingParentStage = static_cast<StageActor *>(g_engine->getImtGod()->getActorByIdAndType(_stageId, kActorTypeStage));
+=======
+		StageActor *pendingParentStage = static_cast<StageActor *>(g_engine->getActorByIdAndType(_stageId, kActorTypeStage));
+>>>>>>> Stashed changes
 		pendingParentStage->addChildSpatialEntity(this);
 	}
 }
@@ -557,7 +641,11 @@ void SpatialEntity::moveTo(int16 x, int16 y) {
 	debugC(3, kDebugGraphics, "[%s] %s: (%d, %d) -> (%d, %d)", debugName(), __func__,
 		_originalBoundingBox.origin().x, _originalBoundingBox.origin().y, x, y);
 
+<<<<<<< Updated upstream
 	if (dest == _originalBoundingBox.origin()) {
+=======
+	if (dest == _boundingBox.origin()) {
+>>>>>>> Stashed changes
 		// We aren't actually moving anywhere.
 		return;
 	}
@@ -630,8 +718,15 @@ void SpatialEntity::setDissolveFactor(double dissolveFactor) {
 
 void SpatialEntity::invalidateLocalBounds() {
 	if (_parentStage != nullptr) {
+<<<<<<< Updated upstream
 		setAdjustedBounds(kWrapNone);
 		_parentStage->invalidateRect(getBbox());
+=======
+		_parentStage->setAdjustedBounds(kWrapNone);
+		_parentStage->invalidateRect(getBbox());
+	} else {
+		warning("[%s] %s: No parent stage", debugName(), __func__);
+>>>>>>> Stashed changes
 	}
 }
 
@@ -641,7 +736,11 @@ void SpatialEntity::invalidateLocalZIndex() {
 	}
 }
 
+<<<<<<< Updated upstream
 void SpatialEntity::setAdjustedBounds(CylindricalWrapMode wrapMode) {
+=======
+void SpatialEntity::setAdjustedBounds(CylindricalWrapMode alignmentMode) {
+>>>>>>> Stashed changes
 	_boundingBox = _originalBoundingBox;
 	if (_parentStage == nullptr) {
 		return;
@@ -649,6 +748,7 @@ void SpatialEntity::setAdjustedBounds(CylindricalWrapMode wrapMode) {
 
 	Common::Point offset(0, 0);
 	Common::Point stageExtent = _parentStage->extent();
+<<<<<<< Updated upstream
 
 	// Calculate position offset for cylindrical wrapping.
 	switch (wrapMode) {
@@ -691,12 +791,63 @@ void SpatialEntity::setAdjustedBounds(CylindricalWrapMode wrapMode) {
 		offset.x = stageExtent.x;
 		offset.y = -stageExtent.y;
 		break;
+=======
+	switch (alignmentMode) {
+	case kWrapRight: {
+		offset.x = stageExtent.x;
+		offset.y = 0;
+		break;
+	}
+
+	case kWrapLeft: {
+		offset.x = -stageExtent.x;
+		offset.y = 0;
+		break;
+	}
+
+	case kWrapBottom: {
+		offset.x = 0;
+		offset.y = stageExtent.y;
+		break;
+	}
+
+	case kWrapLeftTop: {
+		offset.x = 0;
+		offset.y = -stageExtent.y;
+		break;
+	}
+
+	case kWrapTop: {
+		offset.x = stageExtent.x;
+		offset.y = stageExtent.y;
+		break;
+	}
+
+	case kWrapRightBottom: {
+		offset.x = -stageExtent.x;
+		offset.y = -stageExtent.y;
+		break;
+	}
+
+	case kWrapRightTop: {
+		offset.x = -stageExtent.x;
+		offset.y = stageExtent.y;
+		break;
+	}
+
+	case kWrapLeftBottom: {
+		offset.x = stageExtent.x;
+		offset.y = -stageExtent.y;
+		break;
+	}
+>>>>>>> Stashed changes
 
 	case kWrapNone:
 	default:
 		// No offset adjustment.
 		break;
 	}
+<<<<<<< Updated upstream
 	_boundingBox.translate(-offset.x, -offset.y);
 
 	// Apply parallax scrolling if parallax factors are set.
@@ -756,6 +907,18 @@ void SpatialEntity::setAdjustedBounds(CylindricalWrapMode wrapMode) {
 		}
 
 		_boundingBox.moveTo(parallaxAdjustedLeft, parallaxAdjustedTop);
+=======
+
+	if (alignmentMode != kWrapNone) {
+		// TODO: Implement this once we have a title that actually uses it.
+		warning("[%s] %s: Wrapping mode %d not handled yet: (%d, %d, %d, %d) -= (%d, %d)", debugName(),  __func__,
+			static_cast<uint>(alignmentMode), PRINT_RECT(_boundingBox), offset.x, offset.y);
+	}
+
+	if (_scaleX != 0.0 || _scaleY != 0.0) {
+		// TODO: Implement this once we have a title that actually uses it.
+		warning("[%s] %s: Scale not handled yet (scaleX: %f, scaleY: %f)", debugName(), __func__, _scaleX, _scaleY);
+>>>>>>> Stashed changes
 	}
 }
 

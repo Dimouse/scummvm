@@ -63,6 +63,7 @@ class Resources {
 		void syncStrings(const char **str, int count) {
 			uint tag = readUint32LE();
 			assert(tag == MKTAG(count, 0, 0, 0));
+//			tag == MKTAG(count, 0, 0, 0);
 			(void)tag;
 			for (int idx = 0; idx < count; ++idx)
 				syncString(str[idx]);
@@ -485,8 +486,8 @@ public:
 	const char *DARKSIDE_ENDING2;
 	const char *PHAROAH_ENDING_TEXT1;
 	const char *PHAROAH_ENDING_TEXT2;
-	const char *CLOUDS_MAE_NAMES[131];
-	const char *CLOUDS_MIRROR_LOCATIONS[58];
+	const char *CLOUDS_MAE_NAMES[132];
+	const char *CLOUDS_MIRROR_LOCATIONS[59];
 	const char *CLOUDS_MAP_NAMES[86];
 	const char *CLOUDS_MONSTERS[91];
 	const char *CLOUDS_SPELLS[77];

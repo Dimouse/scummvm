@@ -24,7 +24,10 @@
 
 #include "audio/mixer.h"
 #include "common/array.h"
+<<<<<<< Updated upstream
 #include "freescape/music.h"
+=======
+>>>>>>> Stashed changes
 #include "freescape/games/dark/c64.music.h"
 #include "freescape/games/dark/c64.sfx.h"
 
@@ -116,20 +119,26 @@ public:
 	Font _fontBig;
 	Font _fontMedium;
 	Font _fontSmall;
+<<<<<<< Updated upstream
 	Common::Array<Graphics::ManagedSurface *> _cpcIndicators;
 	Common::Array<Graphics::ManagedSurface *> _cpcJetpackIndicators;
 	Common::Array<Graphics::ManagedSurface *> _cpcActionIndicators;
 	uint32 _cpcActionIndicatorUntilMillis;
 	Common::Array<Graphics::ManagedSurface *> _c64ModeFrames;
+=======
+>>>>>>> Stashed changes
 
 	// Dark Side Amiga stores the grounded jetpack indicator states as raw
 	// 4-plane bitplane data. The executable drives those frames through a tiny
 	// fixed color ramp, so the renderer keeps the raw planes and applies a
 	// hardcoded palette at draw time.
+<<<<<<< Updated upstream
 	// The Atari ST release carries byte-identical sprite data, $E052 below the
 	// Amiga addresses, so one set of loaders serves both.
 	static const int kAtariSpriteDelta = 0xE052;
 
+=======
+>>>>>>> Stashed changes
 	Common::Array<Common::Array<byte>> _jetpackTransitionFrames;
 	Common::Array<byte> _jetpackCrouchFrame;
 	Common::Array<Graphics::ManagedSurface *> _amigaCompassYawFrames;
@@ -145,9 +154,15 @@ public:
 	int _jetpackIndicatorTransitionFrame;
 	int _jetpackIndicatorTransitionDirection;
 	uint32 _jetpackIndicatorNextFrameMillis;
+<<<<<<< Updated upstream
 	void loadJetpackRawFrames(Common::SeekableReadStream *file, int delta);
 	void loadAmigaIndicatorSprites(Common::SeekableReadStream *file, byte *palette, int delta);
 	void loadAmigaCompass(Common::SeekableReadStream *file, byte *palette, int delta);
+=======
+	void loadJetpackRawFrames(Common::SeekableReadStream *file);
+	void loadAmigaIndicatorSprites(Common::SeekableReadStream *file, byte *palette);
+	void loadAmigaCompass(Common::SeekableReadStream *file, byte *palette);
+>>>>>>> Stashed changes
 	void drawAmigaCompass(Graphics::Surface *surface);
 	void drawAmigaAmbientIndicators(Graphics::Surface *surface);
 	void drawJetpackIndicator(Graphics::Surface *surface);
@@ -157,6 +172,7 @@ public:
 	Audio::SoundHandle _soundFxHandleJetpack;
 
 	DarkSideC64SFXPlayer *_playerC64Sfx;
+<<<<<<< Updated upstream
 	MusicPlayer *_playerMusic;
 	bool _c64UseSFX;
 	bool _c64CompassInitialized;
@@ -166,6 +182,14 @@ public:
 	void toggleC64Sound();
 
 	Common::Array<byte> _musicData; // DSMUSIC.AM (Amiga) or DSMUSIC2.ST (Atari ST)
+=======
+	DarkSideC64MusicPlayer *_playerC64Music;
+	bool _c64UseSFX;
+	void playSoundC64(int index) override;
+	void toggleC64Sound();
+
+	Common::Array<byte> _musicData; // HDSMUSIC.AM TEXT segment (Amiga)
+>>>>>>> Stashed changes
 
 	void drawString(const DarkFontSize size, const Common::String &str, int x, int y, uint32 primaryColor, uint32 secondaryColor, uint32 backColor, Graphics::Surface *surface);
 	void drawInfoMenu() override;

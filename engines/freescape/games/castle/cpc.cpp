@@ -117,6 +117,7 @@ byte mountainsData[288] {
 	0xaa, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
 };
 
+<<<<<<< Updated upstream
 // Data for the thunder frames. This is not included in the original game for some reason
 // but all the other releases have it. This is coming from the ZX Spectrum version.
 // Each row stores two 2-byte variants side by side, so we decode it as a
@@ -139,6 +140,8 @@ byte thunderData[172] {
 	0x00, 0x01, 0x00, 0x00
 };
 
+=======
+>>>>>>> Stashed changes
 
 
 // Expand a 5-byte CPC riddle frame row definition into a 240-pixel CLUT8 row.
@@ -225,8 +228,25 @@ void CastleEngine::loadAssetsCPCFullGame() {
 			riddlesOffset = 0x0ee2;
 			break;
 		case Common::EN_ANY:
+<<<<<<< Updated upstream
 			messagesOffset = 0x16c6;
 			riddlesOffset = 0x1b75 - 2 - 9 * 2;
+=======
+			loadRiddles(&file, 0x1b75 - 2 - 9 * 2, 9);
+			load8bitBinary(&file, 0x791a, 16);
+			loadSoundsCPC(&file, 0x21E2, 48, 0x2212, 204, 0x2179, 105);
+
+			file.seek(0x2724);
+			for (int i = 0; i < 90; i++) {
+				Graphics::ManagedSurface *surface = new Graphics::ManagedSurface();
+				surface->create(8, 8, Graphics::PixelFormat::createFormatCLUT8());
+				chars.push_back(loadFrame(&file, surface, 1, 8, 1));
+			}
+			_font = Font(chars);
+			_font.setCharWidth(9);
+			_fontLoaded = true;
+
+>>>>>>> Stashed changes
 			break;
 		default:
 			error("Language not supported");
@@ -264,6 +284,7 @@ void CastleEngine::loadAssetsCPCFullGame() {
 
 	_background = loadFrame(&mountainsStream, background, backgroundWidth, backgroundHeight, front);
 
+<<<<<<< Updated upstream
 	Common::MemoryReadStream thunderStream(thunderData, sizeof(thunderData));
 	Graphics::ManagedSurface *thunderFrame = new Graphics::ManagedSurface();
 	thunderFrame->create(4 * 8, 43, _gfx->_texturePixelFormat);
@@ -393,6 +414,122 @@ void CastleEngine::loadAssetsCPCFullGame() {
 		delete nailCLUT8;
 	}
 
+=======
+	// CPC UI Sprites stored as CLUT8 (indexed by ink 0-3).
+	// On real CPC hardware, the 4-color palette changes per area, automatically
+	// recoloring everything. We store CLUT8 sprites and setPalette + convert
+	// when the area changes, just like the border does in swapPalette.
+	_keysBorderCLUT8 = loadFrameWithHeaderCPCIndexed(&file, 0x2362);
+	_spiritsMeterBgCLUT8 = loadFrameWithHeaderCPCIndexed(&file, 0x2383);
+	_spiritsMeterIndCLUT8 = loadFrameWithHeaderCPCIndexed(&file, 0x2408);
+	_strenghtBackgroundCLUT8 = loadFrameWithHeaderCPCIndexed(&file, 0x242D);
+	_strenghtBarCLUT8 = loadFrameWithHeaderCPCIndexed(&file, 0x2531);
+	_strenghtWeightsCLUT8 = loadFramesWithHeaderCPCIndexed(&file, 0x2569, 4);
+	_flagCLUT8 = loadFramesWithHeaderCPCIndexed(&file, 0x2654, 4);
+
+	// Set initial border palette, convert to ARGB, and populate the drawing surfaces
+	{
+		byte initPalette[4 * 3];
+		for (int c = 0; c < 4; c++) {
+			initPalette[c * 3 + 0] = kCPCPaletteCastleBorderData[c][0];
+			initPalette[c * 3 + 1] = kCPCPaletteCastleBorderData[c][1];
+			initPalette[c * 3 + 2] = kCPCPaletteCastleBorderData[c][2];
+		}
+		_keysBorderCLUT8->setPalette(initPalette, 0, 4);
+		_spiritsMeterBgCLUT8->setPalette(initPalette, 0, 4);
+		_spiritsMeterIndCLUT8->setPalette(initPalette, 0, 4);
+		_strenghtBackgroundCLUT8->setPalette(initPalette, 0, 4);
+		_strenghtBarCLUT8->setPalette(initPalette, 0, 4);
+		for (auto *s : _strenghtWeightsCLUT8)
+			s->setPalette(initPalette, 0, 4);
+		for (auto *s : _flagCLUT8)
+			s->setPalette(initPalette, 0, 4);
+
+		for (int i = 0; i < 4; i++)
+			_cpcUIPalette[i] = _gfx->_texturePixelFormat.ARGBToColor(0xFF,
+				kCPCPaletteCastleBorderData[i][0],
+				kCPCPaletteCastleBorderData[i][1],
+				kCPCPaletteCastleBorderData[i][2]);
+
+		Graphics::ManagedSurface *tmp = nullptr;
+		convertCPCSprite(_keysBorderCLUT8, tmp, true);
+		_keysBorderFrames.push_back(tmp);
+		convertCPCSprite(_spiritsMeterBgCLUT8, _spiritsMeterIndicatorBackgroundFrame);
+		convertCPCSprite(_spiritsMeterIndCLUT8, _spiritsMeterIndicatorFrame, true);
+		convertCPCSprite(_strenghtBackgroundCLUT8, _strenghtBackgroundFrame);
+		convertCPCSprite(_strenghtBarCLUT8, _strenghtBarFrame);
+		for (int f = 0; f < 4; f++) {
+			tmp = nullptr;
+			convertCPCSprite(_strenghtWeightsCLUT8[f], tmp, true);
+			_strenghtWeightsFrames.push_back(tmp);
+		}
+		for (int f = 0; f < 4; f++) {
+			tmp = nullptr;
+			convertCPCSprite(_flagCLUT8[f], tmp);
+			_flagFrames.push_back(tmp);
+		}
+	}
+
+	// Riddle frame graphics at file offset 0x26E9 (CPC addr 0x31A9).
+	// The CPC draw function expands each 5-byte row to:
+	// 1 black + 2 left border + 54×fill + 2 right border + 1 black = 60 bytes = 240 pixels.
+	// Structure: 7 top rows + 1 body row (repeated) + 7 bottom rows (top reversed).
+	{
+		static const int kRiddleFrameOffset = 0x26E9;
+		static const int kTopRows = 7;
+		static const int kRowWidth = 240; // pixels
+
+		file.seek(kRiddleFrameOffset);
+		byte riddleData[40];
+		file.read(riddleData, 40);
+
+		// Top frame: 7 rows
+		Graphics::ManagedSurface *topCLUT8 = new Graphics::ManagedSurface();
+		topCLUT8->create(kRowWidth, kTopRows, Graphics::PixelFormat::createFormatCLUT8());
+		topCLUT8->fillRect(Common::Rect(0, 0, kRowWidth, kTopRows), 0);
+		for (int row = 0; row < kTopRows; row++)
+			expandRiddleRow(&riddleData[row * 5], topCLUT8, row);
+
+		// Background: 1 row (the body row after the 7 top rows)
+		Graphics::ManagedSurface *bgCLUT8 = new Graphics::ManagedSurface();
+		bgCLUT8->create(kRowWidth, 1, Graphics::PixelFormat::createFormatCLUT8());
+		bgCLUT8->fillRect(Common::Rect(0, 0, kRowWidth, 1), 0);
+		expandRiddleRow(&riddleData[kTopRows * 5], bgCLUT8, 0);
+
+		// Bottom frame: 7 rows (top data in reverse order)
+		Graphics::ManagedSurface *bottomCLUT8 = new Graphics::ManagedSurface();
+		bottomCLUT8->create(kRowWidth, kTopRows, Graphics::PixelFormat::createFormatCLUT8());
+		bottomCLUT8->fillRect(Common::Rect(0, 0, kRowWidth, kTopRows), 0);
+		for (int row = 0; row < kTopRows; row++)
+			expandRiddleRow(&riddleData[(kTopRows - 1 - row) * 5], bottomCLUT8, row);
+
+		// Set palette and convert
+		byte initPalette[4 * 3];
+		for (int c = 0; c < 4; c++) {
+			initPalette[c * 3 + 0] = kCPCPaletteCastleBorderData[c][0];
+			initPalette[c * 3 + 1] = kCPCPaletteCastleBorderData[c][1];
+			initPalette[c * 3 + 2] = kCPCPaletteCastleBorderData[c][2];
+		}
+		topCLUT8->setPalette(initPalette, 0, 4);
+		bgCLUT8->setPalette(initPalette, 0, 4);
+		bottomCLUT8->setPalette(initPalette, 0, 4);
+
+		convertCPCSprite(topCLUT8, _riddleTopFrame);
+		convertCPCSprite(bgCLUT8, _riddleBackgroundFrame);
+		convertCPCSprite(bottomCLUT8, _riddleBottomFrame);
+
+		// Nail sprite at file offset 0x2711 (8×7 pixels, drawn above the frame)
+		Graphics::ManagedSurface *nailCLUT8 = loadFrameWithHeaderCPCIndexed(&file, 0x2711);
+		nailCLUT8->setPalette(initPalette, 0, 4);
+		convertCPCSprite(nailCLUT8, _riddleNailFrame);
+
+		delete topCLUT8;
+		delete bgCLUT8;
+		delete bottomCLUT8;
+		delete nailCLUT8;
+	}
+
+>>>>>>> Stashed changes
 	// Gate image (portcullis) for game start/end animation.
 	// The CPC gate is NOT a pre-rendered bitmap; it is procedurally generated
 	// from small pixel pattern tables stored at file offset 0x75EF-0x764C.
@@ -532,9 +669,12 @@ void CastleEngine::loadAssetsCPCFullGame() {
 			it._value->addObjectFromArea(id, _areaMap[255]);
 		}
 	}
+<<<<<<< Updated upstream
 
 	if (ConfMan.getBool("ay_music"))
 		_playerMusic = new CastleAYMusicPlayer(_mixer);
+=======
+>>>>>>> Stashed changes
 }
 
 void CastleEngine::drawCPCUI(Graphics::Surface *surface) {

@@ -777,10 +777,17 @@ void CPawnShop::OnLButtonDown(unsigned int nFlags, CPoint point) {
 			        ((i + nFirstSlot) < pInventory->ItemCount())) {
 				pItem = pInventory->FetchItem(i + nFirstSlot);
 				if ((pItem != nullptr) &&
+<<<<<<< Updated upstream
 				        (pItem->GetValue() > 0)) {
 					pSound = new CSound(this, (bPlayingHodj ? "sound\\gsps7.wav" : "sound\\gsps8.wav"), SOUND_WAVE | SOUND_QUEUE | SOUND_AUTODELETE);
 					pSound->setDrivePath(lpMetaGameStruct->m_chCDPath);
 					pSound->play();
+=======
+				        ((*pItem).GetValue() > 0)) {
+					pSound = new CSound(this, (bPlayingHodj ? "sound\\gsps7.wav" : "sound\\gsps8.wav"), SOUND_WAVE | SOUND_QUEUE | SOUND_AUTODELETE);
+					(*pSound).setDrivePath(lpMetaGameStruct->m_chCDPath);
+					(*pSound).play();
+>>>>>>> Stashed changes
 					pDC = GetDC();
 					pInventory->AddItem(MG_OBJ_CROWN, pItem->GetValue());
 					if (pItem->GetQuantity() > 1) {

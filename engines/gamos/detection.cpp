@@ -33,7 +33,10 @@ class GamosMetaEngineDetection : public AdvancedMetaEngineDetection<Gamos::Gamos
 public:
 	GamosMetaEngineDetection(): AdvancedMetaEngineDetection(
 		    Gamos::gameDescriptions, Gamos::gamosGames) {
+<<<<<<< Updated upstream
 			_flags = kADFlagMatchFullPaths;
+=======
+>>>>>>> Stashed changes
 	}
 	~GamosMetaEngineDetection() override {}
 

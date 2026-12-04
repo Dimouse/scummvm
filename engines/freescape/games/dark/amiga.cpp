@@ -20,6 +20,11 @@
  */
 #include "common/file.h"
 #include "common/system.h"
+<<<<<<< Updated upstream
+=======
+
+#include "graphics/palette.h"
+>>>>>>> Stashed changes
 
 #include "graphics/palette.h"
 
@@ -30,7 +35,146 @@
 
 namespace Freescape {
 
+<<<<<<< Updated upstream
 const int kAmigaGemdosHeaderSize = 0x1C;
+=======
+namespace {
+
+const int kAmigaGemdosHeaderSize = 0x1C;
+
+int amigaProgToFile(int address) {
+	return address + kAmigaGemdosHeaderSize;
+}
+
+int wrapCompassPhase(int phase, int frameCount) {
+	if (frameCount <= 0)
+		return 0;
+
+	phase %= frameCount;
+	if (phase < 0)
+		phase += frameCount;
+	return phase;
+}
+
+int darkAmigaForcedCompassStep(int areaId) {
+	switch (areaId) {
+	case 1:
+	case 27:
+	case 28:
+		return 1;
+	case 18:
+		return -1;
+	default:
+		return 0;
+	}
+}
+
+int yawToCompassPhase(float yaw, int frameCount) {
+	while (yaw < 0.0f)
+		yaw += 360.0f;
+	while (yaw >= 360.0f)
+		yaw -= 360.0f;
+
+	return wrapCompassPhase((int)(yaw / 5.0f), frameCount);
+}
+
+int stepCompassPhaseTowardTarget(int current, int target, int frameCount) {
+	if (frameCount <= 0 || current == target)
+		return 0;
+
+	int forwardDistance = wrapCompassPhase(target - current, frameCount);
+	int backwardDistance = wrapCompassPhase(current - target, frameCount);
+	return (forwardDistance < backwardDistance) ? 1 : -1;
+}
+
+void decodeMaskedAmigaSprite(Common::SeekableReadStream *file, Graphics::ManagedSurface *surf,
+		int dataOffset, int widthWords, int height, const uint16 *maskWords,
+		const Graphics::PixelFormat &pixelFormat, const byte *palette) {
+	for (int y = 0; y < height; y++) {
+		for (int col = 0; col < widthWords; col++) {
+			int off = dataOffset + (y * widthWords + col) * 8;
+			file->seek(off);
+			uint16 p0 = file->readUint16BE();
+			uint16 p1 = file->readUint16BE();
+			uint16 p2 = file->readUint16BE();
+			uint16 p3 = file->readUint16BE();
+			for (int bit = 0; bit < 16; bit++) {
+				if (maskWords[col] & (0x8000 >> bit))
+					continue;
+
+				byte colorIdx = 0;
+				if (p0 & (0x8000 >> bit)) colorIdx |= 1;
+				if (p1 & (0x8000 >> bit)) colorIdx |= 2;
+				if (p2 & (0x8000 >> bit)) colorIdx |= 4;
+				if (p3 & (0x8000 >> bit)) colorIdx |= 8;
+				if (colorIdx == 0)
+					continue;
+
+				uint32 color = pixelFormat.ARGBToColor(0xFF,
+					palette[colorIdx * 3], palette[colorIdx * 3 + 1], palette[colorIdx * 3 + 2]);
+				surf->setPixel(col * 16 + bit, y, color);
+			}
+		}
+	}
+}
+
+} // namespace
+
+void DarkEngine::loadAssetsAmigaFullGame() {
+	Common::File file;
+	file.open("0.drk");
+	// Load title image: Amiga non-interleaved bitplanes with Atari ST palette
+	// Palette: 16 words at file offset 0x9934, Atari ST 3-bit $0RGB format
+	file.seek(0x9934);
+	Graphics::Palette pal(16);
+	for (int i = 0; i < 16; i++) {
+		byte v1 = file.readByte();
+		byte v2 = file.readByte();
+		byte r = floor((v1 & 0x07) * 255.0 / 7.0);
+		byte g = floor((v2 & 0x70) * 255.0 / 7.0 / 16.0);
+		byte b = floor((v2 & 0x07) * 255.0 / 7.0);
+		pal.set(i, r, g, b);
+	}
+
+	// Bitplanes: 4 planes x 8000 bytes at file offset 0x99B0, non-interleaved
+	file.seek(0x99B0);
+	Graphics::ManagedSurface *titleSurface = new Graphics::ManagedSurface();
+	titleSurface->create(320, 200, Graphics::PixelFormat::createFormatCLUT8());
+	titleSurface->fillRect(Common::Rect(0, 0, 320, 200), 0);
+	for (int plane = 0; plane < 4; plane++) {
+		for (int y = 0; y < 200; y++) {
+			for (int x = 0; x < 40; x++) {
+				byte b = file.readByte();
+				for (int n = 0; n < 8; n++) {
+					int px = x * 8 + (7 - n);
+					int bit = ((b >> n) & 0x01) << plane;
+					int sample = titleSurface->getPixel(px, y) | bit;
+					titleSurface->setPixel(px, y, sample);
+				}
+			}
+		}
+	}
+	titleSurface->convertToInPlace(_gfx->_texturePixelFormat, pal.data(), pal.size());
+	_title = titleSurface;
+
+	// Dark Side: COLOR5 palette cycling from assembly interrupt handler at $10E4.
+	// Cycles $DFF18A (COLOR5) every 2 frames through 30 entries.
+	{
+		const uint16 kDarkSideCyclingTable[] = {
+			0x000, 0xE6D, 0x600, 0x900, 0xC00, 0xF00, 0xF30, 0xF60,
+			0xF90, 0xFC0, 0xFF0, 0xAF0, 0x5F0, 0x6F8, 0x7FD, 0x7EF,
+			0xBDF, 0xDDF, 0xBCF, 0x9BF, 0x7BF, 0x6BF, 0x5AF, 0x4AF,
+			0x29F, 0x18F, 0x07F, 0x04C, 0x02A, 0x007
+		};
+		for (int i = 0; i < 30; i++)
+			_gfx->_colorCyclingTable.push_back(kDarkSideCyclingTable[i]);
+	}
+	_gfx->_colorCyclingPaletteIndex = 5;
+	_gfx->_colorCyclingSpeed = 1;
+	_gfx->_colorCyclingTimer = 0; // always active
+
+	file.close();
+>>>>>>> Stashed changes
 
 int amigaProgToFile(int address) {
 	return address + kAmigaGemdosHeaderSize;
@@ -200,6 +344,16 @@ void DarkEngine::loadAssetsAmigaFullGame() {
 	_musicData.resize(kHdsMusicTextSize);
 	stream->read(_musicData.data(), kHdsMusicTextSize);
 
+	// Load HDSMUSIC.AM music data (Wally Beben custom engine)
+	// HDSMUSIC.AM is an embedded GEMDOS executable at stream offset $BA64
+	const uint32 kHdsMusicOffset = 0xBA64;
+	const uint32 kGemdosHeaderSize = 0x1C;
+	const uint32 kHdsMusicTextSize = 0xF4BC;
+
+	stream->seek(kHdsMusicOffset + kGemdosHeaderSize);
+	_musicData.resize(kHdsMusicTextSize);
+	stream->read(_musicData.data(), kHdsMusicTextSize);
+
 	Common::Array<Graphics::ManagedSurface *> chars;
 	chars = getCharsAmigaAtariInternal(8, 8, - 7 - 8, 16, 16, stream, 0x1b0bc, 85);
 	_fontBig = Font(chars);
@@ -214,9 +368,15 @@ void DarkEngine::loadAssetsAmigaFullGame() {
 	_fontLoaded = true;
 
 	byte *palette = getPaletteFromNeoImage(stream, 0x1b762);
+<<<<<<< Updated upstream
 	loadAmigaCompass(stream, palette, 0);
 	loadAmigaIndicatorSprites(stream, palette, 0);
 	loadJetpackRawFrames(stream, 0);
+=======
+	loadAmigaCompass(stream, palette);
+	loadAmigaIndicatorSprites(stream, palette);
+	loadJetpackRawFrames(stream);
+>>>>>>> Stashed changes
 	free(palette);
 
 	for (auto &area : _areaMap) {
@@ -225,7 +385,11 @@ void DarkEngine::loadAssetsAmigaFullGame() {
 	}
 }
 
+<<<<<<< Updated upstream
 void DarkEngine::loadAmigaIndicatorSprites(Common::SeekableReadStream *file, byte *palette, int delta) {
+=======
+void DarkEngine::loadAmigaIndicatorSprites(Common::SeekableReadStream *file, byte *palette) {
+>>>>>>> Stashed changes
 	if (!palette)
 		return;
 
@@ -236,7 +400,11 @@ void DarkEngine::loadAmigaIndicatorSprites(Common::SeekableReadStream *file, byt
 		auto *surf = new Graphics::ManagedSurface();
 		surf->create(32, 3, _gfx->_texturePixelFormat);
 		surf->fillRect(Common::Rect(0, 0, 32, 3), transparent);
+<<<<<<< Updated upstream
 		decodeAmigaSprite(file, surf, amigaProgToFile(0x2784E) - delta + frame * 0x30, 2, 3, palette);
+=======
+		decodeAmigaSprite(file, surf, amigaProgToFile(0x2784E) + frame * 0x30, 2, 3, palette);
+>>>>>>> Stashed changes
 		_amigaCompassNeedleFrames.push_back(surf);
 	}
 
@@ -250,7 +418,11 @@ void DarkEngine::loadAmigaIndicatorSprites(Common::SeekableReadStream *file, byt
 		auto *surf = new Graphics::ManagedSurface();
 		surf->create(32, 21, _gfx->_texturePixelFormat);
 		surf->fillRect(Common::Rect(0, 0, 32, 21), transparent);
+<<<<<<< Updated upstream
 		decodeMaskedAmigaSprite(file, surf, amigaProgToFile(0x29B34) - delta + frameIndex * 0x150, 2, 21,
+=======
+		decodeMaskedAmigaSprite(file, surf, amigaProgToFile(0x29B34) + frameIndex * 0x150, 2, 21,
+>>>>>>> Stashed changes
 			kLeftMasks, _gfx->_texturePixelFormat, palette);
 		_amigaCompassLeftFrames.push_back(surf);
 	}
@@ -261,13 +433,21 @@ void DarkEngine::loadAmigaIndicatorSprites(Common::SeekableReadStream *file, byt
 		auto *surf = new Graphics::ManagedSurface();
 		surf->create(32, 21, _gfx->_texturePixelFormat);
 		surf->fillRect(Common::Rect(0, 0, 32, 21), transparent);
+<<<<<<< Updated upstream
 		decodeMaskedAmigaSprite(file, surf, amigaProgToFile(0x2A07E) - delta + frameIndex * 0x150, 2, 21,
+=======
+		decodeMaskedAmigaSprite(file, surf, amigaProgToFile(0x2A07E) + frameIndex * 0x150, 2, 21,
+>>>>>>> Stashed changes
 			kRightMasks, _gfx->_texturePixelFormat, palette);
 		_amigaCompassRightFrames.push_back(surf);
 	}
 }
 
+<<<<<<< Updated upstream
 void DarkEngine::loadAmigaCompass(Common::SeekableReadStream *file, byte *palette, int delta) {
+=======
+void DarkEngine::loadAmigaCompass(Common::SeekableReadStream *file, byte *palette) {
+>>>>>>> Stashed changes
 	if (!palette)
 		return;
 
@@ -277,10 +457,17 @@ void DarkEngine::loadAmigaCompass(Common::SeekableReadStream *file, byte *palett
 	Graphics::ManagedSurface base;
 	base.create(32, 5, _gfx->_texturePixelFormat);
 	base.fillRect(Common::Rect(0, 0, 32, 5), transparent);
+<<<<<<< Updated upstream
 	decodeAmigaSprite(file, &base, amigaProgToFile(0x238B4) - delta, 2, 5, palette);
 
 	_amigaCompassYawFrames.clear();
 	file->seek(amigaProgToFile(0x234CC) - delta);
+=======
+	decodeAmigaSprite(file, &base, amigaProgToFile(0x238B4), 2, 5, palette);
+
+	_amigaCompassYawFrames.clear();
+	file->seek(amigaProgToFile(0x234CC));
+>>>>>>> Stashed changes
 	uint32 cursorMaskBase = file->readUint32BE();
 	for (int pos = 0; pos < 72; pos++) {
 		auto *surf = new Graphics::ManagedSurface();
@@ -288,7 +475,11 @@ void DarkEngine::loadAmigaCompass(Common::SeekableReadStream *file, byte *palett
 		surf->fillRect(Common::Rect(0, 0, 32, 5), transparent);
 		surf->copyRectToSurface(base, 0, 0, Common::Rect(base.w, base.h));
 
+<<<<<<< Updated upstream
 		int rowOffset = amigaProgToFile(0x234D0) - delta + ((pos >> 3) & 0xFFFE);
+=======
+		int rowOffset = amigaProgToFile(0x234D0) + ((pos >> 3) & 0xFFFE);
+>>>>>>> Stashed changes
 		int shift = pos & 0xF;
 		for (int row = 0; row < 5; row++) {
 			file->seek(rowOffset + row * 14);
@@ -310,18 +501,31 @@ void DarkEngine::loadAmigaCompass(Common::SeekableReadStream *file, byte *palett
 	_amigaCompassPitchMarker = new Graphics::ManagedSurface();
 	_amigaCompassPitchMarker->create(16, 9, _gfx->_texturePixelFormat);
 	_amigaCompassPitchMarker->fillRect(Common::Rect(0, 0, 16, 9), transparent);
+<<<<<<< Updated upstream
 	decodeAmigaSprite(file, _amigaCompassPitchMarker, amigaProgToFile(0x27AC6) - delta, 1, 9, palette);
 }
 
 void DarkEngine::loadJetpackRawFrames(Common::SeekableReadStream *file, int delta) {
+=======
+	decodeAmigaSprite(file, _amigaCompassPitchMarker, amigaProgToFile(0x27AC6), 1, 9, palette);
+}
+
+void DarkEngine::loadJetpackRawFrames(Common::SeekableReadStream *file) {
+>>>>>>> Stashed changes
 	// The executable stream still includes the 0x1C-byte GEMDOS header, so the
 	// original program addresses need to be converted back to file offsets here.
 	// Original Amiga layout:
 	// - transition strip at prog 0x23B9E, 9 frames, stride 0x160
 	// - crouch frame at prog 0x2481E
+<<<<<<< Updated upstream
 	const int kTransitionBaseOffset = 0x23B9E + kAmigaGemdosHeaderSize - delta;
 	const int kTransitionFrameCount = 9;
 	const int kCrouchFrameOffset = 0x2481E + kAmigaGemdosHeaderSize - delta;
+=======
+	const int kTransitionBaseOffset = 0x23B9E + kAmigaGemdosHeaderSize;
+	const int kTransitionFrameCount = 9;
+	const int kCrouchFrameOffset = 0x2481E + kAmigaGemdosHeaderSize;
+>>>>>>> Stashed changes
 	const int kFrameSize = 0x160; // 2 word columns * 22 rows * 8 bytes/row
 	_jetpackTransitionFrames.clear();
 	for (int i = 0; i < kTransitionFrameCount; i++) {

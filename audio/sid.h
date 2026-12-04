@@ -24,10 +24,13 @@
 
 #include "audio/chip.h"
 
+<<<<<<< Updated upstream
 namespace Common {
 class String;
 }
 
+=======
+>>>>>>> Stashed changes
 namespace SID {
 
 class SID;
@@ -43,8 +46,11 @@ public:
 	 * Creates a SID driver.
 	 */
 	static SID *create(SidType type);
+<<<<<<< Updated upstream
 
 	static SidType parseSidType(const Common::String &str);
+=======
+>>>>>>> Stashed changes
 };
 
 class SID : virtual public Audio::Chip {

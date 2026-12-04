@@ -574,7 +574,12 @@ void Room709::parser() {
 					break;
 
 				case 3:
+<<<<<<< Updated upstream
 					removeMazeCheatHotkeys();
+=======
+					RemoveSystemHotkey(KEY_CLEAR);
+					RemoveSystemHotkey(5);
+>>>>>>> Stashed changes
 					_G(game).setRoom(706);
 					break;
 
@@ -963,7 +968,12 @@ void Room709::daemon() {
 		if (_mazeCurrentIndex == 50) {
 			adv_kill_digi_between_rooms(false);
 			digi_play_loop("950_s41", 3, 255, -1, -1);
+<<<<<<< Updated upstream
 			removeMazeCheatHotkeys();
+=======
+			RemoveSystemHotkey(KEY_CLEAR);
+			RemoveSystemHotkey(5);
+>>>>>>> Stashed changes
 			_G(game).setRoom(710);
 		}
 
@@ -1040,7 +1050,12 @@ void Room709::daemon() {
 		// touches channel 2 by accident, so stop it here.
 		digi_stop(2);
 		digi_play_loop("950_s41", 3, 255, -1, -1);
+<<<<<<< Updated upstream
 		removeMazeCheatHotkeys();
+=======
+		RemoveSystemHotkey(KEY_CLEAR);
+		RemoveSystemHotkey(5);
+>>>>>>> Stashed changes
 		_G(game).setRoom(710);
 
 		break;

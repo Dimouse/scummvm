@@ -71,6 +71,7 @@ struct ProfileScriptConstantInfo {
 // running any games.
 class Profile {
 public:
+<<<<<<< Updated upstream
 	void load();
 
 	Common::String formatActorName(uint actorId, bool attemptToGetType = false, bool includeDefaultName = true);
@@ -81,6 +82,18 @@ public:
 	Common::String formatVariableName(uint variableId, bool includeDefaultName = true);
 	Common::String formatParamTokenName(uint paramToken, bool includeDefaultName = true);
 	Common::String formatAssetNameForChannelIdent(uint channelIdent, bool includeDefaultName = true);
+=======
+	void load(const Common::Path &filename);
+
+	Common::String formatActorName(uint actorId, bool attemptToGetType = false);
+	Common::String formatActorName(const Actor *actor);
+
+	Common::String formatFunctionName(uint assetId);
+	Common::String formatFileName(uint fileId);
+	Common::String formatVariableName(uint variableId);
+	Common::String formatParamTokenName(uint paramToken);
+	Common::String formatAssetNameForChannelIdent(uint channelIdent);
+>>>>>>> Stashed changes
 
 	const Common::String &getFileName(uint16 fileId) const { return _files.getValOrDefault(fileId).name; }
 	const Common::String &getResourceName(uint16 resourceId) const { return _paramTokens.getValOrDefault(resourceId).name; }

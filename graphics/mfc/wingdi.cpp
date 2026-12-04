@@ -21,7 +21,10 @@
 
 #include "common/system.h"
 #include "common/textconsole.h"
+<<<<<<< Updated upstream
 #include "graphics/cursorman.h"
+=======
+>>>>>>> Stashed changes
 #include "graphics/mfc/wingdi.h"
 #include "graphics/mfc/global_functions.h"
 #include "graphics/mfc/afxwin.h"

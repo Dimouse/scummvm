@@ -155,7 +155,11 @@ CursorDeclaration::CursorDeclaration(Chunk &chunk) {
 #pragma endregion
 
 #pragma region Boot
+<<<<<<< Updated upstream
 void ImtGod::readDocumentDef(Chunk &chunk) {
+=======
+void MediaStationEngine::readDocumentDef(Chunk &chunk) {
+>>>>>>> Stashed changes
 	BootSectionType sectionType = kBootLastSection;
 	while (true) {
 		sectionType = static_cast<BootSectionType>(chunk.readTypedUint16());
@@ -166,7 +170,11 @@ void ImtGod::readDocumentDef(Chunk &chunk) {
 	}
 }
 
+<<<<<<< Updated upstream
 void ImtGod::readDocumentInfoFromStream(Chunk &chunk, BootSectionType sectionType) {
+=======
+void MediaStationEngine::readDocumentInfoFromStream(Chunk &chunk, BootSectionType sectionType) {
+>>>>>>> Stashed changes
 	switch (sectionType) {
 	case kBootVersionInformation:
 		readVersionInfoFromStream(chunk);
@@ -221,14 +229,22 @@ void ImtGod::readDocumentInfoFromStream(Chunk &chunk, BootSectionType sectionTyp
 	}
 }
 
+<<<<<<< Updated upstream
 void ImtGod::readVersionInfoFromStream(Chunk &chunk) {
+=======
+void MediaStationEngine::readVersionInfoFromStream(Chunk &chunk) {
+>>>>>>> Stashed changes
 	_gameTitle = chunk.readTypedString();
 	_versionInfo = chunk.readTypedVersion();
 	_engineInfo = chunk.readTypedString();
 	_sourceString = chunk.readTypedString();
 }
 
+<<<<<<< Updated upstream
 void ImtGod::readContextReferencesFromStream(Chunk &chunk) {
+=======
+void MediaStationEngine::readContextReferencesFromStream(Chunk &chunk) {
+>>>>>>> Stashed changes
 	uint flag = chunk.readTypedUint16();
 	while (flag != 0) {
 		ContextReference contextReference(chunk);
@@ -237,7 +253,11 @@ void ImtGod::readContextReferencesFromStream(Chunk &chunk) {
 	}
 }
 
+<<<<<<< Updated upstream
 void ImtGod::readScreenReferencesFromStream(Chunk &chunk) {
+=======
+void MediaStationEngine::readScreenReferencesFromStream(Chunk &chunk) {
+>>>>>>> Stashed changes
 	uint flag = chunk.readTypedUint16();
 	while (flag != 0) {
 		ScreenReference screenDeclaration(chunk);
@@ -246,7 +266,11 @@ void ImtGod::readScreenReferencesFromStream(Chunk &chunk) {
 	}
 }
 
+<<<<<<< Updated upstream
 void ImtGod::readAndAddFileMaps(Chunk &chunk) {
+=======
+void MediaStationEngine::readAndAddFileMaps(Chunk &chunk) {
+>>>>>>> Stashed changes
 	uint flag = chunk.readTypedUint16();
 	while (flag != 0) {
 		FileInfo fileDeclaration(chunk);
@@ -255,7 +279,11 @@ void ImtGod::readAndAddFileMaps(Chunk &chunk) {
 	}
 }
 
+<<<<<<< Updated upstream
 void ImtGod::readAndAddStreamMaps(Chunk &chunk) {
+=======
+void MediaStationEngine::readAndAddStreamMaps(Chunk &chunk) {
+>>>>>>> Stashed changes
 	uint flag = chunk.readTypedUint16();
 	while (flag != 0) {
 		StreamInfo subfileDeclaration(chunk);

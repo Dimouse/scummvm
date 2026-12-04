@@ -39,11 +39,14 @@ void Game::onLoadedGameFiles() {}
 
 void Game::drawScreenStates() {}
 
+<<<<<<< Updated upstream
 String Game::reencodePath(const String &path) {
 	// Except for the messed up Stream release of escarabajo, this suffices
 	return reencode(path);
 }
 
+=======
+>>>>>>> Stashed changes
 int32 Game::getKernelTaskArgCount(int32 kernelTaskI) {
 	(void)kernelTaskI;
 	return 0;
@@ -240,6 +243,7 @@ Game *Game::create() {
 		switch (*desc.desc.gameId) {
 		case 's':
 			return createForSecta();
+<<<<<<< Updated upstream
 		case 'm':
 			return createForMoscu();
 		case 'e':
@@ -254,6 +258,8 @@ Game *Game::create() {
 			return createForBalones();
 		case 'm':
 			return createForMamelucos();
+=======
+>>>>>>> Stashed changes
 		}
 		break;
 	case EngineVersion::V3_0:

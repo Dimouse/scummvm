@@ -398,9 +398,48 @@ void ListWidget::handleMouseDown(int x, int y, int button, int clickCount) {
 	_wasAnimating = _fluidScroller->isAnimating();
 	_fluidScroller->stopAnimation();
 
+<<<<<<< Updated upstream
 	if (button == 1) {
 		_dragStartY = y;
 		_dragLastY = y;
+=======
+	if (newSelectedItem == -1)
+		return;
+
+	if (_editMode)
+		abortEditMode();
+
+	// Get modifier keys
+	int modifiers = g_system->getEventManager()->getModifierState();
+	bool ctrlClick = (modifiers & Common::KBD_CTRL) != 0;
+	bool shiftClick = (modifiers & Common::KBD_SHIFT) != 0;
+
+	// Only handle multi-select if it's enabled
+	if (_multiSelectEnabled && (shiftClick || ctrlClick)) {
+		if (shiftClick && _lastSelectionStartItem != -1) {
+			// Shift+Click: Select range from last selection start to current item
+			_selectedItem = newSelectedItem;
+			selectItemRange(_lastSelectionStartItem, newSelectedItem);
+			_lastSelectionStartItem = newSelectedItem;
+			sendCommand(kListSelectionChangedCmd, _selectedItem);
+		} else if (ctrlClick) {
+			// Ctrl+Click: Add/remove from selection
+			if (isItemSelected(newSelectedItem)) {
+				markSelectedItem(newSelectedItem, false);
+			} else {
+				markSelectedItem(newSelectedItem, true);
+				_selectedItem = newSelectedItem;
+				_lastSelectionStartItem = newSelectedItem;
+			}
+			sendCommand(kListSelectionChangedCmd, _selectedItem);
+		}
+	} else {
+		// Regular click: Clear previous selection and select only this item
+		clearSelection();
+		_selectedItem = newSelectedItem;
+		markSelectedItem(newSelectedItem, true);
+		sendCommand(kListSelectionChangedCmd, _selectedItem);
+>>>>>>> Stashed changes
 	}
 
 	if (_editMode)

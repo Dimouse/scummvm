@@ -60,6 +60,7 @@ byte kCPCPaletteDarkTitle[16][3] = {
 	{0x00, 0x80, 0x00}, // 15: X
 };
 
+<<<<<<< Updated upstream
 void DarkEngine::loadCPCIndicatorData(const byte *data, int widthBytes, int height, Common::Array<Graphics::ManagedSurface *> &target) {
 	Graphics::ManagedSurface *surface = new Graphics::ManagedSurface();
 	surface->create(widthBytes * 4, height, Graphics::PixelFormat::createFormatCLUT8());
@@ -114,6 +115,8 @@ void DarkEngine::loadCPCIndicators(Common::SeekableReadStream *file) {
 	loadCPCIndicator(file, 0x0FB2, _cpcActionIndicators); // 0x508B -> 0x2B94
 }
 
+=======
+>>>>>>> Stashed changes
 
 void DarkEngine::loadAssetsCPCFullGame() {
 	Common::File file;
@@ -143,8 +146,19 @@ void DarkEngine::loadAssetsCPCFullGame() {
 	loadFonts(&file, 0x60f3);
 	loadGlobalObjects(&file, 0x9a, 23);
 	load8bitBinary(&file, 0x6255, 16);
+<<<<<<< Updated upstream
 	_sound = loadSoundsCPC(&file, 0x09B7, 160, 0x0A57, 284, 0x0B73, 203);
 	loadCPCIndicators(&file);
+=======
+	loadSoundsCPC(&file, 0x09B7, 160, 0x0A57, 284, 0x0B73, 203);
+	_indicators.push_back(loadBundledImage("dark_fallen_indicator"));
+	_indicators.push_back(loadBundledImage("dark_crouch_indicator"));
+	_indicators.push_back(loadBundledImage("dark_walk_indicator"));
+	_indicators.push_back(loadBundledImage("dark_jet_indicator"));
+
+	for (auto &it : _indicators)
+		it->convertToInPlace(_gfx->_texturePixelFormat);
+>>>>>>> Stashed changes
 }
 
 void DarkEngine::drawCPCUI(Graphics::Surface *surface) {

@@ -23,6 +23,10 @@
 #define NUVIE_CORE_CONVERSE_H
 
 #include "common/str.h"
+<<<<<<< Updated upstream
+=======
+#include "ultima/shared/std/containers.h"
+>>>>>>> Stashed changes
 #include "ultima/nuvie/actors/actor.h"
 #include "ultima/nuvie/gui/widgets/msg_scroll.h"
 #include "ultima/nuvie/files/u6_lib_n.h"

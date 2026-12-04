@@ -27,7 +27,11 @@ namespace MediaStation {
 void CursorActor::readParameter(Chunk &chunk, ActorHeaderSectionType paramType) {
 	switch (paramType) {
 	case kActorHeaderCursorResourceId:
+<<<<<<< Updated upstream
 		_cursorId = chunk.readTypedUint16();
+=======
+		_cursorId = chunk.readUint32LE();
+>>>>>>> Stashed changes
 		break;
 
 	default:
@@ -39,9 +43,13 @@ ScriptValue CursorActor::callMethod(BuiltInMethod methodId, Common::Array<Script
 	ScriptValue returnValue;
 	switch (methodId) {
 	case kCursorSetMethod:
+<<<<<<< Updated upstream
 		if (_cursorId != 0) {
 			g_engine->getCursorManager()->setAsPermanent(_cursorId);
 		}
+=======
+		g_engine->getCursorManager()->setAsPermanent(_cursorId);
+>>>>>>> Stashed changes
 		break;
 
 	default:

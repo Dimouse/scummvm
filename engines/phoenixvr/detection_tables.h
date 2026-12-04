@@ -20,8 +20,11 @@
  */
 
 #include "advancedDetector.h"
+<<<<<<< Updated upstream
 #include "phoenixvr/detection.h"
 
+=======
+>>>>>>> Stashed changes
 namespace PhoenixVR {
 
 // clang-format off
@@ -30,21 +33,31 @@ const PlainGameDescriptor phoenixvrGames[] = {
 	{"necrono", "Necronomicon: The Dawning of Darkness"},
 	{"lochness", "The Cameron Files: The Secret at Loch Ness"},
 	{"messenger", "The Messenger/Louvre: The Final Curse"},
+<<<<<<< Updated upstream
 	{"dracula1", "Dracula: Resurrection"},
 	{"dracula2", "Dracula 2: The Last Sanctuary"},
 	{"amerzone", "Amerzone: The Explorer's Legacy"},
 	// V2 games
 	{"mysteryofmummy", "Sherlock Holmes: The Mystery of the Mummy"},
 	{"pharaohcurse", "The Cameron Files: Pharaoh's Curse"},
+=======
+	{"amerzone", "Amerzone: The Explorer's Legacy"},
+>>>>>>> Stashed changes
 	{0, 0}
 };
 
 const ADGameDescription gameDescriptions[] = {
 	{"necrono",
+<<<<<<< Updated upstream
 		"GOG/Steam release",
 		AD_ENTRY3s("script.pak", "86294b9c445c3e06e24269c84036a207", 223,
 				   "textes.txt", "f795f35b079cb8ef599724a2a7336c7e", 5319,
 				   "NecroES/Data/Malette.vr", "af8eef0c3b9a71b7a64f786b0160338c", 149674),
+=======
+		nullptr,
+		AD_ENTRY2s("script.pak", "86294b9c445c3e06e24269c84036a207", 223,
+				   "textes.txt", "f795f35b079cb8ef599724a2a7336c7e", 5319),
+>>>>>>> Stashed changes
 		Common::EN_USA,
 		Common::kPlatformWindows,
 		ADGF_DROPPLATFORM,
@@ -63,6 +76,7 @@ const ADGameDescription gameDescriptions[] = {
 		GUIO1(GUIO_NONE)
 	},
 
+<<<<<<< Updated upstream
     {"necrono",
 		nullptr,
 		AD_ENTRY4s("script.pak", "da42a18dd02fc01f116228d5c219b2fd", 215,
@@ -92,6 +106,12 @@ const ADGameDescription gameDescriptions[] = {
 		AD_ENTRY3s("script.pak", "86294b9c445c3e06e24269c84036a207", 223,
 				   "textes.txt", "542b626e7d56e4b3b5a73616e772a246", 5503,
 				   "NecroES/Data/Malette.vr", "af8eef0c3b9a71b7a64f786b0160338c", 149674),
+=======
+	{"necrono",
+		nullptr,
+		AD_ENTRY2s("script.pak", "86294b9c445c3e06e24269c84036a207", 223,
+				   "textes.txt", "542b626e7d56e4b3b5a73616e772a246", 5503),
+>>>>>>> Stashed changes
 		Common::FR_FRA,
 		Common::kPlatformWindows,
 		ADGF_DROPPLATFORM,
@@ -99,10 +119,16 @@ const ADGameDescription gameDescriptions[] = {
 	},
 
 	{"necrono",
+<<<<<<< Updated upstream
 		"GOG/Steam release",
 		AD_ENTRY3s("script.pak", "86294b9c445c3e06e24269c84036a207", 223,
 				   "textes.txt", "8a6fde4fbe90262cad639903a0469863", 5394,
 				   "NecroES/Data/Malette.vr", "af8eef0c3b9a71b7a64f786b0160338c", 149674),
+=======
+		nullptr,
+		AD_ENTRY2s("script.pak", "86294b9c445c3e06e24269c84036a207", 223,
+				   "textes.txt", "8a6fde4fbe90262cad639903a0469863", 5394),
+>>>>>>> Stashed changes
 		Common::IT_ITA,
 		Common::kPlatformWindows,
 		ADGF_DROPPLATFORM,
@@ -111,6 +137,7 @@ const ADGameDescription gameDescriptions[] = {
 
 	{"necrono",
 		nullptr,
+<<<<<<< Updated upstream
 		AD_ENTRY3s("script.pak", "da42a18dd02fc01f116228d5c219b2fd", 215,
 				   "textes.txt", "ab8efb7f5e92d2b76863c181bf2dbd10", 4959,
 				   "Data/Malette.vr", "af8eef0c3b9a71b7a64f786b0160338c", 149674),
@@ -125,6 +152,10 @@ const ADGameDescription gameDescriptions[] = {
 		AD_ENTRY3s("script.pak", "86294b9c445c3e06e24269c84036a207", 223,
 				   "textes.txt", "c3af2d55b4fa55d200b047b6ec0d9f73", 5507,
 				   "NecroES/Data/Malette.vr", "af8eef0c3b9a71b7a64f786b0160338c", 149674),
+=======
+		AD_ENTRY2s("script.pak", "86294b9c445c3e06e24269c84036a207", 223,
+				   "textes.txt", "c3af2d55b4fa55d200b047b6ec0d9f73", 5507),
+>>>>>>> Stashed changes
 		Common::DE_DEU,
 		Common::kPlatformWindows,
 		ADGF_DROPPLATFORM,
@@ -132,10 +163,16 @@ const ADGameDescription gameDescriptions[] = {
 	},
 
 	{"necrono",
+<<<<<<< Updated upstream
 		"GOG/Steam release",
 		AD_ENTRY3s("script.pak", "86294b9c445c3e06e24269c84036a207", 223,
 				   "textes.txt", "e54b9e37d3b96b52f78e7ca266116c4b", 5423,
 				   "NecroES/Data/Malette.vr", "af8eef0c3b9a71b7a64f786b0160338c", 149674),
+=======
+		nullptr,
+		AD_ENTRY2s("script.pak", "86294b9c445c3e06e24269c84036a207", 223,
+				   "textes.txt", "e54b9e37d3b96b52f78e7ca266116c4b", 5423),
+>>>>>>> Stashed changes
 		Common::ES_ESP,
 		Common::kPlatformWindows,
 		ADGF_DROPPLATFORM,
@@ -143,10 +180,16 @@ const ADGameDescription gameDescriptions[] = {
 	},
 
 	{"necrono",
+<<<<<<< Updated upstream
 		"GOG/Steam release",
 		AD_ENTRY3s("script.pak", "86294b9c445c3e06e24269c84036a207", 223,
 				   "textes.txt", "4a0055fb933c8f044a7fa1a321eac7db", 5265,
 				   "NecroES/Data/Malette.vr", "af8eef0c3b9a71b7a64f786b0160338c", 149674),
+=======
+		nullptr,
+		AD_ENTRY2s("script.pak", "86294b9c445c3e06e24269c84036a207", 223,
+				   "textes.txt", "4a0055fb933c8f044a7fa1a321eac7db", 5265),
+>>>>>>> Stashed changes
 		Common::PT_PRT,
 		Common::kPlatformWindows,
 		ADGF_DROPPLATFORM,
@@ -154,6 +197,7 @@ const ADGameDescription gameDescriptions[] = {
 	},
 
 	{"lochness",
+<<<<<<< Updated upstream
 		"Retail version",
 		AD_ENTRY5s("script.pak", "a7ee3aae653658f93bba7f237bcf06f3", 1904,
 				   "textes.txt", "3f2deea06efed98a355ea03d69fd15ce", 1608,
@@ -445,11 +489,28 @@ const ADGameDescription gameDescriptions[] = {
 				   "Interface.vr", "b51691a530ec7398bed8c0c094885225", 85245,
 				   "Data/0M1Script.pak", "ea2aa113f03c295299483cb54e43838d", 31879),
 		Common::EN_ANY,
+=======
+		nullptr,
+		AD_ENTRY2s("script.pak", "a7ee3aae653658f93bba7f237bcf06f3", 1904,
+				   "textes.txt", "294efb30581661615359ce234e2e85fb", 1596),
+		Common::EN_USA,
+		Common::kPlatformWindows,
+		ADGF_DROPPLATFORM,
+		GUIO1(GUIO_NONE)}
+	,
+
+	{"lochness",
+		nullptr,
+		AD_ENTRY2s("script.pak", "a7ee3aae653658f93bba7f237bcf06f3", 1904,
+				   "textes.txt", "f1d44e0b71736e5b0e2516dbfe9bf7e3", 1770),
+		Common::FR_FRA,
+>>>>>>> Stashed changes
 		Common::kPlatformWindows,
 		ADGF_DROPPLATFORM,
 		GUIO1(GUIO_NONE)
 	},
 
+<<<<<<< Updated upstream
 	{"dracula1",
 		"EU release",
 		AD_ENTRY4s("Install/script.pak", "6998262fcce9cb5d3cc8a555f8ee024a", 265,
@@ -538,12 +599,19 @@ const ADGameDescription gameDescriptions[] = {
 				   "Interface.vr", "47099471f31f794be8a7e5a3c382bf62", 104304,
 				   "Data/Logo.vr", "ec74610f3cae4194e300a6d5dcb5fae0", 38198,
 				   "Data/0M1Script.pak", "ea2aa113f03c295299483cb54e43838d", 31879),
+=======
+	{"lochness",
+		nullptr,
+		AD_ENTRY2s("script.pak", "a7ee3aae653658f93bba7f237bcf06f3", 1904,
+				   "textes.txt", "b38570cda689d7994806635e0e34ed7f", 1825),
+>>>>>>> Stashed changes
 		Common::IT_ITA,
 		Common::kPlatformWindows,
 		ADGF_DROPPLATFORM,
 		GUIO1(GUIO_NONE)
 	},
 
+<<<<<<< Updated upstream
 	{"dracula1",
 		"Retail version",
 		AD_ENTRY4s("Install/script.pak", "6998262fcce9cb5d3cc8a555f8ee024a", 265,
@@ -657,24 +725,38 @@ const ADGameDescription gameDescriptions[] = {
 				   "Compiler.dat", "ff30c7ea065af1e86182b428e1f2cc7b", 42650,
 				   "InsertCD.vr", "0bc196a016845e99d99a0bc634f51e9d", 53670,
 				   "DataM1/0M1Script.pak", "471876a55d87b265c7796f2c818468fc", 92624),
+=======
+	{"lochness",
+		nullptr,
+		AD_ENTRY2s("script.pak", "a7ee3aae653658f93bba7f237bcf06f3", 1904,
+				   "textes.txt", "640d6d3f53986b73f97e1eaad700093a", 1732),
+>>>>>>> Stashed changes
 		Common::DE_DEU,
 		Common::kPlatformWindows,
 		ADGF_DROPPLATFORM,
 		GUIO1(GUIO_NONE)
 	},
 
+<<<<<<< Updated upstream
 	{"dracula2",
 		"GOG release",
 		AD_ENTRY4s("script.pak", "ff52d2000eddc5c438f3c8ef50fea858", 277,
 				   "Compiler.dat", "ff30c7ea065af1e86182b428e1f2cc7b", 42650,
 				   "InsertCD.vr", "699f7519cc1caa740fe27434f6ca9766", 54394,
 				   "DataM1/0M1Script.pak", "471876a55d87b265c7796f2c818468fc", 92624),
+=======
+	{"lochness",
+		nullptr,
+		AD_ENTRY2s("script.pak", "a7ee3aae653658f93bba7f237bcf06f3", 1904,
+				   "textes.txt", "4474a0c84b6e7363e1d65cc67278b923", 1769),
+>>>>>>> Stashed changes
 		Common::ES_ESP,
 		Common::kPlatformWindows,
 		ADGF_DROPPLATFORM,
 		GUIO1(GUIO_NONE)
 	},
 
+<<<<<<< Updated upstream
 	{"dracula2",
 		"GOG release",
 		AD_ENTRY4s("script.pak", "ff52d2000eddc5c438f3c8ef50fea858", 277,
@@ -744,12 +826,19 @@ const ADGameDescription gameDescriptions[] = {
 				   "Install/InsertCD.vr", "7f54847d09c772d41c8726d5c5529a9a", 54005,
 				   "First.exe", "403417a28a11a08deb8443dc08a2213c", 31770,
 				   "DataM1/0M1Script.pak", "471876a55d87b265c7796f2c818468fc", 92624),
+=======
+	{"lochness",
+		nullptr,
+		AD_ENTRY2s("script.pak", "a7ee3aae653658f93bba7f237bcf06f3", 1904,
+				   "textes.txt", "5ea7264941b31b5961860c7016537641", 1776),
+>>>>>>> Stashed changes
 		Common::PT_PRT,
 		Common::kPlatformWindows,
 		ADGF_DROPPLATFORM,
 		GUIO1(GUIO_NONE)
 	},
 
+<<<<<<< Updated upstream
 	{"dracula2",
 		"Retail version",
 		AD_ENTRY5s("Install/script.pak", "ff52d2000eddc5c438f3c8ef50fea858", 277,
@@ -799,11 +888,21 @@ const ADGameDescription gameDescriptions[] = {
 		Common::IT_ITA,
 		Common::kPlatformWindows,
 		ADGF_DROPPLATFORM,
+=======
+	{"messenger",
+		nullptr,
+		AD_ENTRY2s("script.pak", "1e0f9cb47bc203e9e2983b03ffa85174", 185,
+				   "textes.txt", "23f577d1201bc3024ca49cb11f9f7347", 5261),
+		Common::EN_ANY,
+		Common::kPlatformWindows,
+		ADGF_DROPPLATFORM | ADGF_UNSUPPORTED,
+>>>>>>> Stashed changes
 		GUIO1(GUIO_NONE)
 	},
 
 	// GOG release
 	{"amerzone",
+<<<<<<< Updated upstream
 		"GOG release",
 		AD_ENTRY3s("insertCD.vr", "715f238ae8265eebac84993715c93cf4", 75463,
 				   "01VR_PHARE/INTERFACE.VR", "7852b9cb6edb918fd2dfcddd859ef09a", 73495,
@@ -934,6 +1033,13 @@ const ADGameDescription gameDescriptions[] = {
 		Common::EN_ANY,
 		Common::kPlatformWindows,
 		ADGF_DROPPLATFORM | ADGF_DEMO | PHOENIXVR_V2 | ADGF_UNSTABLE,
+=======
+		nullptr,
+		AD_ENTRY1s("amerzone.pak", "bd580dcfe91be9923da608fba72bf128", 314),
+		Common::EN_USA,
+		Common::kPlatformWindows,
+		ADGF_DROPPLATFORM | ADGF_UNSTABLE,
+>>>>>>> Stashed changes
 		GUIO1(GUIO_NONE)
 	},
 

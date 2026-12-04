@@ -403,7 +403,11 @@ void FreescapeEngine::drawBorderScreenAndWait(Graphics::Surface *surface, int ma
 		delete compositedSurface;
 	}
 	pauseToken.clear();
+<<<<<<< Updated upstream
 	playSound(_soundIndexMenu, false);
+=======
+	playSound(_soundIndexMenu, false, _soundFxHandle);
+>>>>>>> Stashed changes
 	_gfx->clear(0, 0, 0, true);
 }
 

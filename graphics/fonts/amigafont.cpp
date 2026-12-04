@@ -496,6 +496,7 @@ void drawCharIntern(byte *ptr, uint32 pitch, int num, int bitOffset, byte *charD
 		s += modulo;
 		d = (PixelType *)((byte *)d + pitch) - num;
 	}
+<<<<<<< Updated upstream
 }
 
 void AmigaFont::drawCharDoubleHeight(Surface *dst, uint32 chr, int x, int y, uint32 color) const {
@@ -537,6 +538,8 @@ void AmigaFont::drawCharDoubleHeight(Surface *dst, uint32 chr, int x, int y, uin
 			}
 		}
 	}
+=======
+>>>>>>> Stashed changes
 }
 
 void AmigaFont::drawChar(Surface *dst, uint32 chr, int x, int y, uint32 color) const {

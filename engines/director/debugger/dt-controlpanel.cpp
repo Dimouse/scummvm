@@ -183,8 +183,12 @@ void showControlPanel() {
 		float bgX1 = -4.0f, bgX2 = 21.0f;
 
 		int frameNum = score->getCurrentFrameNum();
+<<<<<<< Updated upstream
 		// frame numbers are 1-based
 		int maxFrame = score->getFramesNum();
+=======
+		int maxFrame = score->getFramesNum() - 1;
+>>>>>>> Stashed changes
 
 		if (_state->_prevFrame != -1 && _state->_prevFrame != frameNum) {
 			score->_playState = kPlayPaused;
@@ -333,8 +337,13 @@ void showControlPanel() {
 
 		{
 			ImGui::Separator();
+<<<<<<< Updated upstream
 			ImGui::TextColored(_state->theme->cp_path_color, "%s", movie->getArchive()->getPathName().toString().c_str());
 			ImGui::SetItemTooltip("%s", movie->getArchive()->getPathName().toString().c_str());
+=======
+			ImGui::TextColored(_state->theme->cp_path_color, movie->getArchive()->getPathName().toString().c_str());
+			ImGui::SetItemTooltip(movie->getArchive()->getPathName().toString().c_str());
+>>>>>>> Stashed changes
 		}
 
 		ImGui::Separator();

@@ -115,6 +115,7 @@ private:
 };
 
 // This is called `RT_stmvSound` in the original.
+<<<<<<< Updated upstream
 class StreamMovieActorSound : public ChannelClient, public SoundClient {
 public:
 	StreamMovieActorSound(StreamMovieActor *parent) : ChannelClient(), _audioSequence(this), _parent(parent) {}
@@ -130,6 +131,17 @@ private:
 };
 
 class StreamMovieActor : public SpatialEntity, public ChannelClient, public PreDisplaySyncClient, public ImtDeviceUser {
+=======
+class StreamMovieActorSound : public ChannelClient {
+public:
+	~StreamMovieActorSound();
+	virtual void readChunk(Chunk &chunk) override;
+
+	AudioSequence _audioSequence;
+};
+
+class StreamMovieActor : public SpatialEntity, public ChannelClient {
+>>>>>>> Stashed changes
 friend class StreamMovieActorFrames;
 friend class StreamMovieActorSound;
 
@@ -141,12 +153,16 @@ public:
 	virtual void loadIsComplete() override;
 	virtual void readParameter(Chunk &chunk, ActorHeaderSectionType paramType) override;
 	virtual ScriptValue callMethod(BuiltInMethod methodId, Common::Array<ScriptValue> &args) override;
+<<<<<<< Updated upstream
 	virtual bool isActive() const override { return _isPlaying; }
 	virtual bool giveUpDevice() override;
 
 	virtual PreDisplaySyncState preDisplaySync() override;
 	virtual void onEvent(const ActorEvent &event) override;
 	virtual void timerEvent(const TimerEvent &event) override;
+=======
+	virtual void process() override;
+>>>>>>> Stashed changes
 
 	virtual void draw(DisplayContext &displayContext) override;
 	void drawLayer(DisplayContext &displayContext, uint layerId);
@@ -158,7 +174,10 @@ private:
 	uint _fullTime = 0;
 	uint _chunkCount = 0;
 	double _frameRate = 0;
+<<<<<<< Updated upstream
 	uint _disableScreenAutoUpdateToken = 0;
+=======
+>>>>>>> Stashed changes
 
 	bool _shouldCache = false;
 	bool _isPlaying = false;

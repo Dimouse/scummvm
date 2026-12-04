@@ -204,11 +204,14 @@ bool FileManager::loadZix(const Common::Path &zixPath, const Common::FSNode &gam
 				}
 			}
 			else {
+<<<<<<< Updated upstream
 				// WORKAROUND for missing line in DVD version of Zork Nemesis
 				if(NemesisDVD && path.getLastComponent().toString().hasSuffixIgnoreCase("global")) {
 					debugC(1, kDebugFile, "Adding directory %s to search manager.", path.getParent().toString().c_str());
 					SearchMan.addSubDirectoryMatching(gameDataDir,path.getParent().toString());
 				}
+=======
+>>>>>>> Stashed changes
 				debugC(1, kDebugFile, "Adding directory %s to search manager.", path.toString().c_str());
 				SearchMan.addSubDirectoryMatching(gameDataDir,path.toString());
 			}

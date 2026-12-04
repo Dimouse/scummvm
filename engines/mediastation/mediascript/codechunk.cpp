@@ -77,7 +77,20 @@ ScriptValue CodeChunk::executeWithArguments(Common::Array<ScriptValue> *args) {
 	g_engine->getFunctionManager()->_scriptBlockCallDepth++;
 	_args = args;
 	ScriptValue returnValue = executeNextBlock();
+<<<<<<< Updated upstream
 	g_engine->getFunctionManager()->_scriptBlockCallDepth--;
+=======
+
+	// Rewind the stream once we're finished, in case we need to execute
+	// this code again!
+	_bytecode->seek(0);
+	_returnImmediately = false;
+	_locals.clear();
+	// We don't own the args, so we will prevent a potentially out-of-scope
+	// variable from being re-accessed.
+	_args = nullptr;
+
+>>>>>>> Stashed changes
 	return returnValue;
 }
 
@@ -317,7 +330,11 @@ ScriptValue *CodeChunk::readAndReturnVariable() {
 	ScriptValue *variable = nullptr;
 	switch (scope) {
 	case kVariableScopeGlobal: {
+<<<<<<< Updated upstream
 		variable = g_engine->getImtGod()->getVariable(id);
+=======
+		variable = g_engine->getVariable(id);
+>>>>>>> Stashed changes
 		if (variable == nullptr) {
 			error("%s: Global variable %s doesn't exist", __func__, g_engine->formatVariableName(id).c_str());
 		}
@@ -586,18 +603,31 @@ ScriptValue CodeChunk::evaluateMethodCall(BuiltInMethod method, uint paramCount)
 	case kScriptValueTypeActorId: {
 		if (methodCallTargetPtr->asActorId() == 0) {
 			// It seems to be valid to call a method on a null actor ID, in
+<<<<<<< Updated upstream
 			// which case nothing happens. Still log for traceability.
 			debugC(5, kDebugScript, "%s: Attempt to call method %s (%d) on null actor ID", __func__, builtInMethodToStr(method), static_cast<uint>(method));
+=======
+			// which case nothing happens. Still issue warning for traceability.
+			warning("%s: Attempt to call method %s (%d) on null actor ID", __func__, builtInMethodToStr(method), static_cast<uint>(method));
+>>>>>>> Stashed changes
 			break;
 		} else {
 			// This is a regular actor that we can process directly.
 			uint actorId = methodCallTargetPtr->asActorId();
+<<<<<<< Updated upstream
 			Actor *targetActor = g_engine->getImtGod()->getActorById(actorId);
 			if (targetActor == nullptr) {
 				warning("[%s] %s: Actor not loaded", g_engine->formatActorName(actorId).c_str(), __func__);
 			} else {
 				returnValue = targetActor->callMethod(method, args);
 			}
+=======
+			Actor *targetActor = g_engine->getActorById(actorId);
+			if (targetActor == nullptr) {
+				error("[%s] %s: Actor not loaded", g_engine->formatActorName(actorId).c_str(), __func__);
+			}
+			returnValue = targetActor->callMethod(method, args);
+>>>>>>> Stashed changes
 			break;
 		}
 	}

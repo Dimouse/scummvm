@@ -92,8 +92,13 @@ void GridItemWidget::drawWidget() {
 	// Check if this entry is in the selected entries list
 	bool isSelected = _grid->_selectedItems[_activeEntry->entryID];
 
+<<<<<<< Updated upstream
 	// Draw selection highlight if this entry is selected or hovered (not while dragging)
 	if (isSelected || (_isHighlighted && !_grid->_isMouseDown)) {
+=======
+	// Draw selection highlight if this entry is selected or hovered
+	if (isSelected || _isHighlighted) {
+>>>>>>> Stashed changes
 		Common::Rect r(_x - kMarginX, _y - kMarginY,
 					   _x + _w + kMarginX, _y + _h + kMarginY);
 		// Draw a highlighted BG on hover
@@ -307,11 +312,62 @@ void GridWidget::saveClosedGroups(const Common::U32String &groupName) {
 }
 
 void GridItemWidget::handleMouseDown(int x, int y, int button, int clickCount) {
+<<<<<<< Updated upstream
 	_grid->handleMouseDown(x + _x, y + _y, button, clickCount);
 }
 
 void GridItemWidget::handleMouseUp(int x, int y, int button, int clickCount) {
 	_grid->handleMouseUp(x + _x, y + _y, button, clickCount);
+=======
+	if (_activeEntry->isHeader) {
+		_grid->_selectedEntry = nullptr;
+		_grid->toggleGroup(_activeEntry->entryID);
+	} else if (_isHighlighted && isVisible()) {
+		_grid->_selectedEntry = _activeEntry;
+
+		// If multi-select is not enabled, use simple single-selection
+		if (!_grid->isMultiSelectEnabled()) {
+			_grid->clearSelection();
+			_grid->markSelectedItem(_activeEntry->entryID, true);
+			_grid->_lastSelectedEntryID = _activeEntry->entryID;
+			sendCommand(kItemClicked, _activeEntry->entryID);
+			return;
+		}
+
+		// Get the current keyboard state
+		int32 keyState = g_system->getEventManager()->getModifierState();
+		bool ctrlPressed = (keyState & Common::KBD_CTRL) != 0;
+		bool shiftPressed = (keyState & Common::KBD_SHIFT) != 0;
+
+		if (ctrlPressed) {
+			// Ctrl+Click: Toggle selection of this item
+			if (_grid->isItemSelected(_activeEntry->entryID)) {
+				_grid->markSelectedItem(_activeEntry->entryID, false);
+			} else {
+				_grid->markSelectedItem(_activeEntry->entryID, true);
+				_grid->_lastSelectedEntryID = _activeEntry->entryID;
+			}
+		} else if (shiftPressed && _grid->_lastSelectedEntryID >= 0) {
+			// Shift+Click: Select range from last selected to current item
+			// Must select based on visual order, not by entryID range
+			int startID = _grid->getVisualPos(_grid->_lastSelectedEntryID);
+			int endID = _grid->getVisualPos(_activeEntry->entryID);
+
+			// If we found both positions, select all items between them (visually)
+			if (startID >= 0 && endID >= 0) {
+				_grid->selectVisualRange(startID, endID);
+			}
+			_grid->_lastSelectedEntryID = _activeEntry->entryID;
+		} else {
+			// Regular click: Select only this item
+			_grid->clearSelection();
+			_grid->markSelectedItem(_activeEntry->entryID, true);
+			_grid->_lastSelectedEntryID = _activeEntry->entryID;
+		}
+
+		sendCommand(kItemClicked, _activeEntry->entryID);
+	}
+>>>>>>> Stashed changes
 }
 
 #pragma mark -
@@ -532,6 +588,7 @@ GridWidget::GridWidget(GuiObject *boss, const Common::String &name)
 	_selectedItems.clear();
 	_lastSelectedEntryID = -1;
 
+<<<<<<< Updated upstream
 	_isMouseDown = false;
 	_isDragging = false;
 	_selectionPending = false;
@@ -546,6 +603,10 @@ GridWidget::GridWidget(GuiObject *boss, const Common::String &name)
 
 	// WIDGET_HOOK_DRAG: prevent hooking by a container as we need drag for ourselves
 	setFlags(getFlags() | WIDGET_TRACK_MOUSE | WIDGET_HOOK_DRAG);
+=======
+	_filterMatcher = GridWidgetDefaultMatcher;
+	_filterMatcherArg = nullptr;
+>>>>>>> Stashed changes
 }
 
 GridWidget::~GridWidget() {
@@ -1130,6 +1191,14 @@ void GridWidget::handleTickle() {
 
 void GridWidget::cancelTickle() {
 	_fluidScroller->stopAnimation();
+}
+
+bool GridWidget::handleKeyDown(Common::KeyState state) {
+	return false;
+}
+
+bool GridWidget::handleKeyUp(Common::KeyState state) {
+	return false;
 }
 
 void GridWidget::handleCommand(CommandSender *sender, uint32 cmd, uint32 data) {

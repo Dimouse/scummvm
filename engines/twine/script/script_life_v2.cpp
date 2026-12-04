@@ -220,6 +220,7 @@ int32 ScriptLifeV2::lFADE_TO_PAL(TwinEEngine *engine, LifeScriptContext &ctx) {
 	const int32 palIndex = engine->_screens->mapLba2Palette(rawIndex);
 	debugC(3, kDebugLevels::kDebugScriptsLife, "LIFE::FADE_TO_PAL(%i)", palIndex);
 	engine->saveTimer(false);
+<<<<<<< Updated upstream
 	if (rawIndex == 3) {
 		// Black palette requested - fade to black
 		engine->_screens->fadeToBlack(engine->_screens->_ptrPal);
@@ -234,6 +235,13 @@ int32 ScriptLifeV2::lFADE_TO_PAL(TwinEEngine *engine, LifeScriptContext &ctx) {
 		HQR::getPaletteEntry(targetPal, Resources::HQR_RESS_FILE, palIndex);
 		engine->_screens->fadePalToPal(engine->_screens->_ptrPal, targetPal);
 		engine->_screens->_ptrPal = targetPal;
+=======
+	HQR::getPaletteEntry(engine->_screens->_ptrPal, Resources::HQR_RESS_FILE, palIndex);
+	engine->_screens->fadeToPal(engine->_screens->_ptrPal);
+	engine->_screens->_flagPalettePcx = true;
+	if (palIndex == 3) { // Black palette?
+		engine->_screens->_flagFade = true;
+>>>>>>> Stashed changes
 	}
 	engine->restoreTimer();
 	return 0;
@@ -630,8 +638,15 @@ int32 ScriptLifeV2::lPLAY_ACF(TwinEEngine *engine, LifeScriptContext &ctx) {
 	engine->_screens->_flagFade = true;
 
 	engine->_movie->playMovie(movie);
+<<<<<<< Updated upstream
 	// Restore scene palette after movie
 	engine->_screens->choicePalette();
+=======
+	// TODO: lba2 is doing more stuff here - reset the cinema mode, init the scene and palette stuff
+	// if (CubeMode==CUBE_INTERIEUR) InitGrille( NumCube ) ;
+	// RazListPartFlow() ;
+	// ChoicePalette() ;
+>>>>>>> Stashed changes
 	engine->setPalette(engine->_screens->_ptrPal);
 	engine->_screens->_flagFade = true;
 	engine->restoreTimer();

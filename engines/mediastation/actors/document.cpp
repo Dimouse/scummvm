@@ -40,7 +40,11 @@ ScriptValue DocumentActor::callMethod(BuiltInMethod methodId, Common::Array<Scri
 		g_engine->quitGame();
 		break;
 
+<<<<<<< Updated upstream
 	case kIsLoadingMethod: {
+=======
+	case kDocumentContextLoadInProgressMethod: {
+>>>>>>> Stashed changes
 		ARGCOUNTCHECK(1);
 		uint contextId = args[0].asActorId();
 		bool isLoading = g_engine->getDocument()->isContextLoadInProgress(contextId);
@@ -48,6 +52,7 @@ ScriptValue DocumentActor::callMethod(BuiltInMethod methodId, Common::Array<Scri
 		break;
 	}
 
+<<<<<<< Updated upstream
 	case kDocumentSetMultipleStreamsMethod: {
 		ARGCOUNTCHECK(1);
 		bool allowMultipleStreams = args[0].asBool();
@@ -59,20 +64,37 @@ ScriptValue DocumentActor::callMethod(BuiltInMethod methodId, Common::Array<Scri
 		ARGCOUNTCHECK(1);
 		bool allowMultipleSounds = args[0].asBool();
 		g_engine->getDeviceOwner()->setMultipleSounds(allowMultipleSounds);
+=======
+	case kDocumentSetMultipleStreamsMethod:
+	case kDocumentSetMultipleSoundsMethod: {
+		ARGCOUNTCHECK(1);
+		bool value = args[0].asBool();
+		warning("[%s] %s: STUB: %s: %d", debugName(), __func__, builtInMethodToStr(methodId), value);
+>>>>>>> Stashed changes
 		break;
 	}
 
 	case kDocumentLoadContextMethod: {
 		ARGCOUNTCHECK(1);
+<<<<<<< Updated upstream
 		ActorEvent event(_id, kContextLoadStartEvent, args[0]);
 		g_engine->getEventLoop()->queueEvent(event);
+=======
+		uint contextId = args[0].asActorId();
+		g_engine->getDocument()->startContextLoad(contextId);
+>>>>>>> Stashed changes
 		break;
 	}
 
 	case kDocumentReleaseContextMethod: {
 		ARGCOUNTCHECK(1);
+<<<<<<< Updated upstream
 		ActorEvent event(_id, kContextReleaseStartEvent, args[0]);
 		g_engine->getEventLoop()->queueEvent(event);
+=======
+		uint contextId = args[0].asActorId();
+		g_engine->getDocument()->scheduleContextRelease(contextId);
+>>>>>>> Stashed changes
 		break;
 	}
 
@@ -80,16 +102,24 @@ ScriptValue DocumentActor::callMethod(BuiltInMethod methodId, Common::Array<Scri
 		ARGCOUNTCHECK(1);
 		uint contextId = args[0].asActorId();
 
+<<<<<<< Updated upstream
 		// Check if the context exists in loaded contexts and is not currently loading.
 		Context *context = g_engine->getImtGod()->getContextById(contextId);
 		bool contextIsLoading = g_engine->getDocument()->isContextLoadInProgress(contextId);
 		bool contextIsLoaded = (context != nullptr) && !contextIsLoading;
+=======
+		// We are looking for the screen actor with the same ID as the context.
+		Actor *screenActor = g_engine->getActorById(contextId);
+		bool contextIsLoading = g_engine->getDocument()->isContextLoadInProgress(contextId);
+		bool contextIsLoaded = (screenActor != nullptr) && !contextIsLoading;
+>>>>>>> Stashed changes
 		returnValue.setToBool(contextIsLoaded);
 		break;
 	}
 
 	default:
 		returnValue = Actor::callMethod(methodId, args);
+<<<<<<< Updated upstream
 	}
 	return returnValue;
 }
@@ -135,10 +165,14 @@ void DocumentActor::onEvent(const ActorEvent &event) {
 
 	default:
 		Actor::onEvent(event);
+=======
+>>>>>>> Stashed changes
 	}
+	return returnValue;
 }
 
 void DocumentActor::processBranch(Common::Array<ScriptValue> &args) {
+<<<<<<< Updated upstream
 	bool disableScreenAutoUpdate = true;
 	uint contextId = args[0].asActorId();
 	if (args.size() > 1) {
@@ -151,6 +185,16 @@ void DocumentActor::processBranch(Common::Array<ScriptValue> &args) {
 
 	ScreenBranchEvent event(_id, contextId, disableScreenAutoUpdate);
 	g_engine->getEventLoop()->queueEvent(event);
+=======
+	uint contextId = args[0].asActorId();
+	if (args.size() > 1) {
+		bool disableUpdates = static_cast<bool>(args[1].asParamToken());
+		if (disableUpdates)
+			warning("[%s] %s: disableUpdates parameter not handled yet", debugName(), __func__);
+	}
+
+	g_engine->getDocument()->scheduleScreenBranch(contextId);
+>>>>>>> Stashed changes
 }
 
 } // End of namespace MediaStation

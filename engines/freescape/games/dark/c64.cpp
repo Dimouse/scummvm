@@ -344,6 +344,7 @@ void DarkEngine::loadAssetsC64FullGame() {
 	// the active player's SID is created.
 	_playerC64Sfx = new DarkSideC64SFXPlayer();
 	_playerC64Sfx->destroySID();
+<<<<<<< Updated upstream
 	_playerMusic = new DarkSideC64MusicPlayer();
 }
 
@@ -363,6 +364,31 @@ void DarkEngine::toggleC64Sound() {
 			_playerC64Sfx->initSID();
 		if (_sound == nullptr)
 			_sound = _playerC64Sfx;
+=======
+	_playerC64Music = new DarkSideC64MusicPlayer();
+}
+
+void DarkEngine::playSoundC64(int index) {
+	debugC(1, kFreescapeDebugMedia, "Playing Dark Side C64 SFX %d", index);
+	if (_playerC64Sfx && _c64UseSFX)
+		_playerC64Sfx->playSfx(index);
+}
+
+void DarkEngine::toggleC64Sound() {
+	if (_c64UseSFX) {
+		if (_playerC64Sfx)
+			_playerC64Sfx->destroySID();
+		if (_playerC64Music) {
+			_playerC64Music->initSID();
+			_playerC64Music->startMusic();
+		}
+		_c64UseSFX = false;
+	} else {
+		if (_playerC64Music)
+			_playerC64Music->destroySID();
+		if (_playerC64Sfx)
+			_playerC64Sfx->initSID();
+>>>>>>> Stashed changes
 		_c64UseSFX = true;
 	}
 }

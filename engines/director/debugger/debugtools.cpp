@@ -79,12 +79,19 @@ const LingoDec::Handler *getHandler(const Cast *cast, CastMemberID id, const Com
 
 const LingoDec::Handler *getHandler(CastMemberID id, const Common::String &handlerId) {
 	const Director::Movie *movie = g_director->getCurrentMovie();
+<<<<<<< Updated upstream
 	if (!movie)
 		return nullptr;
 	if (id.castLib == SHARED_CAST_LIB)
 		return getHandler(movie->getSharedCast(), id, handlerId);
 
 	const Cast *cast = movie->getCasts()->getValOrDefault(id.castLib, nullptr);
+=======
+	if (id.castLib == SHARED_CAST_LIB)
+		return getHandler(movie->getSharedCast(), id, handlerId);
+
+	const Cast *cast = movie->getCasts()->getVal(id.castLib);
+>>>>>>> Stashed changes
 
 	const LingoDec::Handler *handler = getHandler(cast, id, handlerId);
 	if (handler)
@@ -146,9 +153,15 @@ ScriptContext *getScriptContext(CastMemberID id) {
 	if (id.castLib == SHARED_CAST_LIB)
 		cast = movie->getSharedCast();
 	else
+<<<<<<< Updated upstream
 		cast = movie->getCasts()->getValOrDefault(id.castLib, nullptr);
 
 	if (!cast)
+=======
+		cast = movie->getCasts()->getVal(id.castLib);
+
+	if (!cast) {
+>>>>>>> Stashed changes
 		return nullptr;
 
 	ScriptContext *ctx = cast->_lingoArchive->findScriptContext(id.member);
@@ -191,6 +204,7 @@ ScriptContext *getScriptContext(uint32 nameIndex, CastMemberID id, Common::Strin
 	return nullptr;
 }
 
+<<<<<<< Updated upstream
 static bool archiveOwnsContext(LingoArchive *archive, const ScriptContext *ctx) {
 	if (!archive)
 		return false;
@@ -230,6 +244,8 @@ int getCastLibIDForContext(const ScriptContext *ctx) {
 	return movie->getCast() ? movie->getCast()->_castLibID : DEFAULT_CAST_LIB;
 }
 
+=======
+>>>>>>> Stashed changes
 static ScriptContext *findHandlerContext(Cast *cast, const Common::String &handlerName) {
 	if (!cast || !cast->_lingoArchive)
 		return nullptr;
@@ -254,7 +270,11 @@ ScriptContext *resolveHandlerContext(int32 nameIndex, const CastMemberID &refId,
 	if (refId.castLib == SHARED_CAST_LIB) {
 		cast = movie->getSharedCast();
 	} else {
+<<<<<<< Updated upstream
 		cast = movie->getCasts()->getValOrDefault(refId.castLib, nullptr);
+=======
+		cast = movie->getCasts()->getVal(refId.castLib);
+>>>>>>> Stashed changes
 	}
 
 	if (cast && cast->_lingoArchive && nameIndex >= 0 && (uint32)nameIndex < cast->_lingoArchive->names.size()) {
@@ -287,7 +307,11 @@ ImGuiScript buildImGuiHandlerScript(ScriptContext *ctx, int castLibID, const Com
 	if (castLibID == SHARED_CAST_LIB) {
 		cast = movie ? movie->getSharedCast() : nullptr;
 	} else {
+<<<<<<< Updated upstream
 		cast = movie ? movie->getCasts()->getValOrDefault(castLibID, nullptr) : nullptr;
+=======
+		cast = movie ? movie->getCasts()->getVal(castLibID) : nullptr;
+>>>>>>> Stashed changes
 	}
 
 	int castId = ctx->_id;
@@ -406,8 +430,11 @@ void showImage(const ImGuiImage &image, const char *name, float thumbnailSize) {
 }
 
 void showImageWrappedBorder(const ImGuiImage &image, const char *name, float imageSize) {
+<<<<<<< Updated upstream
 	if (!image.width || !image.height)
 		return;
+=======
+>>>>>>> Stashed changes
 	ImVec2 size;
 	if (image.width > image.height) {
 		size = {imageSize, imageSize * image.height / image.width};
@@ -545,8 +572,17 @@ ImGuiImage getTextID(CastMember *castMember) {
 
 void displayVariable(const Common::String &name, bool changed, bool outOfScope) {
 	ImU32 var_color = ImGui::GetColorU32(_state->theme->var_ref);
+<<<<<<< Updated upstream
 
 	bool watched = _state->_variables.contains(name);
+=======
+	ImU32 color;
+
+	color = ImGui::GetColorU32(_state->theme->bp_color_disabled);
+
+	if (_state->_variables.contains(name))
+		color = ImGui::GetColorU32(_state->theme->bp_color_enabled);
+>>>>>>> Stashed changes
 
 	ImDrawList *dl = ImGui::GetWindowDrawList();
 	ImVec2 pos = ImGui::GetCursorScreenPos();
@@ -555,12 +591,21 @@ void displayVariable(const Common::String &name, bool changed, bool outOfScope) 
 
 	ImGui::InvisibleButton("Line", ImVec2(textSize.x + eyeSize.x, textSize.y));
 	if (ImGui::IsItemClicked(0)) {
+<<<<<<< Updated upstream
 		if (watched) {
 			_state->_variables.erase(name);
 			watched = false;
 		} else {
 			_state->_variables[name] = true;
 			watched = true;
+=======
+		if (color == ImGui::GetColorU32(_state->theme->bp_color_enabled)) {
+			_state->_variables.erase(name);
+			color = ImGui::GetColorU32(_state->theme->bp_color_disabled);
+		} else {
+			_state->_variables[name] = true;
+			color = ImGui::GetColorU32(_state->theme->bp_color_enabled);
+>>>>>>> Stashed changes
 		}
 	}
 
@@ -570,6 +615,7 @@ void displayVariable(const Common::String &name, bool changed, bool outOfScope) 
 		var_color = ImGui::GetColorU32(_state->theme->var_ref_out_of_scope);
 	}
 
+<<<<<<< Updated upstream
 	ImU32 color;
 	if (watched)
 		color = ImGui::GetColorU32(_state->theme->bp_color_enabled);
@@ -577,6 +623,11 @@ void displayVariable(const Common::String &name, bool changed, bool outOfScope) 
 		color = ImGui::GetColorU32(_state->theme->bp_color_hover);
 	else
 		color = ImGui::GetColorU32(_state->theme->bp_color_disabled);
+=======
+	if (color == ImGui::GetColorU32(_state->theme->bp_color_disabled) && ImGui::IsItemHovered()) {
+		color = ImGui::GetColorU32(_state->theme->bp_color_hover);
+	}
+>>>>>>> Stashed changes
 
 	dl->AddText(pos, color, ICON_MS_VISIBILITY " ");
 	dl->AddText(ImVec2(pos.x + eyeSize.x, pos.y), var_color, name.c_str());
@@ -622,6 +673,11 @@ void addToOpenHandlers(ImGuiScript handler) {
 	data._scripts.push_back(handler);
 	data._current = data._scripts.size() - 1;
 	data._showScript = true;
+}
+
+void addToOpenHandlers(ImGuiScript handler) {
+	_state->_openHandlers.erase(handler.id.member);
+	_state->_openHandlers[handler.id.member] = handler;
 }
 
 void setScriptToDisplay(const ImGuiScript &script) {
@@ -834,6 +890,7 @@ static const DebuggerTheme themes[kThemeCount] = {
 		ImVec4(1.0f, 0.4f, 0.4f, 1.0f), // logger_error
 		ImVec4(1.0f, 1.0f, 0.4f, 1.0f), // logger_warning
 		ImVec4(1.0f, 0.8f, 0.6f, 1.0f), // logger_info
+<<<<<<< Updated upstream
 		ImVec4(0.8f, 0.8f, 0.8f, 1.0f), // logger_debug
 
 		ImVec4(0.00f, 0.00f, 0.00f, 0.157f), // prof_ruler_bg
@@ -846,6 +903,9 @@ static const DebuggerTheme themes[kThemeCount] = {
 		ImVec4(1.00f, 1.00f, 0.71f, 0.784f), // prof_highlight
 		ImVec4(0.90f, 0.16f, 0.16f, 1.0f),   // prof_live_edge
 		ImVec4(0.59f, 0.59f, 0.59f, 0.353f)  // prof_crosshair
+=======
+		ImVec4(0.8f, 0.8f, 0.8f, 1.0f)  // logger_debug
+>>>>>>> Stashed changes
 	},
 	// [kThemeLight]
 	{
@@ -903,6 +963,7 @@ static const DebuggerTheme themes[kThemeCount] = {
 		ImVec4(0.7f, 0.0f, 0.0f, 1.0f),	// logger_error
 		ImVec4(0.7f, 0.4f, 0.0f, 1.0f),	// logger_warning
 		ImVec4(0.15f, 0.15f, 0.15f, 1.0f), // logger_info
+<<<<<<< Updated upstream
 		ImVec4(0.4f, 0.4f, 0.4f, 1.0f),	// logger_debug
 
 		ImVec4(0.00f, 0.00f, 0.00f, 0.157f), // prof_ruler_bg
@@ -915,6 +976,9 @@ static const DebuggerTheme themes[kThemeCount] = {
 		ImVec4(0.78f, 0.51f, 0.00f, 0.784f), // prof_highlight
 		ImVec4(0.90f, 0.16f, 0.16f, 1.0f),   // prof_live_edge
 		ImVec4(0.39f, 0.39f, 0.39f, 0.353f)  // prof_crosshair
+=======
+		ImVec4(0.4f, 0.4f, 0.4f, 1.0f)	 // logger_debug
+>>>>>>> Stashed changes
 	}
 };
 
@@ -949,6 +1013,7 @@ void setTheme(int themeIndex) {
 	}
 }
 
+<<<<<<< Updated upstream
 // helper to draw Image Viewer
 void openImageViewer(ImGuiImage image, const Common::String &text, const Common::String &title) {
 	_state->_imageViewerState.image = image;
@@ -957,6 +1022,8 @@ void openImageViewer(ImGuiImage image, const Common::String &text, const Common:
     _state->_w.imageViewer = true;
 }
 
+=======
+>>>>>>> Stashed changes
 static void showSettings() {
 	if (!_state->_w.settings)
 		return;
@@ -1028,7 +1095,10 @@ void onImGuiInit() {
 	_state->_logger = new ImGuiEx::ImGuiLogger;
 
 	setTheme(_state->_activeThemeID);
+<<<<<<< Updated upstream
 	initShortcuts();
+=======
+>>>>>>> Stashed changes
 
 	Common::setLogWatcher(onLog);
 }
@@ -1106,13 +1176,31 @@ void onImGuiRender() {
 	if (!_state)
 		return;
 
+<<<<<<< Updated upstream
 	invalidateStaleCaches();
+=======
+	if (_state->_windowToRedraw) {
+		Graphics::ManagedSurface *surface = _state->_windowToRedraw->getSurface();
+		if (surface) {
+			Common::Rect fullScreen(0, 0, surface->w, surface->h);
+
+			_state->_windowToRedraw->addDirtyRect(fullScreen);
+			_state->_windowToRedraw->setDirty(true);
+		}
+
+		_state->_windowToRedraw = nullptr;
+	}
+>>>>>>> Stashed changes
 
 	ImGuiIO &io = ImGui::GetIO();
 	io.ConfigFlags &= ~(ImGuiConfigFlags_NoMouseCursorChange | ImGuiConfigFlags_NoMouse);
 
+<<<<<<< Updated upstream
 	if (_state->_shortcutCapture < 0 && _state->_shortcuts[kActToggleMouseIgnore] != ImGuiKey_None
 			&& ImGui::IsKeyChordPressed(_state->_shortcuts[kActToggleMouseIgnore])) {
+=======
+	if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_F1)) {
+>>>>>>> Stashed changes
 		_state->_ignoreMouse = !_state->_ignoreMouse;
 
 		Common::String msg = Common::String::format("Debug Mouse Ignore: %s", _state->_ignoreMouse ? "ON" : "OFF");
@@ -1214,7 +1302,10 @@ void onImGuiRender() {
 	showChannels();
 	showCast();
 	showCastDetails();
+<<<<<<< Updated upstream
 	showImageViewer();
+=======
+>>>>>>> Stashed changes
 	showFuncList();
 	showScore();
 	showSearchBar();
@@ -1259,13 +1350,18 @@ void setSelectedChannel(int channel) {
 		_state->_selectedChannel = channel;
 
 		if (channel > 0) {
+<<<<<<< Updated upstream
 			_state->_scrollToChannel = true;
+=======
+			_state->_scrollToChannel = true; 
+>>>>>>> Stashed changes
 			_state->_w.channels = true;
 		}
 	}
 }
 
 bool isMouseInputIgnored() {
+<<<<<<< Updated upstream
 	if (!_state)
 		return false;
 
@@ -1275,6 +1371,9 @@ bool isMouseInputIgnored() {
 		return true;
 
 	if (!_state->_ignoreMouse)
+=======
+	if (!_state || !_state->_ignoreMouse)
+>>>>>>> Stashed changes
 		return false;
 
 	// Holding Shift temporarily allows mouse events to pass to the engine

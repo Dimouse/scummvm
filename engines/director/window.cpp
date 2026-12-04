@@ -304,6 +304,73 @@ bool Window::render(bool forceRedraw, Graphics::ManagedSurface *blitTo) {
 		_window->mergeDirtyRects();
 	}
 
+<<<<<<< Updated upstream
+=======
+	Channel *hiliteChannel = _currentMovie->getScore()->getChannelById(_currentMovie->_currentHiliteChannelId);
+
+	uint32 renderStartTime = g_system->getMillis();
+	debugC(7, kDebugImages, "Window::render(): Updating %d rects", dirtyRects.size());
+
+	for (auto &i : dirtyRects) {
+		Common::Rect r = i;
+		// The inner dimensions are relative to the virtual desktop while
+		// r isn't, so we need to move the window to be relative to the
+		// same sapce.
+		Common::Rect windowRect = _window->getInnerDimensions();
+		windowRect.moveTo(r.left, r.top);
+		r.clip(windowRect);
+
+		_dirtyChannels = _currentMovie->getScore()->getSpriteIntersections(r);
+
+		bool shouldClear = true;
+		Channel *trailChannel = nullptr;
+		for (auto &j : _dirtyChannels) {
+			bool isHidden = false;
+			isHidden = j->_hideFromStage;
+			if (j->_visible && !isHidden && r == j->getBbox() && j->isTrail()) {
+				shouldClear = false;
+				trailChannel = j;
+				break;
+			}
+		}
+
+		if (shouldClear) {
+			blitTo->fillRect(r, _stageColor);
+		} else if (trailChannel) {
+			// Trail rendering mode; do not re-render the background and sprites underneath.
+			_dirtyChannels.clear();
+			_dirtyChannels.push_back(trailChannel);
+		}
+
+		for (int pass = 0; pass < 2; pass++) {
+			for (auto &j : _dirtyChannels) {
+				if (j->isActiveVideo() && j->isVideoDirectToStage()) {
+					if (pass == 0)
+						continue;
+				} else {
+					if (pass == 1)
+						continue;
+				}
+
+				if (j->_hideFromStage)
+					continue;
+
+				if (j->_visible) {
+					if (j->hasSubChannels()) {
+						Common::Array<Channel> *list = j->getSubChannels();
+						for (auto &k : *list) {
+							inkBlitFrom(&k, r, blitTo);
+						}
+					} else {
+						inkBlitFrom(j, r, blitTo);
+						if (j == hiliteChannel)
+							invertChannel(hiliteChannel, r);
+					}
+				}
+			}
+		}
+	}
+>>>>>>> Stashed changes
 
 #ifdef USE_IMGUI
 	int selectedChannel = DT::getSelectedChannel();

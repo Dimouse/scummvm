@@ -210,12 +210,20 @@ bool Subfile::atEnd() {
 }
 
 void CdRomStream::openStream(uint streamId) {
+<<<<<<< Updated upstream
 	const StreamInfo &streamInfo = g_engine->getImtGod()->streamInfoForIdent(streamId);
+=======
+	const StreamInfo &streamInfo = g_engine->streamInfoForIdent(streamId);
+>>>>>>> Stashed changes
 	if (streamInfo._fileId == 0) {
 		error("%s: Stream %d not found in current title", __func__, streamId);
 	}
 
+<<<<<<< Updated upstream
 	const FileInfo &fileInfo = g_engine->getImtGod()->fileInfoForIdent(streamInfo._fileId);
+=======
+	const FileInfo &fileInfo = g_engine->fileInfoForIdent(streamInfo._fileId);
+>>>>>>> Stashed changes
 	if (fileInfo._id == 0) {
 		error("%s: File %s for stream %d not found in current title", __func__, g_engine->formatFileName(streamInfo._fileId).c_str(), streamId);
 	}
@@ -283,7 +291,11 @@ void ImtStreamFeed::readData() {
 	Subfile subfile = _stream->getNextSubfile();
 	Chunk chunk = subfile.nextChunk();
 	g_engine->getDocument()->streamWillRead(_id);
+<<<<<<< Updated upstream
 	g_engine->getImtGod()->readHeaderSections(subfile, chunk);
+=======
+	g_engine->readHeaderSections(subfile, chunk);
+>>>>>>> Stashed changes
 	g_engine->getDocument()->streamDidFinish(_id);
 }
 
@@ -302,7 +314,11 @@ void StreamFeedManager::closeStreamFeed(StreamFeed *streamFeed) {
 
 void StreamFeedManager::registerChannelClient(ChannelClient *client) {
 	if (_channelClients.getValOrDefault(client->channelIdent()) != nullptr) {
+<<<<<<< Updated upstream
 		warning("%s: Channel %s already has a client", __func__, g_engine->formatAssetNameForChannelIdent(client->channelIdent()).c_str());
+=======
+		error("%s: Channel %s already has a client", __func__, g_engine->formatAssetNameForChannelIdent(client->channelIdent()).c_str());
+>>>>>>> Stashed changes
 	}
 	_channelClients.setVal(client->channelIdent(), client);
 }

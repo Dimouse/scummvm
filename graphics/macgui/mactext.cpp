@@ -676,6 +676,44 @@ void MacText::render() {
 		_canvas.render(0, _canvas._text.size());
 
 		_fullRefresh = false;
+<<<<<<< Updated upstream
+=======
+
+#if 0
+		byte pal[256 * 3];
+		Common::DumpFile out;
+		Common::Path filename(Common::String::format("z-%p-1-image.png", (void *)this));
+		if (out.open(filename)) {
+			warning("Wrote: %s", filename.toString().c_str());
+			_canvas._surface->grabPalette(pal, 0, 256);
+			Image::writePNG(out, _canvas._surface->rawSurface(), pal);
+			out.flush();
+			out.close();
+		}
+
+		// set b/w palette for mask
+		memset(pal, 0, sizeof(pal));
+		pal[0xff * 3 + 0] = 0xff;
+		pal[0xff * 3 + 1] = 0xff;
+		pal[0xff * 3 + 2] = 0xff;
+
+		filename = Common::Path(Common::String::format("z-%p-2-glyphMask.png", (void *)this));
+		if (out.open(filename)) {
+			warning("Wrote: %s", filename.toString().c_str());
+			Image::writePNG(out, _canvas._glyphMask->rawSurface(), pal);
+			out.flush();
+			out.close();
+		}
+
+		filename = Common::Path(Common::String::format("z-%p-3-charBoxMask.png", (void *)this));
+		if (out.open(filename)) {
+			warning("Wrote: %s", filename.toString().c_str());
+			Image::writePNG(out, _canvas._charBoxMask->rawSurface(), pal);
+			out.flush();
+			out.close();
+		}
+#endif
+>>>>>>> Stashed changes
 	}
 }
 
@@ -977,11 +1015,25 @@ void MacText::draw(ManagedSurface *g, int x, int y, int w, int h, int xoff, int 
 
 	drawStep(g, _canvas._surface, &_borderSurface, x, y, w, h, xoff, yoff, _canvas._tbgcolor, _wm->_pixelformat.isCLUT8() ? _wm->_colorGreen : 0);
 
+<<<<<<< Updated upstream
 	//_canvas._surface->rawSurface().debugPrint(0, 0, 0, 0, 0, 1, 320);
 	//_canvas._glyphMask->rawSurface().debugPrint(0, 0, 0, 0, 0, 1, 320);
 	//_canvas._charBoxMask->rawSurface().debugPrint(0, 0, 0, 0, 0, 1, 320);
 	drawStep(_glyphMaskSurface, _canvas._glyphMask, &_borderMaskSurface, x, y, w, h, xoff, yoff, 0, 0);
 	drawStep(_charBoxMaskSurface, _canvas._charBoxMask, &_borderMaskSurface, x, y, w, h, xoff, yoff, 0, 0);
+=======
+	// blit shadow surface first
+	if (_canvas._textShadow)
+		g->blitFrom(*_canvas._shadowSurface, Common::Rect(MIN<int>(_canvas._surface->w, x), MIN<int>(_canvas._surface->h, y), MIN<int>(_canvas._surface->w, x + w), MIN<int>(_canvas._surface->h, y + h)), Common::Point(xoff + _canvas._textShadow, yoff + _canvas._textShadow));
+
+	g->simpleBlitFrom(*_canvas._surface, Common::Rect(MIN<int>(_canvas._surface->w, x), MIN<int>(_canvas._surface->h, y), MIN<int>(_canvas._surface->w, x + w), MIN<int>(_canvas._surface->h, y + h)), Common::Point(xoff, yoff));
+
+	if (_scrollBar && _scrollBorder.hasBorder(kWindowBorderScrollbar)) {
+		uint32 transcolor = (_wm->_pixelformat.bytesPerPixel == 1) ? _wm->_colorGreen : 0;
+
+		g->transBlitFrom(_borderSurface, Common::Rect(0, 0, _borderSurface.w, _borderSurface.h), Common::Point(0, 0), transcolor);
+	}
+>>>>>>> Stashed changes
 
 	_contentIsDirty = false;
 	_cursorDirty = false;

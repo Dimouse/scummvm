@@ -19,6 +19,7 @@
  *
  */
 
+<<<<<<< Updated upstream:engines/mads/phantom/rooms/section5.h
 #ifndef MADS_PHANTOM_SECTION5_H
 #define MADS_PHANTOM_SECTION5_H
 
@@ -29,6 +30,9 @@
 #include "mads/phantom/mads/words.h"
 #include "mads/phantom/mads/text.h"
 #include "mads/phantom/global.h"
+=======
+#include "mads/phantom/globals_phantom.h"
+>>>>>>> Stashed changes:engines/mads/phantom/globals_phantom.cpp
 
 namespace MADS {
 namespace Phantom {
@@ -38,8 +42,22 @@ extern void section_5_music();
 extern void section_5_walker();
 extern void section_5_interface();
 
+<<<<<<< Updated upstream:engines/mads/phantom/rooms/section5.h
 } // namespace Rooms
 } // namespace Phantom
 } // namespace MADS
 
 #endif
+=======
+void PhantomGlobals::synchronize(Common::Serializer &s) {
+	Globals::synchronize(s);
+
+	_spriteIndexes.synchronize(s);
+	_sequenceIndexes.synchronize(s);
+	_animationIndexes.synchronize(s);
+}
+
+
+} // End of namespace Phantom
+} // End of namespace MADS
+>>>>>>> Stashed changes:engines/mads/phantom/globals_phantom.cpp

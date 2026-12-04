@@ -947,6 +947,7 @@ void Puzzles::pinball(int16 var) {
 
 				if (rightToLeftJumpCountdown) {
 					--rightToLeftJumpCountdown;
+<<<<<<< Updated upstream
 				}
 				if (!rightToLeftJumpCountdown) {
 					if (crashedRightFrame != 801) {
@@ -957,6 +958,13 @@ void Puzzles::pinball(int16 var) {
 						warning("Skipping setting the next scripted frame (var 35) for right cups wheel to %d", crashedRightFrame);
 					}
 				}
+=======
+				}
+				if (!rightToLeftJumpCountdown) {
+					_vm->_state->setVar(35, crashedRightFrame);
+					crashedRightFrame++;
+				}
+>>>>>>> Stashed changes
 
 				_vm->_state->setVar(32, rightPanelFrame);
 

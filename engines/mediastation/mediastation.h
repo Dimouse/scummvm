@@ -47,6 +47,7 @@
 #include "mediastation/detection.h"
 #include "mediastation/events.h"
 #include "mediastation/graphics.h"
+#include "mediastation/profile.h"
 #include "mediastation/mediascript/function.h"
 #include "mediastation/profile.h"
 
@@ -57,10 +58,13 @@ class AudioSequence;
 class HotspotActor;
 class RootStage;
 class PixMapImage;
+<<<<<<< Updated upstream
 class ImtGod;
 class ImtDeviceOwner;
 class EventLoop;
 class Debugger;
+=======
+>>>>>>> Stashed changes
 
 // Most Media Station titles follow this file structure from the root directory
 // of the CD-ROM:
@@ -75,9 +79,17 @@ static const char *const directoryGlobs[] = {
 	nullptr
 };
 
+<<<<<<< Updated upstream
 class MediaStationEngine : public Engine {
 friend class ImtGod;
 
+=======
+// As this is currently structured, some of the methods in the main engine class are from
+// the RT_ImtGod class in the original, and others are from the RT_App class in the original.
+// In the interest of avoiding more indirection than is already present in the original, we will
+// just keep these together for now.
+class MediaStationEngine : public Engine, public ChannelClient {
+>>>>>>> Stashed changes
 public:
 	MediaStationEngine(OSystem *syst, const ADGameDescription *gameDesc);
 	~MediaStationEngine() override;
@@ -91,12 +103,33 @@ public:
 	void generateMouseUpdateEvent();
 	uint currentTimeInSeconds();
 
+<<<<<<< Updated upstream
+=======
+	bool isFirstGenerationEngine();
+	void dispatchSystemEvents();
+	void draw(bool dirtyOnly = true);
+
+	void registerActor(Actor *actorToAdd);
+	void destroyActor(uint actorId);
+	void destroyContext(uint contextId, bool eraseFromLoadedContexts = true);
+	bool contextIsLocked(uint contextId);
+
+	void readUnrecognizedFromStream(Chunk &chunk, uint sectionType);
+	void readHeaderSections(Subfile &subfile, Chunk &chunk);
+
+	Actor *getActorById(uint actorId);
+	Actor *getActorByIdAndType(uint actorId, ActorType expectedType);
+	SpatialEntity *getSpatialEntityById(uint spatialEntityId);
+	ChannelClient *getChannelClientByChannelIdent(uint channelIdent);
+	ScriptValue *getVariable(uint variableId);
+>>>>>>> Stashed changes
 	VideoDisplayManager *getDisplayManager() { return _displayManager; }
 	DisplayUpdateManager *getDisplayUpdateManager() { return _displayUpdateManager; }
 	PrintManager *getPrintManager() { return _printManager; }
 	CursorManager *getCursorManager() { return _cursorManager; }
 	FunctionManager *getFunctionManager() { return _functionManager; }
 	RootStage *getRootStage() { return _stageDirector->getRootStage(); }
+<<<<<<< Updated upstream
 	StageDirector *getStageDirector() { return _stageDirector; }
 	StreamFeedManager *getStreamFeedManager() { return _streamFeedManager; }
 	EventLoop *getEventLoop() { return _eventLoop; }
@@ -116,6 +149,26 @@ public:
 	Common::String formatVariableName(uint variableId, bool includeDefaultName = true) { return _profile->formatVariableName(variableId, includeDefaultName); }
 	Common::String formatParamTokenName(uint paramToken, bool includeDefaultName = true) { return _profile->formatParamTokenName(paramToken, includeDefaultName); }
 	Common::String formatAssetNameForChannelIdent(uint channelIdent, bool includeDefaultName = true) { return _profile->formatAssetNameForChannelIdent(channelIdent, includeDefaultName); }
+=======
+	StreamFeedManager *getStreamFeedManager() { return _streamFeedManager; }
+	Document *getDocument() { return _document; }
+
+	Common::String formatActorName(uint actorId, bool attemptToGetType = false) { return _profile->formatActorName(actorId, attemptToGetType); }
+	Common::String formatActorName(const Actor *actor) { return _profile->formatActorName(actor); }
+	Common::String formatFunctionName(uint functionId) { return _profile->formatFunctionName(functionId); }
+	Common::String formatFileName(uint fileId) { return _profile->formatFileName(fileId); }
+	Common::String formatVariableName(uint variableId) { return _profile->formatVariableName(variableId); }
+	Common::String formatParamTokenName(uint paramToken) { return _profile->formatParamTokenName(paramToken); }
+	Common::String formatAssetNameForChannelIdent(uint channelIdent) { return _profile->formatAssetNameForChannelIdent(channelIdent); }
+
+	const FileInfo &fileInfoForIdent(uint fileId) { return _fileMap.getValOrDefault(fileId); }
+	const StreamInfo &streamInfoForIdent(uint streamId) { return _streamMap.getValOrDefault(streamId); }
+	const ScreenReference &screenRefWithId(uint screenActorId) { return _screenReferences.getValOrDefault(screenActorId); }
+	const ContextReference &contextRefWithId(uint contextId) { return _contextReferences.getValOrDefault(contextId); }
+
+	Common::Array<ParameterClient *> _parameterClients;
+	Common::HashMap<uint, Context *> _loadedContexts;
+>>>>>>> Stashed changes
 
 	SpatialEntity *getMouseInsideHotspot() { return _mouseInsideHotspot; }
 	void setMouseInsideHotspot(SpatialEntity *entity) { _mouseInsideHotspot = entity; }
@@ -125,10 +178,18 @@ public:
 	void setMouseDownHotspot(SpatialEntity *entity) { _mouseDownHotspot = entity; }
 	void clearMouseDownHotspot() { _mouseDownHotspot = nullptr; }
 
+<<<<<<< Updated upstream
 	static const uint SCREEN_WIDTH = 640;
 	static const uint SCREEN_HEIGHT = 480;
 	static const uint BOOT_STREAM_ID = 1;
 	Common::RandomSource _randomSource;
+=======
+	Common::RandomSource _randomSource;
+
+	static const uint SCREEN_WIDTH = 640;
+	static const uint SCREEN_HEIGHT = 480;
+	static const uint BOOT_STREAM_ID = 1;
+>>>>>>> Stashed changes
 
 protected:
 	Common::Error run() override;
@@ -137,8 +198,36 @@ private:
 	Common::FSNode _gameDataDir;
 	const ADGameDescription *_gameDescription;
 
+<<<<<<< Updated upstream
 	SpatialEntity *_mouseInsideHotspot = nullptr;
 	SpatialEntity *_mouseDownHotspot = nullptr;
+=======
+	VideoDisplayManager *_displayManager = nullptr;
+	CursorManager *_cursorManager = nullptr;
+	FunctionManager *_functionManager = nullptr;
+	Document *_document = nullptr;
+	DeviceOwner *_deviceOwner = nullptr;
+	StageDirector *_stageDirector = nullptr;
+	StreamFeedManager *_streamFeedManager = nullptr;
+	Profile *_profile = nullptr;
+
+	Common::HashMap<uint, Actor *> _actors;
+	SpatialEntity *_mouseInsideHotspot = nullptr;
+	SpatialEntity *_mouseDownHotspot = nullptr;
+
+	Common::String _gameTitle;
+	VersionInfo _versionInfo;
+	Common::String _engineInfo;
+	Common::String _sourceString;
+	Common::HashMap<uint, ContextReference> _contextReferences;
+	Common::HashMap<uint, ScreenReference> _screenReferences;
+	Common::HashMap<uint, FileInfo> _fileMap;
+	Common::HashMap<uint, StreamInfo> _streamMap;
+	Common::HashMap<uint, EngineResourceDeclaration> _engineResourceDeclarations;
+	uint _unk1 = 0;
+	uint _functionTableSize = 0;
+	uint _unk3 = 0;
+>>>>>>> Stashed changes
 
 	Debugger *_debugger = nullptr;
 	EventLoop *_eventLoop = nullptr;
@@ -160,6 +249,7 @@ private:
 	Common::HashMap<AudioSequence *, AudioSequence *> _activeAudioSequences;
 
 	void initCursorManager();
+<<<<<<< Updated upstream
 	void queueMouseEvent(EventType type, const Common::Point &point);
 };
 
@@ -218,6 +308,17 @@ private:
 	uint _unk1 = 0;
 	uint _functionTableSize = 0;
 	uint _unk3 = 0;
+=======
+	void initFunctionManager();
+	void initDocument();
+	void initDeviceOwner();
+	void initStageDirector();
+	void initStreamFeedManager();
+	void initProfile();
+	void setupInitialStreamMap();
+
+	void runEventLoop();
+>>>>>>> Stashed changes
 
 	virtual void readChunk(Chunk &chunk) override;
 	void readDocumentDef(Chunk &chunk);
@@ -236,7 +337,11 @@ private:
 	void readDestroyActorData(Chunk &chunk);
 	void readActorLoadComplete(Chunk &chunk);
 	void readCreateVariableData(Chunk &chunk);
+<<<<<<< Updated upstream
 	void readSetContextName(Chunk &chunk);
+=======
+	void readContextNameData(Chunk &chunk);
+>>>>>>> Stashed changes
 
 	void destroyActorsInContext(uint contextId);
 };

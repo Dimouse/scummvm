@@ -67,6 +67,12 @@ extern void syncGlobInfo(Common::Serializer &s);
 // in POLYGONS.C
 extern void syncPolyInfo(Common::Serializer &s);
 
+<<<<<<< Updated upstream
+=======
+// in SCENE.CPP
+extern void EndDw1Intro();
+
+>>>>>>> Stashed changes
 extern bool g_ASceneIsSaved;
 
 //----------------- LOCAL DEFINES --------------------

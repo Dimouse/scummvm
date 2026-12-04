@@ -45,6 +45,7 @@ static bool applyStipplePattern(int x, int y, const byte *stipple) {
 	return (stipple[byteIndex] & bitmask);
 }
 
+<<<<<<< Updated upstream
 template <int kBits>
 static byte colorToByte(int v) {
 	return (byte)(CLIP(v, 0, (1 << kBits) - 1) >> (kBits - 8));
@@ -55,6 +56,13 @@ void FrameBuffer::putPixelNoTexture(int fbOffset, uint *pz, byte *ps, int _a,
                                     int x, int y, uint &z, int &r, int &g, int &b, int &a,
                                     int &dzdx, int &drdx, int &dgdx, int &dbdx, int dadx,
                                     int &fog, int fog_r, int fog_g, int fog_b, int &dfdx,
+=======
+template <bool kDepthWrite, bool kSmoothMode, bool kFogMode, bool kEnableAlphaTest, bool kEnableScissor, bool kEnableBlending, bool kStencilEnabled, bool kDepthTestEnabled>
+void FrameBuffer::putPixelNoTexture(int fbOffset, uint *pz, byte *ps, int _a,
+                                    int x, int y, uint &z, uint &r, uint &g, uint &b, uint &a,
+                                    int &dzdx, int &drdx, int &dgdx, int &dbdx, uint dadx,
+                                    uint &fog, int fog_r, int fog_g, int fog_b, int &dfdx,
+>>>>>>> Stashed changes
                                     bool stippleEnabled) {
 	bool useStippleColor = false;
 	if (kEnableScissor && scissorPixel(x + _a, y)) {
@@ -531,8 +539,12 @@ void FrameBuffer::fillTriangle(ZBufferPoint *p0, ZBufferPoint *p1, ZBufferPoint 
 				uint *pz = nullptr;
 				byte *ps = nullptr;
 				int pp;
+<<<<<<< Updated upstream
 				uint z = 0;
 				int r, g, b, a, fog;
+=======
+				uint z = 0, r, g, b, a, fog;
+>>>>>>> Stashed changes
 				int n = (x2 >> 16) - x1;
 				pp = pp1 + x1;
 				r = r1;
@@ -585,8 +597,12 @@ void FrameBuffer::fillTriangle(ZBufferPoint *p0, ZBufferPoint *p1, ZBufferPoint 
 				uint *pz = nullptr;
 				byte *ps = nullptr;
 				int s, t;
+<<<<<<< Updated upstream
 				uint z = 0;
 				int r, g, b, a, fog;
+=======
+				uint z = 0, r, g, b, a, fog;
+>>>>>>> Stashed changes
 				int n, pp;
 				float sz, tz, fz, zinv;
 				int dsdx, dtdx;

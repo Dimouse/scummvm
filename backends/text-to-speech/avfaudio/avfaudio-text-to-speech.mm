@@ -88,9 +88,12 @@ AVFAudioTextToSpeechManager::~AVFAudioTextToSpeechManager() {
 
 bool AVFAudioTextToSpeechManager::say(const Common::U32String &text, Action action) {
 	Common::String textToSpeak = text.encode();
+<<<<<<< Updated upstream
 	// AVSpeechSynthesizer does not like text that ends with a space and hangs.
 	// Trim the text to speak to ensure this does not happen.
 	textToSpeak.trim();
+=======
+>>>>>>> Stashed changes
 	if (isSpeaking()) {
 		// Interruptions are done on word boundaries for nice transitions.
 		// Should we interrupt immediately?

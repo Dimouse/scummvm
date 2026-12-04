@@ -32,7 +32,11 @@ static const PlainGameDescriptor waynesworldGames[] = {
 #include "waynesworld/detection.h"
 
 static const DebugChannelDef debugFlagList[] = {
+<<<<<<< Updated upstream
 	{ WaynesWorld::kDebugLogic, "logic", "Logic debug level" },
+=======
+	{ WaynesWorld::kDebugScripts, "scripts", "Script debug level" },
+>>>>>>> Stashed changes
 	{ WaynesWorld::kDebugMessages, "messages", "Messages debug level" },
 	{ WaynesWorld::kDebugCore, "core", "Core debug level" },
 	DEBUG_CHANNEL_END

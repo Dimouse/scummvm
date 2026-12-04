@@ -26,7 +26,11 @@
 
 namespace Audio {
 
+<<<<<<< Updated upstream
 class YM2149Emu : public YM2149::YM2149, public EmulatedChip {
+=======
+class YM2149Emu final : public YM2149::YM2149, public EmulatedChip {
+>>>>>>> Stashed changes
 public:
 	YM2149Emu();
 	~YM2149Emu() override;

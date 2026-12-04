@@ -77,7 +77,11 @@ MacDialog::MacDialog(ManagedSurface *screen, MacWindowManager *wm, int width, Ma
 	int height;
 	if (buttonBottomPos > 0)
 		height = buttonBottomPos + kDialogBottomPadding;
+<<<<<<< Updated upstream
 	else
+=======
+	else 
+>>>>>>> Stashed changes
 		height = kDialogHeight + _mactext->getTextHeight();
 
 	_font = getDialogFont();

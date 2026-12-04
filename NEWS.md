@@ -1,6 +1,7 @@
 For a more comprehensive changelog of the latest experimental code, see:
         https://github.com/scummvm/scummvm/commits/
 
+<<<<<<< Updated upstream
 #### 2027.1.0 (2027-01-XX)
 
  New games:
@@ -278,6 +279,8 @@ For a more comprehensive changelog of the latest experimental code, see:
      This saves about 90 MB of RAM. It is enabled only for release packages.
 
 
+=======
+>>>>>>> Stashed changes
 #### 2026.2.0 "Railmonicon" (2026-03-28)
 
  New games:
@@ -441,7 +444,10 @@ For a more comprehensive changelog of the latest experimental code, see:
    - Ported the CoreMIDI macOS feature to the iOS/tvOS ports, allowing the use
      of external MIDI devices for output.
 
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
 #### 2026.1.0 "Like a version" (2026-01-31)
 
  New games:
@@ -759,7 +765,10 @@ For a more comprehensive changelog of the latest experimental code, see:
  PS3 port:
    - Fixed crashes for games using a screen shaking effect.
 
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
 #### 2.9.1 "Slappin da BASS" (2025-05-25)
 
  AGI:

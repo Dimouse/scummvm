@@ -24,6 +24,10 @@
 
 #include "ultima/nuvie/core/game.h"
 #include "common/str.h"
+<<<<<<< Updated upstream
+=======
+#include "ultima/shared/std/containers.h"
+>>>>>>> Stashed changes
 
 namespace Ultima {
 namespace Nuvie {

@@ -69,6 +69,7 @@ byte kAmigaCastleRiddlePalette[16][3] = {
 	{0xee, 0xcc, 0x66},
 };
 
+<<<<<<< Updated upstream
 // Data offsets used by the intro player. The Amiga and Atari ST builds share
 // the same intro engine/data but lay everything out at different offsets (the
 // Atari intro lives in J.PRG), so the offsets are parameterised here.
@@ -1166,6 +1167,8 @@ private:
 	}
 };
 
+=======
+>>>>>>> Stashed changes
 Graphics::ManagedSurface *CastleEngine::loadFrameFromPlanesVertical(Common::SeekableReadStream *file, int widthInBytes, int height) {
 	Graphics::ManagedSurface *surface;
 	surface = new Graphics::ManagedSurface();
@@ -1224,6 +1227,7 @@ Graphics::ManagedSurface *CastleEngine::loadFrameFromPlanesInterleaved(Common::S
 	return surface;
 }
 
+<<<<<<< Updated upstream
 // Two lightning bolts of 2 words x 85 rows, one picked at random per strike. The
 // original stencils them onto the sky, keeping only the pixels where the screen
 // already holds color 15, so the color 15 of the bolt is its transparency.
@@ -1267,6 +1271,8 @@ void CastleEngine::updateThunderFramesPalette() {
 	_thunderTextures.clear();
 }
 
+=======
+>>>>>>> Stashed changes
 void CastleEngine::loadAssetsAmigaDemo() {
 	Common::File file;
 	file.open("x");
@@ -1358,15 +1364,23 @@ void CastleEngine::loadAssetsAmigaDemo() {
 	_spiritsMeterIndicatorFrame = loadFrameFromPlanesInterleaved(&file, 1, 10);
 	_spiritsMeterIndicatorFrame->convertToInPlace(_gfx->_texturePixelFormat, (byte *)kAmigaCastlePalette, 16);
 
+<<<<<<< Updated upstream
 	// Weight discs of the strength barbell (memory 0x395C6): 4 frames of
 	// 1 word x 15 rows, i.e. 120 bytes each.
 	file.seek(0x395e2);
 	for (int i = 0; i < 4; i++) {
 		Graphics::ManagedSurface *frame = loadFrameFromPlanesInterleaved(&file, 1, 15);
+=======
+	// Strength weight sprites (file 0x395F2, 1 word x 14 rows x 4 frames)
+	file.seek(0x395f2);
+	for (int i = 0; i < 4; i++) {
+		Graphics::ManagedSurface *frame = loadFrameFromPlanesInterleaved(&file, 1, 14);
+>>>>>>> Stashed changes
 		frame->convertToInPlace(_gfx->_texturePixelFormat, (byte *)kAmigaCastlePalette, 16);
 		_strenghtWeightsFrames.push_back(frame);
 	}
 
+<<<<<<< Updated upstream
 	// Barbell shaft (memory 0x397A6): 5 words x 3 rows.
 	file.seek(0x397c2);
 	_strenghtBarFrame = loadFrameFromPlanesInterleaved(&file, 5, 3);
@@ -1378,6 +1392,19 @@ void CastleEngine::loadAssetsAmigaDemo() {
 	file.seek(0x3b52a);
 	for (int i = 0; i < 10; i++) {
 		Graphics::ManagedSurface *frame = loadFrameFromPlanesInterleaved(&file, 2, 16);
+=======
+	// Strength background with bar (file 0x397B2, 5 words x 20 rows)
+	//file.seek(0x397b2);
+	//_strenghtBackgroundFrame = loadFrameFromPlanesInterleaved(&file, 5, 4);
+	//_strenghtBackgroundFrame->convertToInPlace(_gfx->_texturePixelFormat, (byte *)kAmigaCastlePalette, 16);
+
+	// Eye icon sprites (memory 0x3C096, 12 frames, 16x7 each, interleaved 4-plane)
+	// Used for strength/compass display at screen (224, 164). Header at 0x3C08E.
+	// TODO: load as separate eye icon member, not _keysBorderFrames
+	file.seek(0x3c0b2);
+	for (int i = 0; i < 12; i++) {
+		Graphics::ManagedSurface *frame = loadFrameFromPlanesInterleaved(&file, 1, 7);
+>>>>>>> Stashed changes
 		frame->convertToInPlace(_gfx->_texturePixelFormat, (byte *)kAmigaCastlePalette, 16);
 		_keysBorderFrames.push_back(frame);
 	}
@@ -1588,10 +1615,16 @@ void CastleEngine::loadAssetsAmigaDemo() {
 		}
 	}
 
+<<<<<<< Updated upstream
 	// Sound effect command table at file offset 0x1469E (memory 0x14682). The
 	// demo disk ships no sample bank, so only the extra slot taken from the
 	// music module is available and the sampled effects are square waves.
 	_sound = loadSoundsAmiga(&file, 0x1469E, 36, Common::Path(), 0x3D5A6);
+=======
+	// Load synthesized sound effects from command table
+	// Table at file offset 0x1469E (memory 0x14682), 30 entries
+	loadSoundsAmigaDemo(&file, 0x1469E, 30);
+>>>>>>> Stashed changes
 
 	// Load embedded ProTracker module for background music
 	// Module is at file offset 0x3D5A6 (memory 0x3D58A), ~86260 bytes
@@ -2104,6 +2137,7 @@ void CastleEngine::drawAmigaAtariSTUI(Graphics::Surface *surface) {
 		}
 	}
 
+<<<<<<< Updated upstream
 	// Collected keys, from the loop at mem $7660: the first goes at (76, 179)
 	// and each one after it three pixels further left, so they overlap into a
 	// fan. The sprite is picked by key ID, which the table indexes from 1.
@@ -2120,6 +2154,9 @@ void CastleEngine::drawAmigaAtariSTUI(Graphics::Surface *surface) {
 		surface->copyRectToSurfaceWithKey(*key, 76 - 3 * i, 179,
 			Common::Rect(0, 0, MIN<int>(16, key->w), key->h), black);
 	}
+=======
+	// TODO: Draw collected keys - key sprites location in binary still unknown
+>>>>>>> Stashed changes
 
 	// Draw flag animation at (288, 5)
 	if (!_flagFrames.empty()) {

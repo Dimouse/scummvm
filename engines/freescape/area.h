@@ -117,6 +117,7 @@ public:
 
 private:
 	Math::Vector3d _lastCameraPosition;
+<<<<<<< Updated upstream
 	Math::Vector3d _lastCameraDirection;
 	float _lastCameraRoll;
 	float _lastFov;
@@ -135,6 +136,9 @@ private:
 	RenderDepthLayer _lastRenderDepthLayer;
 	float _lastForegroundDistance;
 	uint32 _lastDepthLayerTick;
+=======
+	ObjectArray _sortedObjects;
+>>>>>>> Stashed changes
 
 	uint16 _areaID;
 	uint16 _areaFlags;

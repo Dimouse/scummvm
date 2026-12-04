@@ -29,7 +29,10 @@
 #include "mediastation/actors/camera.h"
 #include "mediastation/actors/canvas.h"
 #include "mediastation/actors/cursor.h"
+<<<<<<< Updated upstream
 #include "mediastation/actors/diskimage.h"
+=======
+>>>>>>> Stashed changes
 #include "mediastation/actors/palette.h"
 #include "mediastation/actors/image.h"
 #include "mediastation/actors/path.h"
@@ -55,7 +58,11 @@ Context::~Context() {
 	_variables.clear();
 }
 
+<<<<<<< Updated upstream
 void ImtGod::readControlCommands(Chunk &chunk) {
+=======
+void MediaStationEngine::readControlCommands(Chunk &chunk) {
+>>>>>>> Stashed changes
 	ContextSectionType sectionType = kContextEndOfSection;
 	do {
 		sectionType = static_cast<ContextSectionType>(chunk.readTypedUint16());
@@ -66,7 +73,11 @@ void ImtGod::readControlCommands(Chunk &chunk) {
 	} while (sectionType != kContextEndOfSection);
 }
 
+<<<<<<< Updated upstream
 void ImtGod::readCreateContextData(Chunk &chunk) {
+=======
+void MediaStationEngine::readCreateContextData(Chunk &chunk) {
+>>>>>>> Stashed changes
 	uint contextId = chunk.readTypedUint16();
 	debugC(5, kDebugLoading, "%s: Context %d", __func__, contextId);
 	Context *context = _loadedContexts.getValOrDefault(contextId);
@@ -77,6 +88,7 @@ void ImtGod::readCreateContextData(Chunk &chunk) {
 	}
 }
 
+<<<<<<< Updated upstream
 void ImtGod::readDestroyContextData(Chunk &chunk) {
 	uint contextId = chunk.readTypedUint16();
 	debugC(5, kDebugLoading, "%s: Context %d", __func__, contextId);
@@ -92,11 +104,32 @@ void ImtGod::readDestroyActorData(Chunk &chunk) {
 void ImtGod::readActorLoadComplete(Chunk &chunk) {
 	uint actorId = chunk.readTypedUint16();
 	Actor *actor = g_engine->getImtGod()->getActorById(actorId);
+=======
+void MediaStationEngine::readDestroyContextData(Chunk &chunk) {
+	uint contextId = chunk.readTypedUint16();
+	debugC(5, kDebugLoading, "%s: Context %d", __func__, contextId);
+	destroyContext(contextId);
+}
+
+void MediaStationEngine::readDestroyActorData(Chunk &chunk) {
+	uint actorId = chunk.readTypedUint16();
+	debugC(5, kDebugLoading, "[%s] %s", g_engine->formatActorName(actorId).c_str(), __func__);
+	destroyActor(actorId);
+}
+
+void MediaStationEngine::readActorLoadComplete(Chunk &chunk) {
+	uint actorId = chunk.readTypedUint16();
+	Actor *actor = g_engine->getActorById(actorId);
+>>>>>>> Stashed changes
 	debugC(5, kDebugLoading, "[%s] %s", actor->debugName(), __func__);
 	actor->loadIsComplete();
 }
 
+<<<<<<< Updated upstream
 void ImtGod::readCreateActorData(Chunk &chunk) {
+=======
+void MediaStationEngine::readCreateActorData(Chunk &chunk) {
+>>>>>>> Stashed changes
 	uint contextId = chunk.readTypedUint16();
 	ActorType type = static_cast<ActorType>(chunk.readTypedUint16());
 	uint id = chunk.readTypedUint16();
@@ -168,6 +201,7 @@ void ImtGod::readCreateActorData(Chunk &chunk) {
 		actor = new CursorActor();
 		break;
 
+<<<<<<< Updated upstream
 	case kActorTypeDiskImage:
 		actor = new DiskImageActor();
 		break;
@@ -180,12 +214,15 @@ void ImtGod::readCreateActorData(Chunk &chunk) {
 		actor = new DotGameActor();
 		break;
 
+=======
+>>>>>>> Stashed changes
 	default:
 		error("%s: No class for actor type 0x%x", __func__, static_cast<uint>(type));
 	}
 	actor->setId(id);
 	actor->setContextId(contextId);
 	actor->initFromParameterStream(chunk);
+<<<<<<< Updated upstream
 	g_engine->getImtGod()->addConstructedActor(actor);
 }
 
@@ -193,6 +230,15 @@ void ImtGod::readCreateVariableData(Chunk &chunk) {
 	uint contextId = chunk.readTypedUint16();
 	uint id = chunk.readTypedUint16();
 	if (g_engine->getImtGod()->getVariable(id) != nullptr) {
+=======
+	g_engine->registerActor(actor);
+}
+
+void MediaStationEngine::readCreateVariableData(Chunk &chunk) {
+	uint contextId = chunk.readTypedUint16();
+	uint id = chunk.readTypedUint16();
+	if (g_engine->getVariable(id) != nullptr) {
+>>>>>>> Stashed changes
 		error("[%s] %s: Global variable already exists", g_engine->formatVariableName(id).c_str(), __func__);
 	}
 
@@ -206,10 +252,17 @@ void ImtGod::readCreateVariableData(Chunk &chunk) {
 	debugC(5, kDebugLoading, "[%s] %s", g_engine->formatVariableName(id).c_str(), __func__);
 }
 
+<<<<<<< Updated upstream
 void ImtGod::readHeaderSections(Subfile &subfile, Chunk &chunk) {
 	do {
 		debugC(5, kDebugLoading, "[%s] %s", g_engine->formatAssetNameForChannelIdent(chunk._id).c_str(), __func__);
 		ChannelClient *actor = g_engine->getImtGod()->getChannelClientByChannelIdent(chunk._id);
+=======
+void MediaStationEngine::readHeaderSections(Subfile &subfile, Chunk &chunk) {
+	do {
+		debugC(5, kDebugLoading, "[%s] %s", g_engine->formatAssetNameForChannelIdent(chunk._id).c_str(), __func__);
+		ChannelClient *actor = g_engine->getChannelClientByChannelIdent(chunk._id);
+>>>>>>> Stashed changes
 		if (actor == nullptr) {
 			error("%s: Client %s does not exist or has not been read yet in this title",
 				__func__, g_engine->formatAssetNameForChannelIdent(chunk._id).c_str());
@@ -228,7 +281,11 @@ void ImtGod::readHeaderSections(Subfile &subfile, Chunk &chunk) {
 	} while (!subfile.atEnd());
 }
 
+<<<<<<< Updated upstream
 void ImtGod::readSetContextName(Chunk &chunk) {
+=======
+void MediaStationEngine::readContextNameData(Chunk &chunk) {
+>>>>>>> Stashed changes
 	uint contextId = chunk.readTypedUint16();
 	debugC(5, kDebugLoading, "%s: Context %d", __func__, contextId);
 	Context *context = _loadedContexts.getValOrDefault(contextId);
@@ -238,7 +295,11 @@ void ImtGod::readSetContextName(Chunk &chunk) {
 	context->_name = chunk.readTypedString();
 }
 
+<<<<<<< Updated upstream
 void ImtGod::readCommandFromStream(Chunk &chunk, ContextSectionType sectionType) {
+=======
+void MediaStationEngine::readCommandFromStream(Chunk &chunk, ContextSectionType sectionType) {
+>>>>>>> Stashed changes
 	switch (sectionType) {
 	case kContextCreateData:
 		readCreateContextData(chunk);

@@ -730,6 +730,7 @@ protected:
 	void decompressData(const char *srcName, byte *dst, uint32 offset, uint32 srcSize, uint32 dstSize);
 	void decompressPN(Common::Stack<uint32> &dataList, uint8 *&dataOut, int &dataOutSize);
 	void drawPnSqueezedChar(WindowBlock *window, uint x, uint y, byte chr);
+<<<<<<< Updated upstream
 	bool isPnAmiga() const;
 	bool isPnAmigaMainTextWindow(const WindowBlock *window) const;
 	bool isPnAmigaInputWindow(const WindowBlock *window) const;
@@ -751,6 +752,8 @@ protected:
 	void drawPnAmigaTopazChar(WindowBlock *window, byte chr);
 	void drawPnAmigaTextWindowBorders();
 
+=======
+>>>>>>> Stashed changes
 	void loadOffsets(const char *filename, int number, uint32 &file, uint32 &offset, uint32 &compressedSize, uint32 &size);
 	void loadSound(uint16 sound, int16 pan, int16 vol, uint16 type);
 	void playSfx(uint16 sound, uint16 freq, uint16 flags, bool digitalOnly = false, bool midiOnly = false);

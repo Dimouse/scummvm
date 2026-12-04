@@ -80,6 +80,7 @@ ScriptValue Collection::callMethod(BuiltInMethod methodId, Common::Array<ScriptV
 
 	case kGetAtMethod: {
 		ARGCOUNTCHECK(1);
+<<<<<<< Updated upstream
 		// Index can be -1, so make sure we check for that.
 		int index = static_cast<uint>(args[0].asFloat());
 		if (index >= 0 && (uint)index < size()) {
@@ -87,6 +88,13 @@ ScriptValue Collection::callMethod(BuiltInMethod methodId, Common::Array<ScriptV
 		} else {
 			warning("%s: Index %d out of bounds %d", __func__, index, size());
 			returnValue.setToFloat(0.0);
+=======
+		uint index = static_cast<uint>(args[0].asFloat());
+		if (index < size()) {
+			returnValue = operator[](index);
+		} else {
+			warning("%s: Index %d out of bounds %d", __func__, index, size());
+>>>>>>> Stashed changes
 		}
 		break;
 	}
@@ -188,7 +196,11 @@ void Collection::send(const Common::Array<ScriptValue> &args) {
 		uint actorId = item.asActorId();
 		Actor *targetActor = g_engine->getImtGod()->getActorById(actorId);
 		if (targetActor != nullptr) {
+<<<<<<< Updated upstream
 			debugC(7, kDebugScript, "%s: %s: %s", __func__, builtInMethodToStr(methodToSend), targetActor->debugName());
+=======
+			debugC(7, kDebugScript, "%s: %s: %d", __func__, builtInMethodToStr(methodToSend), actorId);
+>>>>>>> Stashed changes
 			targetActor->callMethod(methodToSend, argsToSend);
 		}
 	}

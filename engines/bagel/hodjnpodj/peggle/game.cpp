@@ -649,8 +649,13 @@ void CMainWindow::OnLButtonDown(unsigned int nFlags, CPoint myPoint) {
 		sndPlaySound(nullptr, 0);
 		pDC = GetDC();
 		pSprite = new CSprite;
+<<<<<<< Updated upstream
 		pSprite->SharePalette(pGamePalette);
 		bSuccess = pSprite->LoadCels(pDC, "art\\dart.bmp", NUM_DART_CELS);
+=======
+		(*pSprite).SharePalette(pGamePalette);
+		bSuccess = (*pSprite).LoadCels(pDC, "art\\dart.bmp", NUM_DART_CELS);
+>>>>>>> Stashed changes
 		if (!bSuccess) {
 			delete pSprite;
 			ReleaseDC(pDC);
@@ -659,7 +664,11 @@ void CMainWindow::OnLButtonDown(unsigned int nFlags, CPoint myPoint) {
 		pSprite->SetMasked(false);
 		pSprite->SetMobile(false);
 
+<<<<<<< Updated upstream
 		if (pGameInfo->bSoundEffectsEnabled) {
+=======
+		if ((*pGameInfo).bSoundEffectsEnabled) {
+>>>>>>> Stashed changes
 			pEffect = new CSound((CWnd *)this, "sound\\darts.wav",                // Load up the sound file as a
 			                     SOUND_WAVE | SOUND_QUEUE | SOUND_ASYNCH | SOUND_AUTODELETE);    //...Wave file, to delete itself
 		}
@@ -681,8 +690,13 @@ void CMainWindow::OnLButtonDown(unsigned int nFlags, CPoint myPoint) {
 		sndPlaySound(nullptr, 0);
 		pDC = GetDC();
 		pSprite = new CSprite;
+<<<<<<< Updated upstream
 		pSprite->SharePalette(pGamePalette);
 		bSuccess = pSprite->LoadCels(pDC, "art\\keg.bmp", NUM_KEG_CELS);
+=======
+		(*pSprite).SharePalette(pGamePalette);
+		bSuccess = (*pSprite).LoadCels(pDC, "art\\keg.bmp", NUM_KEG_CELS);
+>>>>>>> Stashed changes
 		if (!bSuccess) {
 			delete pSprite;
 			ReleaseDC(pDC);
@@ -691,7 +705,11 @@ void CMainWindow::OnLButtonDown(unsigned int nFlags, CPoint myPoint) {
 		pSprite->SetMasked(false);
 		pSprite->SetMobile(false);
 
+<<<<<<< Updated upstream
 		if (pGameInfo->bSoundEffectsEnabled) {
+=======
+		if ((*pGameInfo).bSoundEffectsEnabled) {
+>>>>>>> Stashed changes
 			pEffect = new CSound((CWnd *)this, "sound\\barglass.wav",             // Load up the sound file as a
 			                     SOUND_WAVE | SOUND_QUEUE | SOUND_ASYNCH | SOUND_AUTODELETE);                //...Wave file, to delete itself
 		}
@@ -714,8 +732,13 @@ void CMainWindow::OnLButtonDown(unsigned int nFlags, CPoint myPoint) {
 		sndPlaySound(nullptr, 0);
 		pDC = GetDC();
 		pSprite = new CSprite;
+<<<<<<< Updated upstream
 		pSprite->SharePalette(pGamePalette);
 		bSuccess = pSprite->LoadCels(pDC, "art\\stool.bmp", NUM_STOOL_CELS);
+=======
+		(*pSprite).SharePalette(pGamePalette);
+		bSuccess = (*pSprite).LoadCels(pDC, "art\\stool.bmp", NUM_STOOL_CELS);
+>>>>>>> Stashed changes
 		if (!bSuccess) {
 			delete pSprite;
 			ReleaseDC(pDC);
@@ -724,7 +747,11 @@ void CMainWindow::OnLButtonDown(unsigned int nFlags, CPoint myPoint) {
 		pSprite->SetMasked(false);
 		pSprite->SetMobile(false);
 
+<<<<<<< Updated upstream
 		if (pGameInfo->bSoundEffectsEnabled) {
+=======
+		if ((*pGameInfo).bSoundEffectsEnabled) {
+>>>>>>> Stashed changes
 			pEffect = new CSound((CWnd *)this, "sound\\chrdance.wav",             // Load up the sound file as a
 			                     SOUND_WAVE | SOUND_QUEUE |  SOUND_ASYNCH | SOUND_AUTODELETE);               //...Wave file, to delete itself
 		}

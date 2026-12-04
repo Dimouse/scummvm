@@ -26,6 +26,43 @@
 
 namespace Freescape {
 
+<<<<<<< Updated upstream
+=======
+struct soundFx {
+	int size;
+	float sampleRate;
+	int repetitions;
+	byte *data;
+};
+
+struct soundUnitZX {
+	bool isRaw;
+	uint16 freqTimesSeconds;
+	uint16 tStates;
+	float rawFreq;
+	uint32 rawLengthus;
+	float multiplier;
+};
+
+struct soundSpeakerFx {
+	uint16 frequencyStart;
+	uint8 frequencyDuration;
+	uint8 frequencyStepsNumber;
+	uint16 frequencyStep;
+	uint8 repetitions;
+	Common::Array<struct soundSpeakerFx *>additionalSteps;
+};
+
+struct AmigaSfxEntry {
+	byte priority;
+	Common::Array<uint16> commands;
+};
+
+struct AmigaDmaSample {
+	Common::Array<int8> data;
+};
+
+>>>>>>> Stashed changes
 // TODO: Migrate to Audio::PCSpeaker
 class SizedPCSpeaker : public Audio::PCSpeakerStream {
 public:

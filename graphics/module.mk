@@ -76,6 +76,7 @@ MODULE_OBJS += \
 	scaler/downscalerARM.o
 endif
 
+<<<<<<< Updated upstream
 ifdef USE_MACTOOLBOX
 MODULE_OBJS += \
 	mactoolbox/siphash/halfsip.o \
@@ -95,6 +96,8 @@ MODULE_OBJS += \
 	sjis.o
 endif
 
+=======
+>>>>>>> Stashed changes
 ifdef USE_MFC
 MODULE_OBJS += \
 	mfc/afx.o \

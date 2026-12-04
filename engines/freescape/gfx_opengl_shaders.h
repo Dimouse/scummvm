@@ -84,7 +84,10 @@ public:
 	virtual void useColor(uint8 r, uint8 g, uint8 b) override;
 	virtual void polygonOffset(bool enabled) override;
 	virtual void enableCulling(bool enabled) override;
+<<<<<<< Updated upstream
 	virtual void setStereoEye(StereoEye eye) override;
+=======
+>>>>>>> Stashed changes
 
 	virtual void setStippleData(byte *data) override;
 	virtual void useStipple(bool enabled) override;

@@ -131,6 +131,7 @@ void Font::read(Common::SeekableReadStream &stream) {
 
 		if (g_nancy->getGameType() >= kGameTypeNancy10) {
 			// Nancy10 added even more characters to its fonts
+<<<<<<< Updated upstream
 			_underscoreOffset				= stream.readUint16LE();
 			if (g_nancy->getGameLanguage() == Common::FR_FRA) {
 				_oeLigatureOffset			= stream.readUint16LE();
@@ -157,6 +158,21 @@ void Font::read(Common::SeekableReadStream &stream) {
 
 			numCharacters = 117;
 		}
+=======
+			_uppercaseAWithDotOffset        = stream.readUint16LE();
+			_aWithDotOffset                 = stream.readUint16LE();
+			_underscoreOffset               = stream.readUint16LE();
+			_hashOffset                     = stream.readUint16LE();
+			_dollarOffset                   = stream.readUint16LE();
+			_lessThanOffset                 = stream.readUint16LE();
+			_greaterThanOffset              = stream.readUint16LE();
+			_leftCurlyBracketOffset         = stream.readUint16LE();
+			_rightCurlyBracketOffset        = stream.readUint16LE();
+			_euroOffset                     = stream.readUint16LE();
+
+			numCharacters = 115;
+		}
+>>>>>>> Stashed changes
 	}
 
 	_characterRects.resize(numCharacters);
@@ -487,6 +503,7 @@ Common::Rect Font::getCharacterSourceRect(char chr) const {
 					offset = -1;
 				}
 				break;
+<<<<<<< Updated upstream
 			case '\xc7':
 				offset = _uppercaseCWithCedillaOffset;
 				break;
@@ -508,6 +525,32 @@ Common::Rect Font::getCharacterSourceRect(char chr) const {
 			case '\x9c':
 				offset = _oeLigatureOffset;
 				break;
+=======
+			// TODO: _uppercaseAWithDotOffset
+			// TODO: _aWithDotOffset
+			case '\x5f':
+				offset = _underscoreOffset;
+				break;
+			case '\x23':
+				offset = _hashOffset;
+				break;
+			case '\x24':
+				offset = _dollarOffset;
+				break;
+			case '\x3c':
+				offset = _lessThanOffset;
+				break;
+			case '\x3e':
+				offset = _greaterThanOffset;
+				break;
+			case '\x7b':
+				offset = _leftCurlyBracketOffset;
+				break;
+			case '\x7d':
+				offset = _rightCurlyBracketOffset;
+				break;
+			// TODO: _euroOffset
+>>>>>>> Stashed changes
 			default:
 				offset = -1;
 				break;

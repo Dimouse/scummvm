@@ -172,6 +172,7 @@ Common::Rect MacWidget::getAbsoluteDimensions() {
 	dims.translate(absPos.x, absPos.y);
 
 	return dims;
+<<<<<<< Updated upstream
 }
 
 void MacWidget::setSurface(Graphics::ManagedSurface *srf, DisposeAfterUse::Flag dispose) {
@@ -181,6 +182,8 @@ void MacWidget::setSurface(Graphics::ManagedSurface *srf, DisposeAfterUse::Flag 
 	}
 	_composeSurface = srf;
 	_dispose = dispose;
+=======
+>>>>>>> Stashed changes
 }
 
 } // End of namespace Graphics

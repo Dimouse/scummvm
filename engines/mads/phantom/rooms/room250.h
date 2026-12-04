@@ -19,6 +19,7 @@
  *
  */
 
+<<<<<<< Updated upstream:engines/mads/phantom/rooms/room250.h
 #ifndef MADS_PHANTOM_ROOM250_H
 #define MADS_PHANTOM_ROOM250_H
 
@@ -32,6 +33,12 @@ namespace Rooms {
 #define ss    local->sprite
 #define seq   local->sequence
 #define aa    local->animation
+=======
+#include "mads/dragonsphere/globals_dragonsphere.h"
+
+namespace MADS {
+namespace Dragonsphere {
+>>>>>>> Stashed changes:engines/mads/dragonsphere/globals_dragonsphere.cpp
 
 struct Scratch {        /* Room local variables */
 
@@ -41,8 +48,13 @@ struct Scratch {        /* Room local variables */
 
 };
 
+<<<<<<< Updated upstream:engines/mads/phantom/rooms/room250.h
 } // namespace Rooms
 } // namespace Phantom
 } // namespace MADS
 
 #endif
+=======
+} // End of namespace Dragonsphere
+} // End of namespace MADS
+>>>>>>> Stashed changes:engines/mads/dragonsphere/globals_dragonsphere.cpp

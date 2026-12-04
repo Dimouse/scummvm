@@ -169,7 +169,11 @@ void ButtonV1::onClick() {
 MenuV1 &ButtonV1::menu() {
 	auto menuPtr = dynamic_cast<MenuV1 *>(&g_engine->menu());
 	assert(menuPtr != nullptr);
+<<<<<<< Updated upstream
 	return *menuPtr; //-V522
+=======
+	return *menuPtr;
+>>>>>>> Stashed changes
 }
 
 const char *MenuButton::typeName() const { return "MenuButton"; }
@@ -518,17 +522,29 @@ SlideButton::SlideButton(Room *room, SeekableReadStream &stream)
 SlideButtonV2::SlideButtonV2(Room *room, SeekableReadStream &stream)
 	: SlideButton(room, stream) {
 	_valueId = stream.readSint32LE();
+<<<<<<< Updated upstream
 	_minPos = Shape(stream).firstPoint(); //-V656
 	_maxPos = Shape(stream).firstPoint(); //-V656
 	_graphicIdle = Graphic(stream);
+=======
+	_minPos = Shape(stream).firstPoint();
+	_maxPos = Shape(stream).firstPoint();
+	_graphicIdle = Graphic(stream);
+	_graphicHovered = _graphicIdle;
+>>>>>>> Stashed changes
 	_graphicClicked = Graphic(stream);
 }
 
 SlideButtonV3::SlideButtonV3(Room *room, SeekableReadStream &stream)
 	: SlideButton(room, stream) {
 	_valueId = stream.readSint32LE();
+<<<<<<< Updated upstream
 	_minPos = Shape(stream).firstPoint(); //-V656
 	_maxPos = Shape(stream).firstPoint(); //-V656
+=======
+	_minPos = Shape(stream).firstPoint();
+	_maxPos = Shape(stream).firstPoint();
+>>>>>>> Stashed changes
 	_graphicIdle = Graphic(stream);
 	_graphicHovered = Graphic(stream);
 	_graphicClicked = Graphic(stream);

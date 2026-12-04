@@ -41,7 +41,11 @@ PCSpeakerStream::PCSpeakerStream(int rate) {
 	_oscSamples = 0;
 	_remainingSamples = 0;
 	_mixedSamples = 0;
+<<<<<<< Updated upstream
 	_volume = PCSPK_DEFAULT_VOLUME;
+=======
+	_volume = 20; // The maximum volume is 255
+>>>>>>> Stashed changes
 	_commandQueue = new Common::Queue<Command>();
 	_commandActive = false;
 }

@@ -146,6 +146,7 @@ private:
 	Common::Stack<Clip> _clips;
 };
 
+<<<<<<< Updated upstream
 
 class PrintManager : DisplayContext {
 public:
@@ -182,6 +183,8 @@ private:
 	uint _disabledScreenAutoUpdateToken = 0;
 };
 
+=======
+>>>>>>> Stashed changes
 class VideoDisplayManager : public ParameterClient {
 public:
 	VideoDisplayManager(MediaStationEngine *vm);
@@ -209,6 +212,7 @@ public:
 		const PixMapImage *keyFrame,
 		const double dissolveFactor,
 		DisplayContext *displayContext);
+<<<<<<< Updated upstream
 
 	Graphics::ManagedSurface decompressRle8Bitmap(
 		const PixMapImage *source,
@@ -228,10 +232,18 @@ public:
 		int16_t blockWidth,
 		int16_t blockHeight,
 		const uint8_t *transparencyColor = nullptr);
+=======
+>>>>>>> Stashed changes
 
 	void effectTransition(Common::Array<ScriptValue> &args);
 	void setTransitionOnSync(Common::Array<ScriptValue> &args) { _scheduledTransitionOnSync = args; }
 	void doTransitionOnSync();
+
+	void setGammaValues(double red, double green, double blue);
+	void getDefaultGammaValues(double &red, double &green, double &blue);
+	void getGammaValues(double &red, double &green, double &blue);
+
+	DisplayContext _displayContext;
 
 	void setGammaValues(double red, double green, double blue);
 	void getDefaultGammaValues(double &red, double &green, double &blue);
@@ -260,13 +272,18 @@ private:
 	void blitRectsClip(
 		Graphics::ManagedSurface *dest,
 		const Common::Point &destLocation,
+<<<<<<< Updated upstream
 		const PixMapImage *source,
+=======
+		const Graphics::ManagedSurface &source,
+>>>>>>> Stashed changes
 		const Common::Array<Common::Rect> &dirtyRegion,
 		bool useTransBlit = false);
 	void rleBlitRectsClip(
 		Graphics::ManagedSurface *dest,
 		const Common::Point &destLocation,
 		const PixMapImage *source,
+<<<<<<< Updated upstream
 		const Common::Array<Common::Rect> &dirtyRegion);
 	void cccBlitRectsClip(
 		Graphics::ManagedSurface *dest,
@@ -278,6 +295,13 @@ private:
 		const Common::Point &destLocation,
 		const PixMapImage *source,
 		const Common::Array<Common::Rect> &dirtyRegion);
+=======
+		const Common::Array<Common::Rect> &dirtyRegion);
+	Graphics::ManagedSurface decompressRle8Bitmap(
+		const PixMapImage *source,
+		const Graphics::ManagedSurface *keyFrame = nullptr,
+		const Common::Point *keyFrameOffset = nullptr);
+>>>>>>> Stashed changes
 	void dissolveBlitRectsClip(
 		Graphics::ManagedSurface *dest,
 		const Common::Point &destPos,

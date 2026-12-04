@@ -25,7 +25,10 @@
 #include "common/events.h"
 
 #include "mediastation/actor.h"
+<<<<<<< Updated upstream
 #include "mediastation/events.h"
+=======
+>>>>>>> Stashed changes
 #include "mediastation/graphics.h"
 #include "mediastation/mediascript/scriptvalue.h"
 #include "mediastation/mediascript/scriptconstants.h"
@@ -35,6 +38,7 @@ namespace MediaStation {
 // Cylindrical wrapping allows content on a stage to wrap around like a cylinder - for example, when you scroll past the
 // right edge, content from the left edge appears, creating the illusion of an infinite looping world.
 enum CylindricalWrapMode : int {
+<<<<<<< Updated upstream
 	kWrapNone = 0,
 	kWrapRight = 1,
 	kWrapDown = 2,
@@ -44,6 +48,17 @@ enum CylindricalWrapMode : int {
 	kWrapLeftUp = 6,
 	kWrapLeftDown = 7,
 	kWrapRightUp = 8
+=======
+	kWrapNone = 0,        // No offset (default)
+	kWrapRight = 1,       // Right wrap (X + extent.x)
+	kWrapBottom = 2,      // Bottom wrap (Y + extent.y)
+	kWrapLeftTop = 3,     // Left + Top wrap (X - extent.x, Y - extent.y)
+	kWrapLeft = 4,        // Left wrap (X - extent.x)
+	kWrapRightBottom = 5, // Right + Bottom wrap (X + extent.x, Y + extent.y)
+	kWrapTop = 6,         // Top wrap (Y - extent.y)
+	kWrapLeftBottom = 7,  // Left + Bottom wrap (X - extent.x, Y + extent.y)
+	kWrapRightTop = 8     // Right + Top wrap (X + extent.x, Y - extent.y)
+>>>>>>> Stashed changes
 };
 
 class CameraActor;
@@ -57,10 +72,16 @@ public:
 
 	virtual ScriptValue callMethod(BuiltInMethod methodId, Common::Array<ScriptValue> &args) override;
 	virtual void readParameter(Chunk &chunk, ActorHeaderSectionType paramType) override;
+<<<<<<< Updated upstream
 	virtual void preload(const Common::Rect &rect, bool fireStepEvent = true) override;
 	virtual bool isVisible() const override { return _children.size() > 0; }
 	virtual bool isRectInMemory(const Common::Rect &rect) override;
 	bool inBounds(const Common::Point &point, const Common::Rect &bounds, const Polygon &polygon);
+=======
+	virtual void preload(const Common::Rect &rect) override;
+	virtual bool isVisible() const override { return _children.size() > 0; }
+	virtual bool isRectInMemory(const Common::Rect &rect) override;
+>>>>>>> Stashed changes
 
 	void addChildSpatialEntity(SpatialEntity *entity);
 	void removeChildSpatialEntity(SpatialEntity *entity);
@@ -73,18 +94,29 @@ public:
 		const Common::Point &point,
 		uint16 eventMask,
 		MouseActorState &state,
+<<<<<<< Updated upstream
 		bool clipMouseEvents,
+=======
+>>>>>>> Stashed changes
 		CylindricalWrapMode wrapMode = kWrapNone);
 	uint16 findActorToAcceptMouseEventsObject(
 		const Common::Point &point,
 		uint16 eventMask,
 		MouseActorState &state,
+<<<<<<< Updated upstream
 		bool clipMouseEvents);
+=======
+		bool inBounds);
+>>>>>>> Stashed changes
 	uint16 findActorToAcceptMouseEventsCamera(
 		const Common::Point &point,
 		uint16 eventMask,
 		MouseActorState &state,
+<<<<<<< Updated upstream
 		bool clipMouseEvents);
+=======
+		bool inBounds);
+>>>>>>> Stashed changes
 	virtual uint16 findActorToAcceptMouseEvents(
 		const Common::Point &point,
 		uint16 eventMask,
@@ -116,10 +148,14 @@ protected:
 	void addActorToStage(uint actorId);
 	void removeActorFromStage(uint actorId);
 	bool isRectInMemoryTest(const Common::Rect &rect, CylindricalWrapMode wrapMode);
+<<<<<<< Updated upstream
 	void preloadTest(const Common::Rect &rect, CylindricalWrapMode wrapMode, bool fireStepEvent);
 	bool inBoundsTest(Common::Point point, const Common::Rect &bounds, const Polygon &polygon);
 	bool inBoundsCamera(const Common::Point &point, const Common::Rect &bounds, const Polygon &polygon);
 	bool inBoundsObject(const Common::Point &point, const Common::Rect &bounds, const Polygon &polygon);
+=======
+	void preloadTest(const Common::Rect &rect, CylindricalWrapMode wrapMode);
+>>>>>>> Stashed changes
 
 	bool assertHasNoParent(const SpatialEntity *entity);
 	bool assertHasParentThatIsNotMe(const SpatialEntity *entity) { return !assertIsMyChild(entity); }
@@ -143,7 +179,11 @@ protected:
 class RootStage : public StageActor {
 public:
 	friend class StageDirector;
+<<<<<<< Updated upstream
 	RootStage();
+=======
+	RootStage() : StageActor() { _id = ROOT_STAGE_ACTOR_ID; };
+>>>>>>> Stashed changes
 
 	virtual uint16 findActorToAcceptMouseEvents(
 		const Common::Point &point,

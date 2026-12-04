@@ -75,15 +75,22 @@ void RippedLetterPuzzleData::synchronize(Common::Serializer &ser) {
 
 	// A piece may still be held while saving; make sure the saved data
 	// has it back in the last place it was picked up from
+<<<<<<< Updated upstream
 	if (ser.isSaving() && pickedUpPieceID != -1) {
 		serializedOrder[pickedUpPieceLastPos] = pickedUpPieceID;
 		serializedRotations[pickedUpPieceLastPos] = pickedUpPieceRot;
+=======
+	if (ser.isSaving() && _pickedUpPieceID != -1) {
+		serializedOrder[_pickedUpPieceLastPos] = _pickedUpPieceID;
+		serializedRotations[_pickedUpPieceLastPos] = _pickedUpPieceRot;
+>>>>>>> Stashed changes
 	}
 
 	ser.syncArray(serializedOrder.data(), serializedOrder.size(), Common::Serializer::Byte);
 	ser.syncArray(serializedRotations.data(), serializedRotations.size(), Common::Serializer::Byte);
 
 	if (ser.isLoading()) {
+<<<<<<< Updated upstream
 		Common::move(serializedOrder.begin(), serializedOrder.end(), order.begin());
 		Common::move(serializedRotations.begin(), serializedRotations.end(), rotations.begin());
 	}
@@ -91,6 +98,10 @@ void RippedLetterPuzzleData::synchronize(Common::Serializer &ser) {
 	if (ser.getVersion() >= 9) {
 		ser.syncAsByte(playerHasTriedPuzzle);
 		ser.syncAsUint16LE(sceneId);
+=======
+		order = serializedOrder;
+		rotations = serializedRotations;
+>>>>>>> Stashed changes
 	}
 }
 
@@ -360,6 +371,46 @@ void QuizPuzzleData::synchronize(Common::Serializer &ser) {
 			byte num = (byte)entry._value.size();
 			ser.syncAsByte(num);
 			auto &tt = typedText[key];
+			for (uint i = 0; i < num; ++i) {
+				byte b = entry._value[i] ? 1 : 0;
+				ser.syncAsByte(b);
+				ser.syncString(tt[i]);
+			}
+		}
+	}
+}
+
+void QuizPuzzleData::synchronize(Common::Serializer &ser) {
+	// Serialize as: numScenes, then for each scene: sceneID, numBoxes, box data
+	uint16 numScenes = (uint16)boxCorrect.size();
+	ser.syncAsUint16LE(numScenes);
+
+	if (ser.isLoading()) {
+		boxCorrect.clear();
+		typedText.clear();
+		for (uint16 s = 0; s < numScenes; ++s) {
+			uint16 sceneID = 0;
+			ser.syncAsUint16LE(sceneID);
+			byte num = 0;
+			ser.syncAsByte(num);
+			auto &bc = boxCorrect[sceneID];
+			auto &tt = typedText[sceneID];
+			bc.resize(num, false);
+			tt.resize(num);
+			for (uint i = 0; i < num; ++i) {
+				byte b = 0;
+				ser.syncAsByte(b);
+				bc[i] = (b != 0);
+				ser.syncString(tt[i]);
+			}
+		}
+	} else {
+		for (auto &entry : boxCorrect) {
+			uint16 sceneID = entry._key;
+			ser.syncAsUint16LE(sceneID);
+			byte num = (byte)entry._value.size();
+			ser.syncAsByte(num);
+			auto &tt = typedText[sceneID];
 			for (uint i = 0; i < num; ++i) {
 				byte b = entry._value[i] ? 1 : 0;
 				ser.syncAsByte(b);
@@ -1238,6 +1289,7 @@ PuzzleData *makePuzzleData(const uint32 tag) {
 		return new AssemblyPuzzleData();
 	case QuizPuzzleData::getTag():
 		return new QuizPuzzleData();
+<<<<<<< Updated upstream
 	case BeadPuzzleData::getTag():
 		return new BeadPuzzleData();
 	case SortPuzzleData::getTag():
@@ -1246,6 +1298,8 @@ PuzzleData *makePuzzleData(const uint32 tag) {
 		return new MagnetMazePuzzleData();
 	case GridMapPuzzleData::getTag():
 		return new GridMapPuzzleData();
+=======
+>>>>>>> Stashed changes
 	case JournalData::getTag():
 		return new JournalData();
 	case TasklistData::getTag():

@@ -34,7 +34,11 @@ ImageInfo::ImageInfo(Chunk &chunk) {
 		__func__, _imageDataStartOffset, static_cast<uint>(_compressionType), _stride);
 }
 
+<<<<<<< Updated upstream
 PixMapImage::PixMapImage(Chunk &chunk, const ImageInfo &imageInfo, bool decompressInPlace) : _imageInfo(imageInfo) {
+=======
+PixMapImage::PixMapImage(Chunk &chunk, const ImageInfo &imageInfo) : _imageInfo(imageInfo) {
+>>>>>>> Stashed changes
 	if (stride() < width()) {
 		warning("%s: Got stride less than width", __func__);
 	}
@@ -64,7 +68,11 @@ PixMapImage::PixMapImage(Chunk &chunk, const ImageInfo &imageInfo, bool decompre
 	}
 }
 
+<<<<<<< Updated upstream
 PixMapImage::PixMapImage(const ImageInfo &imageInfo, bool decompressInPlace) : _imageInfo(imageInfo) {
+=======
+PixMapImage::PixMapImage(const ImageInfo &imageInfo) : _imageInfo(imageInfo) {
+>>>>>>> Stashed changes
 	_image.create(stride(), height(), Graphics::PixelFormat::createFormatCLUT8());
 }
 

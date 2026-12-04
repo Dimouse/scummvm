@@ -19,6 +19,21 @@
  *
  */
 
+<<<<<<<< Updated upstream:engines/mads/nebular/mads/mads.cpp
 #include "mads/nebular/mads/inventory.h"
 #include "mads/nebular/mads/quotes.h"
 #include "mads/nebular/mads/words.h"
+========
+#include "phoenixvr/rectf.h"
+#include "phoenixvr/angle.h"
+
+namespace PhoenixVR {
+
+PointF RectF::transform(float ax, float ay, float fov) {
+	AngleX x(ax);
+	AngleX y(-ay); // not a typo, we need 0;pi*2 range
+	return {x.angle(), y.angle()};
+}
+
+} // namespace PhoenixVR
+>>>>>>>> Stashed changes:engines/phoenixvr/rectf.cpp

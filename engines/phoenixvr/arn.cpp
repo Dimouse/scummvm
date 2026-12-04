@@ -20,8 +20,12 @@
  */
 
 #include "phoenixvr/arn.h"
+<<<<<<< Updated upstream
 #include "common/stream.h"
 #include "phoenixvr/phoenixvr.h"
+=======
+#include "common/file.h"
+>>>>>>> Stashed changes
 
 namespace PhoenixVR {
 ARN *ARN::create() {
@@ -30,6 +34,7 @@ ARN *ARN::create() {
 	uint idx = 1;
 	while (true) {
 		auto arnName = Common::String::format("BData%u.arn", idx++);
+<<<<<<< Updated upstream
 		Common::ScopedPtr<Common::SeekableReadStream> file(g_engine->open(arnName));
 		if (!file) {
 			break;
@@ -37,11 +42,21 @@ ARN *ARN::create() {
 		Common::Array<byte> data(file->size());
 		debug("arn: loading %s, %ld bytes", arnName.c_str(), (long)file->size());
 		if (file->read(data.data(), data.size()) != data.size())
+=======
+		Common::File file;
+		if (!file.open(Common::Path{arnName})) {
+			break;
+		}
+		Common::Array<byte> data(file.size());
+		debug("arn: loading %s, %ld bytes", arnName.c_str(), (long)file.size());
+		if (file.read(data.data(), data.size()) != data.size())
+>>>>>>> Stashed changes
 			error("arn short read");
 		arn->_archives.push_back(Common::move(data));
 	}
 	debug("loaded %u archives", arn->_archives.size());
 
+<<<<<<< Updated upstream
 	Common::ScopedPtr<Common::SeekableReadStream> file(g_engine->open("BDataHeader.vit"));
 	if (!file)
 		return nullptr;
@@ -51,10 +66,21 @@ ARN *ARN::create() {
 
 	auto numEntries = file->readUint32LE();
 	auto version = file->readUint32LE();
+=======
+	Common::File file;
+	if (!file.open("BDataHeader.vit"))
+		return nullptr;
+
+	Graphics::PixelFormat format(2, 5, 6, 5, 0, 11, 5, 0, 0);
+
+	auto numEntries = file.readUint32LE();
+	auto version = file.readUint32LE();
+>>>>>>> Stashed changes
 	debug("arn: found %u entries, version: %u", numEntries, version);
 	uint prevArchive = 0;
 	uint offset = 0;
 	while (numEntries--) {
+<<<<<<< Updated upstream
 		auto name = file->readString(0, 32);
 		Entry &entry = arn->_surfaces[name];
 		auto &rect = entry.rect;
@@ -64,6 +90,17 @@ ARN *ARN::create() {
 		rect.bottom = file->readSint32LE();
 		auto archive = file->readUint32LE();
 		auto size = file->readUint32LE();
+=======
+		auto name = file.readString(0, 32);
+		Entry &entry = arn->_surfaces[name];
+		auto &rect = entry.rect;
+		rect.left = file.readSint32LE();
+		rect.top = file.readSint32LE();
+		rect.right = file.readSint32LE();
+		rect.bottom = file.readSint32LE();
+		auto archive = file.readUint32LE();
+		auto size = file.readUint32LE();
+>>>>>>> Stashed changes
 		debug("arn: %u: %s, %s, %u bytes", archive, name.c_str(), entry.rect.toString().c_str(), size);
 		if (archive != prevArchive) {
 			offset = 0;
@@ -75,7 +112,11 @@ ARN *ARN::create() {
 		auto &data = arn->_archives[archive - 1];
 		assert(offset + size <= data.size());
 		entry.surface.init(rect.width(), rect.height(), rect.width() * bpp, data.data() + offset, format);
+<<<<<<< Updated upstream
 		file->skip(4); // unk, usually 1
+=======
+		file.skip(4); // unk, usually 1
+>>>>>>> Stashed changes
 		offset += size;
 	}
 

@@ -31,10 +31,14 @@ namespace Sound {
 
 class Midi {
 private:
+<<<<<<< Updated upstream
 	// Trigger to fire once the current track has finished, or -1 for none.
 	// _pendingEndTrigger hands it from the audio thread to the main thread.
 	int _midiEndTrigger;
 	int _pendingEndTrigger;
+=======
+	static int _midiEndTrigger;
+>>>>>>> Stashed changes
 
 	Common::Mutex _mutex;
 

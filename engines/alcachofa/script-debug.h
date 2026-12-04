@@ -115,6 +115,12 @@ static const char *const KernelCallNames[] = {
 	"FadeOut2",
 	"LerpCamXYZ",
 	"LerpCamToObjectKeepingZ",
+<<<<<<< Updated upstream
+=======
+
+	"SheriffTakesCharacter",
+	"ChangeDoor",
+>>>>>>> Stashed changes
 	"Disguise"
 };
 

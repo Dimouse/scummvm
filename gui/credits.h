@@ -542,8 +542,11 @@ static const char *const credits[] = {
 "",
 "C1""PhoenixVR",
 "C0""Vladimir Menshakov",
+<<<<<<< Updated upstream
 "C0""Scorp",
 "C2""Dracula 1/2 and Messenger support, Engine improvements",
+=======
+>>>>>>> Stashed changes
 "C0""Hermann Noll",
 "C2""Help with 3D VR projections",
 "",
@@ -780,10 +783,13 @@ static const char *const credits[] = {
 "C0""Matthew Jimenez",
 "C0""Paul Robson",
 "C2""(Akalabeth)",
+<<<<<<< Updated upstream
 "C0""Voyager Dragon",
 "C2""(U2 Patch)",
 "C0""Voyager Dragon",
 "C2""(U3 Patch)",
+=======
+>>>>>>> Stashed changes
 "C0""Daniel c. W\303\274rl",
 "C2""(Nuvie)",
 "C0""Eric Fry",

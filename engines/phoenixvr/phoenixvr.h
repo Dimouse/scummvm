@@ -27,7 +27,10 @@
 #include "common/fs.h"
 #include "common/hash-str.h"
 #include "common/keyboard.h"
+<<<<<<< Updated upstream
 #include "common/ptr.h"
+=======
+>>>>>>> Stashed changes
 #include "common/random.h"
 #include "common/scummsys.h"
 #include "common/serializer.h"
@@ -43,6 +46,7 @@
 #include "phoenixvr/detection.h"
 #include "phoenixvr/region_set.h"
 #include "phoenixvr/script.h"
+<<<<<<< Updated upstream
 #include "phoenixvr/variables.h"
 #include "phoenixvr/vr.h"
 
@@ -50,6 +54,10 @@ namespace Common {
 struct Event;
 }
 
+=======
+#include "phoenixvr/vr.h"
+
+>>>>>>> Stashed changes
 namespace Graphics {
 class Font;
 }
@@ -57,7 +65,10 @@ class Font;
 namespace PhoenixVR {
 
 class ARN;
+<<<<<<< Updated upstream
 class Subtitles;
+=======
+>>>>>>> Stashed changes
 struct PhoenixVRGameDescription;
 struct GameState;
 
@@ -68,8 +79,11 @@ enum struct RolloverType : uint8 {
 };
 
 class PhoenixVREngine : public Engine {
+<<<<<<< Updated upstream
 	friend class ARN;
 
+=======
+>>>>>>> Stashed changes
 private:
 	static constexpr uint kFPSLimit = 60;
 	static constexpr float kMaxTick = 4.0f / kFPSLimit;
@@ -93,8 +107,11 @@ public:
 
 	uint32 getFeatures() const;
 
+<<<<<<< Updated upstream
 	int version() const;
 
+=======
+>>>>>>> Stashed changes
 	bool gameIdMatches(const char *gameId) const;
 
 	/**
@@ -107,7 +124,10 @@ public:
 	bool hasFeature(EngineFeature f) const override {
 		return (f == kSupportsLoadingDuringRuntime) ||
 			   (f == kSupportsSavingDuringRuntime) ||
+<<<<<<< Updated upstream
 			   (f == kSupportsSubtitleOptions) ||
+=======
+>>>>>>> Stashed changes
 			   (f == kSupportsReturnToLauncher);
 	};
 
@@ -126,22 +146,33 @@ public:
 	// Script API
 	void setNextScript(const Common::String &path);
 	bool goToWarp(const Common::String &warp, bool savePrev = false);
+<<<<<<< Updated upstream
 	void goToLevel(const Common::String &name);
 	void returnToWarp();
 	void loadCursor(int idx, const Common::String &path, int offsetX, int offsetY);
 	void setCursorDefault(int idx, const Common::String &path);
 	void setCursorDefault(int idx, int cursorIdx);
+=======
+	void returnToWarp();
+	void setCursorDefault(int idx, const Common::String &path);
+>>>>>>> Stashed changes
 	void setCursor(const Common::String &path, const Common::String &warp, int idx);
 	void hideCursor(const Common::String &warp, int idx);
 
 	void playSound(const Common::String &sound, Audio::Mixer::SoundType type, uint8 volume, int loops, bool spatial = false, float angle = 0);
+<<<<<<< Updated upstream
 	void playRandomSound(const Common::String &sound, Audio::Mixer::SoundType type, uint8 volume, int probability, int loops);
+=======
+>>>>>>> Stashed changes
 	void stopSound(const Common::String &sound);
 	void stopAllSounds();
 	void playMovie(const Common::String &movie);
 
 	void declareVariable(const Common::String &name);
+<<<<<<< Updated upstream
 	bool hasVariable(const Common::String &name) const;
+=======
+>>>>>>> Stashed changes
 	void setVariable(const Common::String &name, int value);
 	int getVariable(const Common::String &name) const;
 
@@ -155,8 +186,12 @@ public:
 
 	void resetLockKey();
 	void lockKey(int idx, const Common::String &warp);
+<<<<<<< Updated upstream
 	void startTimer(float seconds, bool showTimer);
 	void startTimer(float seconds, bool showTimer, const Common::String &warp);
+=======
+	void startTimer(float seconds);
+>>>>>>> Stashed changes
 	void pauseTimer(bool pause, bool deactivate);
 	void killTimer();
 	void playAnimation(const Common::String &name, const Common::String &var, int varValue, float speed);
@@ -166,14 +201,20 @@ public:
 	}
 	void interpolateAngle(float x, float y, float speed, float zoom);
 	void fade(int start, int stop, int speed);
+<<<<<<< Updated upstream
 	void transFade(int speed);
+=======
+>>>>>>> Stashed changes
 
 	void setXMax(float max) {
 		_angleY.setRange(-max, max);
 	}
+<<<<<<< Updated upstream
 	void limitView(float min, float max) {
 		_angleY.setRange(kPi2 - max, kPi2 - min);
 	}
+=======
+>>>>>>> Stashed changes
 
 	// this is set to large values and effectively useless
 	void setYMax(float min, float max) {
@@ -197,8 +238,11 @@ public:
 	Common::Error loadGameStream(Common::SeekableReadStream *stream) override;
 	Common::Error saveGameStream(Common::WriteStream *stream, bool isAutosave = false) override;
 	void drawSlot(int idx, int face, int x, int y);
+<<<<<<< Updated upstream
 	void drawSaveCard(int idx);
 	void loadSaveCardSprite(int idx, const Common::String &name);
+=======
+>>>>>>> Stashed changes
 	void captureContext();
 
 	void setContextLabel(const Common::String &contextLabel) {
@@ -209,18 +253,25 @@ public:
 
 	bool wasRestarted() const { return _restarted; }
 	bool wasLoaded() const { return _loaded; }
+<<<<<<< Updated upstream
 	uint currentLevel() const;
+=======
+>>>>>>> Stashed changes
 
 	void saveVariables();
 	void loadVariables();
 
 	void rollover(int textId, RolloverType type);
+<<<<<<< Updated upstream
 	void clearText();
+=======
+>>>>>>> Stashed changes
 	void showWaves();
 	void restart();
 	bool setNextLevel();
 
 	void setGlobalVolume(int vol);
+<<<<<<< Updated upstream
 	void setGlobalPan(int pan);
 	void drawArchiveImage(const Common::String &image, int x, int y);
 	void drawArchiveText(int textId, const Common::Rect &dstRect, int size, bool bold, uint16 color);
@@ -270,18 +321,29 @@ private:
 		Common::Point offset;
 	};
 
+=======
+
+private:
+>>>>>>> Stashed changes
 	static Common::String removeDrive(const Common::String &path);
 	Common::SeekableReadStream *open(const Common::String &name, Common::String *origName = nullptr);
 	Common::SeekableReadStream *tryOpen(const Common::Path &name, Common::String *origName);
 
+<<<<<<< Updated upstream
 	Graphics::ManagedSurface *loadSurface(const Common::String &path);
 	CachedCursor *loadCursor(const Common::String &path, int offsetX = -1, int offsetY = -1);
+=======
+	Graphics::Surface *loadSurface(const Common::String &path);
+	Graphics::Surface *loadCursor(const Common::String &path);
+	void paint(Graphics::Surface &src, Common::Point dst);
+>>>>>>> Stashed changes
 	PointF currentVRPos() const {
 		return RectF::transform(_angleX.angle(), _angleY.angle(), _fov);
 	}
 	void tick(float dt);
 	void tickTimer(float dt);
 	void loadNextScript();
+<<<<<<< Updated upstream
 	const Graphics::Surface *findArchiveImage(const Common::String &image) const;
 	void renderVR(float dt);
 	void renderArchiveImages();
@@ -305,6 +367,13 @@ private:
 	Common::String getLevelLabel(const Common::String &script) const;
 	Common::String getLevelScript(const Level &level) const;
 	void saveThumbnail();
+=======
+	void renderVR(float dt);
+	void renderTimer();
+	void renderFade(int color);
+	void resetState();
+	const Graphics::Font *getFont(int size, bool bold) const;
+>>>>>>> Stashed changes
 
 private:
 	bool _hasFocus = true;
@@ -312,6 +381,7 @@ private:
 	Common::String _nextScript;
 	Common::Path _currentScriptPath;
 	int _warpIdx = -1;
+<<<<<<< Updated upstream
 	int _vrWarpIdx = -1; // temporary v2 hack
 	Script::ConstWarpPtr _warp;
 	int _nextWarp = -1;
@@ -320,6 +390,12 @@ private:
 	int _hoverIndex = -1;
 	int _hoverLeaveIndex = -1;
 	int _messengerInventoryHover = -1;
+=======
+	Script::ConstWarpPtr _warp;
+	int _nextWarp = -1;
+	int _prevWarp = -1;
+	int _hoverIndex = -1;
+>>>>>>> Stashed changes
 	int _nextTest = -1;
 
 	struct KeyCodeHash : public Common::UnaryFunction<Common::KeyCode, uint> {
@@ -327,16 +403,23 @@ private:
 	};
 
 	Common::Array<Common::String> _lockKey;
+<<<<<<< Updated upstream
 
 	Variables _variables;
 	Common::Array<int> _state;
 
+=======
+	Common::Array<Common::String> _variableOrder;
+	Common::Array<int> _variableSnapshot;
+	Common::HashMap<Common::String, int, Common::IgnoreCase_Hash, Common::IgnoreCase_EqualTo> _variables;
+>>>>>>> Stashed changes
 	struct Sound {
 		Audio::SoundHandle handle;
 		bool spatial;
 		float angle;
 		uint8 volume;
 		int loops;
+<<<<<<< Updated upstream
 		Common::SharedPtr<Subtitles> subtitles;
 	};
 	Common::HashMap<Common::String, Sound, Common::IgnoreCase_Hash, Common::IgnoreCase_EqualTo> _sounds;
@@ -350,10 +433,15 @@ private:
 	};
 	Common::Array<RandomSound> _randomSounds;
 
+=======
+	};
+	Common::HashMap<Common::String, Sound, Common::IgnoreCase_Hash, Common::IgnoreCase_EqualTo> _sounds;
+>>>>>>> Stashed changes
 	Common::ScopedPtr<Script> _script;
 
 	Common::ScopedPtr<RegionSet> _regSet;
 
+<<<<<<< Updated upstream
 	struct PreloadedCursor {
 		Common::String path;
 	};
@@ -386,6 +474,14 @@ private:
 	Common::String _currentMusic;
 	int _currentMusicVolume = 0;
 	int _globalPan = 128;
+=======
+	Common::HashMap<Common::String, Graphics::Surface *, Common::IgnoreCase_Hash, Common::IgnoreCase_EqualTo> _cursorCache;
+
+	Common::Array<Common::Array<Common::String>> _cursors;
+	Common::String _defaultCursor[2];
+	Common::String _currentMusic;
+	int _currentMusicVolume = 0;
+>>>>>>> Stashed changes
 
 	VR _vr;
 	float _fov;
@@ -397,15 +493,20 @@ private:
 	static constexpr byte kPaused = 2;
 	static constexpr byte kActive = 4;
 	byte _timerFlags = 0;
+<<<<<<< Updated upstream
 	bool _showTimer = false;
 	float _timer = 0, _initialTimer = 0;
 	Common::String _timerWarp;
+=======
+	float _timer = 0, _initialTimer = 0;
+>>>>>>> Stashed changes
 
 	Common::String _contextScript;
 	Common::String _contextLabel;
 	Common::Array<byte> _capturedState;
 	Common::Array<byte> _loadedState;
 
+<<<<<<< Updated upstream
 	Common::HashMap<int, Common::U32String> _textes;
 
 	static const int kFontSizeCount = 6;
@@ -429,6 +530,22 @@ private:
 	bool _loaded = false;
 
 	Video::VideoDecoder *_currentDecoder = nullptr;
+=======
+	Common::HashMap<int, Common::String> _textes;
+
+	Common::ScopedPtr<Graphics::Font> _font12;
+	Common::ScopedPtr<Graphics::Font> _font14;
+	Common::ScopedPtr<Graphics::Font> _font18;
+
+	Common::ScopedPtr<Graphics::ManagedSurface> _text;
+	Common::Rect _textRect;
+
+	Common::Array<Common::String> _levels;
+	uint _currentLevel = 0;
+
+	bool _restarted = false;
+	bool _loaded = false;
+>>>>>>> Stashed changes
 };
 
 extern PhoenixVREngine *g_engine;

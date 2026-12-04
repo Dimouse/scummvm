@@ -56,7 +56,11 @@ TestExitStatus PrintingTests::printTestPage() {
 	}
 
 	// Print ScummVM logo
+<<<<<<< Updated upstream
 	Common::SharedPtr<Graphics::ManagedSurface> logo = g_gui.theme()->getImageSurface("logo.bmp");
+=======
+	const Graphics::ManagedSurface *logo = g_gui.theme()->getImageSurface("logo.bmp");
+>>>>>>> Stashed changes
 	if (!logo) {
 		warning("Failed to load the ScummVM logo.");
 		return kTestFailed;

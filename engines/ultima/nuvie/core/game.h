@@ -22,6 +22,10 @@
 #ifndef NUVIE_CORE_GAME_H
 #define NUVIE_CORE_GAME_H
 
+<<<<<<< Updated upstream
+=======
+#include "ultima/shared/std/containers.h"
+>>>>>>> Stashed changes
 #include "common/str.h"
 #include "ultima/nuvie/core/nuvie_defs.h"
 

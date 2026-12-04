@@ -1,4 +1,8 @@
+<<<<<<< Updated upstream
 ScummVM 2026.4.1git - OPENPANDORA README - HOW TO INSTALL
+=======
+ScummVM 2026.2.0 - OPENPANDORA README - HOW TO INSTALL
+>>>>>>> Stashed changes
 ------------------------------------------------------------------------
 
 Please refer to the:

@@ -41,12 +41,19 @@ enum class MainMenuAction : int32 {
 	Exit,
 	NextSave,
 	PrevSave,
+<<<<<<< Updated upstream
 	NewGame, // unused in any game
 	AlsoExit, // there seems to be no difference to Exit
 
 	ConfirmSavestate, // only used in V1
 	Accept, // only used in V2
 	Cancel, // only used in V2
+=======
+	NewGame,
+	AlsoExit, // there seems to be no difference to Exit
+
+	ConfirmSavestate, // only used in V1
+>>>>>>> Stashed changes
 };
 
 enum class OptionsMenuAction : int32 {
@@ -132,6 +139,7 @@ protected:
 	void setOptionsState() override;
 };
 
+<<<<<<< Updated upstream
 class MenuV2 : public Menu {
 public:
 	void updateOpeningMenu() override;
@@ -143,6 +151,8 @@ protected:
 	void toggleMessageBox(bool show);
 };
 
+=======
+>>>>>>> Stashed changes
 class MenuV1 : public Menu {
 public:
 	void updateOpeningMenu() override;

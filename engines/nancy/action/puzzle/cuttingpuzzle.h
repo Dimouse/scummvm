@@ -22,7 +22,11 @@
 #ifndef NANCY_ACTION_CUTTINGPUZZLE_H
 #define NANCY_ACTION_CUTTINGPUZZLE_H
 
+<<<<<<< Updated upstream
 #include "engines/nancy/action/puzzlerecord.h"
+=======
+#include "engines/nancy/action/actionrecord.h"
+>>>>>>> Stashed changes
 #include "engines/nancy/commontypes.h"
 
 namespace Nancy {
@@ -41,7 +45,11 @@ namespace Action {
 //
 // The puzzle is solved when grooveDepths[i] == correctGrooves[i] for all i.
 //
+<<<<<<< Updated upstream
 class CuttingPuzzle : public PuzzleRecord {
+=======
+class CuttingPuzzle : public RenderActionRecord {
+>>>>>>> Stashed changes
 public:
 	CuttingPuzzle() : PuzzleRecord(7) {}
 	virtual ~CuttingPuzzle() {}
@@ -52,6 +60,7 @@ public:
 	void execute() override;
 	void handleInput(NancyInput &input) override;
 
+<<<<<<< Updated upstream
 	bool isViewportRelative() const override { return true; }
 
 protected:
@@ -64,6 +73,19 @@ protected:
 
 	Common::String getRecordTypeName() const override { return "CuttingPuzzle"; }
 
+=======
+protected:
+	enum SubState {
+		kIdle           = 0, // waiting for player input, or checking solution
+		kLatheFinished  = 1, // one lathe run ended; determine outcome
+		kWaitTimer      = 2, // waiting for frame-advance delay
+		kWaitDoneSound  = 3  // waiting for the completion sound to finish
+	};
+
+	Common::String getRecordTypeName() const override { return "CuttingPuzzle"; }
+	bool isViewportRelative() const override { return true; }
+
+>>>>>>> Stashed changes
 	void redrawSurface();
 	int grooveTypeForIndex(int i) const;
 
@@ -99,16 +121,32 @@ protected:
 
 	Common::Array<int16> _correctGrooves;        // data+0x3cc  8 target depths (one per groove slot)
 
+<<<<<<< Updated upstream
 	SoundDescription _latheSound;     // data+0x3dc  looping lathe running sound
 	SoundDescription _moveSound;      // data+0x40d  move left & right sound
 	SoundDescription _startStopSound; // data+0x43e  on/off switch sound
 	SoundDescription _depthSound;     // data+0x46f  depth adjust sound
 	SoundDescription _cutSound;       // data+0x4a0  groove-cutting sound
+=======
+	SoundDescription _latheSound;  // data+0x3dc  looping lathe running sound
+	SoundDescription _clickSound;  // data+0x40d  click sound (lever / UI)
+	SoundDescription _clickSound2; // data+0x43e  click sound 2
+	SoundDescription _clickSound3; // data+0x46f  click sound 3
+	SoundDescription _cutSound;    // data+0x4a0  groove-cutting sound
+
+	SceneChangeWithFlag _puzzleSolvedScene;    // data+0x4d1 (25 bytes)
+	uint16 _doneSoundDelaySecs = 0;        // data+0x4ea  wait before playing done sound (seconds)
+	SoundDescription _doneSound;           // data+0x4ec
+>>>>>>> Stashed changes
 
 	byte  _itemCheckByte = 0;              // data+0x51d  0=no check, nonzero=require inventory item
 	int16 _itemID        = -1;             // data+0x51e
 
 	SceneChangeDescription _missingGogglesScene;    // data+0x520  (20 bytes + 2-byte skip = 22 bytes total)
+<<<<<<< Updated upstream
+=======
+	SceneChangeWithFlag    _cancelScene;   // data+0x536  (25 bytes)
+>>>>>>> Stashed changes
 
 	// ---- runtime state ----
 

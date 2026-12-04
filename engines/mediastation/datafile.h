@@ -91,6 +91,10 @@ public:
 	Common::String readTypedString();
 	VersionInfo readTypedVersion();
 	uint32 readTypedChannelIdent();
+<<<<<<< Updated upstream
+=======
+	Polygon readTypedPolygon();
+>>>>>>> Stashed changes
 
 private:
 	void readAndVerifyType(DatumType type);

@@ -1182,8 +1182,11 @@ PhoenixVR
 
    * - Vladimir Menshakov
      -
+<<<<<<< Updated upstream
    * - Scorp
      - Dracula 1/2 and Messenger support, Engine improvements
+=======
+>>>>>>> Stashed changes
    * - Hermann Noll
      - Help with 3D VR projections
 
@@ -1667,10 +1670,13 @@ Ultima
      -
    * - Paul Robson
      - (Akalabeth)
+<<<<<<< Updated upstream
    * - Voyager Dragon
      - (U2 Patch)
    * - Voyager Dragon
      - (U3 Patch)
+=======
+>>>>>>> Stashed changes
    * - Daniel c. Würl
      - (Nuvie)
    * - Eric Fry

@@ -1108,6 +1108,7 @@ static void listGames(const Common::String &engineID, bool jsonOutput) {
 				continue;
 			}
 
+<<<<<<< Updated upstream
 			if (all || Common::find(engines.begin(), engines.end(), p->getName()) != engines.end()) {
 				PlainGameList list = p->get<MetaEngineDetection>().getSupportedGames();
 				for (const auto &v : list) {
@@ -1123,10 +1124,30 @@ static void listGames(const Common::String &engineID, bool jsonOutput) {
 					} else {
 						printf("%-30s %s\n", gameId.c_str(), v.description);
 					}
+=======
+		if (all || Common::find(engines.begin(), engines.end(), p->getName()) != engines.end()) {
+			PlainGameList list = p->get<MetaEngineDetection>().getSupportedGames();
+			bool first = true;
+			for (const auto &v : list) {
+				const Common::String &gameId = buildQualifiedGameName(p->get<MetaEngineDetection>().getName(), v.gameId);
+				if (jsonOutput) {
+					if (!first) {
+						printf(",\n");
+					} else {
+						printf("\n");
+					}
+					first = false;
+					printf("  \"%s\": \"%s\"", gameId.c_str(), v.description);
+				} else {
+					printf("%-30s %s\n", gameId.c_str(), v.description);
+>>>>>>> Stashed changes
 				}
 			}
 		}
 	} while (PluginMan.loadNextPlugin());
+	if (jsonOutput) {
+		printf("\n}\n");
+	}
 	if (jsonOutput) {
 		printf("\n}\n");
 	}
@@ -1166,6 +1187,7 @@ static void listEngines(bool jsonOutput) {
 			"--------------- ------------------------------------------------------\n");
 	}
 
+<<<<<<< Updated upstream
 	bool first = true;
 	// The uncached plugin manager keeps only one engine plugin in memory at a time
 	PluginMan.loadFirstPlugin();
@@ -1192,6 +1214,30 @@ static void listEngines(bool jsonOutput) {
 			}
 		}
 	} while (PluginMan.loadNextPlugin());
+=======
+	const PluginList &plugins = EngineMan.getPlugins(PLUGIN_TYPE_ENGINE);
+	bool first = true;
+	for (const auto &plugin : plugins) {
+		const Plugin *p = EngineMan.findDetectionPlugin(plugin->getName());
+		/* If for some reason, we can't find the MetaEngineDetection for this Engine, just ignore it */
+		if (!p) {
+			continue;
+		}
+
+		if (jsonOutput) {
+			if (!first) {
+				printf(",\n");
+			} else {
+				printf("\n");
+				first = false;
+			}
+			printf("  \"%s\": \"%s\"", p->get<MetaEngineDetection>().getName(),
+			       p->get<MetaEngineDetection>().getEngineName());
+		} else {
+			printf("%-15s %s\n", p->get<MetaEngineDetection>().getName(), p->get<MetaEngineDetection>().getEngineName());
+		}
+	}
+>>>>>>> Stashed changes
 	if (jsonOutput) {
 		printf("\n}\n");
 	}

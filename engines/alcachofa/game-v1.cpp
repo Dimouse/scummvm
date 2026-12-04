@@ -90,7 +90,11 @@ static constexpr const ScriptKernelTask kScriptKernelTaskMap[] = {
 	ScriptKernelTask::ChangeCharacter,
 	ScriptKernelTask::LerpOrSetCam,
 	ScriptKernelTask::Drop,
+<<<<<<< Updated upstream
 	ScriptKernelTask::Nop,
+=======
+	ScriptKernelTask::ChangeDoor,
+>>>>>>> Stashed changes
 	ScriptKernelTask::Disguise,
 	ScriptKernelTask::ToggleRoomFloor,
 	ScriptKernelTask::SetDialogLineReturn,
@@ -183,10 +187,13 @@ public:
 		return Point(g_system->getWidth() / 2, 150);
 	}
 
+<<<<<<< Updated upstream
 	Point getObjectNameOffset() override {
 		return Point(0, -50);
 	}
 
+=======
+>>>>>>> Stashed changes
 	const char *getMenuRoom() override {
 		return "MENU";
 	}
@@ -381,6 +388,7 @@ public:
 	}
 
 	Path getVideoPath(int32 videoId) override {
+<<<<<<< Updated upstream
 		const auto &desc = g_engine->gameDescription();
 		return desc.desc.flags & ADGF_CD
 			? Path(String::format("disk1/Install/bin/data%02d.bin", videoId))
@@ -389,6 +397,13 @@ public:
 
 	String getMusicPath(int32 trackId) override {
 		const Room *room = g_engine->player().lastGameRoom();
+=======
+		return Path(String::format("disk1/Install/bin/data%02d.bin", videoId));
+	}
+
+	String getMusicPath(int32 trackId) override {
+		const Room *room = g_engine->player().currentRoom();
+>>>>>>> Stashed changes
 		const int diskId = room != nullptr && room->mapIndex() == 1 ? 2 : 1;
 		return String::format("disk%d/track%02d", diskId, trackId);
 	}
@@ -405,7 +420,11 @@ public:
 	}
 
 	String getMusicPath(int32 trackId) override {
+<<<<<<< Updated upstream
 		return String::format("track%d", trackId);
+=======
+		return String::format("track%02d", trackId);
+>>>>>>> Stashed changes
 	}
 
 	// probably the original CDs have music, the Steam release has no music...

@@ -43,6 +43,7 @@ SoundManager::~SoundManager() {
 	delete _effectsHandle;
 }
 
+<<<<<<< Updated upstream
 byte SoundManager::decompDelta1(int16 *curVal, byte **src, byte **dst, byte count) {
 	uint16 loop_cx = count >> 3;
 	int val = *curVal;
@@ -166,19 +167,27 @@ byte *SoundManager::abtDecomp(Common::File *fd, int *size, int *freq) {
 }
 
 void SoundManager::playSound(const char *filename, bool flag) {
+=======
+void SoundManager::playSound(const char *filename, int flag) {
+>>>>>>> Stashed changes
 	while (isSFXPlaying())
 		_vm->waitMillis(10);
 
 	_filename = Common::String(filename);
+<<<<<<< Updated upstream
 	
 	int freq;
 	int size;
 	byte *buffer = nullptr;
+=======
+
+>>>>>>> Stashed changes
 	Common::File fd;
 	if (!fd.open(Common::Path(filename))) {
 		error("playSound : Enable to open %s", filename);
 	}
 
+<<<<<<< Updated upstream
 	if (scumm_stricmp(filename + (_filename.size() - 3), "ABT") == 0) {
 		buffer = abtDecomp(&fd, &size, &freq);
 #ifdef WW_DUMPAUDIO
@@ -198,6 +207,19 @@ void SoundManager::playSound(const char *filename, bool flag) {
 	Common::SeekableReadStream *rawStream = new Common::MemoryReadStream(buffer, size, DisposeAfterUse::YES);
 	Audio::RewindableAudioStream *audioStream = Audio::makeRawStream(rawStream, freq, Audio::FLAG_UNSIGNED);
 
+=======
+	const int size = fd.size();
+	byte *buffer = new byte[size];
+	fd.read(buffer, size);
+
+	Common::SeekableReadStream *rawStream = new Common::MemoryReadStream(buffer, size, DisposeAfterUse::YES);
+	Audio::RewindableAudioStream *audioStream = Audio::makeRawStream(rawStream, 9000, Audio::FLAG_UNSIGNED);
+
+/*
+	if (loop)
+		Audio::LoopingAudioStream *loopingStream = new Audio::LoopingAudioStream(audioStream, 0, DisposeAfterUse::NO));
+*/
+>>>>>>> Stashed changes
 	if (!_mixer->isSoundHandleActive(*_effectsHandle)) {
 		_mixer->playStream(Audio::Mixer::kSFXSoundType, _effectsHandle, audioStream, -1, _mixer->kMaxChannelVolume, 0, DisposeAfterUse::NO);
 	}

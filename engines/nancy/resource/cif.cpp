@@ -225,6 +225,7 @@ Common::SeekableReadStream *CifFile::createReadStreamRaw() const {
 }
 
 bool CifFile::sync(Common::Serializer &ser) {
+<<<<<<< Updated upstream:engines/nancy/resource/cif.cpp
 	if (g_nancy->getGameType() >= kGameTypeNancy18) {
 		if (!syncCifFileNancy18(ser, _info)) {
 			warning("Invalid id string or version found in CifFile '%s'", _info.name.toString().c_str());
@@ -234,6 +235,8 @@ bool CifFile::sync(Common::Serializer &ser) {
 		return true;
 	}
 
+=======
+>>>>>>> Stashed changes:engines/nancy/cif.cpp
 	if (g_nancy->getGameType() <= kGameTypeNancy11 && ser.matchBytes("CIF FILE WayneSikes", 20)) {
 		ser.skip(4);	// 4 bytes unused
 	} else if (g_nancy->getGameType() >= kGameTypeNancy12 && ser.matchBytes("CIF FILE HerInteractive", 24)) {
@@ -250,7 +253,11 @@ bool CifFile::sync(Common::Serializer &ser) {
 	uint32 ver = getCifVersion();
 	ser.syncAsUint16LE(ver);
 
+<<<<<<< Updated upstream:engines/nancy/resource/cif.cpp
 	if (ver > 3) {
+=======
+	if (ver != 0 && ver != 1 && ver != 2) {
+>>>>>>> Stashed changes:engines/nancy/cif.cpp
 		warning("Unsupported version %d found in CifFile '%s'", ver, _info.name.toString().c_str());
 		return false;
 	}
@@ -445,7 +452,11 @@ bool CifTree::sync(Common::Serializer &ser) {
 	uint32 ver = getCifVersion();
 	ser.syncAsUint16LE(ver);
 
+<<<<<<< Updated upstream:engines/nancy/resource/cif.cpp
 	if (ver > 3) {
+=======
+	if (ver != 0 && ver != 1 && ver != 2) {
+>>>>>>> Stashed changes:engines/nancy/cif.cpp
 		warning("Unsupported version %d found in CifTree '%s'", ver, _name.toString().c_str());
 		return false;
 	}

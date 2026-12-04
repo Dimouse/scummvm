@@ -221,6 +221,11 @@ protected:
 	 */
 	bool hasAnySelection(const Common::Array<bool> &selectedItems) const;
 
+<<<<<<< Updated upstream
+=======
+	// Get the selected items from the current view (list or grid).
+	virtual const Common::Array<bool>& getSelectedItems() const = 0;
+>>>>>>> Stashed changes
 
 	/**
 	 * Handle "Edit game..." button.

@@ -289,6 +289,14 @@ Object *GeometricObject::duplicate() {
 
 void GeometricObject::computeBoundingBox() {
 	_boundingBox = Math::AABB();
+<<<<<<< Updated upstream
+=======
+	_occlusionBox = Math::AABB();
+
+	// These are used for the rendered, they should NOT be refined or it will break the sorting algorithm
+	_occlusionBox.expand(_origin);
+	_occlusionBox.expand(_origin + _size);
+>>>>>>> Stashed changes
 
 	Math::Vector3d v;
 	switch (_type) {
@@ -501,6 +509,7 @@ void GeometricObject::setColor(uint idx, int color) {
 	(*_colours)[idx] = color;
 }
 
+<<<<<<< Updated upstream
 bool GeometricObject::isFullyTransparent() const {
 	if (!_colours || _colours->size() == 0)
 		return false;
@@ -516,4 +525,6 @@ bool GeometricObject::isFullyTransparent() const {
 	return true;
 }
 
+=======
+>>>>>>> Stashed changes
 } // End of namespace Freescape

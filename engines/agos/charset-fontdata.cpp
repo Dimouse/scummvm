@@ -3061,6 +3061,7 @@ static inline void pnSqueezeGlyph8Rows(const byte *src8, byte *dst8) {
 		dst8[i] = pnSqueezeRow(src8[i], anyBit1SetAcrossGlyph);
 }
 
+<<<<<<< Updated upstream
 void AGOSEngine::drawPnAmigaTopazChar(WindowBlock *window, byte chr) {
 	PnAmigaTextPlane *plane = getPnAmigaTextPlane(window);
 	if (plane == nullptr || plane->pixels == nullptr)
@@ -3094,6 +3095,8 @@ void AGOSEngine::drawPnAmigaTopazChar(WindowBlock *window, byte chr) {
 		font->drawChar(&surface, chr, x + font->getCharDrawOffset(chr), y, window->textColor);
 }
 
+=======
+>>>>>>> Stashed changes
 void AGOSEngine::drawPnSqueezedChar(WindowBlock *window, uint x, uint y, byte chr) {
 	const byte *src;
 	byte color, *dst;
@@ -3137,6 +3140,7 @@ void AGOSEngine::drawPnSqueezedChar(WindowBlock *window, uint x, uint y, byte ch
 }
 
 void AGOSEngine_PN::windowDrawChar(WindowBlock *window, uint x, uint y, byte chr) {
+<<<<<<< Updated upstream
 	if (isPnAmigaTextWindow(window)) {
 		(void)x;
 		(void)y;
@@ -3146,6 +3150,8 @@ void AGOSEngine_PN::windowDrawChar(WindowBlock *window, uint x, uint y, byte chr
 		_videoLockOut &= ~0x8000;
 		return;
 	}
+=======
+>>>>>>> Stashed changes
 	_videoLockOut |= 0x8000;
 	drawPnSqueezedChar(window, x, y, chr);
 	_videoLockOut &= ~0x8000;

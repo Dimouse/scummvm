@@ -1,3 +1,4 @@
+
 /* ScummVM - Graphic Adventure Engine
  *
  * ScummVM is the legal property of its developers, whose names
@@ -19,6 +20,7 @@
  *
  */
 
+<<<<<<<< Updated upstream:engines/m4/riddle/rooms/demo/section9_room.h
 #ifndef M4_RIDDLE_ROOMS_DEMO_SECTION9_ROOM_H
 #define M4_RIDDLE_ROOMS_DEMO_SECTION9_ROOM_H
 
@@ -44,3 +46,27 @@ public:
 } // namespace M4
 
 #endif
+========
+#ifndef PHOENIXVR_CONSOLE_H
+#define PHOENIXVR_CONSOLE_H
+
+#include "gui/debugger.h"
+
+namespace PhoenixVR {
+
+class Console : public GUI::Debugger {
+private:
+	bool cmdWarp(int argc, const char **argv);
+	bool cmdScript(int argc, const char **argv);
+	bool cmdStopAllSounds(int argc, const char **argv);
+	bool cmdNextLevel(int argc, const char **argv);
+
+public:
+	Console();
+	~Console() override;
+};
+
+} // End of namespace PhoenixVR
+
+#endif // PHOENIXVR_CONSOLE_H
+>>>>>>>> Stashed changes:engines/phoenixvr/console.h

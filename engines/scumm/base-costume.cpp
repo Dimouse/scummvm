@@ -60,7 +60,10 @@ byte BaseCostumeRenderer::drawCostume(const VirtScreen &vs, int numStrips, const
 	return result;
 }
 
+<<<<<<< Updated upstream
 #ifndef SCUMM_OPTIMISED_CODE
+=======
+>>>>>>> Stashed changes
 byte BaseCostumeRenderer::paintCelByleRLECommon(
 	int xMoveCur,
 	int yMoveCur,
@@ -196,7 +199,10 @@ byte BaseCostumeRenderer::paintCelByleRLECommon(
 	compData.skipWidth = _width;
 	compData.scaleXStep = _drawActorToRight ? 1 : -1;
 
+<<<<<<< Updated upstream
 	clipBoundsRect(compData.boundsRect);
+=======
+>>>>>>> Stashed changes
 	markAsDirty(rect, compData, decode);
 	if (!decode)
 		return 0;
@@ -287,6 +293,7 @@ byte BaseCostumeRenderer::paintCelByleRLECommon(
 
 	return drawFlag;
 }
+<<<<<<< Updated upstream
 #endif
 
 void BaseCostumeRenderer::byleRLEDecode(ByleRLEData &compData, int16 actorHitX, int16 actorHitY, bool *actorHitResult, const uint8 *xmap) {
@@ -300,6 +307,10 @@ void BaseCostumeRenderer::byleRLEDecode(ByleRLEData &compData, int16 actorHitX, 
 	}
 	warning("%s: unoptimised version is being executed", __FUNCTION__);
 #endif
+=======
+
+void BaseCostumeRenderer::byleRLEDecode(ByleRLEData &compData, int16 actorHitX, int16 actorHitY, bool *actorHitResult, const uint8 *xmap) {
+>>>>>>> Stashed changes
 	const byte *src = _srcPtr;
 	byte *dst = compData.destPtr;
 

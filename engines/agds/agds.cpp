@@ -251,7 +251,11 @@ void AGDSEngine::runProcess(const ObjectPtr &object, uint ip) {
 			return;
 		}
 		if (!process) {
+<<<<<<< Updated upstream
 			process = ProcessPtr(new Process(this, object, ip, version(), language()));
+=======
+			process = ProcessPtr(new Process(this, object, ip, version()));
+>>>>>>> Stashed changes
 			process->run();
 			return;
 		}
@@ -1461,6 +1465,14 @@ bool AGDSEngine::versionAtLeast(int target) const {
 
 Common::Language AGDSEngine::language() const {
 	return _gameDescription->language;
+}
+
+int AGDSEngine::version() const {
+	if (_gameDescription->flags & ADGF_DEMO)
+		return 0;
+	if (v2())
+		return 2;
+	return 1;
 }
 
 } // End of namespace AGDS

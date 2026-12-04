@@ -65,6 +65,8 @@ CastleEngine::CastleEngine(OSystem *syst, const ADGameDescription *gd) : Freesca
 
 	// Messages are assigned after loading in initGameState()
 
+	// Messages are assigned after loading in initGameState()
+
 	_playerHeightNumber = 1;
 	_playerHeightMaxNumber = 1;
 	_lastTenSeconds = -1;
@@ -94,8 +96,11 @@ CastleEngine::CastleEngine(OSystem *syst, const ADGameDescription *gd) : Freesca
 	_spiritsMeterBgCLUT8 = nullptr;
 	_spiritsMeterIndCLUT8 = nullptr;
 	_keysBorderCLUT8 = nullptr;
+<<<<<<< Updated upstream
 	_spiritsMeterSideCLUT8 = nullptr;
 	_backgroundCLUT8 = nullptr;
+=======
+>>>>>>> Stashed changes
 	_menu = nullptr;
 	_menuButtons = nullptr;
 	_cursorData = nullptr;
@@ -126,7 +131,10 @@ CastleEngine::CastleEngine(OSystem *syst, const ADGameDescription *gd) : Freesca
 	_thunderTicks = 0;
 	_thunderFrameDuration = 0;
 	_thunderFrameIndex = 0;
+<<<<<<< Updated upstream
 	_selectedPrincess = false;
+=======
+>>>>>>> Stashed changes
 }
 
 CastleEngine::~CastleEngine() {
@@ -522,6 +530,193 @@ Graphics::ManagedSurface *CastleEngine::loadFrameCPC(Common::SeekableReadStream 
 	return surface;
 }
 
+Graphics::ManagedSurface *CastleEngine::loadFrameWithHeader(Common::SeekableReadStream *file, int pos, uint32 front, uint32 back) {
+	Graphics::ManagedSurface *surface = new Graphics::ManagedSurface();
+	file->seek(pos);
+	int16 width = file->readByte();
+	int16 height = file->readByte();
+	debugC(kFreescapeDebugParser, "Frame size: %d x %d", width, height);
+	surface->create(width * 8, height, _gfx->_texturePixelFormat);
+
+	/*byte mask =*/ file->readByte();
+
+	surface->fillRect(Common::Rect(0, 0, width * 8, height), back);
+	/*int frameSize =*/ file->readUint16LE();
+	return loadFrame(file, surface, width, height, front);
+}
+
+Common::Array<Graphics::ManagedSurface *> CastleEngine::loadFramesWithHeader(Common::SeekableReadStream *file, int pos, int numFrames, uint32 front, uint32 back) {
+	Graphics::ManagedSurface *surface = nullptr;
+	file->seek(pos);
+	int16 width = file->readByte();
+	int16 height = file->readByte();
+	/*byte mask =*/ file->readByte();
+
+	/*int frameSize =*/ file->readUint16LE();
+	Common::Array<Graphics::ManagedSurface *> frames;
+	for (int i = 0; i < numFrames; i++) {
+		surface = new Graphics::ManagedSurface();
+		surface->create(width * 8, height, _gfx->_texturePixelFormat);
+		surface->fillRect(Common::Rect(0, 0, width * 8, height), back);
+		frames.push_back(loadFrame(file, surface, width, height, front));
+	}
+
+	return frames;
+}
+
+// loadFrame moved to FreescapeEngine (freescape.cpp)
+
+Graphics::ManagedSurface *CastleEngine::loadFrameWithHeaderCPC(Common::SeekableReadStream *file, int pos, const uint32 *cpcPalette) {
+	Graphics::ManagedSurface *surface = new Graphics::ManagedSurface();
+	file->seek(pos);
+	int16 width = file->readByte();
+	int16 height = file->readByte();
+	debugC(kFreescapeDebugParser, "CPC Frame size: %d x %d", width, height);
+	surface->create(width * 4, height, _gfx->_texturePixelFormat);
+
+	/*byte mask =*/ file->readByte();
+
+	surface->fillRect(Common::Rect(0, 0, width * 4, height), cpcPalette[0]);
+	/*int frameSize =*/ file->readUint16LE();
+	return loadFrameCPC(file, surface, width, height, cpcPalette);
+}
+
+Common::Array<Graphics::ManagedSurface *> CastleEngine::loadFramesWithHeaderCPC(Common::SeekableReadStream *file, int pos, int numFrames, const uint32 *cpcPalette) {
+	Graphics::ManagedSurface *surface = nullptr;
+	file->seek(pos);
+	int16 width = file->readByte();
+	int16 height = file->readByte();
+	/*byte mask =*/ file->readByte();
+
+	/*int frameSize =*/ file->readUint16LE();
+	Common::Array<Graphics::ManagedSurface *> frames;
+	for (int i = 0; i < numFrames; i++) {
+		surface = new Graphics::ManagedSurface();
+		surface->create(width * 4, height, _gfx->_texturePixelFormat);
+		surface->fillRect(Common::Rect(0, 0, width * 4, height), cpcPalette[0]);
+		frames.push_back(loadFrameCPC(file, surface, width, height, cpcPalette));
+	}
+
+	return frames;
+}
+
+void CastleEngine::convertCPCSprite(Graphics::ManagedSurface *clut8, Graphics::ManagedSurface *&argb, bool transparentInk0) {
+	if (argb) {
+		argb->free();
+		delete argb;
+	}
+	if (transparentInk0) {
+		// Ink 0 = value 0 (transparent for copyRectToSurfaceWithKey with back=0)
+		argb = new Graphics::ManagedSurface();
+		argb->create(clut8->w, clut8->h, _gfx->_texturePixelFormat);
+		argb->fillRect(Common::Rect(0, 0, clut8->w, clut8->h), 0);
+
+		byte palette[4 * 3];
+		clut8->grabPalette(palette, 0, 4);
+
+		for (int y = 0; y < clut8->h; y++) {
+			for (int x = 0; x < clut8->w; x++) {
+				byte idx = clut8->getPixel(x, y);
+				if (idx != 0) {
+					uint32 color = _gfx->_texturePixelFormat.ARGBToColor(0xFF,
+						palette[idx * 3], palette[idx * 3 + 1], palette[idx * 3 + 2]);
+					argb->setPixel(x, y, color);
+				}
+			}
+		}
+	} else {
+		// Opaque: ink 0 = solid black, fully covers what's beneath
+		Graphics::Surface *converted = _gfx->convertImageFormatIfNecessary(clut8);
+		argb = new Graphics::ManagedSurface();
+		argb->copyFrom(*converted);
+		converted->free();
+		delete converted;
+	}
+}
+
+Graphics::ManagedSurface *CastleEngine::loadFrameWithHeaderCPCIndexed(Common::SeekableReadStream *file, int pos) {
+	file->seek(pos);
+	int w = file->readByte();
+	int h = file->readByte();
+	file->readByte(); // mask
+	file->readUint16LE(); // frameSize
+	Graphics::ManagedSurface *surface = new Graphics::ManagedSurface();
+	surface->create(w * 4, h, Graphics::PixelFormat::createFormatCLUT8());
+	surface->fillRect(Common::Rect(0, 0, w * 4, h), 0);
+	return loadFrameCPCIndexed(file, surface, w, h);
+}
+
+Common::Array<Graphics::ManagedSurface *> CastleEngine::loadFramesWithHeaderCPCIndexed(Common::SeekableReadStream *file, int pos, int numFrames) {
+	file->seek(pos);
+	int w = file->readByte();
+	int h = file->readByte();
+	file->readByte(); // mask
+	file->readUint16LE(); // frameSize
+	Common::Array<Graphics::ManagedSurface *> frames;
+	for (int f = 0; f < numFrames; f++) {
+		Graphics::ManagedSurface *surface = new Graphics::ManagedSurface();
+		surface->create(w * 4, h, Graphics::PixelFormat::createFormatCLUT8());
+		surface->fillRect(Common::Rect(0, 0, w * 4, h), 0);
+		loadFrameCPCIndexed(file, surface, w, h);
+		frames.push_back(surface);
+	}
+	return frames;
+}
+
+void CastleEngine::updateCPCSpritesPalette() {
+	byte palette[4 * 3];
+	for (int c = 0; c < 4; c++) {
+		uint8 r, g, b;
+		_gfx->selectColorFromFourColorPalette(c, r, g, b);
+		palette[c * 3 + 0] = r;
+		palette[c * 3 + 1] = g;
+		palette[c * 3 + 2] = b;
+	}
+
+	if (_keysBorderCLUT8) {
+		_keysBorderCLUT8->setPalette(palette, 0, 4);
+		convertCPCSprite(_keysBorderCLUT8, _keysBorderFrames[0], true);
+	}
+	if (_spiritsMeterBgCLUT8) {
+		_spiritsMeterBgCLUT8->setPalette(palette, 0, 4);
+		convertCPCSprite(_spiritsMeterBgCLUT8, _spiritsMeterIndicatorBackgroundFrame);
+	}
+	if (_spiritsMeterIndCLUT8) {
+		_spiritsMeterIndCLUT8->setPalette(palette, 0, 4);
+		convertCPCSprite(_spiritsMeterIndCLUT8, _spiritsMeterIndicatorFrame, true);
+	}
+	if (_strenghtBackgroundCLUT8) {
+		_strenghtBackgroundCLUT8->setPalette(palette, 0, 4);
+		convertCPCSprite(_strenghtBackgroundCLUT8, _strenghtBackgroundFrame);
+	}
+	if (_strenghtBarCLUT8) {
+		_strenghtBarCLUT8->setPalette(palette, 0, 4);
+		convertCPCSprite(_strenghtBarCLUT8, _strenghtBarFrame);
+	}
+	for (int f = 0; f < (int)_strenghtWeightsCLUT8.size(); f++) {
+		_strenghtWeightsCLUT8[f]->setPalette(palette, 0, 4);
+		convertCPCSprite(_strenghtWeightsCLUT8[f], _strenghtWeightsFrames[f], true);
+	}
+	for (int f = 0; f < (int)_flagCLUT8.size(); f++) {
+		_flagCLUT8[f]->setPalette(palette, 0, 4);
+		convertCPCSprite(_flagCLUT8[f], _flagFrames[f]);
+	}
+}
+
+Graphics::ManagedSurface *CastleEngine::loadFrameCPC(Common::SeekableReadStream *file, Graphics::ManagedSurface *surface, int width, int height, const uint32 *cpcPalette) {
+	for (int y = 0; y < height; y++) {
+		for (int col = 0; col < width; col++) {
+			byte cpc_byte = file->readByte();
+			for (int i = 0; i < 4; i++) {
+				int pixel = getCPCPixel(cpc_byte, i, true);
+				if (pixel != 0)
+					surface->setPixel(col * 4 + i, y, cpcPalette[pixel]);
+			}
+		}
+	}
+	return surface;
+}
+
 void CastleEngine::initKeymaps(Common::Keymap *engineKeyMap, Common::Keymap *infoScreenKeyMap, const char *target) {
 	FreescapeEngine::initKeymaps(engineKeyMap, infoScreenKeyMap, target);
 	Common::Action *act;
@@ -554,7 +749,11 @@ void CastleEngine::initKeymaps(Common::Keymap *engineKeyMap, Common::Keymap *inf
 	act->addDefaultInputMapping("q");
 	infoScreenKeyMap->addAction(act);
 
+<<<<<<< Updated upstream
 	act = new Common::Action("TOGGLESOUND", isC64() ? _("Toggle music/sound effects") : _("Toggle sound"));
+=======
+	act = new Common::Action("TOGGLESOUND", _("Toggle sound"));
+>>>>>>> Stashed changes
 	act->setCustomEngineActionEvent(kActionToggleSound);
 	act->addDefaultInputMapping(isC64() ? "f" : "t");
 	infoScreenKeyMap->addAction(act);
@@ -611,8 +810,11 @@ void CastleEngine::beforeStarting() {
 		waitInLoop(250);
 	else if (isSpectrum() || isCPC())
 		waitInLoop(100);
+<<<<<<< Updated upstream
 	else if (isC64())
 		liftC64Gate();
+=======
+>>>>>>> Stashed changes
 	else if (isAmiga() || isAtariST())
 		waitInLoop(250);
 }
@@ -654,10 +856,17 @@ void CastleEngine::gotoArea(uint16 areaID, int entranceID) {
 		if (getGameBit(31))
 			playSound(13, true);
 		else
+<<<<<<< Updated upstream
 			playSound(_soundIndexStart, false);
 
 		// Start ProTracker background music for Amiga and Atari ST builds.
 		if ((isAmiga() || isAtariST()) && !_modData.empty() && !_mixer->isSoundHandleActive(_musicHandle)) {
+=======
+			playSound(_soundIndexStart, false, _soundFxHandle);
+
+		// Start ProTracker background music for Amiga demo
+		if (isAmiga() && !_modData.empty() && !_mixer->isSoundHandleActive(_musicHandle)) {
+>>>>>>> Stashed changes
 			Common::MemoryReadStream modStream(_modData.data(), _modData.size());
 			Audio::AudioStream *musicStream = Audio::makeProtrackerStream(&modStream);
 			if (musicStream)
@@ -668,7 +877,11 @@ void CastleEngine::gotoArea(uint16 areaID, int entranceID) {
 	} else {
 		// If escaped, play a different sound
 		if (hasEscaped())
+<<<<<<< Updated upstream
 			playSound(13, true);
+=======
+			playSound(13, true, _soundFxHandle);
+>>>>>>> Stashed changes
 		else
 			playSound(_soundIndexAreaChange, true);
 	}
@@ -683,8 +896,11 @@ void CastleEngine::gotoArea(uint16 areaID, int entranceID) {
 		_gfx->fillColorPairArray();
 
 	swapPalette(areaID);
+<<<<<<< Updated upstream
 	if (isC64())
 		updateC64BackgroundPalette();
+=======
+>>>>>>> Stashed changes
 
 	// Enable/disable COLOR15 cycling based on per-area flag (Amiga/Atari)
 	if ((isAmiga() || isAtariST()) && _currentArea)
@@ -692,11 +908,16 @@ void CastleEngine::gotoArea(uint16 areaID, int entranceID) {
 
 	if (isCPC())
 		updateCPCSpritesPalette();
+<<<<<<< Updated upstream
 	else if (isDOS() && _renderMode == Common::kRenderCGA)
 		updateCGASpritesPalette();
 
 	// The per area extra colors are pairs of EGA indexes, useless in CGA
 	if (isDOS() && _renderMode != Common::kRenderCGA) {
+=======
+
+	if (isDOS()) {
+>>>>>>> Stashed changes
 		_gfx->_colorPair[_currentArea->_underFireBackgroundColor] = _currentArea->_extraColor[1];
 		_gfx->_colorPair[_currentArea->_usualBackgroundColor] = _currentArea->_extraColor[0];
 		_gfx->_colorPair[_currentArea->_paperColor] = _currentArea->_extraColor[2];
@@ -758,15 +979,23 @@ void CastleEngine::initGameState() {
 	_playerHeightNumber = 1;
 
 	// Platform-specific message strings (indices differ between DOS and Amiga)
+<<<<<<< Updated upstream
 	if ((isAmiga() || isAtariST()) && !isCastleMaster2()) {
+=======
+	if (isAmiga() || isAtariST()) {
+>>>>>>> Stashed changes
 		_notEnoughRoomMessage = _messagesList[21];
 		_tooWeakMessage = _messagesList[22];
 		_crawlSelectedMessage = _messagesList[23];
 		_walkSelectedMessage = _messagesList[24];
 		_runSelectedMessage = _messagesList[25];
 		_ghostInAreaMessage = _messagesList[126];
+<<<<<<< Updated upstream
 	} else if (isDOS() || isAtariST() || isAmiga()) {
 		// The Crypt's Amiga and Atari ST entries 0 to 124 are the DOS ones
+=======
+	} else if (isDOS()) {
+>>>>>>> Stashed changes
 		_notEnoughRoomMessage = _messagesList[11];
 		_tooWeakMessage = _messagesList[12];
 		_crawlSelectedMessage = _messagesList[13];
@@ -791,8 +1020,12 @@ void CastleEngine::initGameState() {
 		}
 	}
 
+<<<<<<< Updated upstream
 	// The Amiga and Atari ST releases start with three weights per side
 	_gameStateVars[k8bitVariableShield] = (isAmiga() || isAtariST()) ? 12 : 16;
+=======
+	_gameStateVars[k8bitVariableShield] = 16;
+>>>>>>> Stashed changes
 	_gameStateVars[k8bitVariableEnergy] = 1;
 	_gameStateVars[8] = 128; // -1
 	_countdown = INT_MAX - 8;
@@ -851,10 +1084,13 @@ bool CastleEngine::triggerWinCondition() {
 		if (!_areaMap.contains(74))
 			return false;
 		gotoArea(74, 0);
+<<<<<<< Updated upstream
 	} else if (isCastleMaster2()) {
 		// CM2: escape is script-driven (game boolean 3 bit 6).
 		// The escape animation plays from the current location.
 		return true;
+=======
+>>>>>>> Stashed changes
 	} else {
 		_gameStateVars[31] = 10;
 		gotoArea(16, 136);
@@ -868,7 +1104,11 @@ void CastleEngine::endGame() {
 	_endGamePlayerEndArea = true;
 
 	if (hasEscaped()) {
+<<<<<<< Updated upstream
 		insertTemporaryMessage(_messagesList[((isAmiga() || isAtariST()) && !isCastleMaster2()) ? 15 : 5], INT_MIN);
+=======
+		insertTemporaryMessage(_messagesList[5], INT_MIN);
+>>>>>>> Stashed changes
 
 		if (isDOS() && !isCastleMaster2()) {
 			drawFullscreenEndGameAndWait();
@@ -887,6 +1127,7 @@ void CastleEngine::endGame() {
 	_endGameKeyPressed = false;
 }
 
+<<<<<<< Updated upstream
 void CastleEngine::executeEscapeCameraSequence() {
 	// Escape camera animation from CM2 disassembly (L9fa1_escape_castle_sequence):
 	// 1. Rotate player to face yaw=180 (away from castle), pitch=0 (level)
@@ -928,6 +1169,8 @@ void CastleEngine::executeEscapeCameraSequence() {
 	}
 }
 
+=======
+>>>>>>> Stashed changes
 bool CastleEngine::hasEscaped() {
 	if (isDOS())
 		return _currentArea && _currentArea->getAreaID() == 74;
@@ -1036,7 +1279,11 @@ void CastleEngine::setAmigaCursor(bool crosshair) {
 			scaledCursor[y * sw + x] = srcData[(y / scale) * _cursorW + (x / scale)];
 
 	Graphics::PixelFormat cursorFormat = Graphics::PixelFormat::createFormatCLUT8();
+<<<<<<< Updated upstream
 	CursorMan.replaceCursor(scaledCursor, sw, sh, hotX, hotY, 0, &cursorFormat);
+=======
+	CursorMan.replaceCursor(scaledCursor, sw, sh, hotX, hotY, 0, false, &cursorFormat);
+>>>>>>> Stashed changes
 	CursorMan.replaceCursorPalette(cursorPalette, 0, 16);
 	delete[] scaledCursor;
 }
@@ -1109,6 +1356,7 @@ void CastleEngine::drawInfoMenu() {
 		// Score at (167, 71): move.w #$a7,d0; move.w #$47,d1
 		drawStringInSurface(Common::String::format("%07d", score), 167, 71, front, black, surface);
 
+<<<<<<< Updated upstream
 		// The Crypt dropped Castle Master's ten key names from the front of the
 		// string table, so every index below moves. Its entries were read off the
 		// data, not shifted: Castle Master's own constants sit two entries above
@@ -1131,21 +1379,44 @@ void CastleEngine::drawInfoMenu() {
 
 		// Keys collected at (104, 41): move.w #$68,d0; move.w #$29,d1 (from FUN_22CC)
 		// Messages: 160="NO KEYS COLLECTED", 161="XX KEYS COLLECTED", 162=" 1 KEY COLLECTED"
+=======
+		// Shield at (154, 102): move.w #$9a,d0; move.w #$66,d1
+		// Index = (shield - 1) / 4 (from: subq #1,d0; lsr #2,d0; muls #$c,d0)
+		// Amiga shield text at message indices 171-177 (skipping 174 which is empty)
+		{
+			static const int kAmigaShieldMsgIdx[] = {171, 172, 173, 175, 176, 177};
+			int shieldIdx = (shield > 0) ? (shield - 1) / 4 : 0;
+			if (shieldIdx > 5) shieldIdx = 5;
+			drawStringInSurface(centerAndPadString(_messagesList[kAmigaShieldMsgIdx[shieldIdx]], 10), 154, 102, front, black, surface);
+		}
+
+		// Keys collected at (104, 41): move.w #$68,d0; move.w #$29,d1 (from FUN_22CC)
+		// Messages: 162="NO KEYS COLLECTED", 163="XX KEYS COLLECTED", 164=" 1 KEY COLLECTED"
+>>>>>>> Stashed changes
 		{
 			Common::String keysText;
 			int numKeys = _keysCollected.size();
 			if (numKeys == 0)
+<<<<<<< Updated upstream
 				keysText = _messagesList[crypt ? 149 : 160];
 			else if (numKeys == 1)
 				keysText = _messagesList[crypt ? 151 : 162];
 			else {
 				keysText = _messagesList[crypt ? 150 : 161];
+=======
+				keysText = _messagesList[162];
+			else if (numKeys == 1)
+				keysText = _messagesList[164];
+			else {
+				keysText = _messagesList[163];
+>>>>>>> Stashed changes
 				Common::replace(keysText, "XX", Common::String::format("%2d", numKeys));
 			}
 			drawStringInSurface(keysText, 104, 41, front, black, surface);
 		}
 
 		// Spirits destroyed at (145, 133): move.w #$91,d0; move.w #$85,d1
+<<<<<<< Updated upstream
 		// Messages: 154="NONE DESTROYED", 155=" XX DESTROYED "
 		{
 			Common::String spiritsText;
@@ -1153,6 +1424,15 @@ void CastleEngine::drawInfoMenu() {
 				spiritsText = _messagesList[crypt ? 143 : 154];
 			else {
 				spiritsText = _messagesList[crypt ? 144 : 155];
+=======
+		// Messages: 156="NONE DESTROYED", 157=" XX DESTROYED "
+		{
+			Common::String spiritsText;
+			if (spiritsDestroyed == 0)
+				spiritsText = _messagesList[156];
+			else {
+				spiritsText = _messagesList[157];
+>>>>>>> Stashed changes
 				Common::replace(spiritsText, "XX", Common::String::format("%2d", spiritsDestroyed));
 			}
 			drawStringInSurface(spiritsText, 145, 133, front, black, surface);
@@ -1180,8 +1460,11 @@ void CastleEngine::drawInfoMenu() {
 				surface->copyRectToSurfaceWithKey((const Graphics::Surface)*sndIndicator, 96, 103,
 					Common::Rect(0, 0, sndIndicator->w, sndIndicator->h), black);
 		}
+<<<<<<< Updated upstream
 	} else if (isC64()) {
 		drawC64InfoMenu(surface);
+=======
+>>>>>>> Stashed changes
 	} else if (isSpectrum() || isCPC()) {
 		Common::Array<Common::String> lines;
 		lines.push_back(centerAndPadString("********************", 21));
@@ -1517,8 +1800,11 @@ void CastleEngine::drawFullscreenGameOverAndWait() {
 	Common::String scoreString;
 	if (isDOS())
 		scoreString = _messagesList[131];
+<<<<<<< Updated upstream
 	else if (isC64())
 		scoreString = _messagesList[74];
+=======
+>>>>>>> Stashed changes
 	else if (isSpectrum() || isCPC()) {
 		if (_language == Common::EN_ANY)
 			scoreString = "SCORE XXXXXXX";
@@ -1534,10 +1820,14 @@ void CastleEngine::drawFullscreenGameOverAndWait() {
 	Common::String spiritsDestroyedString;
 	if (isDOS())
 		spiritsDestroyedString = _messagesList[133];
+<<<<<<< Updated upstream
 	else if (isC64()) {
 		spiritsDestroyedString = _messagesList[73];
 		Common::replace(spiritsDestroyedString, "XX", "X");
 	} else if (isSpectrum() || isCPC()) {
+=======
+	else if (isSpectrum() || isCPC()) {
+>>>>>>> Stashed changes
 		if (_language == Common::EN_ANY)
 			spiritsDestroyedString = "X DESTROYED";
 		else if (_language == Common::ES_ESP)
@@ -1551,6 +1841,7 @@ void CastleEngine::drawFullscreenGameOverAndWait() {
 	_droppingGateStartTicks = _ticks;
 
 	if (isDOS()) {
+<<<<<<< Updated upstream
 		// TODO: playSound(X, false);
 	} else if (isSpectrum() || isCPC()) {
 		playSound(9, false);
@@ -1560,6 +1851,15 @@ void CastleEngine::drawFullscreenGameOverAndWait() {
 
 	if (!isDOS() && hasEscaped()) {
 		insertTemporaryMessage(_messagesList[((isAmiga() || isAtariST()) && !isCastleMaster2()) ? 15 : 5], _countdown - 1);
+=======
+		// TODO: playSound(X, false, _soundFxHandle);
+	} else if (isSpectrum() || isCPC()) {
+		playSound(9, false, _soundFxHandle);
+	}
+
+	if (!isDOS() && hasEscaped()) {
+		insertTemporaryMessage(_messagesList[5], _countdown - 1);
+>>>>>>> Stashed changes
 	}
 
 	while (!shouldQuit() && cont) {
@@ -1568,7 +1868,11 @@ void CastleEngine::drawFullscreenGameOverAndWait() {
 			insertTemporaryMessage(spiritsDestroyedString, _countdown - 4);
 			insertTemporaryMessage(keysCollectedString, _countdown - 6);
 			if (!isDOS() && hasEscaped()) {
+<<<<<<< Updated upstream
 				insertTemporaryMessage(_messagesList[((isAmiga() || isAtariST()) && !isCastleMaster2()) ? 15 : 5], _countdown - 8);
+=======
+				insertTemporaryMessage(_messagesList[5], _countdown - 8);
+>>>>>>> Stashed changes
 			}
 		}
 
@@ -1644,9 +1948,13 @@ void CastleEngine::executePrint(FCLInstruction &instruction) {
 		drawFullscreenRiddleAndWait(index);
 		return;
 	}
+<<<<<<< Updated upstream
 	// Past the ten key names, as everywhere else in the Amiga and Atari ST
 	// tables; The Crypt has none of them
 	if ((isAmiga() || isAtariST()) && !isCastleMaster2()) {
+=======
+	if (isAmiga() || isAtariST()) {
+>>>>>>> Stashed changes
 		index = index + 10;
 	}
 	debugC(1, kFreescapeDebugCode, "Printing message %d: \"%s\"", index, _messagesList[index].c_str());
@@ -1845,9 +2153,12 @@ void CastleEngine::drawFullscreenRiddleAndWait(uint16 riddle) {
 		case Common::kRenderZX:
 			frontColor = 7;
 			break;
+<<<<<<< Updated upstream
 		case Common::kRenderCGA:
 			frontColor = 3;
 			break;
+=======
+>>>>>>> Stashed changes
 		case Common::kRenderCPC:
 			frontColor = _gfx->_inkColor;
 			break;
@@ -1859,8 +2170,11 @@ void CastleEngine::drawFullscreenRiddleAndWait(uint16 riddle) {
 	uint32 front = _gfx->_texturePixelFormat.ARGBToColor(0xFF, r, g, b);
 	if (isAmiga())
 		front = _gfx->_texturePixelFormat.ARGBToColor(0xFF, 0xEE, 0xAA, 0x00);
+<<<<<<< Updated upstream
 	else if (isC64())
 		front = _gfx->_texturePixelFormat.ARGBToColor(0xFF, 119, 83, 0);
+=======
+>>>>>>> Stashed changes
 	uint32 transparent = _gfx->_texturePixelFormat.ARGBToColor(0x00, 0x00, 0x00, 0x00);
 
 	Graphics::Surface *surface = new Graphics::Surface();
@@ -1925,6 +2239,7 @@ void CastleEngine::drawRiddle(uint16 riddle, uint32 front, uint32 back, Graphics
 		x = 40;
 		y = 46;
 		maxWidth = 139;
+<<<<<<< Updated upstream
 	} else if (isC64()) {
 		x = 40;
 		y = 45;
@@ -1933,6 +2248,12 @@ void CastleEngine::drawRiddle(uint16 riddle, uint32 front, uint32 back, Graphics
 		x = 64;
 		y = 37;
 	} else if (isAmiga() || isAtariST()) {
+=======
+	} else if (isSpectrum()) {
+		x = 64;
+		y = 37;
+	} else if (isAmiga()) {
+>>>>>>> Stashed changes
 		x = 32;
 		y = 33;
 		maxWidth = 139;
@@ -1971,9 +2292,14 @@ void CastleEngine::drawRiddle(uint16 riddle, uint32 front, uint32 back, Graphics
 		}
 	}
 	if (_riddleBottomFrame) {
+<<<<<<< Updated upstream
 		int height = _riddleBottomFrame->h - (isC64() ? 0 : 1);
 		Common::Rect srcRect(0, 0, _riddleBottomFrame->w, height);
 		Common::Rect destRect(x, maxWidth, x + _riddleBottomFrame->w, maxWidth + height);
+=======
+		Common::Rect srcRect(0, 0, _riddleBottomFrame->w, _riddleBottomFrame->h - 1);
+		Common::Rect destRect(x, maxWidth, x + _riddleBottomFrame->w, maxWidth + _riddleBottomFrame->h - 1);
+>>>>>>> Stashed changes
 		destRect.clip(_viewArea);
 		srcRect = Common::Rect(destRect.left - x, destRect.top - maxWidth, destRect.right - x, destRect.bottom - maxWidth);
 		if (srcRect.isValidRect() && !srcRect.isEmpty())
@@ -1993,10 +2319,14 @@ void CastleEngine::drawRiddle(uint16 riddle, uint32 front, uint32 back, Graphics
 	} else if (isSpectrum()) {
 		x = 64;
 		y = 36;
+<<<<<<< Updated upstream
 	} else if (isAmiga() || isAtariST()) {
 		// Every release overrides the origin stored with the riddle; on the
 		// Amiga and Atari ST that field is not a coordinate pair at all, but the
 		// pointer table the original used to find each riddle.
+=======
+	} else if (isAmiga()) {
+>>>>>>> Stashed changes
 		x = 40;
 		y = 32;
 	}
@@ -2023,6 +2353,7 @@ void CastleEngine::drawRiddleStringInSurface(const Common::String &str, int x, i
 	}
 }
 
+<<<<<<< Updated upstream
 void CastleEngine::drawStrengthWeight(Graphics::Surface *surface, int frameIdx, const Common::Point &position, int width, uint32 back) {
 	Graphics::ManagedSurface *frame = _strenghtWeightsFrames[frameIdx];
 	Common::Rect src(0, 0, width, frame->h);
@@ -2035,6 +2366,8 @@ void CastleEngine::drawStrengthWeight(Graphics::Surface *surface, int frameIdx, 
 		surface->copyRectToSurfaceWithKey((const Graphics::Surface)*frame, position.x, position.y, src, back);
 }
 
+=======
+>>>>>>> Stashed changes
 void CastleEngine::drawEnergyMeter(Graphics::Surface *surface, Common::Point origin) {
 	if (_strenghtBackgroundFrame)
 		surface->copyRectToSurface((const Graphics::Surface)*_strenghtBackgroundFrame, origin.x, origin.y, Common::Rect(0, 0, _strenghtBackgroundFrame->w, _strenghtBackgroundFrame->h));
@@ -2043,6 +2376,16 @@ void CastleEngine::drawEnergyMeter(Graphics::Surface *surface, Common::Point ori
 	// The CPC weights are converted with transparency, the others keep the
 	// black they were loaded with and rely on it being the key colour
 	uint32 back = isCPC() ? 0 : black;
+
+<<<<<<< Updated upstream
+	int strength = _gameStateVars[k8bitVariableShield];
+
+	// When strength < 4, the bar and weights shift down since smaller weights have smaller diameter
+	int extraYOffset = (strength < 4) ? (4 - strength) : 0;
+=======
+	if (isDOS() || isAmiga() || isAtariST())
+		back = _gfx->_texturePixelFormat.ARGBToColor(0xFF, 0x00, 0x00, 0x00);
+>>>>>>> Stashed changes
 
 	int strength = _gameStateVars[k8bitVariableShield];
 
@@ -2058,9 +2401,12 @@ void CastleEngine::drawEnergyMeter(Graphics::Surface *surface, Common::Point ori
 			barFrameOrigin += Common::Point(0, 6 + extraYOffset);
 		else if (isCPC())
 			barFrameOrigin += Common::Point(0, 6 + extraYOffset);
+<<<<<<< Updated upstream
 		else if (isAmiga() || isAtariST())
 			// The shaft is 80 pixels wide and starts left of the discs
 			barFrameOrigin += Common::Point(-8, 6 + extraYOffset);
+=======
+>>>>>>> Stashed changes
 
 		surface->copyRectToSurfaceWithKey((const Graphics::Surface)*_strenghtBarFrame, barFrameOrigin.x, barFrameOrigin.y, Common::Rect(0, 0, _strenghtBarFrame->w, _strenghtBarFrame->h), black);
 	}
@@ -2072,8 +2418,11 @@ void CastleEngine::drawEnergyMeter(Graphics::Surface *surface, Common::Point ori
 		return;
 
 	int weightWidth = _strenghtWeightsFrames[0]->w;
+<<<<<<< Updated upstream
 	if (isSpectrum())
 		weightWidth = 4; // The disc only fills the half of its sprite the frame header masks in
+=======
+>>>>>>> Stashed changes
 
 	// Weight discs overlap: step is smaller than sprite width (3 pixels in original ZX assembly).
 	// Each disc is drawn at pixel-level precision, converging from outside toward center.
@@ -2091,6 +2440,7 @@ void CastleEngine::drawEnergyMeter(Graphics::Surface *surface, Common::Point ori
 		rightWeightPos = 63;
 	} else if (isAmiga() || isAtariST()) {
 		weightStep = 3;
+<<<<<<< Updated upstream
 		weightOffset = 8;
 		rightWeightPos = 64;
 	} else if (_renderMode == Common::kRenderCGA) {
@@ -2098,6 +2448,10 @@ void CastleEngine::drawEnergyMeter(Graphics::Surface *surface, Common::Point ori
 		weightStep = 3;
 		weightOffset = 9;
 		rightWeightPos = 67;
+=======
+		weightOffset = 10;
+		rightWeightPos = 62;
+>>>>>>> Stashed changes
 	} else { // DOS
 		weightStep = 3;
 		weightOffset = 10;
@@ -2113,12 +2467,26 @@ void CastleEngine::drawEnergyMeter(Graphics::Surface *surface, Common::Point ori
 
 	if (frameIdx != 0) {
 		frameIdx = 4 - frameIdx;
+<<<<<<< Updated upstream
 		drawStrengthWeight(surface, frameIdx, weightPoint, weightWidth, back);
+=======
+		if (isSpectrum())
+			surface->copyRectToSurface((const Graphics::Surface)*_strenghtWeightsFrames[frameIdx], weightPoint.x, weightPoint.y, Common::Rect(0, 0, weightWidth, _strenghtWeightsFrames[frameIdx]->h));
+		else
+			surface->copyRectToSurfaceWithKey((const Graphics::Surface)*_strenghtWeightsFrames[frameIdx], weightPoint.x, weightPoint.y, Common::Rect(0, 0, weightWidth, _strenghtWeightsFrames[frameIdx]->h), back);
+>>>>>>> Stashed changes
 		weightPoint += Common::Point(weightStep, 0);
 	}
 
 	for (int i = 0; i < strength / 4; i++) {
+<<<<<<< Updated upstream
 		drawStrengthWeight(surface, 0, weightPoint, weightWidth, back);
+=======
+		if (isSpectrum())
+			surface->copyRectToSurface((const Graphics::Surface)*_strenghtWeightsFrames[0], weightPoint.x, weightPoint.y, Common::Rect(0, 0, weightWidth, _strenghtWeightsFrames[0]->h));
+		else
+			surface->copyRectToSurfaceWithKey((const Graphics::Surface)*_strenghtWeightsFrames[0], weightPoint.x, weightPoint.y, Common::Rect(0, 0, weightWidth, _strenghtWeightsFrames[0]->h), back);
+>>>>>>> Stashed changes
 		weightPoint += Common::Point(weightStep, 0);
 	}
 
@@ -2132,13 +2500,27 @@ void CastleEngine::drawEnergyMeter(Graphics::Surface *surface, Common::Point ori
 	weightPoint = Common::Point(origin.x + rightWeightPos - (totalRight - 1) * weightStep, weightY);
 
 	for (int i = 0; i < numFullRight; i++) {
+<<<<<<< Updated upstream
 		drawStrengthWeight(surface, 0, weightPoint, weightWidth, back);
+=======
+		if (isSpectrum())
+			surface->copyRectToSurface((const Graphics::Surface)*_strenghtWeightsFrames[0], weightPoint.x, weightPoint.y, Common::Rect(0, 0, weightWidth, _strenghtWeightsFrames[0]->h));
+		else
+			surface->copyRectToSurfaceWithKey((const Graphics::Surface)*_strenghtWeightsFrames[0], weightPoint.x, weightPoint.y, Common::Rect(0, 0, weightWidth, _strenghtWeightsFrames[0]->h), back);
+>>>>>>> Stashed changes
 		weightPoint += Common::Point(weightStep, 0);
 	}
 
 	if (hasPartial) {
 		frameIdx = 4 - (strength % 4);
+<<<<<<< Updated upstream
 		drawStrengthWeight(surface, frameIdx, weightPoint, weightWidth, back);
+=======
+		if (isSpectrum())
+			surface->copyRectToSurface((const Graphics::Surface)*_strenghtWeightsFrames[frameIdx], weightPoint.x, weightPoint.y, Common::Rect(0, 0, weightWidth, _strenghtWeightsFrames[frameIdx]->h));
+		else
+			surface->copyRectToSurfaceWithKey((const Graphics::Surface)*_strenghtWeightsFrames[frameIdx], weightPoint.x, weightPoint.y, Common::Rect(0, 0, weightWidth, _strenghtWeightsFrames[frameIdx]->h), back);
+>>>>>>> Stashed changes
 	}
 }
 
@@ -2172,10 +2554,15 @@ void CastleEngine::checkSensors() {
 		return;
 
 	/*if (!_mixer->isSoundHandleActive(_soundFxGhostHandle)) {
+<<<<<<< Updated upstream
 		// TODO: Reimplement inside Sound class using existing chip instances
 		SizedPCSpeaker *speaker = new SizedPCSpeaker();
 		speaker->play(Audio::PCSpeaker::kWaveFormSquare, 25.0f, -1);
 		_mixer->playStream(Audio::Mixer::kSFXSoundType, &_soundFxGhostHandle, speaker, -1, Audio::Mixer::kMaxChannelVolume, 0, DisposeAfterUse::YES);
+=======
+		_speaker->play(Audio::PCSpeaker::kWaveFormSquare, 25.0f, -1);
+		_mixer->playStream(Audio::Mixer::kSFXSoundType, &_soundFxGhostHandle, _speaker, -1, Audio::Mixer::kMaxChannelVolume, 0, DisposeAfterUse::NO);
+>>>>>>> Stashed changes
 	}*/
 
 	// C64 cycles its viewport colours before rendering in drawC64Background.
@@ -2398,6 +2785,7 @@ void CastleEngine::selectCharacterScreen() {
 
 	if (isTouchscreenActive()) {
 		CursorMan.setDefaultArrowCursor();
+<<<<<<< Updated upstream
 	}
 	_system->lockMouse(false);
 	CursorMan.showMouse(true);
@@ -2408,10 +2796,23 @@ void CastleEngine::selectCharacterScreen() {
 	Common::Rect princeSelector, princessSelector;
 	Common::Rect princeHitArea, princessHitArea;
 	if (isSpectrum() || isCPC() || isC64() || isAmiga()) {
+=======
+		CursorMan.showMouse(true);
+	}
+	_system->lockMouse(false);
+	_system->showMouse(true);
+
+	// Calculate tap/click rectangles from actual rendered text positions.
+	// lines[5] = prince, lines[6] = princess for ZX/CPC.
+	// For DOS, use riddle text line positions.
+	Common::Rect princeSelector, princessSelector;
+	if (isSpectrum() || isCPC()) {
+>>>>>>> Stashed changes
 		int x = _viewArea.left + 3;
 		int lineHeight = 12; // Castle Master line spacing in drawStringsInSurface
 		int princeY = _viewArea.top + 3 + 5 * lineHeight;
 		int princessY = _viewArea.top + 3 + 6 * lineHeight;
+<<<<<<< Updated upstream
 		if (_fontLoaded) {
 			// Use the full padded line (what's actually rendered on screen)
 			princeSelector = _font.getBoundingBox(lines[5], x, princeY);
@@ -2423,6 +2824,11 @@ void CastleEngine::selectCharacterScreen() {
 		}
 		princeHitArea = Common::Rect(_viewArea.left, princeY, _viewArea.right, princeY + lineHeight);
 		princessHitArea = Common::Rect(_viewArea.left, princessY, _viewArea.right, princessY + lineHeight);
+=======
+		// Use the full padded line (what's actually rendered on screen)
+		princeSelector = _font.getBoundingBox(lines[5], x, princeY);
+		princessSelector = _font.getBoundingBox(lines[6], x, princessY);
+>>>>>>> Stashed changes
 	} else {
 		// DOS: text comes from _riddleList[21], calculate from actual riddle line positions
 		Common::Array<RiddleText> selectMessage = _riddleList[21]._lines;
@@ -2435,9 +2841,12 @@ void CastleEngine::selectCharacterScreen() {
 			else if (i == int(selectMessage.size()) - 1)
 				princessSelector = _font.getBoundingBox(selectMessage[i]._text, x, y);
 		}
+<<<<<<< Updated upstream
 		int splitX = _fullscreenViewArea.left + _fullscreenViewArea.width() / 2;
 		princeHitArea = Common::Rect(_fullscreenViewArea.left, _fullscreenViewArea.top, splitX, _fullscreenViewArea.bottom);
 		princessHitArea = Common::Rect(splitX, _fullscreenViewArea.top, _fullscreenViewArea.right, _fullscreenViewArea.bottom);
+=======
+>>>>>>> Stashed changes
 	}
 
 	// On touchscreen, highlight the tap areas with red outlines (expand 1px for readability)
@@ -2505,6 +2914,10 @@ void CastleEngine::selectCharacterScreen() {
 		g_system->delayMillis(15); // try to target ~60 FPS
 	}
 	_system->lockMouse(true);
+<<<<<<< Updated upstream
+=======
+	_system->showMouse(false);
+>>>>>>> Stashed changes
 	CursorMan.showMouse(false);
 	_gfx->clear(0, 0, 0, true);
 
@@ -2691,6 +3104,7 @@ void CastleEngine::updateThunder() {
 		if (_thunderFrameDuration == 5)
 			_gfx->clear(255, 255, 255);
 
+<<<<<<< Updated upstream
 		if (_thunderFrameDuration == 0) {
 			// The Amiga and Atari ST end the strike with sound 7
 			if (isAmiga() || isAtariST())
@@ -2698,6 +3112,11 @@ void CastleEngine::updateThunder() {
 			else if (isSpectrum() || isCPC() || isDOS())
 				playSound(8, false);
 		}
+=======
+		if (_thunderFrameDuration == 0)
+			if (isSpectrum() || isCPC() || isDOS())
+				playSound(8, false, _soundFxHandle);
+>>>>>>> Stashed changes
 		return;
 	}
 
@@ -2705,7 +3124,11 @@ void CastleEngine::updateThunder() {
 		//debug("Thunder ticks: %d", _thunderTicks);
 		_thunderTicks--;
 		if (_thunderTicks <= 0) {
+<<<<<<< Updated upstream
 			if (isDOS() || isAmiga() || isAtariST())
+=======
+			if (isDOS())
+>>>>>>> Stashed changes
 				_thunderFrameIndex = int(_rnd->getRandomNumber(_thunderTextures.size() - 1));
 			_thunderFrameDuration = 10;
 			_thunderOffset = Math::Vector3d();

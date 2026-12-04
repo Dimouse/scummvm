@@ -34,12 +34,35 @@
 namespace Nancy {
 namespace Action {
 
+<<<<<<< Updated upstream
 void MemoryPuzzle::readData(Common::SeekableReadStream &stream) {
 	if (g_nancy->getGameType() >= kGameTypeNancy11) {
 		readDataNancy11(stream);
 		return;
 	}
 
+=======
+// Binary layout (offsets from stream start, all LE):
+//   0x000  33  image filename
+//   0x021 576  36 x face src rect (int32 l/t/r/b x 4) [types 0..35]
+//   0x261  48  3 x tab indicator src rect (one per tab)
+//   0x291 384  24 x card screen rect (viewport-relative, int32 x 4)
+//   0x411  16  tab rect (screen rect where the active-tab graphic is drawn)
+//   0x421 144  3 x 3 x 16 tab hotspot rects [currentTab][targetTab]
+//   0x4b1   4  flipDelay (uint32, milliseconds)
+//   0x4b5   4  numPairs (uint32; clamped [4..36] in init)
+//   0x4b9   4  requiredPairs (uint32; clamped [2..36] in init)
+//   0x4bd   1  cursor flag (byte; skip in ScummVM)
+//   0x4be   1  shuffle flag (0 = pairs stay within tab, nonzero = global)
+//   0x4bf  49  match sound (played when a matching pair is found)
+//   0x4f0  49  card flip sound (played when flipping a card face-up)
+//   0x521  25  win SceneChangeWithFlag
+//   0x53a   1  unknown (skip)
+//   0x53b  49  win sound
+//   0x56c  16  exit hotspot rect
+//   [total: 0x57c = 1404 bytes]
+void MemoryPuzzle::readData(Common::SeekableReadStream &stream) {
+>>>>>>> Stashed changes
 	// 0x000: image filename (33 bytes)
 	readFilename(stream, _imageName);
 
@@ -63,6 +86,7 @@ void MemoryPuzzle::readData(Common::SeekableReadStream &stream) {
 		for (int slot = 0; slot < 3; ++slot)
 			readRect(stream, _tabHotspots[tab][slot]);
 
+<<<<<<< Updated upstream
 	// 0x4b1: flipDelay, then two percentages - the share of the faces to deal out, and
 	// the share of the board's pairs needed to win
 	_flipDelay = stream.readUint32LE();
@@ -71,6 +95,12 @@ void MemoryPuzzle::readData(Common::SeekableReadStream &stream) {
 
 	_numPairs      = (uint32)(pairsPercent * _numTypes / 100);
 	_requiredPairs = (uint32)(requirePercent * (_numTabs * _cardsPerTab / 2) / 100);
+=======
+	// 0x4b1: flipDelay (uint32), numPairs (uint32), requiredPairs (uint32)
+	_flipDelay     = stream.readUint32LE();
+	_numPairs      = stream.readUint32LE();
+	_requiredPairs = stream.readUint32LE();
+>>>>>>> Stashed changes
 
 	// 0x4bd: cursor flag (ignored in ScummVM)
 	stream.skip(1);
@@ -78,16 +108,26 @@ void MemoryPuzzle::readData(Common::SeekableReadStream &stream) {
 	// 0x4be: shuffle flag
 	_shuffleGlobal = (stream.readByte() != 0);
 
+<<<<<<< Updated upstream
 	// 0x4bf: match sound; 0x4f0: no-match sound
 	_matchSound.readNormal(stream);
 	_noMatchSound.readNormal(stream);
 
 	// 0x521: win scene + flag
 	_solveScene.readData(stream);
+=======
+	// 0x4bf: match sound; 0x4f0: card flip sound
+	_matchSound.readNormal(stream);
+	_cardFlipSound.readNormal(stream);
+
+	// 0x521: win scene + flag
+	_winScene.readData(stream);
+>>>>>>> Stashed changes
 
 	stream.skip(1); // 0x53a: unknown
 
 	// 0x53b: win sound
+<<<<<<< Updated upstream
 	_solveSound.readNormal(stream);
 }
 
@@ -190,6 +230,21 @@ void MemoryPuzzle::initCards() {
 	_numPairs = CLIP<uint32>(_numPairs, 4, (uint32)_numTypes);
 
 	const int totalCards = _numTabs * _cardsPerTab;
+=======
+	_winSound.readNormal(stream);
+
+	// 0x56c: exit hotspot
+	readRect(stream, _exitHotspot);
+}
+
+// Shuffles type IDs (0..numPairs-1) into the 72-card array so that every type
+// appears exactly twice. numPairs is clamped to [4, 36]; cards beyond numPairs
+// remain typeId -1 (unassigned, unselectable). requiredPairs is clamped to [2, totalCards/2].
+void MemoryPuzzle::initCards() {
+	_numPairs = CLIP<uint32>(_numPairs, 4, (uint32)kMaxTypes);
+
+	const int totalCards = kNumTabs * kCardsPerTab;
+>>>>>>> Stashed changes
 	const uint32 maxRequire = (uint32)(totalCards / 2);
 	_requiredPairs = CLIP<uint32>(_requiredPairs, 2, maxRequire);
 
@@ -204,6 +259,7 @@ void MemoryPuzzle::initCards() {
 	_secondFlip      = -1;
 	_flipTimerActive = false;
 
+<<<<<<< Updated upstream
 	for (int i = 0; i < kMaxTypes; ++i)
 		_typeUsed[i] = false;
 
@@ -217,13 +273,36 @@ void MemoryPuzzle::initCards() {
 
 				int type = pickCardType();
 				_cards[base + i].typeId = type;
+=======
+	int nextType = 0;
+
+	if (!_shuffleGlobal) {
+		// By-tab: pairs are always within the same tab.
+		for (int tab = 0; tab < kNumTabs; ++tab) {
+			int base = tab * kCardsPerTab;
+			for (int i = 0; i < kCardsPerTab; ++i) {
+				if (_cards[base + i].typeId != -1)
+					continue;
+				if (nextType >= _numPairs)
+					break; // all types used up for this tab
+
+				_cards[base + i].typeId = nextType;
+>>>>>>> Stashed changes
 
 				// Find a random unassigned slot in the same tab for the pair
 				int partner;
 				do {
+<<<<<<< Updated upstream
 					partner = g_nancy->_randomSource->getRandomNumber(_cardsPerTab - 1);
 				} while (_cards[base + partner].typeId != -1);
 				_cards[base + partner].typeId = type;
+=======
+					partner = g_nancy->_randomSource->getRandomNumber(kCardsPerTab - 1);
+				} while (_cards[base + partner].typeId != -1);
+				_cards[base + partner].typeId = nextType;
+
+				++nextType;
+>>>>>>> Stashed changes
 			}
 		}
 	} else {
@@ -231,16 +310,29 @@ void MemoryPuzzle::initCards() {
 		for (int i = 0; i < totalCards; ++i) {
 			if (_cards[i].typeId != -1)
 				continue;
+<<<<<<< Updated upstream
 
 			int type = pickCardType();
 			_cards[i].typeId = type;
+=======
+			if (nextType >= _numPairs)
+				break;
+
+			_cards[i].typeId = nextType;
+>>>>>>> Stashed changes
 
 			// Find a random unassigned slot anywhere
 			int partner;
 			do {
 				partner = g_nancy->_randomSource->getRandomNumber(totalCards - 1);
 			} while (_cards[partner].typeId != -1);
+<<<<<<< Updated upstream
 			_cards[partner].typeId = type;
+=======
+			_cards[partner].typeId = nextType;
+
+			++nextType;
+>>>>>>> Stashed changes
 		}
 	}
 }
@@ -254,7 +346,12 @@ void MemoryPuzzle::init() {
 	setVisible(true);
 	moveTo(vpBounds);
 
+<<<<<<< Updated upstream
 	loadImage();
+=======
+	g_nancy->_resource->loadImage(_imageName, _image);
+	_image.setTransparentColor(_drawSurface.getTransparentColor());
+>>>>>>> Stashed changes
 
 	_currentTab = 0;
 	initCards();
@@ -266,6 +363,7 @@ void MemoryPuzzle::execute() {
 	case kBegin:
 		init();
 		registerGraphics();
+<<<<<<< Updated upstream
 		NancySceneState.setNoHeldItem();
 		if (_firstFlipSound.name != "NO SOUND")
 			g_nancy->_sound->loadSound(_firstFlipSound);
@@ -275,6 +373,12 @@ void MemoryPuzzle::execute() {
 			g_nancy->_sound->loadSound(_matchSound);
 		if (_noMatchSound.name != "NO SOUND")
 			g_nancy->_sound->loadSound(_noMatchSound);
+=======
+		if (_cardFlipSound.name != "NO SOUND")
+			g_nancy->_sound->loadSound(_cardFlipSound);
+		if (_matchSound.name != "NO SOUND")
+			g_nancy->_sound->loadSound(_matchSound);
+>>>>>>> Stashed changes
 		_state = kRun;
 		// fall through
 
@@ -290,8 +394,14 @@ void MemoryPuzzle::execute() {
 			break;
 
 		case kPlayWinSound:
+<<<<<<< Updated upstream
 			if (hasSolveSound()) {
 				playSolveSound();
+=======
+			if (_winSound.name != "NO SOUND") {
+				g_nancy->_sound->loadSound(_winSound);
+				g_nancy->_sound->playSound(_winSound);
+>>>>>>> Stashed changes
 				_solveSubState = kWaitWinSound;
 			} else {
 				_state = kActionTrigger;
@@ -299,8 +409,13 @@ void MemoryPuzzle::execute() {
 			break;
 
 		case kWaitWinSound:
+<<<<<<< Updated upstream
 			if (!isSolveSoundPlaying()) {
 				g_nancy->_sound->stopSound(_solveSound);
+=======
+			if (!g_nancy->_sound->isSoundPlaying(_winSound)) {
+				g_nancy->_sound->stopSound(_winSound);
+>>>>>>> Stashed changes
 				_state = kActionTrigger;
 			}
 			break;
@@ -308,12 +423,19 @@ void MemoryPuzzle::execute() {
 		break;
 
 	case kActionTrigger:
+<<<<<<< Updated upstream
 		g_nancy->_sound->stopSound(_firstFlipSound);
 		g_nancy->_sound->stopSound(_secondFlipSound);
 		g_nancy->_sound->stopSound(_matchSound);
 		g_nancy->_sound->stopSound(_noMatchSound);
 		g_nancy->_sound->stopSound(_solveSound);
 		_solveScene.execute();
+=======
+		g_nancy->_sound->stopSound(_cardFlipSound);
+		g_nancy->_sound->stopSound(_matchSound);
+		g_nancy->_sound->stopSound(_winSound);
+		_winScene.execute();
+>>>>>>> Stashed changes
 		finishExecution();
 		break;
 	}
@@ -326,6 +448,7 @@ void MemoryPuzzle::handleInput(NancyInput &input) {
 	Common::Rect vpScreen = NancySceneState.getViewport().getScreenPosition();
 	Common::Point mouseVP = input.mousePos - Common::Point(vpScreen.left, vpScreen.top);
 
+<<<<<<< Updated upstream
 	// Tab switching: _tabHotspots[currentTab][slot] where slot is the target tab
 	for (int slot = 0; _hasPageTabs && slot < _numTabs; ++slot) {
 		if (_tabHotspots[_currentTab][slot].contains(mouseVP)) {
@@ -335,6 +458,30 @@ void MemoryPuzzle::handleInput(NancyInput &input) {
 				// matched across two different pages
 				_currentTab = slot;
 				g_nancy->_sound->playSound("BUOK");
+=======
+	// Exit hotspot
+	if (!_exitHotspot.isEmpty() && _exitHotspot.contains(mouseVP)) {
+		g_nancy->_cursor->setCursorType(g_nancy->_cursor->_puzzleExitCursor);
+		if (input.input & NancyInput::kLeftMouseButtonUp)
+			_state = kActionTrigger;
+		return;
+	}
+
+	// Tab switching: _tabHotspots[currentTab][slot] where slot is the target tab
+	for (int slot = 0; slot < kNumTabs; ++slot) {
+		if (_tabHotspots[_currentTab][slot].contains(mouseVP)) {
+			g_nancy->_cursor->setCursorType(CursorManager::kHotspot);
+			if ((input.input & NancyInput::kLeftMouseButtonUp) && slot != _currentTab) {
+				// Cancel any pending flip-back timer and flip both cards back
+				if (_flipTimerActive)
+					flipBackCards();
+				// Also flip back any lone first-flip card
+				if (_firstFlip != -1) {
+					_cards[_firstFlip].flipState = 0;
+					_firstFlip = -1;
+				}
+				_currentTab = slot;
+>>>>>>> Stashed changes
 				redrawCards();
 			}
 			return;
@@ -345,8 +492,16 @@ void MemoryPuzzle::handleInput(NancyInput &input) {
 	if (_flipTimerActive)
 		return;
 
+<<<<<<< Updated upstream
 	int base = _currentTab * _cardsPerTab;
 	for (int i = 0; i < _cardsPerTab; ++i) {
+=======
+	if (!(input.input & NancyInput::kLeftMouseButtonUp))
+		return;
+
+	int base = _currentTab * kCardsPerTab;
+	for (int i = 0; i < kCardsPerTab; ++i) {
+>>>>>>> Stashed changes
 		if (!_cardRects[i].contains(mouseVP))
 			continue;
 
@@ -357,6 +512,7 @@ void MemoryPuzzle::handleInput(NancyInput &input) {
 		if (card.typeId == -1 || card.matchState != 0 || card.flipState != 0)
 			return;
 
+<<<<<<< Updated upstream
 		g_nancy->_cursor->setCursorType(CursorManager::kHotspot);
 
 		if (!(input.input & NancyInput::kLeftMouseButtonUp))
@@ -364,11 +520,18 @@ void MemoryPuzzle::handleInput(NancyInput &input) {
 
 		// Flip this card face-up
 		card.flipState = 1;
+=======
+		// Flip this card face-up
+		card.flipState = 1;
+		if (_cardFlipSound.name != "NO SOUND")
+			g_nancy->_sound->playSound(_cardFlipSound);
+>>>>>>> Stashed changes
 		redrawCards();
 
 		if (_firstFlip == -1) {
 			// First card of a potential pair
 			_firstFlip = idx;
+<<<<<<< Updated upstream
 
 			if (g_nancy->getGameType() >= kGameTypeNancy11) {
 				if (_firstFlipSound.name != "NO SOUND")
@@ -382,6 +545,10 @@ void MemoryPuzzle::handleInput(NancyInput &input) {
 			if (_secondFlipSound.name != "NO SOUND")
 				g_nancy->_sound->playSound(_secondFlipSound);
 
+=======
+		} else {
+			// Second card flipped: check for match
+>>>>>>> Stashed changes
 			CardState &first = _cards[_firstFlip];
 			if (first.typeId == card.typeId && first.typeId != -1) {
 				// Match! Mark both as matched
@@ -399,8 +566,11 @@ void MemoryPuzzle::handleInput(NancyInput &input) {
 				_secondFlip      = idx;
 				_flipTimerActive = true;
 				_flipTimerEnd    = g_system->getMillis() + _flipDelay;
+<<<<<<< Updated upstream
 				if (_noMatchSound.name != "NO SOUND")
 					g_nancy->_sound->playSound(_noMatchSound);
+=======
+>>>>>>> Stashed changes
 			}
 		}
 		return;
@@ -408,7 +578,11 @@ void MemoryPuzzle::handleInput(NancyInput &input) {
 }
 
 void MemoryPuzzle::checkIfSolved() {
+<<<<<<< Updated upstream
 	if (static_cast<uint32>(_matchedPairs) >= _requiredPairs)
+=======
+	if (_matchedPairs >= _requiredPairs)
+>>>>>>> Stashed changes
 		_isSolved = true;
 }
 
@@ -431,6 +605,7 @@ void MemoryPuzzle::redrawCards() {
 
 	// Draw the active tab indicator over the corresponding tab button.
 	// The scene background shows inactive tab visuals; the overlay only marks the active one.
+<<<<<<< Updated upstream
 	if (_currentTab < _numTabs && !_tabSrcRects[_currentTab].isEmpty())
 		_drawSurface.blitFrom(_image, _tabSrcRects[_currentTab],
 			Common::Point(_tabRect.left, _tabRect.top));
@@ -439,13 +614,27 @@ void MemoryPuzzle::redrawCards() {
 	// background (which carries the card-back visual) shows through.
 	int base = _currentTab * _cardsPerTab;
 	for (int i = 0; i < _cardsPerTab; ++i) {
+=======
+	if (_currentTab < kNumTabs && !_tabSrcRects[_currentTab].isEmpty())
+		_drawSurface.blitFrom(_image, _tabSrcRects[_currentTab],
+			Common::Point(_tabRect.left, _tabRect.top));
+
+	// Draw face-up and matched cards. Face-down cards are left transparent so
+	// the scene background (which carries the card-back visual) shows through.
+	int base = _currentTab * kCardsPerTab;
+	for (int i = 0; i < kCardsPerTab; ++i) {
+>>>>>>> Stashed changes
 		int idx = base + i;
 		const CardState &card = _cards[idx];
 		const Common::Rect &dest = _cardRects[i];
 
 		if (card.matchState != 0 || card.flipState != 0) {
 			int t = card.typeId;
+<<<<<<< Updated upstream
 			if (t >= 0 && t < _numTypes && !_faceSrcRects[t].isEmpty())
+=======
+			if (t >= 0 && t < kMaxTypes && !_faceSrcRects[t].isEmpty())
+>>>>>>> Stashed changes
 				_drawSurface.blitFrom(_image, _faceSrcRects[t],
 					Common::Point(dest.left, dest.top));
 		}

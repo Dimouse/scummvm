@@ -22,7 +22,10 @@
 #include "video/4xm_decoder.h"
 #include "audio/audiostream.h"
 #include "audio/decoders/adpcm.h"
+<<<<<<< Updated upstream
 #include "audio/decoders/adpcm_intern.h"
+=======
+>>>>>>> Stashed changes
 #include "audio/decoders/raw.h"
 #include "common/bitstream.h"
 #include "common/debug.h"
@@ -56,6 +59,7 @@ static const int8_t mv[256][2] = {
 
 } // namespace
 
+<<<<<<< Updated upstream
 namespace {
 
 enum Raw4XMChunkId {
@@ -818,6 +822,39 @@ public:
 	byte getAudioType() const { return _audioType; }
 
 	void decode(Common::SeekableReadStream *input) {
+=======
+class FourXMDecoder::FourXMAudioTrack : public AudioTrack {
+	uint _audioType;
+	uint _audioChannels;
+	Common::ScopedPtr<Audio::PacketizedAudioStream> _output;
+
+public:
+	FourXMAudioTrack(FourXMDecoder *dec, uint trackIdx, uint audioType, uint audioChannels, uint sampleRate) : AudioTrack(Audio::Mixer::SoundType::kPlainSoundType), _audioType(audioType), _audioChannels(audioChannels) {
+		switch (_audioType) {
+		case 0: {
+			// Raw PCM data
+			byte flags = Audio::FLAG_16BITS;
+#ifdef SCUMM_LITTLE_ENDIAN
+			flags |= Audio::FLAG_LITTLE_ENDIAN;
+#endif
+			if (_audioChannels > 1)
+				flags |= Audio::FLAG_STEREO;
+			_output.reset(Audio::makePacketizedRawStream(sampleRate, flags));
+			break;
+		}
+		case 1:
+			_output.reset(Audio::makePacketizedADPCMStream(Audio::ADPCMType::kADPCM4XM, sampleRate, audioChannels));
+			break;
+		default:
+			error("FourXMAudioTrack: unknown audio type: %d", _audioType);
+		}
+	}
+
+	byte getAudioType() const { return _audioType; }
+
+	void decode(byte *buf, uint size) {
+		auto *input = new Common::MemoryReadStream(buf, size, DisposeAfterUse::YES);
+>>>>>>> Stashed changes
 		_output->queuePacket(input);
 	}
 
@@ -825,6 +862,7 @@ private:
 	Audio::AudioStream *getAudioStream() const override { return _output.get(); }
 };
 
+<<<<<<< Updated upstream
 class FourXMDecoder::FourXMRawAudioTrack : public AudioTrack {
 	uint _audioType;
 	uint _channels;
@@ -930,10 +968,16 @@ private:
 	Audio::AudioStream *getAudioStream() const override { return _output.get(); }
 };
 
+=======
+>>>>>>> Stashed changes
 class FourXMDecoder::FourXMVideoTrack : public FixedRateVideoTrack {
 	FourXMDecoder *_dec;
 	Common::Rational _frameRate;
 	uint _w, _h;
+<<<<<<< Updated upstream
+=======
+	uint16 _version = 0;
+>>>>>>> Stashed changes
 	Common::ScopedPtr<Graphics::ManagedSurface> _framePtr, _lastFramePtr;
 	Graphics::Surface *_frame = nullptr, *_lastFrame = nullptr;
 	using HuffmanBitStream = Common::BitStreamMemory32LEMSB;
@@ -943,7 +987,13 @@ class FourXMDecoder::FourXMVideoTrack : public FixedRateVideoTrack {
 	Common::HashMap<byte, Common::Array<byte>> _cframes;
 
 public:
+<<<<<<< Updated upstream
 	FourXMVideoTrack(FourXMDecoder *dec, const Common::Rational &frameRate, uint w, uint h, uint16 version) : _dec(dec), _frameRate(frameRate), _w(w), _h(h) {
+=======
+	FourXMVideoTrack(FourXMDecoder *dec, const Common::Rational &frameRate, uint w, uint h, uint16 version) : _dec(dec), _frameRate(frameRate), _w(w), _h(h), _version(version) {
+		if (_version <= 1)
+			error("versions 0 and 1 are not supported");
+>>>>>>> Stashed changes
 		_blockType[0].reset(new HuffmanType(HuffmanType::fromFrequencies({16, 8, 4, 2, 1, 1})));
 		_blockType[1].reset(new HuffmanType(HuffmanType::fromFrequencies({8, 0, 4, 2, 1, 1})));
 		_blockType[2].reset(new HuffmanType(HuffmanType::fromFrequencies({8, 4, 0, 2, 1, 1})));
@@ -961,7 +1011,11 @@ public:
 	int getFrameCount() const override;
 	const Graphics::Surface *decodeNextFrame() override;
 
+<<<<<<< Updated upstream
 	void decode(uint32 tag, Common::SeekableReadStream *stream);
+=======
+	void decode(uint32 tag, byte *buf, uint size);
+>>>>>>> Stashed changes
 	void decode_ifrm(Common::SeekableReadStream *stream);
 	void decode_pfrm(Common::SeekableReadStream *stream);
 	void decode_cfrm(Common::SeekableReadStream *stream);
@@ -999,6 +1053,7 @@ int FourXMDecoder::FourXMVideoTrack::getFrameCount() const {
 
 FourXMDecoder::FourXMVideoTrack::~FourXMVideoTrack() = default;
 
+<<<<<<< Updated upstream
 class FourXMDecoder::FourXMRawVideoTrack : public FixedRateVideoTrack {
 	FourXMDecoder *_dec;
 	Common::Rational _frameRate;
@@ -1164,6 +1219,8 @@ private:
 	}
 };
 
+=======
+>>>>>>> Stashed changes
 namespace {
 static const uint8_t iquant[64] = {
 	16,
@@ -1340,6 +1397,7 @@ void FourXMDecoder::FourXMVideoTrack::decode_ifrm(Common::SeekableReadStream *st
 
 namespace {
 
+<<<<<<< Updated upstream
 static inline void addMCDCPair(uint16 *dst, const uint16 *src, uint32 dc) {
 	uint32 pixels = src[0] | (uint32(src[1]) << 16);
 	pixels += dc;
@@ -1347,6 +1405,8 @@ static inline void addMCDCPair(uint16 *dst, const uint16 *src, uint32 dc) {
 	dst[1] = pixels >> 16;
 }
 
+=======
+>>>>>>> Stashed changes
 template<bool Scale>
 void mcdc(uint16_t *dst, const uint16_t *src, int log2w,
 		  int log2h, int stride, uint dc) {
@@ -1356,6 +1416,7 @@ void mcdc(uint16_t *dst, const uint16_t *src, int log2w,
 		for (int i = 0; i < h; ++i) {
 			switch (log2w) {
 			case 3:
+<<<<<<< Updated upstream
 				addMCDCPair(dst + 4, src + 4, dc);
 				addMCDCPair(dst + 6, src + 6, dc);
 				// fall through
@@ -1364,6 +1425,16 @@ void mcdc(uint16_t *dst, const uint16_t *src, int log2w,
 				// fall through
 			case 1:
 				addMCDCPair(dst, src, dc);
+=======
+				WRITE_UINT32(dst + 4, READ_UINT32(src + 4) + dc);
+				WRITE_UINT32(dst + 6, READ_UINT32(src + 6) + dc);
+				// fall through
+			case 2:
+				WRITE_UINT32(dst + 2, READ_UINT32(src + 2) + dc);
+				// fall through
+			case 1:
+				WRITE_UINT32(dst, READ_UINT32(src) + dc);
+>>>>>>> Stashed changes
 				break;
 			case 0:
 				*dst = *src + dc;
@@ -1424,7 +1495,11 @@ void FourXMDecoder::FourXMVideoTrack::decode_pfrm_block(uint16 *dst, const uint1
 		}
 		return;
 	}
+<<<<<<< Updated upstream
 	if (code == 3)
+=======
+	if (code == 3 && _version >= 2)
+>>>>>>> Stashed changes
 		return;
 
 	if (code == 0) {
@@ -1495,6 +1570,7 @@ void FourXMDecoder::FourXMVideoTrack::decode_cfrm(Common::SeekableReadStream *st
 	}
 }
 
+<<<<<<< Updated upstream
 void FourXMDecoder::FourXMVideoTrack::decode(uint32 tag, Common::SeekableReadStream *stream) {
 	Common::ScopedPtr<Common::SeekableReadStream> ms(stream);
 	switch (tag) {
@@ -1506,6 +1582,19 @@ void FourXMDecoder::FourXMVideoTrack::decode(uint32 tag, Common::SeekableReadStr
 		break;
 	case MKTAG('c', 'f', 'r', 'm'):
 		decode_cfrm(ms.get());
+=======
+void FourXMDecoder::FourXMVideoTrack::decode(uint32 tag, byte *buf, uint size) {
+	Common::MemoryReadStream ms(buf, size, DisposeAfterUse::YES);
+	switch (tag) {
+	case MKTAG('i', 'f', 'r', 'm'):
+		decode_ifrm(&ms);
+		break;
+	case MKTAG('p', 'f', 'r', 'm'):
+		decode_pfrm(&ms);
+		break;
+	case MKTAG('c', 'f', 'r', 'm'):
+		decode_cfrm(&ms);
+>>>>>>> Stashed changes
 		break;
 	default:
 		warning("uknown video frame %s", tagName(tag).c_str());
@@ -1528,6 +1617,17 @@ void FourXMDecoder::decodeNextFrameImpl() {
 		uint32 size = _stream->readUint32LE();
 		auto pos = _stream->pos();
 
+<<<<<<< Updated upstream
+=======
+		auto loadBuf = [this](uint bufSize) {
+			byte *buf = static_cast<byte *>(malloc(bufSize));
+			if (!buf)
+				error("failed to allocate %u bytes", bufSize);
+			if (_stream->read(buf, bufSize) != bufSize)
+				error("loadBuf: short read");
+			return buf;
+		};
+>>>>>>> Stashed changes
 		switch (tag) {
 		case MKTAG('s', 'n', 'd', '_'): {
 			if (!_audio)
@@ -1539,7 +1639,11 @@ void FourXMDecoder::decodeNextFrameImpl() {
 					auto trackIdx = _stream->readUint32LE();
 					auto packetSize = _stream->readUint32LE();
 					if (trackIdx == 0 && _audio) {
+<<<<<<< Updated upstream
 						_audio->decode(_stream->readStream(packetSize));
+=======
+						_audio->decode(loadBuf(packetSize), packetSize);
+>>>>>>> Stashed changes
 					} else {
 						_stream->skip(packetSize);
 					}
@@ -1550,7 +1654,11 @@ void FourXMDecoder::decodeNextFrameImpl() {
 				auto trackIdx = _stream->readUint32LE();
 				_stream->skip(4);
 				if (trackIdx == 0 && _audio) {
+<<<<<<< Updated upstream
 					_audio->decode(_stream->readStream(size - 8));
+=======
+					_audio->decode(loadBuf(size - 8), size - 8);
+>>>>>>> Stashed changes
 				}
 			} break;
 			default:
@@ -1562,7 +1670,11 @@ void FourXMDecoder::decodeNextFrameImpl() {
 		case MKTAG('c', 'f', 'r', 'm'): {
 			auto trackIdx = _stream->readUint32LE();
 			if (trackIdx == 0)
+<<<<<<< Updated upstream
 				_video->decode(tag, _stream->readStream(size - 4));
+=======
+				_video->decode(tag, loadBuf(size - 4), size - 4);
+>>>>>>> Stashed changes
 		} break;
 		default:
 			warning("unknown frame type %s", tagName(tag).c_str());
@@ -1626,7 +1738,11 @@ void FourXMDecoder::readList(uint32 listEnd) {
 				debug("audio track idx: %u type: %u channels: %u sample rate: %u bits: %u", trackIdx, audioType, audioChannels, sampleRate, sampleResolution);
 				if (sampleResolution != 16)
 					error("only 16 bit audio is supported");
+<<<<<<< Updated upstream
 				addTrack(_audio = new FourXMAudioTrack(audioType, audioChannels, sampleRate));
+=======
+				addTrack(_audio = new FourXMAudioTrack(this, trackIdx, audioType, audioChannels, sampleRate));
+>>>>>>> Stashed changes
 			} break;
 			default:
 				break;
@@ -1639,6 +1755,7 @@ void FourXMDecoder::readList(uint32 listEnd) {
 	}
 }
 
+<<<<<<< Updated upstream
 bool FourXMDecoder::loadRawStream() {
 	_stream->seek(0);
 	if (_stream->readUint32LE() != kRaw4XMFile || _stream->readUint32LE() != 0x01000000)
@@ -1689,16 +1806,21 @@ bool FourXMDecoder::loadRawStream() {
 	return getNumTracks() != 0;
 }
 
+=======
+>>>>>>> Stashed changes
 bool FourXMDecoder::loadStream(Common::SeekableReadStream *stream) {
 	_stream.reset(stream);
 	if (!stream->size()) {
 		return false;
 	}
 
+<<<<<<< Updated upstream
 	if (stream->readUint32LE() == kRaw4XMFile)
 		return loadRawStream();
 	stream->seek(0);
 
+=======
+>>>>>>> Stashed changes
 	uint32 riffTag = stream->readUint32BE();
 	if (riffTag != MKTAG('R', 'I', 'F', 'F')) {
 		warning("Failed to find RIFF header");

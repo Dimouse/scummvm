@@ -461,10 +461,6 @@ void LauncherDialog::removeGame(int item) {
 		// This will be used to select the next item.
 		// If grouping method is None then updateListing() will
 		// ignore selPos and use the current selection instead.
-		int selPos = -1;
-		if (_groupBy != kGroupByNone) {
-			selPos = getItemPos(item);
-		}
 
 		// Remove the currently selected game from the list
 		assert(item >= 0);
@@ -482,7 +478,7 @@ void LauncherDialog::removeGame(int item) {
 		ConfMan.flushToDisk();
 
 		// Update the ListWidget/GridWidget and force a redraw
-		updateListing(selPos);
+		updateListing();
 		g_gui.scheduleTopDialogRedraw();
 	}
 }
@@ -1893,9 +1889,20 @@ void LauncherDialog::confirmRemoveGames(const Common::Array<bool> &selectedItems
 
 	// Use standard message box if only one item is selected
 	if (selectedCount == 1) {
+<<<<<<< Updated upstream
 		removeGame(getSelected());
 		return;
 	}
+=======
+		for (int i = 0; i < (int)selectedItems.size(); ++i) {
+			if (selectedItems[i]) {
+				removeGame(i);
+				return;
+			}
+		}
+	}
+
+>>>>>>> Stashed changes
 	// Build the confirmation message with count
 	Common::U32String message = Common::U32String::format(
 		_("Do you really want to remove the following %d game configurations?\n\n"),

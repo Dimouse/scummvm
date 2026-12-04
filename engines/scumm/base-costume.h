@@ -126,9 +126,12 @@ public:
 		Common::Rect boundsRect;
 		int scaleXIndex, scaleYIndex;
 		int scaleIndexMask;
+<<<<<<< Updated upstream
 #ifdef SCUMM_OPTIMISED_CODE
 		int scaledHeight;
 #endif
+=======
+>>>>>>> Stashed changes
 	};
 
     BaseCostumeRenderer(ScummEngine *scumm, bool akosRendering = false) {
@@ -176,6 +179,7 @@ protected:
 		bool &decode);
 
 	void byleRLEDecode(ByleRLEData &compData, int16 actorHitX = 0, int16 actorHitY = 0, bool *actorHitResult = nullptr, const uint8 *xmap = nullptr);
+<<<<<<< Updated upstream
 #ifdef SCUMM_OPTIMISED_CODE
 	void byleRLEDecodeFast(ByleRLEData &compData, const byte *xmap);
 #endif
@@ -184,6 +188,13 @@ protected:
 private:
 	// helper functions to be called from paintCelByleRLECommon
 	virtual void clipBoundsRect(Common::Rect &boundsRect) {}
+=======
+
+	void skipCelLines(ByleRLEData &compData, int num);
+
+private:
+	// helper function to be called from paintCelByleRLECommon
+>>>>>>> Stashed changes
 	virtual void markAsDirty(const Common::Rect &rect, ByleRLEData &compData, bool &decode) {}
 };
 

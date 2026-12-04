@@ -25,7 +25,11 @@
 namespace WaynesWorld {
 
 enum WaynesWorldDebugChannels {
+<<<<<<< Updated upstream
 	kDebugLogic = 1,
+=======
+	kDebugScripts = 1 << 0,
+>>>>>>> Stashed changes
 	kDebugMessages,
 	kDebugCore
 };

@@ -34,6 +34,7 @@ namespace Alcachofa {
 //
 // Base camera
 //
+<<<<<<< Updated upstream
 Camera *Camera::create() {
 	if (g_engine->isV1())
 		return new CameraV1();
@@ -45,6 +46,8 @@ Camera *Camera::create() {
 		error("Camera is not implemented for this engine version");
 }
 
+=======
+>>>>>>> Stashed changes
 Camera::~Camera() {}
 
 static Matrix4 scale2DMatrix(float scale) {
@@ -179,7 +182,11 @@ void CameraV1::preUpdate() {
 
 void CameraV1::update() {
 	auto deltaTime = (g_engine->getMillis() - _lastUpdateTime) / 1000.0f;
+<<<<<<< Updated upstream
 	auto newCenter = _usedCenter;
+=======
+	auto newCenter = _appliedCenter;
+>>>>>>> Stashed changes
 
 	if (_followTarget != nullptr) {
 		// this threshold is responsible for the jitter while following
@@ -198,6 +205,7 @@ void CameraV1::update() {
 			_isLerping = true;
 		}
 	} else if (_isLerping) {
+<<<<<<< Updated upstream
 		updateLerping(newCenter, deltaTime, _lerpSpeed);
 	}
 
@@ -239,6 +247,21 @@ void CameraV2::update() {
 		updateLerping(newCenter, deltaTime, _lerpSpeed);
 
 	setAppliedCenter(_usedCenter = newCenter);
+=======
+		auto distance = newCenter.getDistanceTo(_target);
+		auto move = deltaTime * _lerpSpeed;
+		_lastUpdateTime = g_engine->getMillis();
+
+		if (move < distance)
+			newCenter += (_target - newCenter) / distance * move;
+		else {
+			newCenter = _target;
+			_isLerping = false;
+		}
+	}
+
+	setAppliedCenter(newCenter);
+>>>>>>> Stashed changes
 }
 
 void CameraV1::setRoomBounds(Graphic &background) {
@@ -249,6 +272,7 @@ void CameraV1::setRoomBounds(Graphic &background) {
 	_roomScale = 0;
 }
 
+<<<<<<< Updated upstream
 void CameraV2::setRoomBounds(Graphic &background) {
 	Point bgSize = background.animation().imageSize(0);
 	if (bgSize == Point(0, 0)) // this fixes a bug in secta/escarabajo with subtitles off when talking to YAFAR
@@ -261,17 +285,23 @@ void CameraV2::setRoomBounds(Graphic &background) {
 	_roomScale = 0;
 }
 
+=======
+>>>>>>> Stashed changes
 void CameraV1::setFollow(WalkingCharacter *target) {
 	_lastUpdateTime = g_engine->getMillis();
 	_followTarget = target;
 	_isLerping = false;
 	if (target != nullptr)
+<<<<<<< Updated upstream
 		setAppliedCenter(_usedCenter = as3D(target->position()));
 }
 
 void CameraV2::setFollow(WalkingCharacter *target) {
 	CameraV1::setFollow(target);
 	_lerpSpeed = 230.0f;
+=======
+		setAppliedCenter(as3D(target->position()));
+>>>>>>> Stashed changes
 }
 
 void CameraV1::onChangedRoom(bool resetCamera) {
@@ -305,7 +335,11 @@ void CameraV1::onCloseMenu() {
 }
 
 void CameraV1::syncGame(Serializer &s) {
+<<<<<<< Updated upstream
 	syncVector(s, _usedCenter);
+=======
+	syncVector(s, _appliedCenter);
+>>>>>>> Stashed changes
 	syncMatrix(s, _mat3Dto2D);
 	syncMatrix(s, _mat2Dto3D);
 	syncFollowTarget(s, _followTarget);
@@ -313,7 +347,10 @@ void CameraV1::syncGame(Serializer &s) {
 	s.syncAsByte(_isLerping);
 	s.syncAsFloatLE(_lerpSpeed);
 	s.syncAsUint32LE(_lastUpdateTime);
+<<<<<<< Updated upstream
 	_appliedCenter = _usedCenter;
+=======
+>>>>>>> Stashed changes
 } 
 
 void CameraV1::lerpOrSet(Point target, int32 mode) {
@@ -325,6 +362,7 @@ void CameraV1::lerpOrSet(Point target, int32 mode) {
 	if (mode == 1) {
 		// snap to target
 		_isLerping = false;
+<<<<<<< Updated upstream
 		_usedCenter = _target;
 	} else if (mode <= 0) {
 		// fixed speed, overshoot target
@@ -334,6 +372,17 @@ void CameraV1::lerpOrSet(Point target, int32 mode) {
 	} else {
 		// dynamic speed
 		_lerpSpeed = MAX(1.0f, _target.getDistanceTo(_usedCenter) / mode);
+=======
+		_appliedCenter = _target;
+	} else if (mode <= 0) {
+		// fixed speed, overshoot target
+		_target.x() += copysignf(100, _appliedCenter.x() - _target.x());
+		_target.y() += copysignf(100, _appliedCenter.y() - _target.y());
+		_lerpSpeed = 350.0f;
+	} else {
+		// dynamic speed
+		_lerpSpeed = MAX(1.0f, _target.getDistanceTo(_appliedCenter) / mode);
+>>>>>>> Stashed changes
 	}
 }
 
@@ -354,7 +403,11 @@ struct CamV1DisguiseTask final : public Task {
 
 	TaskReturn run() override {
 		if (_startTime == 0) {
+<<<<<<< Updated upstream
 			_startPosition = _camera._usedCenter;
+=======
+			_startPosition = _camera._appliedCenter;
+>>>>>>> Stashed changes
 			_startTime = g_engine->getMillis();
 		}
 		if (_durationMs <= 0 || g_engine->getMillis() - _startTime >= (uint32)_durationMs)
@@ -368,7 +421,11 @@ struct CamV1DisguiseTask final : public Task {
 			newPosition.y() += 100 - t;
 		else if (t >= 200)
 			newPosition.y() += t - 200;
+<<<<<<< Updated upstream
 		_camera._usedCenter = newPosition;
+=======
+		_camera._appliedCenter = newPosition;
+>>>>>>> Stashed changes
 		_camera.setFollow(nullptr);
 
 		return TaskReturn::yield();
@@ -418,9 +475,15 @@ void CameraV3::preUpdate() {
 void CameraV3::setRoomBounds(Graphic &background) {
 	auto bgSize = background.animation().imageSize(0);
 	/* The fallback fixes a bug where if the background image is invalid the original engine
+<<<<<<< Updated upstream
 	 * would not update the background size. This would be around 1024,768 due to
 	 * previous rooms in the bug instances I found.
 	 */
+=======
+		* would not update the background size. This would be around 1024,768 due to
+		* previous rooms in the bug instances I found.
+		*/
+>>>>>>> Stashed changes
 	if (bgSize == Point(0, 0))
 		bgSize = Point(1024, 768);
 

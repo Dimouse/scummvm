@@ -28,6 +28,7 @@
 #include "common/rect.h"
 #include "graphics/surface.h"
 
+<<<<<<<< Updated upstream:engines/phoenixvr/arn.h
 namespace PhoenixVR {
 class ARN {
 public:
@@ -47,4 +48,6 @@ private:
 };
 } // namespace PhoenixVR
 
+========
+>>>>>>>> Stashed changes:engines/ultima/shared/std/containers.h
 #endif

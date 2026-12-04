@@ -28,7 +28,11 @@ namespace Ultima0 {
 namespace Views {
 
 Attack::Attack() : View("Attack") {
+<<<<<<< Updated upstream
 	_bounds = Gfx::TextRect(1, 22, 26, 24);
+=======
+	setBounds(Gfx::TextRect(1, 22, 26, 24));
+>>>>>>> Stashed changes
 }
 
 bool Attack::msgFocus(const FocusMessage &msg) {

@@ -23,11 +23,14 @@ namespace Alcachofa {
 
 const PlainGameDescriptor alcachofaGames[] = {
 	{ "aventuradecine", "Mort & Phil: A Movie Adventure" },
+<<<<<<< Updated upstream
 	{ "balones", "Mortadelo y Filemón: Balones y Patadones" },
 	{ "corvino", "Mortadelo y Filemón: La Banda de Corvino" },
 	{ "escarabajo", "Mortadelo y Filemón: El escarabajo de Cleopatra" },
 	{ "mamelucos", "Mortadelo y Filemón: Mamelucos a la Romana" },
 	{ "moscu", "Mortadelo y Filemón: Operación Moscú" },
+=======
+>>>>>>> Stashed changes
 	{ "secta", "Mortadelo y Filemón: La Sexta Secta" },
 	{ "terror", "Mortadelo y Filemón: Terror, Espanto y Pavor" },
 	{ "vaqueros", "Mortadelo y Filemón: Dos vaqueros chapuceros" },
@@ -136,6 +139,7 @@ const AlcachofaGameDescription gameDescriptions[] = {
 	},
 
 	//
+<<<<<<< Updated upstream
 	// La Banda de Corvino
 	//
 	{
@@ -206,12 +210,15 @@ const AlcachofaGameDescription gameDescriptions[] = {
 	},
 
 	//
+=======
+>>>>>>> Stashed changes
 	// La Sexta Secta
 	//
 	{
 		{
 			"secta",
 			"Mortadelo y Filemón: La Sexta Secta",
+<<<<<<< Updated upstream
 			AD_ENTRY3s(
 				"Fondos/MUSEO_O.ANI", "40a880c866aabbb5c09899d9b7ca66b6", 10630,
 				"Mapas/mapa1.emc", "c04b7b6424c02d5da0719bdf648003a1", 36530,
@@ -285,6 +292,12 @@ const AlcachofaGameDescription gameDescriptions[] = {
 			Common::ES_ESP,
 			Common::kPlatformWindows,
 			ADGF_USEEXTRAASTITLE,
+=======
+			AD_ENTRY1s("Fondos/MUSEO_O.ANI", "40a880c866aabbb5c09899d9b7ca66b6", 10630),
+			Common::ES_ESP,
+			Common::kPlatformWindows,
+			ADGF_UNSTABLE | ADGF_USEEXTRAASTITLE,
+>>>>>>> Stashed changes
 			GUIO0()
 		},
 		EngineVersion::V2_0
@@ -304,6 +317,7 @@ const AlcachofaGameDescription gameDescriptions[] = {
 			),
 			Common::ES_ESP,
 			Common::kPlatformWindows,
+<<<<<<< Updated upstream
 			ADGF_USEEXTRAASTITLE | ADGF_CD,
 			GUIO1(GAMEOPTION_TEXTURE_FILTER)
 		},
@@ -321,6 +335,9 @@ const AlcachofaGameDescription gameDescriptions[] = {
 			Common::RU_RUS,
 			Common::kPlatformWindows,
 			ADGF_USEEXTRAASTITLE,
+=======
+			ADGF_UNSTABLE | ADGF_USEEXTRAASTITLE | ADGF_CD,
+>>>>>>> Stashed changes
 			GUIO1(GAMEOPTION_TEXTURE_FILTER)
 		},
 		EngineVersion::V1_0
@@ -337,7 +354,11 @@ const AlcachofaGameDescription gameDescriptions[] = {
 			AD_ENTRY1s("terror.emc", "dc9357ee618bff160e2e2afa168ba913", 170113868),
 			Common::ES_ESP,
 			Common::kPlatformWindows,
+<<<<<<< Updated upstream
 			ADGF_USEEXTRAASTITLE | ADGF_CD,
+=======
+			ADGF_UNSTABLE | ADGF_USEEXTRAASTITLE | ADGF_CD,
+>>>>>>> Stashed changes
 			GUIO1(GAMEOPTION_TEXTURE_FILTER)
 		},
 		EngineVersion::V1_0
@@ -354,7 +375,11 @@ const AlcachofaGameDescription gameDescriptions[] = {
 			AD_ENTRY1s("oeste.emc", "b4c1084557d4cfbae336f0e741ec9e9f", 183099320),
 			Common::ES_ESP,
 			Common::kPlatformWindows,
+<<<<<<< Updated upstream
 			ADGF_USEEXTRAASTITLE | ADGF_CD,
+=======
+			ADGF_UNSTABLE | ADGF_USEEXTRAASTITLE | ADGF_CD,
+>>>>>>> Stashed changes
 			GUIO1(GAMEOPTION_TEXTURE_FILTER)
 		},
 		EngineVersion::V1_0

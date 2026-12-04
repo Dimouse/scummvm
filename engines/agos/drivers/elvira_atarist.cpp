@@ -139,7 +139,11 @@ static uint32 findTuneTable(const Common::Array<uint8> &mem) {
 
 
 static bool applyKnownElviraDriverLayout(uint32 textSize, ElviraPrgLabels &L) {
+<<<<<<< Updated upstream
 	// Full game (DE)
+=======
+	// Full game
+>>>>>>> Stashed changes
 	if (textSize == 0x15920) {
 		L.L003C = 0xDF6A;
 		L.L003D = 0xDFFE;
@@ -170,6 +174,7 @@ static bool applyKnownElviraDriverLayout(uint32 textSize, ElviraPrgLabels &L) {
 		return true;
 	}
 
+<<<<<<< Updated upstream
 	// Full game (RUNENG variants)
 	if (textSize == 0x158DE) {
 		L.L003C = 0xDF28;
@@ -201,6 +206,8 @@ static bool applyKnownElviraDriverLayout(uint32 textSize, ElviraPrgLabels &L) {
 		return true;
 	}
 
+=======
+>>>>>>> Stashed changes
 	// Demo
 	if (textSize == 0x0A4A6) {
 		L.L003C = 0x686C;
@@ -237,9 +244,12 @@ static bool applyKnownElviraDriverLayout(uint32 textSize, ElviraPrgLabels &L) {
 
 
 static bool locateEmbeddedDriverLayout(const Common::Array<uint8> &mem, ElviraPrgLabels &L, uint32 textSize) {
+<<<<<<< Updated upstream
 	if (applyKnownElviraDriverLayout(textSize, L))
 		return true;
 
+=======
+>>>>>>> Stashed changes
 	static const uint8 sigL0068[] = {0xFF,0xFF,0x00,0x01,0x00,0xA0,0xFF,0xFF,0x00,0x02,0x00,0x00,0x02,0x00,0x00,0x14};
 	static const uint8 sigL004B[] = {0x00,0x00,0x00,0x1A,0x00,0x34};
 	static const uint8 sigL003C[] = {0x0D,0x60,0x0C,0xA0,0x0B,0xE8,0x0B,0x40};
@@ -258,7 +268,11 @@ static bool locateEmbeddedDriverLayout(const Common::Array<uint8> &mem, ElviraPr
 	L.tunetab = findTuneTable(mem);
 
 	if (!L.L0068 || !L.L004B || !L.L003C || !L.L003D || !L.L003E || !L.L0067 || !L.L0045 || !L.tunetab)
+<<<<<<< Updated upstream
 		return false;
+=======
+		return applyKnownElviraDriverLayout(textSize, L);
+>>>>>>> Stashed changes
 
 	if (L.L003C >= 64) {
 		L.L003A = L.L003C - 64;
@@ -908,6 +922,7 @@ void ElviraPrgDriver::updateVolumeEnvelopeStages_L002E() {
 }
 
 void ElviraPrgDriver::updateAutomaticEnvelopeWrites_L0037() {
+<<<<<<< Updated upstream
 	uint32 delayState = _labels.L004F;
 	uint32 currentPeriods = _labels.L0043;
 	uint32 lastNotes = _labels.L0044;
@@ -933,6 +948,21 @@ void ElviraPrgDriver::updateAutomaticEnvelopeWrites_L0037() {
 		currentPeriods += 2;
 		lastNotes += 1;
 		delayState += 26;
+=======
+	uint32 voiceState = _labels.L004C;
+	int16 channelCount = 2;
+	uint8 volumeReg = 8;
+
+	while (true) {
+		if (read8(voiceState + 5) != 0) {
+			psgWrite(0x0D, read8(voiceState + 5));
+			psgWrite(0x0B, read8(voiceState + 3));
+			psgWrite(0x0C, read8(voiceState + 2));
+			psgWrite(volumeReg, read8(voiceState + 1));
+		}
+		voiceState += 26;
+		++volumeReg;
+>>>>>>> Stashed changes
 		if (--channelCount < 0)
 			break;
 	}

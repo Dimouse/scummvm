@@ -1,3 +1,4 @@
+
 /* ScummVM - Graphic Adventure Engine
  *
  * ScummVM is the legal property of its developers, whose names
@@ -19,6 +20,7 @@
  *
  */
 
+<<<<<<<< Updated upstream:engines/phoenixvr/commands_v2.h
 #ifndef PHOENIXVR_COMMANDS_V1_H
 #define PHOENIXVR_COMMANDS_V1_H
 
@@ -30,5 +32,23 @@ class Parser;
 CommandPtr createV2Command(const Common::String &cmd, const Common::Array<Common::String> &args, int lineno);
 
 } // namespace PhoenixVR
+========
+#ifndef XEEN_CONSOLE_H
+#define XEEN_CONSOLE_H
 
-#endif
+#include "gui/debugger.h"
+
+namespace Xeen {
+
+class Console : public GUI::Debugger {
+private:
+	bool Cmd_test(int argc, const char **argv);
+public:
+	Console();
+	~Console() override;
+};
+
+} // End of namespace Xeen
+>>>>>>>> Stashed changes:engines/xeen/console.h
+
+#endif // XEEN_CONSOLE_H

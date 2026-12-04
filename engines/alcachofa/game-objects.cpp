@@ -1101,7 +1101,11 @@ struct DialogMenuTask final : public Task {
 			if (_clickedLineI != UINT_MAX) {
 				TASK_YIELD(2);
 				process().lockInteraction();
+<<<<<<< Updated upstream
 				TASK_WAIT(3, _character->sayText(process(), _character->_dialogLines[_clickedLineI]._dialogId, nullptr));
+=======
+				TASK_WAIT(3, _character->sayText(process(), _character->_dialogLines[_clickedLineI]._dialogId));
+>>>>>>> Stashed changes
 				int32 returnValue = _character->_dialogLines[_clickedLineI]._returnValue;
 				_character->_dialogLines.clear();
 				TASK_RETURN(returnValue);

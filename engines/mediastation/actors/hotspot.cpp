@@ -77,7 +77,11 @@ ScriptValue HotspotActor::callMethod(BuiltInMethod methodId, Common::Array<Scrip
 		int16 xToCheck = static_cast<int16>(args[0].asFloat());
 		int16 yToCheck = static_cast<int16>(args[1].asFloat());
 		Common::Point pointToCheck(xToCheck, yToCheck);
+<<<<<<< Updated upstream
 		bool pointIsInside = inBounds(pointToCheck);
+=======
+		bool pointIsInside = isInside(pointToCheck);
+>>>>>>> Stashed changes
 		returnValue.setToBool(pointIsInside);
 		break;
 	}
@@ -147,7 +151,11 @@ uint16 HotspotActor::findActorToAcceptMouseEvents(
 			result |= kMouseUpFlag;
 		}
 	} else {
+<<<<<<< Updated upstream
 		debugC(8, kDebugEvents, "[%s] %s: Inactive", debugName(),  __func__);
+=======
+		debugC(6, kDebugEvents, "[%s] %s: Inactive", debugName(),  __func__);
+>>>>>>> Stashed changes
 	}
 
 	return result;

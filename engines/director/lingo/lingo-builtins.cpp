@@ -203,8 +203,13 @@ static const BuiltinProto builtins[] = {
 	{ "puppetTransition",LB::b_puppetTransition,-1,0,200, CBLTIN },	// D2 c
 	{ "ramNeeded",		LB::b_ramNeeded,	2, 2, 300, FBLTIN },	//		D3.1 f
 	{ "rollOver",		LB::b_rollOver,		0, 1, 200, FBLTIN },	// D2 f
+<<<<<<< Updated upstream
 	{ "sendAllSprites",	LB::b_sendAllSprites,-1,0,600, HBLTIN },	// 					D6 c (also usable as function)
 	{ "sendSprite",		LB::b_sendSprite,	-1,0, 600, HBLTIN },	// 					D6 c (also usable as function)
+=======
+	{ "sendAllSprites",	LB::b_sendAllSprites,-1,0,600, CBLTIN },	// 					D6 c
+	{ "sendSprite",		LB::b_sendSprite,	-1,0, 600, CBLTIN },	// 					D6 c
+>>>>>>> Stashed changes
 	{ "spriteBox",		LB::b_spriteBox,	5, 5, 200, CBLTIN },	// D2 c
 	{ "unLoad",			LB::b_unLoad,		0, 2, 300, CBLTIN },	//		D3.1 c
 	{ "unLoadCast",		LB::b_unLoadCast,	0, 2, 300, CBLTIN },	//		D3.1 c
@@ -3323,7 +3328,20 @@ void LB::b_puppetSprite(int nargs) {
 			int spriteId = sprite.asInt();
 			Sprite *target = sc->getSpriteById(spriteId);
 			bool val = (bool)state.asInt();
+<<<<<<< Updated upstream
 			target->_puppet = val;
+=======
+			bool refresh = (!val) && (target->_puppet);
+			target->_puppet = val;
+			if (refresh) {
+				// puppetSprite set to FALSE, copy back sprite data from frame cache
+				Channel *chan = sc->getChannelById(spriteId);
+				movie->getWindow()->addDirtyRect(chan->getBbox());
+				chan->_dirty = true;
+				chan->setClean(sc->_currentFrame->_sprites[spriteId]);
+				chan->_dirty = true;
+			}
+>>>>>>> Stashed changes
 		} else {
 			warning("b_puppetSprite: sprite index out of bounds");
 		}

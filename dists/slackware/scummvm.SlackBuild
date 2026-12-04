@@ -9,7 +9,11 @@ if [ "$TMP" = "" ]; then
 fi
 PKG=$TMP/package-scummvm
 
+<<<<<<< Updated upstream
 VERSION=2026.4.1git
+=======
+VERSION=2026.2.0
+>>>>>>> Stashed changes
 ARCH=i486
 BUILD=1
 

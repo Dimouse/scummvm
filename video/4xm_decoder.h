@@ -19,9 +19,12 @@
  *
  */
 
+<<<<<<< Updated upstream
 #ifndef VIDEO_4XM_DECODER_H
 #define VIDEO_4XM_DECODER_H
 
+=======
+>>>>>>> Stashed changes
 #include "common/ptr.h"
 #include "video/video_decoder.h"
 
@@ -48,12 +51,18 @@ private:
 
 	class FourXMVideoTrack;
 	class FourXMAudioTrack;
+<<<<<<< Updated upstream
 	class FourXMRawVideoTrack;
 	class FourXMRawAudioTrack;
 
 	void readList(uint32 size);
 	void decodeNextFrameImpl();
 	bool loadRawStream();
+=======
+
+	void readList(uint32 size);
+	void decodeNextFrameImpl();
+>>>>>>> Stashed changes
 
 	uint32 _dataRate = 0;
 	Common::Rational _frameRate;
@@ -62,6 +71,7 @@ private:
 	uint _curFrame = 0;
 	FourXMVideoTrack *_video = nullptr;
 	FourXMAudioTrack *_audio = nullptr;
+<<<<<<< Updated upstream
 	FourXMRawVideoTrack *_rawVideo = nullptr;
 	FourXMRawAudioTrack *_rawAudio = nullptr;
 };
@@ -69,3 +79,8 @@ private:
 } // namespace Video
 
 #endif // VIDEO_4XM_DECODER_H
+=======
+};
+
+} // namespace Video
+>>>>>>> Stashed changes

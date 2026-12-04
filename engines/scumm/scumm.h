@@ -904,12 +904,20 @@ public:
 		byte _sputmCmdEnterCount = 0;
 		Common::String _sputmCmdBuf;
 		Common::String _name;
+<<<<<<< Updated upstream
 
+=======
+		
+>>>>>>> Stashed changes
 		void reset();
 		bool tryLoadPlayback(ScummEngine *engine, const Common::Path &path = Common::Path("demo.rec"));
 		bool startPlayback(ScummEngine *engine);
 		void playbackPump(ScummEngine *engine);
+<<<<<<< Updated upstream
 
+=======
+		
+>>>>>>> Stashed changes
 		//MI2 DOS NI Demo specific playback helpers
 		void mi2DemoArmPlaybackByRoom(ScummEngine *engine);
 		void mi2DemoPlaybackJumpRoom(ScummEngine *engine, int room);

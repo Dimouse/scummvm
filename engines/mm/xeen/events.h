@@ -49,7 +49,11 @@ struct PendingEvent {
 	/**
 	 * Returns true if a keyboard event is pending
 	 */
-	bool isKeyboard() const { return _keyState.keycode != Common::KEYCODE_INVALID; }
+	bool isKeyboard() const {
+		// Text from on-screen keyboards (e.g. Russian letters on Android) may
+		// arrive with only a Unicode character and no key code
+		return _keyState.keycode != Common::KEYCODE_INVALID || _keyState.ascii != 0;
+	}
 
 	/**
 	 * Returns ture if a mouse button event is pending

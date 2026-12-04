@@ -1271,6 +1271,7 @@ void Player_SID::initSID() {
 	// sound speed is slightly different on NTSC and PAL machines
 	// as the SID clock depends on the frame rate.
 	// ScummVM does not distinguish between NTSC and PAL targets
+<<<<<<< Updated upstream
 	// so we use the NTSC timing by default here as the music was composed
 	// for NTSC systems (music on PAL systems is slower).
 	// But who are we to argue with nostalgia, when there are players who
@@ -1280,6 +1281,11 @@ void Player_SID::initSID() {
 	SID::Config::SidType sidType = _vm->_isC64PALSystem ? SID::Config::kSidPAL : SID::Config::kSidNTSC;
 
 	_sid = SID::Config::create(sidType);
+=======
+	// so we use the NTSC timing here as the music was composed for
+	// NTSC systems (music on PAL systems is slower).
+	_sid = SID::Config::create(SID::Config::kSidNTSC);
+>>>>>>> Stashed changes
 	if (!_sid || !_sid->init())
 		error("Failed to initialise SID emulator");
 
@@ -1291,7 +1297,11 @@ void Player_SID::initSID() {
 	SID_Write(11, 0x00);
 	SID_Write(18, 0x00);
 
+<<<<<<< Updated upstream
 	_sid->start(new Common::Functor0Mem<void, Player_SID>(this, &Player_SID::onTimer), sidType == SID::Config::kSidNTSC ? 60 : 50);
+=======
+	_sid->start(new Common::Functor0Mem<void, Player_SID>(this, &Player_SID::onTimer), 60);
+>>>>>>> Stashed changes
 }
 
 void Player_SID::startSound(int nr) {

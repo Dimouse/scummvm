@@ -538,7 +538,11 @@ void WageEngine::processTurnInternal(Common::String *textInput, Designed *clickI
 		_temporarilyHidden = true;
 		_gui->clearOutput();
 		_gui->_consoleWindow->setTextWindowFont(_world->_player->_currentScene->getFont());
+<<<<<<< Updated upstream
 		_world->_commandsMenu = _world->_commandsMenuDefault;
+=======
+   		_world->_commandsMenu = _world->_commandsMenuDefault;  
+>>>>>>> Stashed changes
    		_gui->regenCommandsMenu();
 		regen();
 		sayText(playerScene->_name, Common::TextToSpeechManager::QUEUE);

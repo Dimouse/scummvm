@@ -228,7 +228,11 @@ Common::String ResourceManager::loadText(Common::SeekableReadStream &stream) con
 	while (begin != end && end[-1] == 0)
 		--end;
 
+<<<<<<< Updated upstream
 	if (_version >= kAGDSVersionBlackMirror2296 || (text[0] < ' ' || text[0] >= 0x7f))
+=======
+	if (_version != 0 || (text[0] < ' ' || text[0] >= 0x7f))
+>>>>>>> Stashed changes
 		decrypt(reinterpret_cast<uint8 *>(text.data()), end - begin);
 
 	while (begin != end && end[-1] == 0)

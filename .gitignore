@@ -310,6 +310,7 @@ scummvm.prg
 
 #Ignore Python generated files
 __pycache__/
+<<<<<<< Updated upstream
 .pylintrc.toml
 
 #Ignore vcpkg generated files
@@ -318,3 +319,8 @@ __pycache__/
 #Ignore Claude instruction files
 CLAUDE.md
 .claude
+=======
+
+#Ignore vcpkg generated files
+/vcpkg_installed/
+>>>>>>> Stashed changes

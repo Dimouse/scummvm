@@ -56,8 +56,11 @@ Console::Console() : GUI::Debugger() {
 	registerCmd("playVoice", WRAP_METHOD(Console, cmdPlaySound));
 	registerCmd("playSFX", WRAP_METHOD(Console, cmdPlaySound));
 	registerCmd("dumpFile", WRAP_METHOD(Console, cmdDumpFile));
+<<<<<<< Updated upstream
 	registerCmd("procedureAt", WRAP_METHOD(Console, cmdProcedureAt));
 	registerCmd("pa", WRAP_METHOD(Console, cmdProcedureAt));
+=======
+>>>>>>> Stashed changes
 }
 
 Console::~Console() {}
@@ -344,7 +347,11 @@ bool Console::cmdPlaySound(int argc, const char **args) {
 		return true;
 	}
 
+<<<<<<< Updated upstream
 	if (tolower(args[0][4]) == 'v')
+=======
+	if (tolower(args[0][5]) == 'V')
+>>>>>>> Stashed changes
 		g_engine->sounds().playVoice(args[1]);
 	else
 		g_engine->sounds().playSFX(args[1]);
@@ -380,6 +387,7 @@ bool Console::cmdDumpFile(int argc, const char **args) {
 	return true;
 }
 
+<<<<<<< Updated upstream
 bool Console::cmdProcedureAt(int argc, const char **args) {
 	if (argc != 2) {
 		debugPrintf("usage: %s pc\n", args[0]);
@@ -398,4 +406,6 @@ bool Console::cmdProcedureAt(int argc, const char **args) {
 	return true;
 }
 
+=======
+>>>>>>> Stashed changes
 } // End of namespace Alcachofa

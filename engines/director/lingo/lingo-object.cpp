@@ -108,7 +108,10 @@
 #include "director/lingo/xlibs/m/msfile.h"
 #include "director/lingo/xlibs/m/mystisle.h"
 #include "director/lingo/xlibs/m/mazexobj.h"
+<<<<<<< Updated upstream
 #include "director/lingo/xlibs/m/myfolder.h"
+=======
+>>>>>>> Stashed changes
 #include "director/lingo/xlibs/o/openbleedwindowxcmd.h"
 #include "director/lingo/xlibs/o/orthoplayxobj.h"
 #include "director/lingo/xlibs/p/paco.h"
@@ -125,7 +128,10 @@
 #include "director/lingo/xlibs/q/qtcatmovieplayerxobj.h"
 #include "director/lingo/xlibs/q/qtsupport.h"
 #include "director/lingo/xlibs/q/qtmovie.h"
+<<<<<<< Updated upstream
 #include "director/lingo/xlibs/q/qtversionxfcn.h"
+=======
+>>>>>>> Stashed changes
 #include "director/lingo/xlibs/q/qtvr.h"
 #include "director/lingo/xlibs/q/quicktime.h"
 #include "director/lingo/xlibs/r/registercomponent.h"
@@ -138,7 +144,10 @@
 #include "director/lingo/xlibs/s/stagetocast.h"
 #include "director/lingo/xlibs/s/syscolor.h"
 #include "director/lingo/xlibs/s/savenrestorexobj.h"
+<<<<<<< Updated upstream
 #include "director/lingo/xlibs/s/stagectl.h"
+=======
+>>>>>>> Stashed changes
 #include "director/lingo/xlibs/t/tengu.h"
 #include "director/lingo/xlibs/t/temnotaxobj.h"
 #include "director/lingo/xlibs/u/unittest.h"
@@ -165,6 +174,7 @@
 #include "director/lingo/xtras/b/budapi.h"
 #include "director/lingo/xtras/d/directsound.h"
 #include "director/lingo/xtras/d/displayres.h"
+<<<<<<< Updated upstream
 #include "director/lingo/xtras/d/datetime.h"
 #include "director/lingo/xtras/f/fileflex.h"
 #include "director/lingo/xtras/f/fileutil.h"
@@ -180,6 +190,15 @@
 #include "director/lingo/xtras/o/openurl.h"
 #include "director/lingo/xtras/o/oscheck.h"
 #include "director/lingo/xtras/p/paintx.h"
+=======
+#include "director/lingo/xtras/f/filextra.h"
+#include "director/lingo/xtras/k/keypoll.h"
+#include "director/lingo/xtras/m/masterapp.h"
+#include "director/lingo/xtras/m/mui.h"
+#include "director/lingo/xtras/m/mui.h"
+#include "director/lingo/xtras/o/openurl.h"
+#include "director/lingo/xtras/o/oscheck.h"
+>>>>>>> Stashed changes
 #include "director/lingo/xtras/q/qtvrxtra.h"
 #include "director/lingo/xtras/r/registryreader.h"
 #include "director/lingo/xtras/r/rtk.h"
@@ -191,7 +210,10 @@
 #include "director/lingo/xtras/s/staytoonedhigh.h"
 #include "director/lingo/xtras/s/staytoonedober.h"
 #include "director/lingo/xtras/s/staytoonedtoon.h"
+<<<<<<< Updated upstream
 #include "director/lingo/xtras/s/setmouse.h"
+=======
+>>>>>>> Stashed changes
 #include "director/lingo/xtras/t/timextra.h"
 #include "director/lingo/xtras/x/xsound.h"
 
@@ -278,7 +300,10 @@ static const struct XLibProto {
 	XLIBDEF(BIMXObj,			kXObj,			400),	// D4
 	XLIBDEF(BlitPictXObj,		kXObj,			400),	// D4
 	XLIBDEF(BlockTheDrawingXObj,			kXObj,					400),	// D4
+<<<<<<< Updated upstream
 	XLIBDEF(BorderXtra,			kXtraObj,		500),	// D5
+=======
+>>>>>>> Stashed changes
 	XLIBDEF(BudAPIXtra,			kXtraObj,					500),	// D5
 	XLIBDEF(CDROMXObj,			kXObj,			200),	// D2
 	XLIBDEF(CloseBleedWindowXCMD,kXObj,			300),	// D3

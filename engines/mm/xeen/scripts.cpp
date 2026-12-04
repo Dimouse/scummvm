@@ -31,6 +31,8 @@
 #include "mm/xeen/resources.h"
 #include "mm/xeen/xeen.h"
 
+
+
 namespace MM {
 namespace Xeen {
 
@@ -984,6 +986,7 @@ bool Scripts::cmdConfirmWord(ParamsIterator &params) {
 	}
 
 	_mirrorId = StringInput::show(_vm, inputType, expected2, title, _event->_opcode);
+
 	if (_mirrorId) {
 		if (_mirrorId == 33 && files._ccNum) {
 			doDarkSideEnding();

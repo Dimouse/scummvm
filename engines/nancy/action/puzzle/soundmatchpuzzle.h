@@ -22,7 +22,11 @@
 #ifndef NANCY_ACTION_SOUNDMATCHPUZZLE_H
 #define NANCY_ACTION_SOUNDMATCHPUZZLE_H
 
+<<<<<<< Updated upstream
 #include "engines/nancy/action/puzzlerecord.h"
+=======
+#include "engines/nancy/action/actionrecord.h"
+>>>>>>> Stashed changes
 #include "engines/nancy/commontypes.h"
 
 namespace Nancy {
@@ -32,7 +36,11 @@ namespace Action {
 // The player hears a whale call by clicking one of 5 numbered buttons, then
 // clicks the matching whale image. Correct pairs stay lit. Player wins when
 // all the required pairs have been matched.
+<<<<<<< Updated upstream
 class SoundMatchPuzzle : public PuzzleRecord {
+=======
+class SoundMatchPuzzle : public RenderActionRecord {
+>>>>>>> Stashed changes
 public:
 	SoundMatchPuzzle() : PuzzleRecord(7) {}
 	virtual ~SoundMatchPuzzle() {}
@@ -47,6 +55,10 @@ public:
 
 protected:
 	Common::String getRecordTypeName() const override { return "SoundMatchPuzzle"; }
+<<<<<<< Updated upstream
+=======
+	bool isViewportRelative() const override { return true; }
+>>>>>>> Stashed changes
 
 	// File data
 
@@ -56,11 +68,22 @@ protected:
 
 	SoundDescription _feedbackSoundWrong;  // played on incorrect whale click
 	SoundDescription _feedbackSoundRight;  // played on correct whale click
+<<<<<<< Updated upstream
 
 	uint16 _requiredPairs = kNumButtons;   // how many matches needed to win
 
 	bool _resetOnWrong = false;
 
+=======
+	SceneChangeWithFlag _winScene;
+	SoundDescription _winSound;            // played when all pairs are matched
+	SceneChangeWithFlag _exitScene;
+
+	Common::Rect _exitHotspot;
+
+	uint16 _requiredPairs = kNumButtons;   // how many matches needed to win
+
+>>>>>>> Stashed changes
 	struct SoundButtonEntry {
 		SoundDescription sound;   // whale call sound
 		Common::String text;      // onomatopoeia shown in the text box
@@ -88,8 +111,11 @@ protected:
 	int  _matchedPairs    = 0;
 	bool _isExiting       = false;
 
+<<<<<<< Updated upstream
 	bool _whaleClickEnabled = false;
 
+=======
+>>>>>>> Stashed changes
 	enum SolveSubState {
 		kIdle         = 0,
 		kCheckMatch   = 1,

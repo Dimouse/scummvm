@@ -46,7 +46,11 @@ struct SpriteMovieClip {
 
 class SpriteFrame : public PixMapImage {
 public:
+<<<<<<< Updated upstream
 	SpriteFrame(Chunk &chunk, uint index, Common::Point origin, const ImageInfo &imageInfo, bool decompressInPlace);
+=======
+	SpriteFrame(Chunk &chunk, uint index, Common::Point origin, const ImageInfo &imageInfo);
+>>>>>>> Stashed changes
 
 	int _index = 0;
 	Common::Point _origin;
@@ -68,16 +72,47 @@ public:
 	SpriteMovieActor() : SpatialEntity(kActorTypeSprite) {};
 	~SpriteMovieActor();
 
+<<<<<<< Updated upstream
 	virtual void draw(DisplayContext &displayContext) override;
 
+=======
+	virtual void process() override;
+	virtual void draw(DisplayContext &displayContext) override;
+
+	virtual void readParameter(Chunk &chunk, ActorHeaderSectionType paramType) override;
+	virtual void loadIsComplete() override;
+	virtual ScriptValue callMethod(BuiltInMethod methodId, Common::Array<ScriptValue> &args) override;
+
+>>>>>>> Stashed changes
 	virtual void readChunk(Chunk &chunk) override;
 	virtual void readParameter(Chunk &chunk, ActorHeaderSectionType paramType) override;
 	virtual void loadIsComplete() override;
 	virtual ScriptValue callMethod(BuiltInMethod methodId, Common::Array<ScriptValue> &args) override;
 	virtual bool isActive() const override { return _isPlaying; }
 
+<<<<<<< Updated upstream
 	virtual void onEvent(const ActorEvent &event) override;
 	virtual void timerEvent(const TimerEvent &event) override;
+=======
+private:
+	const uint DEFAULT_FORWARD_CLIP_ID = 0x4B0;
+	const uint DEFAULT_BACKWARD_CLIP_ID = 0x4B1;
+
+	bool _decompressImmediately = false;
+	uint _frameRate = 0;
+	uint _actorReference = 0;
+	Common::HashMap<uint, SpriteMovieClip> _clips;
+	Common::SharedPtr<SpriteAsset> _asset;
+	bool _isPlaying = false;
+	int _currentFrameIndex = 0;
+	uint _nextFrameTime = 0;
+	uint _defaultClipId = DEFAULT_FORWARD_CLIP_ID;
+	SpriteMovieClip _activeClip;
+
+	void play();
+	void stop();
+	void setCurrentClip(uint clipId);
+>>>>>>> Stashed changes
 
 	bool activateNextFrame();
 	bool activatePreviousFrame();

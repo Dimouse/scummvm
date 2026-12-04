@@ -25,12 +25,16 @@
 #include "audio/audiostream.h"
 #include "common/types.h"
 
+<<<<<<< Updated upstream
 #include "freescape/music.h"
 
+=======
+>>>>>>> Stashed changes
 namespace Freescape {
 
 namespace WBCommon {
 
+<<<<<<< Updated upstream
 /** Decode order-list transpose command ($C1-$FE): (cmd + $20) & $FF. */
 int8 decodeOrderTranspose(byte cmd);
 
@@ -38,6 +42,22 @@ int8 decodeOrderTranspose(byte cmd);
 byte decodeTickSpeed(byte cmd);
 
 /** Decode duration command ($80-$BF): low 6 bits. Zero is legal. */
+=======
+/**
+ * Decode order-list transpose command ($C1-$FE).
+ * Formula used by Wally Beben engines: (cmd + $20) & $FF.
+ */
+int8 decodeOrderTranspose(byte cmd);
+
+/**
+ * Decode speed command ($F0-$FD): low nibble, with 0 coerced to 1.
+ */
+byte decodeTickSpeed(byte cmd);
+
+/**
+ * Decode duration command ($80-$BF): low 6 bits, with 0 coerced to 1.
+ */
+>>>>>>> Stashed changes
 byte decodeDuration(byte cmd);
 
 /**
@@ -54,6 +74,7 @@ byte buildArpeggioTable(const byte intervals[8], byte mask, byte *outTable, byte
 
 } // End of namespace WBCommon
 
+<<<<<<< Updated upstream
 /** Table offsets and sizes for a Wally Beben music module. */
 struct WBTableOffsets {
 	uint32 periodTable;       // 48 x uint16 BE
@@ -78,10 +99,22 @@ struct WBTableOffsets {
  * @param rate     Output sample rate
  * @param stereo   Whether to produce stereo output
  * @param offsets  Table offsets (nullptr = Dark Side defaults)
+=======
+/**
+ * Create a music stream for the Wally Beben custom music engine
+ * used in the Amiga version of Dark Side.
+ *
+ * @param data     Raw TEXT segment data from HDSMUSIC.AM (after 0x1C GEMDOS header)
+ * @param dataSize Size of the TEXT segment (0xF4BC for Dark Side)
+ * @param songNum  Song number to play (1 or 2)
+ * @param rate     Output sample rate
+ * @param stereo   Whether to produce stereo output
+>>>>>>> Stashed changes
  * @return A new AudioStream, or nullptr on error
  */
 Audio::AudioStream *makeWallyBebenStream(const byte *data, uint32 dataSize,
                                          int songNum = 1, int rate = 44100,
+<<<<<<< Updated upstream
                                          bool stereo = true,
                                          const WBTableOffsets *offsets = nullptr);
 
@@ -119,6 +152,9 @@ extern const WBAtariTableOffsets kDarkSideAtariOffsets;
 MusicPlayer *makeWallyBebenAtariPlayer(const byte *data, uint32 dataSize,
                                        const WBAtariTableOffsets &offsets,
                                        int songNum = 1);
+=======
+                                         bool stereo = true);
+>>>>>>> Stashed changes
 
 } // End of namespace Freescape
 

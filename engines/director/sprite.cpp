@@ -28,7 +28,10 @@
 #include "director/sprite.h"
 #include "director/castmember/castmember.h"
 #include "director/castmember/digitalvideo.h"
+<<<<<<< Updated upstream
 #include "director/castmember/movie.h"
+=======
+>>>>>>> Stashed changes
 #include "director/castmember/shape.h"
 #include "director/castmember/text.h"
 
@@ -47,7 +50,11 @@ Sprite::Sprite(Frame *frame) {
 }
 
 void Sprite::reset() {
+<<<<<<< Updated upstream
 	_copyBackMask = static_cast<uint32>(kSCBNoMask);
+=======
+	_copyBackMask = kSCBNoMask;
+>>>>>>> Stashed changes
 	_scriptId = CastMemberID(0, 0);
 	_colorcode = 0;
 	_blendAmount = 0;
@@ -673,7 +680,15 @@ void Sprite::replaceFrom(Sprite *nextSprite) {
 		return;
 	}
 
+<<<<<<< Updated upstream
 	bool editable = nextSprite->_editable;
+=======
+	// If the cast member is the same, persist the editable flag
+	bool editable = nextSprite->_editable;
+	if (_castId == nextSprite->_castId) {
+		editable = _editable;
+	}
+>>>>>>> Stashed changes
 
 	bool immediate = _immediate;
 
@@ -704,11 +719,15 @@ void Sprite::replaceFrom(Sprite *nextSprite) {
 	if (!getAutoPuppet(kAPCast)) {
 		if (nextSprite->_copyBackMask & kSCBCastId) {
 			_castId = nextSprite->_castId;
+<<<<<<< Updated upstream
 			if (_cast)
 				_cast->decRefCount();
 			_cast = nextSprite->_cast;
 			if (_cast)
 				_cast->incRefCount();
+=======
+			_cast = nextSprite->_cast;
+>>>>>>> Stashed changes
 		}
 		if (nextSprite->_copyBackMask & kSCBSpriteListIdx)
 			_spriteListIdx = nextSprite->_spriteListIdx;

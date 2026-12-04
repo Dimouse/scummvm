@@ -437,6 +437,7 @@ void GraphicsManager::loadFonts(Common::SeekableReadStream *chunkStream) {
 	delete chunkStream;
 }
 
+<<<<<<< Updated upstream
 // Fonts get placed at their IDs, which font tags in text refer to. The bold versions
 // follow them, and can only be found by name.
 void GraphicsManager::loadSystemFonts(const IFF &fontIFF) {
@@ -553,6 +554,18 @@ int GraphicsManager::getFontID(const Common::String &name) const {
 
 uint32 GraphicsManager::getFontColor(uint id, const Graphics::PixelFormat &format, FontColorState state) const {
 	return argbToColor(format, id < _fontColors.size() ? _fontColors[id].colors[state] : 0xFFFFFFFF);
+=======
+void GraphicsManager::loadFontsNew(Common::SeekableReadStream *chunkStream, uint16 fontCount) {
+	assert(chunkStream);
+
+	chunkStream->seek(0);
+	_fonts.resize(fontCount);
+	for (uint i = 0; i < _fonts.size(); ++i) {
+		_fonts[i].read(*chunkStream);
+	}
+
+	delete chunkStream;
+>>>>>>> Stashed changes
 }
 
 void GraphicsManager::addObject(RenderObject *object) {

@@ -65,7 +65,10 @@ private:
 	bool cmdToggleObject(int argc, const char **args);
 	bool cmdPlaySound(int argc, const char **args);
 	bool cmdDumpFile(int argc, const char **args);
+<<<<<<< Updated upstream
 	bool cmdProcedureAt(int argc, const char **args);
+=======
+>>>>>>> Stashed changes
 
 	bool _showGraphics = false;
 	bool _showInteractables = false;

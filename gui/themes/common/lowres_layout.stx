@@ -42,8 +42,11 @@
 
 		<def var = 'Launcher.HelpButton.Width' value = '16' scalable = 'yes'/> <!-- Button.Width -->
 		<def var = 'Launcher.ShowMainHelp' value = '0'/>
+<<<<<<< Updated upstream
 
 		<def var = 'GlkOptionsDialog.HeadingMinGap' value = '2'/>
+=======
+>>>>>>> Stashed changes
 
 		<def var = 'SaveLoadChooser.ExtInfo.Visible' value = '0'/>
 		<def var = 'RecorderDialog.ExtInfo.Visible' value = '0'/>

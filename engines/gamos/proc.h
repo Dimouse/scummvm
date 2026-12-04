@@ -38,9 +38,13 @@ enum ACT2 {
 
 class SystemProc {
 public:
+<<<<<<< Updated upstream
 	SystemProc(KeyCodes *conv) : _codesConverter(conv) {
 		memset(_keyCodes, 0, sizeof(_keyCodes));
 	};
+=======
+	SystemProc(KeyCodes *conv) : _codesConverter(conv) {};
+>>>>>>> Stashed changes
 
 	void processMessage(const Common::Event &ev);
 

@@ -22,7 +22,11 @@
 #ifndef NUVIE_ACTORS_ACTOR_H
 #define NUVIE_ACTORS_ACTOR_H
 
+<<<<<<< Updated upstream
 #include "common/hashmap.h"
+=======
+#include "ultima/shared/std/containers.h"
+>>>>>>> Stashed changes
 #include "common/str.h"
 #include "ultima/nuvie/misc/actor_list.h"
 #include "ultima/nuvie/core/map.h"

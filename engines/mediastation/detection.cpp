@@ -42,7 +42,10 @@ const DebugChannelDef MediaStationMetaEngineDetection::debugFlagList[] = {
 	{ MediaStation::kDebugEvents, "events", "Events processing" },
 	{ MediaStation::kDebugLoading, "loading", "File loading" },
 	{ MediaStation::kDebugSpriteMovie, "spritemovie", "Sprite movie debug level" },
+<<<<<<< Updated upstream
 	{ MediaStation::kDebugMinigame, "minigame", "Hardcoded minigames" },
+=======
+>>>>>>> Stashed changes
 	DEBUG_CHANNEL_END
 };
 

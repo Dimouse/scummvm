@@ -44,9 +44,13 @@ BSUM::BSUM(Common::SeekableReadStream *chunkStream) : EngineData(chunkStream) {
 	s.skip(0x17, kGameTypeVampire, kGameTypeVampire);
 	s.skip(0x49, kGameTypeNancy1, kGameTypeNancy1);
 	s.skip(0x43, kGameTypeNancy2, kGameTypeNancy9);
+<<<<<<< Updated upstream
 	s.skip(0x41, kGameTypeNancy10, kGameTypeNancy15);
 	s.skip(0x55, kGameTypeNancy16, kGameTypeNancy16);
 	s.skip(0x51, kGameTypeNancy17, kGameTypeNancy17);
+=======
+	s.skip(0x41, kGameTypeNancy10);
+>>>>>>> Stashed changes
 
 	readFilename(s, conversationTextsFilename, kGameTypeNancy6);
 	readFilename(s, autotextFilename, kGameTypeNancy6);

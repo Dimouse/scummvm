@@ -20,22 +20,30 @@
  */
 
 #include "audio/ym2149.h"
+<<<<<<< Updated upstream
 #ifdef ATARI
 #include "audio/atari_ym2149.h"
 #else
 #include "audio/softsynth/ym2149.h"
 #endif
+=======
+#include "audio/softsynth/ym2149.h"
+>>>>>>> Stashed changes
 
 #include "common/textconsole.h"
 
 namespace YM2149 {
 
 YM2149 *Config::create() {
+<<<<<<< Updated upstream
 #ifdef ATARI
 	return new Audio::YM2149Atari();
 #else
 	return new Audio::YM2149Emu();
 #endif
+=======
+	return new Audio::YM2149Emu();
+>>>>>>> Stashed changes
 }
 
 bool YM2149::_hasInstance = false;

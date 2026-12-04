@@ -50,9 +50,13 @@ public:
 	virtual void readChunk(Chunk &chunk) override;
 	virtual ScriptValue callMethod(BuiltInMethod methodId, Common::Array<ScriptValue> &args) override;
 	virtual void loadIsComplete() override;
+<<<<<<< Updated upstream
 
 	virtual void onEvent(const ActorEvent &event) override;
 	virtual void timerEvent(const TimerEvent &event) override;
+=======
+	virtual void process() override;
+>>>>>>> Stashed changes
 
 	Common::Point getViewportOrigin();
 	Common::Rect getViewportBounds();
@@ -63,11 +67,19 @@ public:
 private:
 	bool _lensOpen = false;
 	bool _addedToStage = false;
+<<<<<<< Updated upstream
 	double _totalPanDuration = 0.0;
 	double _durationBetweenStepEvents = 0.0;
 	uint _currentPanStep = 0;
 	uint _maxPanStep = 0;
 	uint _panStartTime = 0;
+=======
+	double _panDuration = 0.0;
+	uint _currentPanStep = 0;
+	uint _maxPanStep = 0;
+	uint _startTime = 0;
+	uint _nextPanStepTime = 0;
+>>>>>>> Stashed changes
 	CameraPanState _panState = kCameraNotPanning;
 	Common::Point _offset;
 	Common::Point _currentViewportOrigin;
@@ -96,12 +108,19 @@ private:
 	void stopPan();
 	bool continuePan();
 
+<<<<<<< Updated upstream
+=======
+	void timerEvent();
+>>>>>>> Stashed changes
 	bool processViewportMove();
 	void processNextPanStep();
 	void adjustCameraViewport(Common::Point &viewportToAdjust);
 	void calcNewViewportOrigin();
 	double percentComplete();
+<<<<<<< Updated upstream
 	Common::Rect getAdvanceRect();
+=======
+>>>>>>> Stashed changes
 };
 
 } // End of namespace MediaStation

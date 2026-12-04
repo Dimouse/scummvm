@@ -361,9 +361,15 @@ private:
 
 	template <bool kDepthWrite, bool kSmoothMode, bool kFogMode, bool kEnableAlphaTest, bool kEnableScissor, bool kEnableBlending, bool kStencilEnabled, bool kDepthTestEnabled>
 	void putPixelNoTexture(int fbOffset, uint *pz, byte *ps, int _a,
+<<<<<<< Updated upstream
 	                       int x, int y, uint &z, int &r, int &g, int &b, int &a,
 	                       int &dzdx, int &drdx, int &dgdx, int &dbdx, int dadx,
 	                       int &fog, int fog_r, int fog_g, int fog_b, int &dfdx,
+=======
+	                       int x, int y, uint &z, uint &r, uint &g, uint &b, uint &a,
+	                       int &dzdx, int &drdx, int &dgdx, int &dbdx, uint dadx,
+	                       uint &fog, int fog_r, int fog_g, int fog_b, int &dfdx,
+>>>>>>> Stashed changes
 						   bool kStippleEnabled);
 
 	enum class ColorMode {

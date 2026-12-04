@@ -725,7 +725,11 @@ void Process::setAnimationZ() {
 
 void Process::setPanAndVolume() {
 	int pan = 0;
+<<<<<<< Updated upstream
 	if (_version > kAGDSVersionDemo2283) {
+=======
+	if (_version > 0) {
+>>>>>>> Stashed changes
 		pan = pop();
 	}
 	int volume = pop();

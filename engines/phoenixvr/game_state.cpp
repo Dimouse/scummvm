@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 /* ScummVM - Graphic Adventure Engine
  *
  * ScummVM is the legal property of its developers, whose names
@@ -19,11 +20,14 @@
  *
  */
 
+=======
+>>>>>>> Stashed changes
 #include "phoenixvr/game_state.h"
 #include "common/debug.h"
 #include "graphics/surface.h"
 
 namespace PhoenixVR {
+<<<<<<< Updated upstream
 
 static Common::String readSaveText(Common::SeekableReadStream &stream) {
 	const uint32 size = stream.readUint32LE();
@@ -49,6 +53,21 @@ GameState GameState::load(Common::SeekableReadStream &stream) {
 	state.game = readSaveText(stream);
 	debug("save.game: %s", state.game.c_str());
 	state.info = readSaveText(stream);
+=======
+GameState GameState::load(Common::SeekableReadStream &stream) {
+	GameState state;
+
+	auto readString = [&]() {
+		auto size = stream.readUint32LE();
+		return stream.readString(0, size);
+	};
+
+	state.script = readString();
+	debug("save.script: %s", state.script.c_str());
+	state.game = readString();
+	debug("save.game: %s", state.game.c_str());
+	state.info = readString();
+>>>>>>> Stashed changes
 	debug("save.datetime: %s", state.info.c_str());
 	uint dibHeaderSize = stream.readUint32LE();
 	stream.seek(-4, SEEK_CUR);
@@ -92,6 +111,7 @@ Graphics::Surface *GameState::getThumbnail(const Graphics::PixelFormat &fmt, int
 	Graphics::Surface th;
 	th.init(thumbWidth, thumbHeight, thumbnail.size() / thumbHeight, thumbnail.data(), rgb565);
 	Graphics::Surface *src = th.convertTo(fmt);
+<<<<<<< Updated upstream
 	if (newWidth > 0) {
 		int newHeight = newWidth * src->h / src->w;
 		auto *scaled = src->scale(newWidth, newHeight, true, Graphics::FLIP_V);
@@ -100,6 +120,15 @@ Graphics::Surface *GameState::getThumbnail(const Graphics::PixelFormat &fmt, int
 		return scaled;
 	} else {
 		src->flipVertical(src->getRect());
+=======
+	src->flipVertical(src->getRect());
+	if (newWidth > 0) {
+		int newHeight = newWidth * src->h / src->w;
+		auto *scaled = src->scale(newWidth, newHeight, true);
+		src->free();
+		delete src;
+		return scaled;
+>>>>>>> Stashed changes
 	}
 	return src;
 }

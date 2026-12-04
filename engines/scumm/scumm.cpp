@@ -2846,7 +2846,11 @@ Common::Error ScummEngine::go() {
 #endif // ENABLE_HE
 
 #ifdef USE_IMGUI
+<<<<<<< Updated upstream
 	if (debugChannelSet(-1, kDebugImGui)) {
+=======
+	if (debugChannelSet(-1, DEBUG_IMGUI)) {
+>>>>>>> Stashed changes
 		ImGuiCallbacks callbacks;
 		callbacks.init = Editor::onImGuiInit;
 		callbacks.render = Editor::onImGuiRender;

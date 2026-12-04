@@ -128,11 +128,14 @@ static const uint16 _common_moveLeft[32] = {
 	0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 };
 
+<<<<<<< Updated upstream
 static const byte elvira2AtariSTCursorPalette[] = {
 	0x00, 0x00, 0x00,
 	0xE0, 0xA0, 0x00
 };
 
+=======
+>>>>>>> Stashed changes
 static const byte _amiga_mousePalettePN[] = {
 	0x00, 0x00, 0x00,
 	0xDE, 0x20, 0x21,
@@ -177,6 +180,7 @@ static const byte _amiga_handInfo[16 * 16] = {
 	0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF
 };
 
+<<<<<<< Updated upstream
 static void scaleCursor2x(const byte *src, int srcWidth, int srcHeight, byte *dst, int dstWidth) {
 	for (int y = 0; y < srcHeight; ++y) {
 		byte *dstRow1 = dst + (y * 2) * dstWidth;
@@ -194,6 +198,8 @@ static void scaleCursor2x(const byte *src, int srcWidth, int srcHeight, byte *ds
 	}
 }
 
+=======
+>>>>>>> Stashed changes
 static const byte _simon2_cursors[10][256] = {
 	// cross hair
 	{ 0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xec,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,
@@ -894,6 +900,7 @@ void AGOSEngine::drawMousePointer() {
 			}
 
 			CursorMan.replaceCursorPalette(_amiga_mousePalettePN, 0, ARRAYSIZE(_amiga_mousePalettePN) / 3);
+<<<<<<< Updated upstream
 			if (_maxCursorWidth == 32 && _maxCursorHeight == 32) {
 				memset(_mouseData, 0xFF, _maxCursorWidth * _maxCursorHeight);
 				scaleCursor2x(cursor, 16, 16, _mouseData, _maxCursorWidth);
@@ -901,6 +908,9 @@ void AGOSEngine::drawMousePointer() {
 			} else {
 				CursorMan.replaceCursor(cursor, 16, 16, 0, 0, 0xFF);
 			}
+=======
+			CursorMan.replaceCursor(cursor, 16, 16, 0, 0, 0xFF);
+>>>>>>> Stashed changes
 			return;
 		}
 

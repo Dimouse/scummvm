@@ -71,12 +71,20 @@ ScriptValue PathActor::callMethod(BuiltInMethod methodId, Common::Array<ScriptVa
 		stopPath();
 		break;
 
+<<<<<<< Updated upstream
 	case kTimePauseMethod:
+=======
+	case kPauseMethod:
+>>>>>>> Stashed changes
 		ARGCOUNTCHECK(0);
 		pausePath();
 		break;
 
+<<<<<<< Updated upstream
 	case kTimeResumeMethod: {
+=======
+	case kResumeMethod: {
+>>>>>>> Stashed changes
 		ARGCOUNTRANGE(0, 1);
 		bool shouldRestart = false;
 		if (args.size() == 1) {
@@ -123,8 +131,12 @@ ScriptValue PathActor::callMethod(BuiltInMethod methodId, Common::Array<ScriptVa
 		ARGCOUNTCHECK(1);
 		// Convert from seconds to milliseconds.
 		const uint MILLISECONDS_IN_ONE_SECOND = 1000;
+<<<<<<< Updated upstream
 		double durationAsFractionalSeconds = args[0].asFloatOrTime();
 		_duration = durationAsFractionalSeconds * MILLISECONDS_IN_ONE_SECOND;
+=======
+		_duration = args[0].asTime() * MILLISECONDS_IN_ONE_SECOND;
+>>>>>>> Stashed changes
 		_useTimeForCompletion = true;
 		break;
 	}
@@ -152,6 +164,7 @@ ScriptValue PathActor::callMethod(BuiltInMethod methodId, Common::Array<ScriptVa
 		returnValue = Actor::callMethod(methodId, args);
 	}
 	return returnValue;
+<<<<<<< Updated upstream
 }
 
 void PathActor::onEvent(const ActorEvent &event) {
@@ -222,6 +235,82 @@ double PathActor::getPercentComplete() {
 	return percentComplete;
 }
 
+=======
+}
+
+void PathActor::process() {
+	if (_playState == kPathPlaying) {
+		uint currentTime = g_system->getMillis();
+		if (currentTime >= _nextPathStepTime) {
+			timerEvent();
+		}
+	}
+}
+
+void PathActor::startPath() {
+	_playState = kPathPlaying;
+	_startTime = g_system->getMillis();
+
+	if (_stepRate <= 0.0) {
+		error("[%s] %s: Got zero or negative step rate", debugName(), __func__);
+	}
+
+	_currentPoint = _startPoint;
+	_stepDurationInMilliseconds = static_cast<uint>((1.0 / _stepRate) * 1000);
+	_nextPathStepTime = _startTime + _stepDurationInMilliseconds;
+	_currentStep = 0;
+
+	// There is no path start script response.
+}
+
+void PathActor::stopPath() {
+	if (_playState == kPathPlaying || _playState == kPathPaused) {
+		_playState = kPathStopped;
+		runScriptResponseIfExists(kPathStoppedEvent);
+	}
+}
+
+void PathActor::pausePath() {
+	if (_playState == kPathPlaying) {
+		_playState = kPathPaused;
+		_pauseTime = g_system->getMillis();
+	}
+}
+
+void PathActor::resumePath(bool shouldRestart) {
+	if (_playState == kPathPaused) {
+		// Calculate how long we were paused, to make sure we resume at the right point.
+		uint currentTime = g_system->getMillis();
+		uint pauseDuration = currentTime - _pauseTime;
+		_startTime += pauseDuration;
+		_playState = kPathPlaying;
+		scheduleNextTimerEvent();
+	} else if (_playState != kPathPlaying && shouldRestart) {
+		startPath();
+	}
+}
+
+double PathActor::getPercentComplete() {
+	double percentComplete = 1.0;
+	if (!_useTimeForCompletion) {
+		if (_totalSteps > 0) {
+			percentComplete = static_cast<double>(_currentStep) / _totalSteps;
+		}
+	} else {
+		uint currentTime = g_system->getMillis();
+		if (currentTime > _startTime && _duration > 0) {
+			double timeElapsed = currentTime - _startTime;
+			percentComplete = timeElapsed / _duration;
+			if (percentComplete > 1.0) {
+				percentComplete = 1.0;
+			}
+		}
+	}
+
+	return percentComplete;
+}
+
+>>>>>>> Stashed changes
 bool PathActor::step() {
 	double percentComplete = getPercentComplete();
 	if (percentComplete < 1.0) {
@@ -233,14 +322,19 @@ bool PathActor::step() {
 			_endPoint.x, _endPoint.y, _startPoint.x, _startPoint.y, _currentPoint.x, _currentPoint.y);
 
 		// We don't run a step event for the last step.
+<<<<<<< Updated upstream
 		ActorEvent actorEvent(_id, kPathStepEvent);
 		g_engine->getEventLoop()->queueEvent(actorEvent);
+=======
+		runScriptResponseIfExists(kPathStepEvent);
+>>>>>>> Stashed changes
 		return false;
 	}
 	return true;
 }
 
 void PathActor::scheduleNextTimerEvent() {
+<<<<<<< Updated upstream
 	// Catch up if we are behind.
 	_nextPathStepTime += _stepDurationInMilliseconds;
 	uint32 currentTime = g_engine->getTotalPlayTime();
@@ -253,11 +347,18 @@ void PathActor::scheduleNextTimerEvent() {
 }
 
 void PathActor::timerEvent(const TimerEvent &event) {
+=======
+	_nextPathStepTime += _stepDurationInMilliseconds;
+}
+
+void PathActor::timerEvent() {
+>>>>>>> Stashed changes
 	_currentStep += 1;
 	bool finishedPlaying = step();
 	if (!finishedPlaying) {
 		scheduleNextTimerEvent();
 	} else {
+<<<<<<< Updated upstream
 		g_engine->getTimerService()->stopTimer(_timer);
 		_playState = kPathStopped;
 		_nextPathStepTime = 0;
@@ -266,6 +367,14 @@ void PathActor::timerEvent(const TimerEvent &event) {
 
 		ActorEvent actorEvent(_id, kPathEndEvent);
 		g_engine->getEventLoop()->queueEvent(actorEvent);
+=======
+		_playState = kPathStopped;
+		_percentComplete = 0;
+		_nextPathStepTime = 0;
+		_currentStep = 0;
+		_stepDurationInMilliseconds = 0;
+		runScriptResponseIfExists(kPathEndEvent);
+>>>>>>> Stashed changes
 	}
 }
 

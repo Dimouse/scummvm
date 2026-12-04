@@ -140,9 +140,12 @@ RichTextWidget::~RichTextWidget() {
 	if (_cachedTextSurface)
 		_cachedTextSurface->free();
 	delete _cachedTextSurface;
+<<<<<<< Updated upstream
 
 	unregisterTickleWidget(this);
 	delete _fluidScroller;
+=======
+>>>>>>> Stashed changes
 }
 
 void RichTextWidget::handleMouseWheel(int x, int y, int direction) {
@@ -170,6 +173,9 @@ void RichTextWidget::handleMouseUp(int x, int y, int button, int clickCount) {
 	if (!_txtWnd)
 		return;
 
+	if (!_txtWnd)
+		return;
+
 	Common::String link = _txtWnd->getMouseLink(x - _innerMargin + _scrolledX, y - _innerMargin + _scrolledY).encode();
 
 	if (link.hasPrefixIgnoreCase("http"))
@@ -185,6 +191,7 @@ void RichTextWidget::cancelDrag() {
 }
 
 void RichTextWidget::handleMouseMoved(int x, int y, int button) {
+<<<<<<< Updated upstream
 	if (_txtWnd) {
 		Common::String link = _txtWnd->getMouseLink(x - _innerMargin + _scrolledX, y - _innerMargin + _scrolledY).encode();
 
@@ -195,6 +202,9 @@ void RichTextWidget::handleMouseMoved(int x, int y, int button) {
 	}
 
 	if (_mouseDownStartY == 0 || _mouseDownY == y || !_txtWnd || !_verticalScroll->isVisible())
+=======
+	if (_mouseDownStartY == 0 || _mouseDownY == y || !_txtWnd)
+>>>>>>> Stashed changes
 		return;
 
 	int deltaY = _mouseDownY - y;
@@ -229,6 +239,11 @@ void RichTextWidget::applyScrollPos() {
 	int maxScroll = MAX(0, _txtWnd->getTextHeight() - _limitH);
 	_verticalScroll->_currentPos = CLIP((int)_scrolledY, 0, (int)maxScroll);
 	_verticalScroll->recalc();
+
+	// Update scrollbar position 
+	_verticalScroll->_currentPos = _scrolledY;
+	_verticalScroll->checkBounds(_verticalScroll->_currentPos);
+
 	markAsDirty();
 }
 
@@ -291,16 +306,28 @@ void RichTextWidget::recalc() {
 		_surface->create(_textWidth, _textHeight, g_gui.getWM()->_pixelformat);
 
 		int h = _txtWnd->getTextHeight();
+<<<<<<< Updated upstream
 		int maxScroll = MAX(0, h - _limitH);
 		_verticalScroll->_numEntries = h;
 		_verticalScroll->_currentPos = CLIP((int)_scrolledY, 0, (int)maxScroll);
+=======
+		if (h <= _limitH)
+			_scrolledY = 0;
+		if (_scrolledY > h - _limitH)
+			_scrolledY = MAX(0, h - _limitH);
+		_verticalScroll->_numEntries = h;
+		_verticalScroll->_currentPos = _scrolledY;
+>>>>>>> Stashed changes
 		_verticalScroll->_entriesPerPage = _limitH;
 		_verticalScroll->_singleStep = _h / 4;
 		_verticalScroll->setPos(_w - _scrollbarWidth, 0);
 		_verticalScroll->setSize(_scrollbarWidth, _h - 1);
 		_verticalScroll->setVisible(_verticalScroll->_numEntries > _limitH); //show when there is something to scroll
 		_verticalScroll->recalc();
+<<<<<<< Updated upstream
 		_fluidScroller->setBounds((float)maxScroll, (float)_limitH, (float)_verticalScroll->_singleStep);
+=======
+>>>>>>> Stashed changes
 	}
 }
 
@@ -329,7 +356,11 @@ void RichTextWidget::createWidget() {
 #endif
 
 	if (useTTF)
+<<<<<<< Updated upstream
 		newId = wm->_fontMan->registerTTFFont(getTTFFamily());
+=======
+		newId = wm->_fontMan->registerTTFFont(ttfFamily);
+>>>>>>> Stashed changes
 	else
 		newId = Graphics::kMacFontNewYork;
 
@@ -374,16 +405,28 @@ void RichTextWidget::createWidget() {
 	}
 
 	int h = _txtWnd->getTextHeight();
+<<<<<<< Updated upstream
 	int maxScroll = MAX(0, h - _limitH);
 	_verticalScroll->_numEntries = h;
 	_verticalScroll->_currentPos = CLIP((int)_scrolledY, 0, (int)maxScroll);
+=======
+	if (h <= _limitH)
+		_scrolledY = 0;
+	if (_scrolledY > h - _limitH)
+		_scrolledY = MAX(0, h - _limitH);
+	_verticalScroll->_numEntries = h;
+	_verticalScroll->_currentPos = _scrolledY;
+>>>>>>> Stashed changes
 	_verticalScroll->_entriesPerPage = _limitH;
 	_verticalScroll->_singleStep = _h / 4;
 	_verticalScroll->setPos(_w - _scrollbarWidth, 0);
 	_verticalScroll->setSize(_scrollbarWidth, _h - 1);
 	_verticalScroll->setVisible(_verticalScroll->_numEntries > _limitH); //show when there is something to scroll
 	_verticalScroll->recalc();
+<<<<<<< Updated upstream
 	_fluidScroller->setBounds((float)maxScroll, (float)_limitH, (float)_verticalScroll->_singleStep);
+=======
+>>>>>>> Stashed changes
 }
 
 void RichTextWidget::reflowLayout() {
@@ -417,12 +460,19 @@ void RichTextWidget::drawWidget() {
 
 	if (_cachedTextSurface) {
 		int cachedHeight = _cachedTextSurface->h;
+<<<<<<< Updated upstream
 		int srcY = _scrolledY < 0 ? 0 : (int)_scrolledY;
 		int destY = _scrolledY < 0 ? -(int)_scrolledY : 0;
 
 		if (srcY < cachedHeight)
 			_surface->simpleBlitFrom(*_cachedTextSurface, Common::Rect(0, srcY, _textWidth,
 			MIN(srcY + _textHeight - destY, cachedHeight)), Common::Point(0, destY));
+=======
+		int maxY = MAX(0, cachedHeight - _textHeight);
+		int srcY = CLIP((int)_scrolledY, 0, maxY);
+
+		_surface->simpleBlitFrom(*_cachedTextSurface, Common::Rect(0, srcY, _textWidth, MIN(srcY + _textHeight, cachedHeight)), Common::Point(0, 0));
+>>>>>>> Stashed changes
 	} else
 		_txtWnd->draw(_surface, 0, _scrolledY, _textWidth, _textHeight, 0, 0);
 

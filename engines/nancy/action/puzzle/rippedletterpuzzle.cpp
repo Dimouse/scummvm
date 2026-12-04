@@ -212,11 +212,29 @@ void RippedLetterPuzzle::execute() {
 
 		NancySceneState.setNoHeldItem();
 
+<<<<<<< Updated upstream
+=======
+		bool hasLoadedProgress = false;
+		// Detect progress from the loaded tile order because
+		// playerHasTriedPuzzle is not serialized
+		if (!_puzzleState->playerHasTriedPuzzle) {
+			const uint loadedStateSize = MIN<uint>(_puzzleState->order.size(), _puzzleState->rotations.size());
+			const uint loadedTileCount = MIN<uint>(loadedStateSize, _initOrder.size());
+			for (uint i = 0; i < loadedTileCount; ++i) {
+				if (_puzzleState->order[i] != _initOrder[i] || _puzzleState->rotations[i] != _initRotations[i]) {
+					hasLoadedProgress = true;
+					break;
+				}
+			}
+		}
+
+>>>>>>> Stashed changes
 		// The serialized puzzle state uses 24 slots. Resize it to
 		// the current puzzle dimensions before use
 		_puzzleState->order.resize(_initOrder.size());
 		_puzzleState->rotations.resize(_initRotations.size());
 
+<<<<<<< Updated upstream
 		// Only load the saved puzzle data if it's saved for this scene.
 		// There are games such as Nancy7 that feature multiple puzzle of this type
 		// in different scenes, and we don't want to load the wrong puzzle state.
@@ -229,6 +247,17 @@ void RippedLetterPuzzle::execute() {
 			_puzzleState->pickedUpPieceRot = 0;
 			_puzzleState->sceneId = sceneId;
 		} else if (_puzzleState->pickedUpPieceID != -1) {
+=======
+		if (!_puzzleState->playerHasTriedPuzzle) {
+			if (hasLoadedProgress) {
+				_puzzleState->playerHasTriedPuzzle = true;
+			} else {
+				_puzzleState->order = _initOrder;
+				_puzzleState->rotations = _initRotations;
+				_puzzleState->playerHasTriedPuzzle = true;
+			}
+		} else if (_puzzleState->_pickedUpPieceID != -1) {
+>>>>>>> Stashed changes
 			// Puzzle was left while still holding a piece (e.g. by clicking a scene item).
 			// Make sure we put the held piece back in its place
 			_puzzleState->order[_puzzleState->pickedUpPieceLastPos] = _puzzleState->pickedUpPieceID;
@@ -400,7 +429,11 @@ void RippedLetterPuzzle::handleInput(NancyInput &input) {
 							_pickedUpPiece.setTransparent(true);
 							// After a swap, the held piece must return
 							// to this slot on save or re-entry
+<<<<<<< Updated upstream
 							_puzzleState->pickedUpPieceLastPos = i;
+=======
+							_puzzleState->_pickedUpPieceLastPos = i;
+>>>>>>> Stashed changes
 						}
 
 						SWAP<int8>(_puzzleState->order[i], _puzzleState->pickedUpPieceID);

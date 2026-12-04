@@ -43,11 +43,14 @@ MODULE_OBJS += \
 	codecs/mpeg.o
 endif
 
+<<<<<<< Updated upstream
 ifdef USE_MSMPEG4
 MODULE_OBJS += \
 	codecs/msmpeg4.o
 endif
 
+=======
+>>>>>>> Stashed changes
 ifdef USE_CDTOONS
 MODULE_OBJS += \
 	codecs/cdtoons.o
@@ -83,26 +86,33 @@ MODULE_OBJS += \
 	codecs/svq1.o
 endif
 
+<<<<<<< Updated upstream
 ifdef USE_TM2A
 MODULE_OBJS += \
 	codecs/tm2a.o
 endif
 
+=======
+>>>>>>> Stashed changes
 ifdef USE_TRUEMOTION1
 MODULE_OBJS += \
 	codecs/truemotion1.o
 endif
 
+<<<<<<< Updated upstream
 ifdef USE_VC1
 MODULE_OBJS += \
 	codecs/vc1.o
 endif
 
+=======
+>>>>>>> Stashed changes
 ifdef USE_XAN
 MODULE_OBJS += \
 	codecs/xan.o
 endif
 
+<<<<<<< Updated upstream
 # Shared tables are needed by either decoder, independently of the other.
 ifdef USE_MSMPEG4
 MODULE_OBJS += codecs/msmpeg4_vc1.o
@@ -112,5 +122,7 @@ MODULE_OBJS += codecs/msmpeg4_vc1.o
 endif
 endif
 
+=======
+>>>>>>> Stashed changes
 # Include common rules
 include $(srcdir)/rules.mk

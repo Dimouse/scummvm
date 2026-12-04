@@ -224,11 +224,46 @@ void AnimationBase::load() {
 		} else
 			rawStream = g_engine->world().openFileRef(_fileRef);
 	} else {
+<<<<<<< Updated upstream
 		File *file = new File();
 		openAnimationFile(file, _fileRef._path, _folder);
 		if (!file->isOpen()) {
 			delete file;
 			file = nullptr;
+=======
+		// for real file paths we have to apply the folder and do some fallback
+		const char *extension = g_engine->isV3() ? ".AN0" : ".ANI";
+		String fullPath;
+		const auto getFullPath = [&] (AnimationFolder folder) {
+			switch (folder) {
+			case AnimationFolder::Animations:
+				fullPath = "Animaciones/";
+				break;
+			case AnimationFolder::Masks:
+				fullPath = "Mascaras/";
+				break;
+			case AnimationFolder::Backgrounds:
+				fullPath = "Fondos/";
+				break;
+			default:
+				assert(false && "Invalid AnimationFolder");
+				break;
+			}
+			fullPath += _fileRef._path;
+			if (!_fileRef._path.hasSuffixIgnoreCase(extension))
+				fullPath += extension;
+		};
+		getFullPath(_folder);
+
+		File *file = new File();
+		if (!file->open(fullPath.c_str())) {
+			// original fallback
+			getFullPath(AnimationFolder::Masks);
+			if (!file->open(fullPath.c_str())) {
+				delete file;
+				file = nullptr;
+			}
+>>>>>>> Stashed changes
 		}
 		rawStream.reset(file);
 	}
@@ -347,8 +382,13 @@ void AnimationBase::createIndexMappingV1and2(const Array<byte> &spriteOrder) {
 void AnimationBase::readFramesV1and2(Common::SeekableReadStream &stream, uint frameCount, uint spriteCount) {
 	for (uint i = 0; i < frameCount; i++) {
 		for (uint j = 0; j < spriteCount; j++) {
+<<<<<<< Updated upstream
 			int imageI = stream.readByte();
 			if (imageI <= 0 || (uint)imageI > _images.size()) // we make sure that spriteBases + imageI <= 0 if the local imageI is invalid
+=======
+			int imageI = stream.readSByte();
+			if (imageI <= 0) // we make sure that spriteBases + imageI <= 0 if the local imageI <= 0
+>>>>>>> Stashed changes
 				imageI = -(int)_spriteOffsets.size();
 			_spriteOffsets.push_back(imageI);
 		}
@@ -643,8 +683,13 @@ void Animation::prerenderFrame(int32 frameI) {
 
 struct TexCoords {
 	TexCoords(const Rect &inner, int16 outerW, int16 outerH) {
+<<<<<<< Updated upstream
 		_min = Vector2d(0.0f, 0.0f);
 		_max = Vector2d((inner.width()) / (float)outerW, (inner.height()) / (float)outerH);
+=======
+		_min = Vector2d(0.5f / outerW, 0.5f / outerH);
+		_max = Vector2d((inner.width() - 0.5f) / outerW, (inner.height() - 0.5f) / outerH);
+>>>>>>> Stashed changes
 	}
 
 	Vector2d _min, _max;
@@ -718,7 +763,11 @@ Font::Font(GameFileReference fileRef)
 	, _spaceImageI(g_engine->isV1() ? 94 : 0)
 	, _charSpacing(g_engine->isV1() ? 3 : 0) {}
 
+<<<<<<< Updated upstream
 static void fixFontAtlasColorsV1(ManagedSurface &surface) {
+=======
+static void fixFontAtlasColors(ManagedSurface &surface) {
+>>>>>>> Stashed changes
 	// In V1 the font contains green and black pixels where
 	//  - black pixels should stay black
 	//  - green pixels should be the text color
@@ -739,6 +788,7 @@ static void fixFontAtlasColorsV1(ManagedSurface &surface) {
 		}
 	}
 }
+<<<<<<< Updated upstream
 
 static void fixFontAtlasColorsV2(ManagedSurface &surface) {
 	// In V2 the font contains grayscale pixels and magenta as color key
@@ -753,6 +803,8 @@ static void fixFontAtlasColorsV2(ManagedSurface &surface) {
 		}
 	}
 }
+=======
+>>>>>>> Stashed changes
 
 void Font::load() {
 	if (_isLoaded)
@@ -793,9 +845,13 @@ void Font::load() {
 		_texMaxs[i].setY((offsetY + _images[i]->h) * invHeight);
 	}
 	if (g_engine->isV1())
+<<<<<<< Updated upstream
 		fixFontAtlasColorsV1(atlasSurface);
 	else if (g_engine->isV2())
 		fixFontAtlasColorsV2(atlasSurface);
+=======
+		fixFontAtlasColors(atlasSurface);
+>>>>>>> Stashed changes
 
 	_texture = g_engine->renderer().createTexture(atlasSurface.w, atlasSurface.h, false);
 	_texture->update(atlasSurface);

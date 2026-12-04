@@ -185,6 +185,7 @@ const String getGameGUIOptionsDescriptionLanguage(Language lang) {
 	return String("lang_") + getLanguageDescription(lang);
 }
 
+<<<<<<< Updated upstream
 const String getGameGUIOptionsDescriptionLanguages(const List<Language> &languages) {
 	Common::String result;
 
@@ -199,6 +200,8 @@ const String getGameGUIOptionsDescriptionLanguages(const List<Language> &languag
 	return result;
 }
 
+=======
+>>>>>>> Stashed changes
 List<Language> parseLanguagesFromGameGUIOptionsString(const String &optionsString) {
 	List<Language> result;
 

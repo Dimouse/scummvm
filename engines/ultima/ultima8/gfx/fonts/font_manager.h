@@ -23,7 +23,10 @@
 #define ULTIMA8_GFX_FONTS_FONTMANAGER_H
 
 #include "common/hashmap.h"
+<<<<<<< Updated upstream
 #include "common/hash-str.h"
+=======
+>>>>>>> Stashed changes
 #include "common/path.h"
 #include "graphics/font.h"
 

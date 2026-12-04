@@ -24,6 +24,10 @@
 
 #include "ultima/nuvie/keybinding/keys_enum.h"
 #include "ultima/nuvie/core/nuvie_defs.h"
+<<<<<<< Updated upstream
+=======
+#include "ultima/shared/std/containers.h"
+>>>>>>> Stashed changes
 #include "common/str.h"
 #include "common/events.h"
 #include "common/hash-str.h"

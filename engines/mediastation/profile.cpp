@@ -74,12 +74,20 @@ void Profile::readSection(Common::File &file, void (Profile::*sectionParserMetho
 	}
 }
 
+<<<<<<< Updated upstream
 void Profile::load() {
 	const Common::Path FILENAME = "PROFILE._ST";
 	Common::File file;
 	if (!file.open(FILENAME)) {
 		debugC(5, kDebugLoading, "%s: Could not open profile %s. Entity names will not be available.",
 			__func__, FILENAME.toString().c_str());
+=======
+void Profile::load(const Common::Path &filename) {
+	Common::File file;
+	if (!file.open(filename)) {
+		debugC(5, kDebugLoading, "%s: Could not open profile %s. Entity names will not be available.",
+			__func__, filename.toString().c_str());
+>>>>>>> Stashed changes
 		return;
 	}
 	parseVersionInfo(file.readLine());
@@ -211,18 +219,28 @@ void Profile::parseScriptConstantInfo(const Common::String &line) {
 		__func__, line.c_str(), constantInfo.name.c_str(), constantInfo.value.c_str());
 }
 
+<<<<<<< Updated upstream
 Common::String Profile::formatActorName(uint actorId, bool attemptToGetType, bool includeDefaultName) {
 	// If requested, try to get the actor type by looking up the loaded actor.
 	if (attemptToGetType) {
 		Actor *actor = g_engine->getImtGod()->getActorById(actorId);
 		if (actor != nullptr) {
 			return formatActorName(actor, includeDefaultName);
+=======
+Common::String Profile::formatActorName(uint actorId, bool attemptToGetType) {
+	// If requested, try to get the actor type by looking up the loaded actor
+	if (attemptToGetType) {
+		Actor *actor = g_engine->getActorById(actorId);
+		if (actor != nullptr) {
+			return formatActorName(actor);
+>>>>>>> Stashed changes
 		}
 	}
 
 	Common::String formattedName;
 	const Common::String &actorName = _assets.getValOrDefault(actorId).name;
 	if (!actorName.empty()) {
+<<<<<<< Updated upstream
 		if (includeDefaultName) {
 			formattedName = Common::String::format("%s_%d)", actorName.c_str(), actorId);
 		} else {
@@ -230,11 +248,20 @@ Common::String Profile::formatActorName(uint actorId, bool attemptToGetType, boo
 		}
 	} else {
 		formattedName = Common::String::format("actor_%d", actorId);
+=======
+		formattedName = Common::String::format("%s (%d)", actorName.c_str(), actorId);
+	} else {
+		formattedName = Common::String::format("%d", actorId);
+>>>>>>> Stashed changes
 	}
 	return formattedName;
 }
 
+<<<<<<< Updated upstream
 Common::String Profile::formatActorName(const Actor *actor, bool includeDefaultName) {
+=======
+Common::String Profile::formatActorName(const Actor *actor) {
+>>>>>>> Stashed changes
 	if (actor == nullptr) {
 		return "<null>";
 	}
@@ -242,6 +269,7 @@ Common::String Profile::formatActorName(const Actor *actor, bool includeDefaultN
 	Common::String formattedName;
 	const Common::String &actorName = _assets.getValOrDefault(actor->id()).name;
 	if (!actorName.empty()) {
+<<<<<<< Updated upstream
 		if (includeDefaultName) {
 			formattedName = Common::String::format("%s [%s_%d]", actorName.c_str(), actorTypeToStr(actor->type()), actor->id());
 		} else {
@@ -250,11 +278,21 @@ Common::String Profile::formatActorName(const Actor *actor, bool includeDefaultN
 	} else {
 		// Even if we don't have a name, try to give at least some visibility by including the type.
 		formattedName = Common::String::format("%s_%d", actorTypeToStr(actor->type()), actor->id());
+=======
+		formattedName = Common::String::format("%s [%s %d]", actorName.c_str(), actorTypeToStr(actor->type()), actor->id());
+	} else {
+		// Even if we don't have a name, try to give at least some visibility by including the type.
+		formattedName = Common::String::format("%s %d", actorTypeToStr(actor->type()), actor->id());
+>>>>>>> Stashed changes
 	}
 	return formattedName;
 }
 
+<<<<<<< Updated upstream
 Common::String Profile::formatFunctionName(uint functionId, bool includeDefaultName) {
+=======
+Common::String Profile::formatFunctionName(uint functionId) {
+>>>>>>> Stashed changes
 	// Only in PROFILE._ST, the function ID is reported with 19900 added,
 	// so function 100 would be reported as 20000. But in bytecode, the
 	// zero-based ID is used.
@@ -262,6 +300,7 @@ Common::String Profile::formatFunctionName(uint functionId, bool includeDefaultN
 	uint offsetFunctionId = functionId + 19900;
 	const Common::String &functionName = _assets.getValOrDefault(offsetFunctionId).name;
 	if (!functionName.empty()) {
+<<<<<<< Updated upstream
 		if (includeDefaultName) {
 			// Report the function ID as it appears in bytecode, so without the odd offset added.
 			formattedName = Common::String::format("%s (%d)", functionName.c_str(), functionId);
@@ -272,10 +311,18 @@ Common::String Profile::formatFunctionName(uint functionId, bool includeDefaultN
 		// This might be a built-in function, in which case we can try to get the built-in name.
 		// TODO: Check and make sure if it IS a built-in function or if we need to return the raw function ID.
 		formattedName = Common::String::format("%s_%d", builtInFunctionToStr(functionId), functionId);
+=======
+		// Report the function ID as it appears in bytecode, so without the odd offset added.
+		formattedName = Common::String::format("%s (%d)", functionName.c_str(), functionId);
+	} else {
+		// This might be a built-in function, in which case we can try to get the built-in name.
+		formattedName = Common::String::format("%s (%d)", builtInFunctionToStr(static_cast<BuiltInFunction>(functionId)), functionId);
+>>>>>>> Stashed changes
 	}
 	return formattedName;
 }
 
+<<<<<<< Updated upstream
 Common::String Profile::formatFileName(uint fileId, bool includeDefaultName) {
 	Common::String formattedName;
 	const Common::String &fileName = _files.getValOrDefault(fileId).name;
@@ -285,12 +332,20 @@ Common::String Profile::formatFileName(uint fileId, bool includeDefaultName) {
 		} else {
 			formattedName = fileName;
 		}
+=======
+Common::String Profile::formatFileName(uint fileId) {
+	Common::String formattedName;
+	const Common::String &fileName = _files.getValOrDefault(fileId).name;
+	if (!fileName.empty()) {
+		formattedName = Common::String::format("%s (%d)", fileName.c_str(), fileId);
+>>>>>>> Stashed changes
 	} else {
 		formattedName = Common::String::format("%d", fileId);
 	}
 	return formattedName;
 }
 
+<<<<<<< Updated upstream
 Common::String Profile::formatVariableName(uint variableId, bool includeDefaultName) {
 	Common::String formattedName;
 	const Common::String &variableName = _variables.getValOrDefault(variableId).name;
@@ -302,10 +357,20 @@ Common::String Profile::formatVariableName(uint variableId, bool includeDefaultN
 		}
 	} else {
 		formattedName = Common::String::format("global_%d", variableId);
+=======
+Common::String Profile::formatVariableName(uint variableId) {
+	Common::String formattedName;
+	const Common::String &variableName = _variables.getValOrDefault(variableId).name;
+	if (!variableName.empty()) {
+		formattedName = Common::String::format("%s (%d)", variableName.c_str(), variableId);
+	} else {
+		formattedName = Common::String::format("%d", variableId);
+>>>>>>> Stashed changes
 	}
 	return formattedName;
 }
 
+<<<<<<< Updated upstream
 Common::String Profile::formatParamTokenName(uint paramToken, bool includeDefaultName) {
 	Common::String formattedName;
 	const Common::String &paramTokenName = _paramTokens.getValOrDefault(paramToken).name;
@@ -315,13 +380,24 @@ Common::String Profile::formatParamTokenName(uint paramToken, bool includeDefaul
 		} else {
 			formattedName = paramTokenName;
 		}
+=======
+Common::String Profile::formatParamTokenName(uint paramToken) {
+	Common::String formattedName;
+	const Common::String &paramTokenName = _paramTokens.getValOrDefault(paramToken).name;
+	if (!paramTokenName.empty()) {
+		formattedName = Common::String::format("%s (%d)", paramTokenName.c_str(), paramToken);
+>>>>>>> Stashed changes
 	} else {
 		formattedName = Common::String::format("%d", paramToken);
 	}
 	return formattedName;
 }
 
+<<<<<<< Updated upstream
 Common::String Profile::formatAssetNameForChannelIdent(uint channelIdentAsTag, bool includeDefaultName) {
+=======
+Common::String Profile::formatAssetNameForChannelIdent(uint channelIdentAsTag) {
+>>>>>>> Stashed changes
 	Common::String formattedName;
 	if (channelIdentAsTag == MKTAG('i', 'g', 'o', 'd')) {
 		formattedName = "ImtGod";
@@ -330,7 +406,11 @@ Common::String Profile::formatAssetNameForChannelIdent(uint channelIdentAsTag, b
 		uint channelIdentAsInt = strtol(channelIdentAsString.c_str(), nullptr, 16);
 		if (_channelIdentsAsIntToAssetId.contains(channelIdentAsInt)) {
 			uint assetId = _channelIdentsAsIntToAssetId.getVal(channelIdentAsInt);
+<<<<<<< Updated upstream
 			formattedName = Common::String::format("%s [%s]", channelIdentAsString.c_str(), formatActorName(assetId, false, includeDefaultName).c_str());
+=======
+			formattedName = Common::String::format("%s [%s]", channelIdentAsString.c_str(), formatActorName(assetId).c_str());
+>>>>>>> Stashed changes
 		} else {
 			formattedName = Common::String::format("%s", tag2str(channelIdentAsTag));
 		}

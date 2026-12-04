@@ -109,7 +109,11 @@ public:
 	int _r37_safeCombinationLockIndex;
 	byte _r38_flags;
 	byte _r39_flags;
+<<<<<<< Updated upstream
 	bool _didScratchTicket = false;
+=======
+	bool _didScratchTicket;
+>>>>>>> Stashed changes
 	byte _pizzathonListFlags1;
 	byte _pizzathonListFlags2;
 

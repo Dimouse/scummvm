@@ -30,6 +30,7 @@ ScriptValue TimerActor::callMethod(BuiltInMethod methodId, Common::Array<ScriptV
 	ScriptValue returnValue;
 
 	switch (methodId) {
+<<<<<<< Updated upstream
 	case kTimePlayMethod:
 		ARGCOUNTCHECK(0);
 		start();
@@ -59,6 +60,25 @@ ScriptValue TimerActor::callMethod(BuiltInMethod methodId, Common::Array<ScriptV
 		ARGCOUNTCHECK(0);
 		returnValue.setToBool(_startTime > 0);
 		break;
+=======
+	case kTimePlayMethod: {
+		ARGCOUNTCHECK(0);
+		timePlay();
+		break;
+	}
+
+	case kTimeStopMethod: {
+		ARGCOUNTCHECK(0);
+		timeStop();
+		break;
+	}
+
+	case kIsPlayingMethod: {
+		ARGCOUNTCHECK(0);
+		returnValue.setToBool(_isPlaying);
+		break;
+	}
+>>>>>>> Stashed changes
 
 	default:
 		returnValue = Actor::callMethod(methodId, args);
@@ -70,7 +90,26 @@ void TimerActor::start() {
 	stop();
 	_startTime = g_engine->getTotalPlayTime();
 	_lastProcessedTime = 0;
+<<<<<<< Updated upstream
 	setupNextScriptResponseTimer();
+=======
+
+	// Get the duration of the timer.
+	// TODO: Is there a better way to find out what the max time is? Do we have to look
+	// through each of the timer script responses to figure it out?
+	_duration = 0;
+	const Common::Array<ScriptResponse *> &timeResponses = _scriptResponses.getValOrDefault(kTimerEvent);
+	for (ScriptResponse *timeEvent : timeResponses) {
+		// Indeed float, not time.
+		double timeEventInFractionalSeconds = timeEvent->_argumentValue.asFloat();
+		uint timeEventInMilliseconds = timeEventInFractionalSeconds * 1000;
+		if (timeEventInMilliseconds > _duration) {
+			_duration = timeEventInMilliseconds;
+		}
+	}
+
+	debugC(5, kDebugScript, "[%s] %s: Now playing for %d ms", debugName(), __func__, _duration);
+>>>>>>> Stashed changes
 }
 
 void TimerActor::stop() {
@@ -99,10 +138,21 @@ void TimerActor::resume(bool shouldRestart) {
 		return;
 	}
 
+<<<<<<< Updated upstream
 	// Restart a timer that was stopped while paused.
 	bool shouldRestartStoppedTimer = (shouldRestart && _startTime == 0 && _pauseStartTime > 0);
 	if (shouldRestartStoppedTimer) {
 		start();
+=======
+	_isPlaying = false;
+	_startTime = 0;
+	_lastProcessedTime = 0;
+}
+
+void TimerActor::process() {
+	if (_isPlaying) {
+		processTimeScriptResponses();
+>>>>>>> Stashed changes
 	}
 }
 

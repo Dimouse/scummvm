@@ -20,6 +20,36 @@
  *
  */
 
+<<<<<<< Updated upstream
+=======
+<<<<<<<< Updated upstream:engines/m4/riddle/rooms/demo/section9_room.h
+#ifndef M4_RIDDLE_ROOMS_DEMO_SECTION9_ROOM_H
+#define M4_RIDDLE_ROOMS_DEMO_SECTION9_ROOM_H
+
+#include "m4/riddle/rooms/demo/demo_room.h"
+
+namespace M4 {
+namespace Riddle {
+namespace Rooms {
+namespace Demo {
+
+class Section9Room : public Room {
+protected:
+	static void escapePressed(void *, void *);
+
+public:
+	Section9Room() : Room() {}
+	~Section9Room() override {}
+};
+
+} // namespace Demo
+} // namespace Rooms
+} // namespace Riddle
+} // namespace M4
+
+#endif
+========
+>>>>>>> Stashed changes
 #ifndef PHOENIXVR_CONSOLE_H
 #define PHOENIXVR_CONSOLE_H
 
@@ -37,13 +67,20 @@ private:
 public:
 	Console();
 	~Console() override;
+<<<<<<< Updated upstream
 
 	void registerVar(const Common::String &name, int *ptr) {
 		GUI::Debugger::registerVar(name, ptr);
 	}
 	using GUI::Debugger::clearVars;
+=======
+>>>>>>> Stashed changes
 };
 
 } // End of namespace PhoenixVR
 
 #endif // PHOENIXVR_CONSOLE_H
+<<<<<<< Updated upstream
+=======
+>>>>>>>> Stashed changes:engines/phoenixvr/console.h
+>>>>>>> Stashed changes

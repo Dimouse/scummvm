@@ -105,6 +105,7 @@ MODULE_OBJS += \
 	debugger/explorer.o \
 	debugger/file.o \
 	debugger/resource.o
+<<<<<<< Updated upstream
 endif
 
 ifdef USE_M68K_COSTUME_ASM
@@ -118,6 +119,8 @@ MODULE_OBJS += \
 	m68k/bylerledecode_scaled_mode1.o \
 	m68k/bylerledecode_scaled_mode1_smask.o \
 	m68k/bylerledecode_scaled_mode3.o
+=======
+>>>>>>> Stashed changes
 endif
 
 ifdef ENABLE_SCUMM_7_8

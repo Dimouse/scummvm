@@ -67,6 +67,7 @@ void CuttingPuzzle::readData(Common::SeekableReadStream &stream) {
 		_correctGrooves[i] = stream.readSint16LE();  // +0x3cc..0x3db
 
 	_latheSound.readNormal(stream);                  // +0x3dc (49 bytes)
+<<<<<<< Updated upstream
 	_moveSound.readNormal(stream);                   // +0x40d (49 bytes)
 	_startStopSound.readNormal(stream);              // +0x43e (49 bytes)
 	_depthSound.readNormal(stream);                  // +0x46f (49 bytes)
@@ -76,6 +77,17 @@ void CuttingPuzzle::readData(Common::SeekableReadStream &stream) {
 	_solveSoundDelay = stream.readUint16LE();     // +0x4ea
 
 	_solveSound.readNormal(stream);                   // +0x4ec (49 bytes)
+=======
+	_clickSound.readNormal(stream);                  // +0x40d (49 bytes)
+	_clickSound2.readNormal(stream);                 // +0x43e (49 bytes)
+	_clickSound3.readNormal(stream);                 // +0x46f (49 bytes)
+	_cutSound.readNormal(stream);                    // +0x4a0 (49 bytes)
+
+	_puzzleSolvedScene.readData(stream);                 // +0x4d1 (25 bytes)
+	_doneSoundDelaySecs = stream.readUint16LE();     // +0x4ea
+
+	_doneSound.readNormal(stream);                   // +0x4ec (49 bytes)
+>>>>>>> Stashed changes
 
 	_itemCheckByte = stream.readByte();              // +0x51d
 	_itemID        = stream.readSint16LE();          // +0x51e
@@ -84,8 +96,12 @@ void CuttingPuzzle::readData(Common::SeekableReadStream &stream) {
 	_missingGogglesScene.readData(stream);                    // +0x520 (20 bytes)
 	stream.skip(2);                                  // +0x534 skip
 
+<<<<<<< Updated upstream
 	_exitScene.readData(stream);                   // +0x536 (25 bytes)
 	readRect(stream, _exitHotspot);
+=======
+	_cancelScene.readData(stream);                   // +0x536 (25 bytes)
+>>>>>>> Stashed changes
 }
 
 void CuttingPuzzle::init() {
@@ -183,6 +199,7 @@ void CuttingPuzzle::execute() {
 		init();
 		registerGraphics();
 
+<<<<<<< Updated upstream
 		// The item the puzzle requires stays in hand
 		if (!_itemCheckByte || NancySceneState.getHeldItem() != _itemID) {
 			NancySceneState.setNoHeldItem();
@@ -192,6 +209,12 @@ void CuttingPuzzle::execute() {
 		g_nancy->_sound->loadSound(_moveSound);
 		g_nancy->_sound->loadSound(_startStopSound);
 		g_nancy->_sound->loadSound(_depthSound);
+=======
+		g_nancy->_sound->loadSound(_latheSound);
+		g_nancy->_sound->loadSound(_clickSound);
+		g_nancy->_sound->loadSound(_clickSound2);
+		g_nancy->_sound->loadSound(_clickSound3);
+>>>>>>> Stashed changes
 		g_nancy->_sound->loadSound(_cutSound);
 
 		_state = kRun;
@@ -211,7 +234,11 @@ void CuttingPuzzle::execute() {
 				}
 				if (allMatch) {
 					_solved = true;
+<<<<<<< Updated upstream
 					_timerDeadline = g_system->getMillis() + (uint32)_solveSoundDelay * 1000;
+=======
+					_timerDeadline = g_system->getMillis() + (uint32)_doneSoundDelaySecs * 1000;
+>>>>>>> Stashed changes
 					_subState = kWaitTimer;
 					break;
 				}
@@ -221,7 +248,11 @@ void CuttingPuzzle::execute() {
 					++_animFrame;
 					redrawSurface();
 				} else {
+<<<<<<< Updated upstream
 					// Completed one full animation loop -> one macro-cycle.
+=======
+					// Completed one full animation loop → one macro-cycle.
+>>>>>>> Stashed changes
 					_animFrame = 0;
 
 					// Play the lathe loop sound if it's not already playing.
@@ -280,7 +311,12 @@ void CuttingPuzzle::execute() {
 		case kLatheFinished:
 			if (_solved) {
 				// Load and play the completion sound, then wait for it to finish.
+<<<<<<< Updated upstream
 				playSolveSound();
+=======
+				g_nancy->_sound->loadSound(_doneSound);
+				g_nancy->_sound->playSound(_doneSound);
+>>>>>>> Stashed changes
 				_subState = kWaitDoneSound;
 			} else {
 				// Not solved: finish this AR (will process outcome in kActionTrigger).
@@ -299,8 +335,13 @@ void CuttingPuzzle::execute() {
 			break;
 
 		case kWaitDoneSound:
+<<<<<<< Updated upstream
 			if (!isSolveSoundPlaying()) {
 				g_nancy->_sound->stopSound(_solveSound);
+=======
+			if (!g_nancy->_sound->isSoundPlaying(_doneSound)) {
+				g_nancy->_sound->stopSound(_doneSound);
+>>>>>>> Stashed changes
 				_state = kActionTrigger;
 			}
 			break;
@@ -312,9 +353,15 @@ void CuttingPuzzle::execute() {
 		// Stop all sounds.
 		g_nancy->_sound->stopSound(_latheSound);
 		g_nancy->_sound->stopSound(_cutSound);
+<<<<<<< Updated upstream
 		g_nancy->_sound->stopSound(_moveSound);
 		g_nancy->_sound->stopSound(_startStopSound);
 		g_nancy->_sound->stopSound(_depthSound);
+=======
+		g_nancy->_sound->stopSound(_clickSound);
+		g_nancy->_sound->stopSound(_clickSound2);
+		g_nancy->_sound->stopSound(_clickSound3);
+>>>>>>> Stashed changes
 
 		if (_cancelled) {
 			// Player explicitly cancelled: go to the cancel scene and possibly set
@@ -327,10 +374,18 @@ void CuttingPuzzle::execute() {
 				}
 			}
 			if (anyGroove)
+<<<<<<< Updated upstream
 				NancySceneState.setEventFlag(_exitScene._flag);
 			NancySceneState.changeScene(_exitScene._sceneChange);
 		} else if (_solved) {
 			_solveScene.execute();
+=======
+				NancySceneState.setEventFlag(_cancelScene._flag);
+			if (_cancelScene._sceneChange.sceneID != kNoScene)
+				NancySceneState.changeScene(_cancelScene._sceneChange);
+		} else if (_solved) {
+			_puzzleSolvedScene.execute();
+>>>>>>> Stashed changes
 		} else if (_gogglesMissing) {
 			NancySceneState.changeScene(_missingGogglesScene);
 		}
@@ -344,14 +399,28 @@ void CuttingPuzzle::execute() {
 }
 
 void CuttingPuzzle::handleInput(NancyInput &input) {
+<<<<<<< Updated upstream
 	if (_state != kRun)
 		return;
 
+=======
+	if (_state != kRun || _latheRunning)
+		return;
+
+	// Right-click cancels the puzzle (no dedicated exit hotspot in the data).
+	if (input.input & NancyInput::kRightMouseButtonUp) {
+		_cancelled = true;
+		_state = kActionTrigger;
+		return;
+	}
+
+>>>>>>> Stashed changes
 	// Convert mouse position to viewport-local coordinates.
 	Common::Point localMouse = input.mousePos;
 	Common::Rect vpPos = NancySceneState.getViewport().getScreenPosition();
 	localMouse -= Common::Point(vpPos.left, vpPos.top);
 
+<<<<<<< Updated upstream
 	// Allow stopping the lathe by clicking on the on/off switch hotspot.
 
 	// Start/stop switch: toggle the lathe (re-clicking while stopped is a no-op
@@ -385,24 +454,60 @@ void CuttingPuzzle::handleInput(NancyInput &input) {
 	// and clicking it at max depth resets it to 0 (left rotation).
 	if (_leverDest.contains(localMouse)) {
 		bool rotateLeft = _currentLeverDepth == 3;
+=======
+	// Lever: left half of the rect rotates the knob left (decrement depth),
+	// right half rotates right (increment depth).
+	if (_leverDest.contains(localMouse)) {
+		int midX = (_leverDest.left + _leverDest.right) / 2;
+		bool rotateLeft = localMouse.x < midX;
+>>>>>>> Stashed changes
 
 		g_nancy->_cursor->setCursorType(rotateLeft ? CursorManager::kRotateCCW
 		                                            : CursorManager::kRotateCW);
 
 		if (input.input & NancyInput::kLeftMouseButtonUp) {
+<<<<<<< Updated upstream
 			_currentLeverDepth = (_currentLeverDepth == 3) ? 0 : _currentLeverDepth + 1;
 			g_nancy->_sound->playSound(_depthSound);
+=======
+			if (rotateLeft)
+				_currentLeverDepth = (_currentLeverDepth == 0) ? 3 : _currentLeverDepth - 1;
+			else
+				_currentLeverDepth = (_currentLeverDepth + 1) % 4;
+			g_nancy->_sound->playSound(_clickSound);
+			redrawSurface();
+		}
+		return;
+	}
+
+	// Start/stop switch: start the lathe (re-clicking while stopped is a no-op
+	// since the lathe auto-stops after 14 cycles).
+	if (_switchDest.contains(localMouse)) {
+		g_nancy->_cursor->setCursorType(CursorManager::kHotspot);
+
+		if (input.input & NancyInput::kLeftMouseButtonUp) {
+			_latheRunning    = true;
+			_macroCycleCount = 0;
+			_animFrame       = 0;
+			g_nancy->_sound->playSound(_clickSound2);
+>>>>>>> Stashed changes
 			redrawSurface();
 		}
 		return;
 	}
 
 	// Blade-position needle: clicking the left half moves the blade left,
+<<<<<<< Updated upstream
 	// clicking the right half moves it right. The needle can only move
 	// when the lathe is clear of the wood.
 	if (_currentMarkerPos < _markerDest.size() &&
 		_markerDest[_currentMarkerPos].contains(localMouse) &&
 		_currentLeverDepth == 0) {
+=======
+	// clicking the right half moves it right.
+	if (_currentMarkerPos < _markerDest.size() &&
+	        _markerDest[_currentMarkerPos].contains(localMouse)) {
+>>>>>>> Stashed changes
 		int midX = (_markerDest[_currentMarkerPos].left + _markerDest[_currentMarkerPos].right) / 2;
 		bool goLeft = localMouse.x < midX;
 
@@ -410,14 +515,22 @@ void CuttingPuzzle::handleInput(NancyInput &input) {
 			g_nancy->_cursor->setCursorType(CursorManager::kMoveLeft);
 			if (input.input & NancyInput::kLeftMouseButtonUp) {
 				--_currentMarkerPos;
+<<<<<<< Updated upstream
 				g_nancy->_sound->playSound(_moveSound);
+=======
+				g_nancy->_sound->playSound(_clickSound3);
+>>>>>>> Stashed changes
 				redrawSurface();
 			}
 		} else if (!goLeft && _currentMarkerPos + 1 < _numGrooves) {
 			g_nancy->_cursor->setCursorType(CursorManager::kMoveRight);
 			if (input.input & NancyInput::kLeftMouseButtonUp) {
 				++_currentMarkerPos;
+<<<<<<< Updated upstream
 				g_nancy->_sound->playSound(_moveSound);
+=======
+				g_nancy->_sound->playSound(_clickSound3);
+>>>>>>> Stashed changes
 				redrawSurface();
 			}
 		}

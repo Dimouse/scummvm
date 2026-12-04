@@ -156,7 +156,11 @@ CMnkWindow::CMnkWindow() {
 		return;
 	}      // ... and verify we got it
 
+<<<<<<< Updated upstream
 	if (!xpDibDoc->OpenDocument("art\\MANKALA.BMP")) {
+=======
+	if (!(*xpDibDoc).OpenDocument("art\\MANKALA.BMP")) {
+>>>>>>> Stashed changes
 		MFC::SetCursor(hOldCursor);
 		MFC::MessageBox(nullptr, "Cannot Open Background Bitmap. Please Check for file path and/or system resources. Terminating Game", "Open Error", MB_ICONEXCLAMATION | MB_OK) ;
 		delete xpDibDoc;

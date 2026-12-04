@@ -1,6 +1,7 @@
 Umfangreichere Informationen über die Änderungen des aktuellen Codes findest Du unter:
         https://github.com/scummvm/scummvm/commits/
 
+<<<<<<< Updated upstream
 #### 2026.4.0 "Never-slop" (10.10.2026)
 
  Neue Spiele:
@@ -235,6 +236,9 @@ Umfangreichere Informationen über die Änderungen des aktuellen Codes findest D
      Dadurch werden etwa 90 MB RAM eingespart. Die Option wird nur in Release-Paketen aktiviert.
 
 #### 2026.2.0 "Railmonicon" (28.03.2026)
+=======
+#### 2026.2.0 (28.03.2026)
+>>>>>>> Stashed changes
 
  Neue Spiele:
    - Unterstützung für Necronomicon: The Dawning of Darkness hinzugefügt.

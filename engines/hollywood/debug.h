@@ -19,10 +19,21 @@
  *
  */
 
+<<<<<<<< Updated upstream:engines/hollywood/debug.h
 #ifndef HOLLYWOOD_DEBUG_H
 #define HOLLYWOOD_DEBUG_H
 
 namespace Hollywood {
+========
+#ifndef PHOENIXVR_PAKF_H
+#define PHOENIXVR_PAKF_H
+
+#include "common/stream.h"
+
+namespace PhoenixVR {
+Common::SeekableReadStream *unpack(Common::SeekableReadStream &input, Common::String *filename);
+}
+>>>>>>>> Stashed changes:engines/phoenixvr/pakf.h
 
 enum HollywoodDebugChannels {
 	kDebugGeneral = 1,

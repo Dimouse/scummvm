@@ -19,6 +19,7 @@
  *
  */
 
+<<<<<<< Updated upstream:engines/mads/phantom/sound/sound.h
 #ifndef MADS_PHANTOM_SOUND_SOUND_H
 #define MADS_PHANTOM_SOUND_SOUND_H
 
@@ -31,6 +32,16 @@ namespace Sound {
 class PhantomSoundManager : public SoundManager {
 private:
 	bool _isDemo;
+=======
+#ifndef MADS_GLOBALS_FOREST_H
+#define MADS_GLOBALS_FOREST_H
+
+#include "mads/game.h"
+#include "mads/resources.h"
+
+namespace MADS {
+namespace Forest {
+>>>>>>> Stashed changes:engines/mads/forest/globals_forest.h
 
 protected:
 	/**
@@ -49,8 +60,13 @@ public:
 	void validate() override;
 };
 
+<<<<<<< Updated upstream:engines/mads/phantom/sound/sound.h
 } // namespace Sound
 } // namespace Phantom
 } // namespace MADS
+=======
+} // End of namespace Forest
+} // End of namespace MADS
+>>>>>>> Stashed changes:engines/mads/forest/globals_forest.h
 
 #endif

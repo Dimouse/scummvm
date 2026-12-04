@@ -23,7 +23,10 @@
 
 #include "common/textconsole.h"
 #include "common/util.h"
+<<<<<<< Updated upstream
 #include "freescape/games/driller/driller.musicdata.h"
+=======
+>>>>>>> Stashed changes
 
 // --- Driller Music Data (Embedded from Disassembly) ---
 namespace Freescape {
@@ -100,7 +103,11 @@ extern const uint8_t instrumentDataA1[] = {
 extern const int NUM_INSTRUMENTS = sizeof(instrumentDataA0) / 8;
 
 // Arpeggio Data (0x157A - 0x157E)
+<<<<<<< Updated upstream
 extern const uint8_t arpeggio_data[] = {0x00, 0x0C, 0x18};
+=======
+const uint8_t arpeggio_data[] = {0x00, 0x0C, 0x18};
+>>>>>>> Stashed changes
 // Only one arpeggio table is defined (3 entries: +0, +12, +24 semitones)
 
 // Music Data Pointers and Structures
@@ -165,6 +172,7 @@ extern const uint8_t *const pattern_addresses[] = {
 	pattern_24, pattern_25, pattern_26, pattern_27, pattern_28, pattern_29, pattern_30, pattern_31,
 	pattern_32, pattern_33, pattern_34, pattern_35, pattern_36, pattern_37, pattern_38, pattern_39,
 	pattern_40, pattern_41};
+<<<<<<< Updated upstream
 extern const int NUM_PATTERNS = ARRAYSIZE(pattern_addresses);
 
 // Tune Data (0x1054, 0x15D5 - 0x15E5)
@@ -174,6 +182,17 @@ extern const uint8_t *const tune_track_data[][3] = {
 	{voice1_track_data, voice2_track_data, voice3_track_data}, // Tune 1
 };
 extern const int NUM_TUNES = ARRAYSIZE(tune_track_data);
+=======
+const int NUM_PATTERNS = ARRAYSIZE(pattern_addresses);
+
+// Tune Data (0x1054, 0x15D5 - 0x15E5)
+const uint8_t tune_tempo_data[] = {0x00, 0x03, 0x03}; // tempos for tune 0, 1, 2
+const uint8_t *const tune_track_data[][3] = {
+	{nullptr, nullptr, nullptr},                               // Tune 0 (null pointers = stop)
+	{voice1_track_data, voice2_track_data, voice3_track_data}, // Tune 1
+};
+const int NUM_TUNES = ARRAYSIZE(tune_tempo_data);
+>>>>>>> Stashed changes
 
 // SID Base Addresses for Voices
 const int voice_sid_offset[] = {0, 7, 14};
@@ -211,10 +230,16 @@ extern const uint8_t initialTwoCtr[] = {0x02, 0x02, 0x02};
 // Debug log levels
 #define DEBUG_LEVEL 4 // 0: Minimal, 1: Basic Flow, 2: Detailed State
 
+<<<<<<< Updated upstream
 // Tune 0 seems unused, Tune 1 is the main theme
 DrillerSIDPlayer::DrillerSIDPlayer(int tuneIndex) : _sid(nullptr),
 														  _playState(STOPPED),
 														  _targetTuneIndex(tuneIndex),
+=======
+DrillerSIDPlayer::DrillerSIDPlayer() : _sid(nullptr),
+														  _playState(STOPPED),
+														  _targetTuneIndex(0),
+>>>>>>> Stashed changes
 														  _globalTempo(3),        // Default tempo
 														  _globalTempoCounter(1)  // Start immediately
 {
@@ -233,6 +258,17 @@ void DrillerSIDPlayer::destroySID() {
 		_sid->stop();
 		delete _sid;
 		_sid = nullptr;
+<<<<<<< Updated upstream
+=======
+	}
+}
+
+// Tune 0 seems unused, Tune 1 is the main theme
+void DrillerSIDPlayer::startMusic(int tuneIndex) {
+	if (tuneIndex < 0 || tuneIndex >= NUM_TUNES) {
+		debug(DEBUG_LEVEL >= 0, "Driller: Invalid tune index %d requested", tuneIndex);
+		return;
+>>>>>>> Stashed changes
 	}
 }
 
@@ -257,10 +293,13 @@ void DrillerSIDPlayer::stopMusic() {
 	destroySID();
 }
 
+<<<<<<< Updated upstream
 bool DrillerSIDPlayer::isPlaying() const {
         return _playState == PLAYING;
 }
 
+=======
+>>>>>>> Stashed changes
 // --- SID Interaction ---
 void DrillerSIDPlayer::SID_Write(int reg, uint8_t data) {
 	if (_sid) {
@@ -441,6 +480,11 @@ void DrillerSIDPlayer::playVoice(int voiceIndex) {
 	const uint8_t *instA0 = &instrumentDataA0[instBase];
 	const uint8_t *instA1 = &instrumentDataA1[instBase];
 
+<<<<<<< Updated upstream
+=======
+	// Waveform transition effect (L0944-L095E) - Inst A0[7] & 0x04
+	// This logic updates ctrl register $D404, likely wave or gate
+>>>>>>> Stashed changes
 	if (instA0[7] & 0x04) {
 		if (v.glideDownTimer != 0) {
 			v.glideDownTimer--;
@@ -549,6 +593,194 @@ void DrillerSIDPlayer::playVoice(int voiceIndex) {
 				stopMusic();
 				return;
 			}
+<<<<<<< Updated upstream
+=======
+
+			if (patternNum >= NUM_PATTERNS) {
+				debug(DEBUG_LEVEL >= 0, "Driller V%d: Invalid pattern number %d at track index %d", voiceIndex, patternNum, v.trackIndex);
+				v.trackIndex++; // Skip invalid entry
+				// Fetch next pattern number immediately to avoid getting stuck in invalid state for a frame
+				size_t trackSize = (voiceIndex == 0) ? sizeof(voice1_track_data) : ((voiceIndex == 1) ? sizeof(voice2_track_data) : sizeof(voice3_track_data));
+				if (v.trackIndex >= trackSize) { // Check for track end
+					debug(DEBUG_LEVEL >= 0, "Driller V%d: Stopping music, track index out of bounds after skipping invalid pattern.", voiceIndex);
+					stopMusic();
+					return;
+				}
+				patternNum = v.trackDataPtr[v.trackIndex];
+				if (patternNum == 0xFF || patternNum == 0xFE) {
+					debug(DEBUG_LEVEL >= 0, "Driller V%d: Stopping music, encountered FF/FE after skipping invalid pattern.", voiceIndex);
+					stopMusic();
+					return;
+				}
+				if (patternNum >= NUM_PATTERNS) { // Still invalid? Stop.
+					debug(DEBUG_LEVEL >= 0, "Driller V%d: Stopping music, encountered second invalid pattern.", voiceIndex);
+					stopMusic();
+					return;
+				}
+				// Continue with the new valid patternNum
+			}
+
+			// Only update pattern pointer if it changed or wasn't set
+			if (v.patternDataPtr != pattern_addresses[patternNum]) {
+				v.patternDataPtr = pattern_addresses[patternNum];
+				v.patternIndex = 0; // Reset index when pattern changes
+				debug(DEBUG_LEVEL >= 2, "Driller V%d: Switched to Pattern %d", voiceIndex, patternNum);
+			}
+
+			// Reset state related to previous note/effects for gate control
+			v.gateMask = 0xFF; // Reset gate mask (0x09D0: lda #$FF; sta control3)
+			v.whatever0 = 0;   // Reset effect states (0x09D5 onwards)
+			v.whatever1 = 0;
+			v.whatever2 = 0;
+
+			// --- Read Pattern Data Loop (0x09E0 read_note_or_ctrl) ---
+			bool noteProcessed = false;
+			while (!noteProcessed) {
+				if (!v.patternDataPtr) { // Safety check
+					debug(DEBUG_LEVEL >= 0, "Driller V%d: Pattern pointer is null!", voiceIndex);
+					v.trackIndex++;       // Advance track to avoid getting stuck
+					noteProcessed = true; // Exit loop, try next track index next frame
+					break;
+				}
+
+				// Check pattern bounds - Use FF as terminator
+				if (v.patternIndex >= 255) { // Sanity check pattern length
+					debug(DEBUG_LEVEL >= 0, "Driller V%d: Pattern index overflow (>255), resetting.", voiceIndex);
+					v.patternIndex = 0;   // Reset pattern index
+					v.trackIndex++;       // Advance track index
+					noteProcessed = true; // Exit loop
+					break;                // Go to next track entry
+				}
+
+				uint8_t cmd = v.patternDataPtr[v.patternIndex];
+				debug(DEBUG_LEVEL >= 3, "Driller V%d: Reading Pat %d Idx %d: Cmd $%02X", voiceIndex, patternNum, v.patternIndex, cmd);
+
+				if (cmd == 0xFF) { // End of pattern marker (0x0AD6)
+					debug(DEBUG_LEVEL >= 2, "Driller V%d: End of Pattern %d detected.", voiceIndex, patternNum);
+					v.patternIndex = 0;   // Reset pattern index
+					v.trackIndex++;       // Advance track index (0x0ADF)
+					noteProcessed = true; // Exit inner loop, done processing for this tick
+					break;                // Exit pattern loop, next tick will get next pattern index from track
+				}
+
+				if (cmd >= 0xFD) {                                                       // --- Control Commands ---
+					v.patternIndex++;                                                    // Consume command byte
+					if (!v.patternDataPtr || v.patternDataPtr[v.patternIndex] == 0xFF) { // Check bounds before reading data
+						debug(DEBUG_LEVEL >= 1, "Driller V%d: Pattern ended unexpectedly after Fx command.", voiceIndex);
+						noteProcessed = true;
+						break;
+					}
+					uint8_t dataByte = v.patternDataPtr[v.patternIndex]; // Read data byte
+
+					// Effect FD/FE: Set Note Duration (0x09E5 + 0x09ED)
+					// Any command >= FD that is not FF (end of pattern) sets the duration.
+					v.noteDuration = dataByte; // Store duration (0x09EF)
+					debug(DEBUG_LEVEL >= 2, "Driller V%d: Cmd $%02X, Set Duration = %d", voiceIndex, cmd, v.noteDuration);
+
+					// Continue reading pattern (next_note_or_ctrl 09F2/0A15)
+					v.patternIndex++;
+
+				} else if (cmd >= 0xFB) {                                                // Effect FB/FC
+					v.patternIndex++;                                                    // Consume command byte
+					if (!v.patternDataPtr || v.patternDataPtr[v.patternIndex] == 0xFF) { // Check bounds before reading data
+						debug(DEBUG_LEVEL >= 1, "Driller V%d: Pattern ended unexpectedly after FB/FC command.", voiceIndex);
+						noteProcessed = true;
+						break;
+					}
+					uint8_t portaParam = v.patternDataPtr[v.patternIndex]; // Consume data byte
+
+					// FB = porta type 1 (down lo), FC = porta type 2 (up lo)
+					// Assembly: FB -> lda #$01 (0x09FF), FC -> lda #$02 (0x0A17)
+					if (cmd == 0xFB) {
+						v.whatever2 = 1; // (0x09FF: lda #$01; sta whatever+2)
+					} else { // FC
+						v.whatever2 = 2; // (0x0A17: lda #$02)
+					}
+					v.portaStepRaw = portaParam; // sta voice1_something (0x0A0A)
+					v.whatever1 = 0;             // sta whatever+1 (0x0A0F)
+					v.whatever0 = 0;             // sta whatever (0x0A12)
+					v.portaSpeed = 0;            // Force recalc
+					v.patternIndex++; // Continue reading pattern (0A15)
+
+				} else if (cmd == 0xFA) { // --- Effect FA: Set Instrument --- (0x0A1B)
+					v.patternIndex++;
+					if (!v.patternDataPtr || v.patternDataPtr[v.patternIndex] == 0xFF) { // Check bounds before reading data
+						debug(DEBUG_LEVEL >= 1, "Driller V%d: Pattern ended unexpectedly after FA command.", voiceIndex);
+						noteProcessed = true;
+						break;
+					}
+					uint8_t instNum = v.patternDataPtr[v.patternIndex];
+					if (instNum >= NUM_INSTRUMENTS) {
+						debug(DEBUG_LEVEL >= 0, "Driller V%d: Invalid instrument number %d, using 0.", voiceIndex, instNum);
+						instNum = 0;
+					}
+					v.instrumentIndex = instNum * 8; // Store base offset (0A28)
+					debug(DEBUG_LEVEL >= 2, "Driller V%d: Cmd FA, Set Instrument = %d", voiceIndex, instNum);
+
+					// Update local pointers for instrument data
+					instBase = v.instrumentIndex;
+					if (instBase < 0 || (size_t)instBase >= sizeof(instrumentDataA0))
+						instBase = 0; // Bounds check
+					instA0 = &instrumentDataA0[instBase];
+					instA1 = &instrumentDataA1[instBase];
+
+					// Set ADSR based on instrument (0A2C - 0A3E)
+					uint8_t adsrByte = instA0[0];       // 0A2C
+					v.sustainRelease = adsrByte & 0x0F; // Low nibble to SR (0A32) -> ctrl0
+					v.attackDecay = adsrByte & 0xF0;    // High nibble to AD (0A3B/0A3E) -> something_else[0/1]
+					// Store in voice state for SID write later
+					v.ctrl0 = v.sustainRelease;
+					v.something_else[0] = v.attackDecay;
+					v.something_else[1] = v.attackDecay; // Seems duplicated in disassembly?
+					// Also set PW from instA0[0]? Disassembly sets something_else[0] and [1] to AD (hi nibble)
+					// Pulse width seems set later from something_else[0] and [2] ? Let's use [0] for AD.
+					// Let's assume instA0[2] (often xx) and instA0[3] (often 00) are PW lo/hi nibble?
+					// Or maybe something_else[0]/[2] ARE PW and ADSR needs separate vars?
+					// Revisit PW setting in applyNote based on L0AC2. It uses something_else[0] and [2].
+					// Let's store ADSR in dedicated vars, and use something_else for PW based on instrument.
+					// What part of instrument sets PW? L0AC2 uses something_else[0/2]. FA command sets something_else[0/1/2].
+					// FA: pla -> and #F0 -> sta something_else[0] / [1]
+					// FA: pha -> and #0F -> sta something_else[2] / ctrl0
+					// This means: AD Hi Nibble -> PW Lo Byte? AD Hi Nibble -> something_else[1]? SR Lo Nibble -> PW Hi Nibble? SR Lo Nibble -> ctrl0?
+					// Let's follow the variable names:
+					v.attackDecay = instA0[0] & 0xF0;    // Stored in something_else[0] & [1]
+					v.sustainRelease = instA0[0] & 0x0F; // Stored in something_else[2] & ctrl0
+					v.something_else[0] = v.attackDecay;
+					v.something_else[1] = v.attackDecay;    // ???
+					v.something_else[2] = v.sustainRelease; // PW Hi?
+					v.ctrl0 = v.sustainRelease;             // SR?
+
+					debug(DEBUG_LEVEL >= 3, "Driller V%d: Inst %d - ADSR Byte: $%02X -> AD: $%02X, SR: $%02X", voiceIndex, instNum, adsrByte, v.attackDecay, v.sustainRelease);
+
+					// Continue reading pattern (0A41 -> 09F2)
+					v.patternIndex++;
+
+				} else {                 // --- Plain Note --- (0x0A1D -> 0A44)
+					v.currentNote = cmd; // Store note value (0A44: sta stuff+3)
+					// Set delay counter based on previously read duration (0A47-0A4A)
+					v.delayCounter = v.noteDuration;
+
+					// Reset hard restart counters (0A4D-0A52)
+					v.whatever3 = 0;
+					v.whatever4 = 0;
+
+					// Reset glide down timer (0A55-0A57)
+					v.glideDownTimer = 2; // voice1_two_ctr = 2
+
+					// Apply Note Data (0A5D-0AB3)
+					applyNote(v, sidOffset, instA0, instA1, voiceIndex);
+
+					// Continue reading pattern
+					v.patternIndex++;
+					noteProcessed = true;
+				}
+
+			} // End while(!noteProcessed)
+			// --- End of inlined pattern reading logic ---
+
+			// L0AFC: Post-note effect setup - determine which continuous effect is active
+			postNoteEffectSetup(v, sidOffset, instA0, instA1);
+>>>>>>> Stashed changes
 		}
 
 		ContinuousEffectEntry entry = postNoteEffectSetup(v, instA0, instA1);
@@ -558,10 +790,18 @@ void DrillerSIDPlayer::playVoice(int voiceIndex) {
 			applyContinuousEffects(v, sidOffset, instA0, instA1, true);
 		return;
 	}
+<<<<<<< Updated upstream
+=======
+
+	// ALWAYS apply continuous effects (L0B33+) for the current state of the voice.
+	// This runs every frame: on tempo ticks after note processing, and on non-tempo ticks directly.
+	applyContinuousEffects(v, sidOffset, instA0, instA1);
+>>>>>>> Stashed changes
 }
 
 // --- Note Application ---
 // Corresponds to @plain_note (0x0A44) through L0AAD (0x0AB3)
+<<<<<<< Updated upstream
 void DrillerSIDPlayer::applyNote(VoiceState &v, int sidOffset, const uint8_t *instA0) {
 	uint8_t note = v.currentNote;
 
@@ -595,6 +835,128 @@ void DrillerSIDPlayer::applyNote(VoiceState &v, int sidOffset, const uint8_t *in
 	SID_Write(sidOffset + 2, v.something_else[0]);
 	SID_Write(sidOffset + 3, v.something_else[2]);
 	v.pulseWidth = v.something_else[0] | (v.something_else[2] << 8);
+=======
+void DrillerSIDPlayer::applyNote(VoiceState &v, int sidOffset, const uint8_t *instA0, const uint8_t *instA1, int voiceIndex) {
+	uint8_t note = v.currentNote; // Already stored at @plain_note (0x0A44)
+	// v.delayCounter already set from v.noteDuration (0x0A47-0x0A4A)
+	// v.whatever3/4 already reset to 0 (0x0A4D-0x0A52)
+	// v.glideDownTimer already set to 2 (0x0A55-0x0A57)
+
+	// Check legato bit instA0[7] & 0x02 (0x0A5D-0x0A6D)
+	if (instA0[7] & 0x02) {
+		// Legato: restore PW values from FA command backup
+		v.something_else[0] = v.something_else[1]; // something_else+1 -> something_else+0
+		v.something_else[2] = v.ctrl0;              // ctrl0 -> something_else+2
+	}
+
+	// Handle note=0 (rest) at L0A70
+	if (note == 0) {
+		// Load previous note from things+6 (0x0A75)
+		note = v.currentNoteSlideTarget;
+		v.currentNote = note; // Update stuff+3 equivalent
+		v.currentNoteSlideTarget = 0; // Clear things+6 (0x0A7B-0x0A7D)
+
+		// dec control3 (0x0A83)
+		v.gateMask--;
+
+		// bne L0AAD - since control3 was 0xFF, now 0xFE, always branches
+		// Skip frequency write entirely for rests, jump to L0AAD
+	} else {
+		// Non-zero note: store as previous note (L0A88)
+		v.currentNoteSlideTarget = note; // things+6 = note
+
+		// Set frequency from note (L0A8C-L0AA1)
+		if (note >= 96) note = 95;
+		SID_Write(sidOffset + 1, frq_hi[note]); // $D401
+		SID_Write(sidOffset + 0, frq_lo[note]); // $D400
+		// Store in stuff variables: stuff[0]=lo, stuff[1]=lo, stuff[2]=hi, stuff[4]=hi
+		uint8_t fLo = frq_lo[note];
+		uint8_t fHi = frq_hi[note];
+		v.stuff_freq_porta_vib = fLo | (fHi << 8); // stuff[0]/[4]
+		v.stuff_freq_base = fLo | (fHi << 8);       // stuff[1]/[2]
+		v.stuff_freq_hard_restart = fLo | (fHi << 8);
+		v.currentFreq = v.stuff_freq_porta_vib;
+
+		// Write initial waveform (gate-on transient): instA0[6] -> $D404 (L0AA7-L0AAA)
+		SID_Write(sidOffset + 4, instA0[6]);
+	}
+
+	// L0AAD: Write control register with gate mask
+	// lda instA0[1]; AND control3; sta $D404 (0x0AAD-0x0AB3)
+	SID_Write(sidOffset + 4, instA0[1] & v.gateMask);
+
+	// Write ADSR from instrument (0x0AB6-0x0ABF)
+	SID_Write(sidOffset + 5, instA0[2]); // Attack / Decay
+	SID_Write(sidOffset + 6, instA0[3]); // Sustain / Release
+
+	// Write Pulse Width from something_else (0x0AC2-0x0ACB)
+	SID_Write(sidOffset + 2, v.something_else[0]); // PW Lo
+	SID_Write(sidOffset + 3, v.something_else[2]); // PW Hi
+
+	v.pulseWidth = v.something_else[0] | (v.something_else[2] << 8);
+}
+
+// --- Post-Note Effect Setup ---
+// Corresponds to L0AFC in the assembly. Runs after each note is applied.
+// Determines which continuous effect should be active based on instrument data.
+void DrillerSIDPlayer::postNoteEffectSetup(VoiceState &v, int sidOffset, const uint8_t *instA0, const uint8_t *instA1) {
+	// L0AFC: lda voice1_things+6,x; beq L0B33
+	if (v.currentNoteSlideTarget == 0)
+		return; // No note stored, skip to continuous effects (PW LFO etc.)
+
+	// Check if portamento already active from FB/FC pattern command (L0B04)
+	// lda voice1_whatever+2,x; bne L0B17
+	if (v.whatever2 != 0) {
+		// Already have porta from pattern command, go to porta processing
+		return; // Porta will run in applyContinuousEffects
+	}
+
+	int instBase = v.instrumentIndex;
+	if (instBase < 0 || (size_t)instBase >= sizeof(instrumentDataA0))
+		instBase = 0;
+
+	// Check instA1[4] for instrument-level portamento (L0B09)
+	// lda possibly_instrument_a1+4,y; beq L0B1A
+	if (instA1[4] != 0) {
+		v.whatever2 = instA1[4];       // Store as porta type (L0B0E)
+		v.portaStepRaw = instA1[3];    // Store porta speed (L0B11-L0B14)
+		v.portaSpeed = 0;              // Force recalc
+		return; // jmp L0C5A - porta will run in applyContinuousEffects
+	}
+
+	// Check instA0[5] for arpeggio (L0B1A -> L0E67)
+	// lda possibly_instrument_a0+5,y; beq L0B22
+	if (instA0[5] != 0) {
+		// L0E67: arpeggio setup
+		uint8_t arpData = instA0[5];
+		v.arpTableIndex = arpData & 0x0F;                    // and #$0F -> ctrl1
+		v.arpSpeedHiNibble = (arpData & 0xF0) >> 4;         // and #$F0; lsr*4 -> stuff+5
+		v.stuff_arp_counter = 0;                             // sta stuff+6
+		v.whatever1 = 1;                                     // sta whatever+1
+		v.whatever0 = 0;                                     // sta whatever
+		return; // jmp voice_done
+	}
+
+	// L0B22: Clear arpeggio flag (A=0 from beq)
+	v.whatever1 = 0;
+
+	// Check instA1[0] for vibrato (L0B25 -> L0E89)
+	// lda possibly_instrument_a1,y; beq L0B2D
+	if (instA1[0] != 0) {
+		// L0E89: vibrato setup
+		v.things_vib_depth = instA1[0];                      // sta things+1
+		v.things_vib_delay_reload = instA1[1];               // sta things+2
+		v.things_vib_delay_ctr = v.things_vib_delay_reload;  // sta things+3
+		v.things_vib_state = 0;                              // sta things
+		v.whatever1 = 0;                                     // sta whatever+1
+		v.whatever0 = 1;                                     // sta whatever
+		return; // jmp voice_done
+	}
+
+	// L0B2D: Clear vibrato flag (A=0 from beq)
+	v.whatever0 = 0;
+	// jmp voice_done
+>>>>>>> Stashed changes
 }
 
 DrillerSIDPlayer::ContinuousEffectEntry DrillerSIDPlayer::postNoteEffectSetup(VoiceState &v, const uint8_t *instA0, const uint8_t *instA1) {
@@ -604,6 +966,7 @@ DrillerSIDPlayer::ContinuousEffectEntry DrillerSIDPlayer::postNoteEffectSetup(Vo
 	if (v.whatever2 != 0)
 		return kPortamentoOnlyPath;
 
+<<<<<<< Updated upstream
 	if (instA1[4] != 0) {
 		v.whatever2 = instA1[4];
 		v.portaStepRaw = instA1[3];
@@ -641,6 +1004,157 @@ DrillerSIDPlayer::ContinuousEffectEntry DrillerSIDPlayer::postNoteEffectSetup(Vo
 	v.whatever1 = 0;
 	v.whatever0 = 0;
 	return kVoiceDone;
+=======
+	// PW LFO (L0B33-L0B82) - instA0[4] = modulation speed (stored in control1)
+	uint8_t lfoSpeed = instA0[4];
+	if (lfoSpeed != 0) {
+		// Operates on something_else[0] (lo byte) and something_else[2] (hi nibble)
+		if (v.whatever2_vibDirToggle == 0) {
+			// Add phase (L0B40-L0B5D): clc; adc control1 on lo; adc #0 on hi
+			uint16_t sum = (uint16_t)v.something_else[0] + lfoSpeed;
+			v.something_else[0] = sum & 0xFF;
+			v.something_else[2] = v.something_else[2] + (sum >> 8);
+			SID_Write(sidOffset + 2, v.something_else[0]); // $D402
+			SID_Write(sidOffset + 3, v.something_else[2]); // $D403
+			// clc; cmp #$0E - check hi byte >= 0x0E (L0B59)
+			if (v.something_else[2] >= 0x0E) {
+				v.whatever2_vibDirToggle = 1; // inc whatever2 (L0B5D)
+			}
+		} else {
+			// Subtract phase (L0B62-L0B7F): sec; sbc control1 on lo; sbc #0 on hi
+			uint16_t diff = (uint16_t)v.something_else[0] + 0x100 - lfoSpeed;
+			v.something_else[0] = diff & 0xFF;
+			if (diff < 0x100) // borrow
+				v.something_else[2]--;
+			SID_Write(sidOffset + 2, v.something_else[0]); // $D402
+			SID_Write(sidOffset + 3, v.something_else[2]); // $D403
+			// clc; cmp #$08 - check hi byte < 0x08 (L0B7B)
+			if (v.something_else[2] < 0x08) {
+				v.whatever2_vibDirToggle = 0; // dec whatever2 (L0B7F)
+			}
+		}
+		v.pulseWidth = v.something_else[0] | (v.something_else[2] << 8);
+	}
+
+	// Arpeggio (L0B82) - Check 'whatever1' flag
+	if (v.whatever1) {
+		// Assembly: single counter (stuff+6) cycles 0..speed-1, used directly as arp table index
+		// lda stuff+6; cmp stuff+5; bne L0BA5; lda #0; sta stuff+6
+		uint8_t speed = v.arpSpeedHiNibble; // stuff+5: set from instA0[5] hi nibble
+		if (v.stuff_arp_counter == speed) {
+			v.stuff_arp_counter = 0; // Reset when counter == speed (L0BA0)
+		}
+
+		// tay; lda stuff+3; clc; adc arpeggio_0,y (L0BA5-L0BAD)
+		uint8_t baseNote = v.currentNote;
+		if (baseNote > 0 && baseNote < 96 && v.stuff_arp_counter < 3) {
+			uint8_t arpOffset = arpeggio_data[v.stuff_arp_counter]; // Counter IS the table index
+			uint8_t arpNote = baseNote + arpOffset;
+			if (arpNote >= 96)
+				arpNote = 95;
+
+			freq = frq_lo[arpNote] | (frq_hi[arpNote] << 8);
+			SID_Write(sidOffset + 0, frq_lo[arpNote]); // sta $D400 (L0BB1)
+			SID_Write(sidOffset + 1, frq_hi[arpNote]); // sta $D401 (L0BB7)
+			v.currentFreq = freq;
+		}
+
+		v.stuff_arp_counter++; // inc stuff+6 (L0BBA)
+		// jmp voice_done - arpeggio skips vibrato/porta
+		return;
+	}
+
+	// Vibrato (L0BC0 / L0BC8) - Check 'whatever0' flag
+	// Assembly applies frequency modification EVERY frame.
+	// The timer (things+3) only controls when the direction state advances.
+	if (v.whatever0) {
+		int state = v.things_vib_state;
+		uint8_t freqLo = v.stuff_freq_porta_vib & 0xFF;
+		uint8_t freqHi = (v.stuff_freq_porta_vib >> 8) & 0xFF;
+
+		// Apply depth based on state (L0C06, L0C2F, L0BD1)
+		// States 0, 3, 4: subtract (down). States 1, 2: add (up).
+		// State 0: L0C06 (beq). States 1,2: L0C2F (cmp #3; bcc). States 3,4: fall through.
+		if (state == 1 || state == 2) {
+			// Add (L0C2F): clc; lda stuff,x; adc things+1,x
+			uint16_t sum = (uint16_t)freqLo + (v.things_vib_depth & 0xFF);
+			freqLo = sum & 0xFF;
+			freqHi = freqHi + (sum >> 8);
+		} else {
+			// Subtract (L0C06/L0BD1): sec; lda stuff,x; sbc things+1,x
+			uint16_t diff = (uint16_t)freqLo + 0x100 - (v.things_vib_depth & 0xFF);
+			freqLo = diff & 0xFF;
+			if (diff < 0x100) // borrow occurred
+				freqHi--;
+		}
+
+		v.stuff_freq_porta_vib = (uint16_t)freqLo | ((uint16_t)freqHi << 8);
+		freq = v.stuff_freq_porta_vib;
+		freqDirty = true;
+
+		// Decrement timer, advance state only when expired (dec things+3; bne done)
+		v.things_vib_delay_ctr--;
+		if (v.things_vib_delay_ctr == 0) {
+			v.things_vib_delay_ctr = v.things_vib_delay_reload;
+			v.things_vib_state++;
+			if (v.things_vib_state >= 5) { // cmp #$05; bcc
+				v.things_vib_state = 1;    // Reset to state 1 (0BFE)
+			}
+		}
+	} // end if(v.whatever0)
+
+	// Portamento (L0C5A) - Check 'whatever2' flag
+	// 4 distinct types matching assembly:
+	// Type 1 (L0C7B): CLC+SBC on lo byte (slide down, borrow to hi)
+	// Type 2 (L0CA6): CLC+ADC on lo byte (slide up, carry to hi)
+	// Type 3 (L0C96): SEC+SBC on hi byte only (fast slide down)
+	// Type >= 4 (L0C6B): CLC+ADC on hi byte only (fast slide up)
+	if (v.whatever2) {
+		uint8_t freqLo = v.stuff_freq_porta_vib & 0xFF;       // stuff[0]
+		uint8_t freqHi = (v.stuff_freq_porta_vib >> 8) & 0xFF; // stuff[4]
+		uint8_t speed = v.portaStepRaw & 0xFF;                 // voice1_something
+
+		if (v.whatever2 == 1) {
+			// Type 1 (L0C7B): clc; sbc = subtract (speed+1) from lo, borrow to hi
+			uint16_t diff = (uint16_t)freqLo - speed; // CLC means borrow, so effectively -(speed+1)
+			freqLo = (diff - 1) & 0xFF; // CLC+SBC = subtract with extra borrow
+			if ((diff - 1) > 0xFF) freqHi--; // Propagate borrow
+			SID_Write(sidOffset + 0, freqLo);
+			SID_Write(sidOffset + 1, freqHi);
+		} else if (v.whatever2 == 2) {
+			// Type 2 (L0CA6): clc; adc on lo, carry to hi
+			uint16_t sum = (uint16_t)freqLo + speed;
+			freqLo = sum & 0xFF;
+			freqHi = freqHi + (sum >> 8);
+			SID_Write(sidOffset + 0, freqLo);
+			SID_Write(sidOffset + 1, freqHi);
+		} else if (v.whatever2 == 3) {
+			// Type 3 (L0C96): sec; sbc on hi byte only (fast slide down)
+			freqHi = freqHi - speed;
+			SID_Write(sidOffset + 1, freqHi);
+		} else {
+			// Type >= 4 (L0C6B): clc; adc on hi byte only (fast slide up)
+			freqHi = freqHi + speed;
+			SID_Write(sidOffset + 1, freqHi);
+		}
+
+		v.stuff_freq_porta_vib = (uint16_t)freqLo | ((uint16_t)freqHi << 8);
+		v.currentFreq = v.stuff_freq_porta_vib;
+	}
+
+	// After porta, check for hard restart (L0CBE)
+	// lda instA0[7]; and #$01; beq voice_done; jmp L1005
+	if (instA0[7] & 0x01) {
+		applyHardRestart(v, sidOffset, instA0, instA1);
+	}
+
+	// Write final frequency if modified by vibrato (arp and porta write directly)
+	if (freqDirty && v.currentFreq != freq) {
+		v.currentFreq = freq;
+		SID_Write(sidOffset + 0, freq & 0xFF);
+		SID_Write(sidOffset + 1, (freq >> 8) & 0xFF);
+	}
+>>>>>>> Stashed changes
 }
 
 void DrillerSIDPlayer::applyContinuousEffects(VoiceState &v, int sidOffset, const uint8_t *instA0, const uint8_t *instA1, bool startAtPortamento) {

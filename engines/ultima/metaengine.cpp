@@ -27,7 +27,10 @@
 #include "common/str-array.h"
 #include "common/memstream.h"
 #include "common/translation.h"
+<<<<<<< Updated upstream
 #include "ultima/shared/engine/graphics_options.h"
+=======
+>>>>>>> Stashed changes
 #ifdef ENABLE_AKALABETH
 #include "ultima/ultima0/ultima0.h"
 #include "ultima/ultima0/metaengine.h"
@@ -433,7 +436,11 @@ SaveStateDescriptor UltimaMetaEngine::querySaveMetaInfos(const char *target, int
 }
 
 Common::KeymapArray UltimaMetaEngine::initKeymaps(const char *target) const {
+<<<<<<< Updated upstream
 #if defined(ENABLE_AKALABETH) || defined(ENABLE_ULTIMA1) || defined(ENABLE_ULTIMA2) || defined(ENABLE_ULTIMA4) || defined(ENABLE_ULTIMA6) || defined(ENABLE_ULTIMA8)
+=======
+#if defined(ENABLE_AKALABETH) || defined(ENABLE_ULTIMA4) || defined(ENABLE_ULTIMA6) || defined(ENABLE_ULTIMA8)
+>>>>>>> Stashed changes
 	const Common::String gameId = getGameId(target);
 #endif
 
@@ -441,6 +448,7 @@ Common::KeymapArray UltimaMetaEngine::initKeymaps(const char *target) const {
 	if (gameId == "akalabeth")
 		return Ultima::Ultima0::MetaEngine::initKeymaps();
 #endif
+<<<<<<< Updated upstream
 #ifdef ENABLE_ULTIMA1
 	if (gameId == "ultima1")
 		return Ultima::Ultima1::MetaEngine::initKeymaps();
@@ -453,6 +461,8 @@ Common::KeymapArray UltimaMetaEngine::initKeymaps(const char *target) const {
 	if (gameId == "ultima3" || gameId == "ultima3_enh")
 		return Ultima::Ultima3::MetaEngine::initKeymaps();
 #endif
+=======
+>>>>>>> Stashed changes
 #ifdef ENABLE_ULTIMA4
 	if (gameId == "ultima4" || gameId == "ultima4_enh")
 		return Ultima::Ultima4::MetaEngine::initKeymaps();

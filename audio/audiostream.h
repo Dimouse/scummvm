@@ -487,6 +487,9 @@ public:
 
 	uint32 numQueuedStreams() const { return _stream->numQueuedStreams(); }
 
+	// QueuingAudioStream API
+	uint32 numQueuedStreams() const { return _stream->numQueuedStreams(); }
+
 	// PacketizedAudioStream API
 	void queuePacket(Common::SeekableReadStream *data) override { _stream->queueAudioStream(makeStream(data)); }
 	void finish() override { _stream->finish(); }

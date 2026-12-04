@@ -157,7 +157,11 @@ void Events::replaceView(UIElement *ui, bool replaceAllViews) {
 }
 
 void Events::replaceView(const Common::String &name, bool replaceAllViews) {
+<<<<<<< Updated upstream
 	replaceView(findView(name), replaceAllViews);
+=======
+	replaceView(findView(name));
+>>>>>>> Stashed changes
 }
 
 void Events::addView(UIElement *ui) {
@@ -297,7 +301,11 @@ bool UIElement::isFocused() const {
 }
 
 void UIElement::clearSurface() {
+<<<<<<< Updated upstream
 	auto s = getSurface();
+=======
+	Graphics::ManagedSurface s = getSurface();
+>>>>>>> Stashed changes
 	s.fillRect(Common::Rect(s.w, s.h), 0);
 }
 

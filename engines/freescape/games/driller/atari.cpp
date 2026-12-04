@@ -121,7 +121,11 @@ void DrillerEngine::loadAssetsAtariFullGame() {
 			loadGlobalObjects(stream, 0xbccc, 8);
 			load8bitBinary(stream, 0x29b3c, 16);
 			loadPalettes(stream, 0x296fa);
+<<<<<<< Updated upstream
 			_sound = loadSoundsFx(stream, 0x30da6, 25);
+=======
+			loadSoundsFx(stream, 0x30da6, 25);
+>>>>>>> Stashed changes
 
 			// Budget Atari full-game indicator blocks match the Amiga retail data
 			// shifted by -0xDA in the validated 293062-byte x.prg layout.

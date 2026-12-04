@@ -374,12 +374,100 @@ void showCast() {
 				ImGui::TableSetupColumn("Preview", ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_NoSort, 50.f);
 				ImGui::TableHeadersRow();
 
+<<<<<<< Updated upstream
 				// re-sort on a header click, or after the row cache was rebuilt
 				if (ImGuiTableSortSpecs *ss = ImGui::TableGetSortSpecs()) {
 					if ((ss->SpecsDirty || rowsRebuilt) && ss->SpecsCount > 0) {
 						sortCastRows(rows, ss->Specs[0].ColumnIndex,
 							ss->Specs[0].SortDirection == ImGuiSortDirection_Ascending);
 						ss->SpecsDirty = false;
+=======
+				for (auto it : *movie->getCasts()) {
+					Cast *cast = it._value;
+					if (!cast->_loadedCast)
+						continue;
+
+					for (auto castMember : *cast->_loadedCast) {
+						if (!castMember._value->isLoaded())
+							continue;
+
+						Common::String name(getDisplayName(castMember._value));
+						if (!_state->_cast._nameFilter.PassFilter(name.c_str()))
+							continue;
+						if ((castMember._value->_type != kCastTypeAny) && !(_state->_cast._typeFilter & (1 << (int)castMember._value->_type)))
+							continue;
+
+						ImGui::TableNextRow();
+
+						// Make the entire row selectable/clickable
+						ImGui::TableSetColumnIndex(0);
+						if (ImGui::Selectable(
+							Common::String::format("##row%d", castMember._key).c_str(),
+							false,
+							ImGuiSelectableFlags_SpanAllColumns | ImGuiSelectableFlags_AllowOverlap,
+							ImVec2(0, 32.f) // match row height
+						)) {
+							_state->_castDetails._castMember = castMember._value;
+							_state->_w.castDetails = true;
+						}
+						ImGui::SameLine();
+
+						ImGui::Text("%s %s", toIcon(castMember._value->_type), name.c_str());
+
+						ImGui::TableNextColumn();
+						ImGui::Text("%d", castMember._key);
+
+						ImGui::TableNextColumn();
+						if (castMember._value->_type == CastType::kCastLingoScript) {
+							ScriptCastMember *scriptMember = (ScriptCastMember *)castMember._value;
+							ImGui::Text("%s", toString(scriptMember->_scriptType));
+						}
+						ImGui::TableNextColumn();
+						ImGui::Text("%s", toString(castMember._value->_type));
+
+						ImGui::TableNextColumn();
+						float columnWidth = ImGui::GetColumnWidth();
+
+						ImGuiImage imgID = {};
+						switch (castMember._value->_type) {
+						case kCastBitmap:
+							{
+								imgID = getImageID(castMember._value);
+								if (imgID.id) {
+									float offsetX = (columnWidth - 32.f) * 0.5f;
+									ImGui::SetCursorPosX(ImGui::GetCursorPosX() + offsetX);
+									showImage(imgID, name.c_str(), 32.f);
+								}
+							}
+							break;
+
+						case kCastText:
+						case kCastRichText:
+						case kCastButton:
+							{
+								imgID = getTextID(castMember._value);
+								if (imgID.id) {
+									float offsetX = (columnWidth - 32.f) * 0.5f;
+									ImGui::SetCursorPosX(ImGui::GetCursorPosX() + offsetX);
+									showImage(imgID, name.c_str(), 32.f);
+								}
+							}
+							break;
+
+						case kCastShape:
+							{
+								imgID = getShapeID(castMember._value);
+								if (imgID.id) {
+									float offsetX = (columnWidth - 32.f) * 0.5f;
+									ImGui::SetCursorPosX(ImGui::GetCursorPosX() + offsetX);
+									showImage(imgID, name.c_str(), 32.f);
+								}
+							}
+							break;
+						default:
+							break;
+						}
+>>>>>>> Stashed changes
 					}
 				}
 
@@ -411,6 +499,65 @@ void showCast() {
 							ImGui::TableNextColumn();
 							drawCastTile(rows[index], index + 1, thumbnailSize);
 						}
+<<<<<<< Updated upstream
+=======
+
+						ImGuiImage imgID = {};
+						switch (castMember._value->_type) {
+						case kCastBitmap:
+							{
+								imgID = getImageID(castMember._value);
+								if (imgID.id) {
+									showImage(imgID, name.c_str(), thumbnailSize);
+								}
+							}
+							break;
+
+						case kCastText:
+						case kCastRichText:
+						case kCastButton:
+							{
+								imgID = getTextID(castMember._value);
+								if (imgID.id) {
+									showImage(imgID, name.c_str(), thumbnailSize);
+								}
+							}
+							break;
+
+						case kCastShape:
+							{
+								imgID = getShapeID(castMember._value);
+								if (imgID.id) {
+									showImage(imgID, name.c_str(), thumbnailSize);
+								}
+							}
+							break;
+						default:
+							break;
+						}
+
+						if (!imgID.id) {
+							ImGui::PushID(castMember._key);
+							ImGui::InvisibleButton("##canvas", ImVec2(thumbnailSize, thumbnailSize));
+							ImGui::PopID();
+							const ImVec2 p0 = ImGui::GetItemRectMin();
+							const ImVec2 p1 = ImGui::GetItemRectMax();
+							ImGui::PushClipRect(p0, p1, true);
+							ImDrawList *draw_list = ImGui::GetWindowDrawList();
+							draw_list->AddRect(p0, p1, _state->theme->borderColor);
+							const ImVec2 pos = p0 + ImVec2((thumbnailSize - textWidth) * 0.5f, (thumbnailSize - textHeight) * 0.5f);
+							draw_list->AddText(nullptr, 0.f, pos, _state->theme->gridTextColor, name.c_str(), 0, thumbnailSize);
+							draw_list->AddText(nullptr, 0.f, p1 - ImVec2(16, 16), _state->theme->gridTextColor, toIcon(castMember._value->_type));
+							ImGui::PopClipRect();
+						}
+						ImGui::EndGroup();
+
+						if (ImGui::IsItemHovered() && ImGui::IsMouseClicked(0)) {
+							// Cast Member Clicked
+							_state->_castDetails._castMember = castMember._value; // Must set _castMember before making the caseDetails window visible to prevent null castMember
+							_state->_w.castDetails = true;
+						}
+>>>>>>> Stashed changes
 					}
 				}
 

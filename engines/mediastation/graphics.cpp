@@ -32,6 +32,7 @@
 
 namespace MediaStation {
 
+<<<<<<< Updated upstream
 const char *transitionTypeToString(TransitionType type) {
 	switch (type) {
 	case kTransitionFadeToBlack:
@@ -97,6 +98,8 @@ const char *transitionTypeToString(TransitionType type) {
 	}
 }
 
+=======
+>>>>>>> Stashed changes
 void Region::addRect(const Common::Rect &rect) {
 	if (rect.isEmpty()) {
 		return;
@@ -145,9 +148,13 @@ void Clip::addToRegion(const Common::Rect &rect) {
 }
 
 bool Clip::clipIntersectsRect(const Common::Rect &rect) {
+<<<<<<< Updated upstream
 	Common::Rect adjustedRect = rect;
 	adjustedRect.translate(-_bounds.origin().x, -_bounds.origin().y);
 	return _region.intersects(adjustedRect);
+=======
+	return _region.intersects(rect);
+>>>>>>> Stashed changes
 }
 
 void Clip::intersectWithRegion(const Common::Rect &rect) {
@@ -229,7 +236,11 @@ void DisplayContext::verifyClipSize() {
 }
 
 void DisplayContext::deleteClips() {
+<<<<<<< Updated upstream
 	_clips.clear();
+=======
+	_clips.empty();
+>>>>>>> Stashed changes
 }
 
 bool DisplayContext::clipIsEmpty() {
@@ -269,6 +280,7 @@ void DisplayContext::setClipTo(Region region) {
 	}
 }
 
+<<<<<<< Updated upstream
 void DisplayUpdateManager::performUpdateAll() {
 	debugC(9, kDebugGraphics, "%s", __func__);
 	g_engine->getStageDirector()->drawAll();
@@ -283,6 +295,8 @@ void DisplayUpdateManager::performUpdateDirty() {
 	g_engine->getDisplayManager()->flushToDisplay();
 }
 
+=======
+>>>>>>> Stashed changes
 VideoDisplayManager::VideoDisplayManager(MediaStationEngine *vm) : _vm(vm) {
 	initGraphics(MediaStationEngine::SCREEN_WIDTH, MediaStationEngine::SCREEN_HEIGHT);
 	_screen = new Graphics::Screen();
@@ -313,7 +327,11 @@ bool VideoDisplayManager::attemptToReadFromStream(Chunk &chunk, uint sectionType
 		break;
 
 	case kVideoDisplayManagerSetTime:
+<<<<<<< Updated upstream
 		debugC(7, kDebugGraphics, "%s", __func__);
+=======
+		debugC(5, kDebugGraphics, "%s", __func__);
+>>>>>>> Stashed changes
 		_defaultTransitionTime = chunk.readTypedTime();
 		break;
 
@@ -473,6 +491,19 @@ void VideoDisplayManager::doTransitionOnSync() {
 	}
 }
 
+<<<<<<< Updated upstream
+=======
+void VideoDisplayManager::performUpdateDirty() {
+	debugC(5, kDebugGraphics, "%s", __func__);
+	g_engine->draw();
+}
+
+void VideoDisplayManager::performUpdateAll() {
+	debugC(5, kDebugGraphics, "%s", __func__);
+	g_engine->draw(false);
+}
+
+>>>>>>> Stashed changes
 void VideoDisplayManager::fadeToBlack(Common::Array<ScriptValue> &args) {
 	double fadeTime = DEFAULT_FADE_TRANSITION_TIME_IN_SECONDS;
 	uint startIndex = DEFAULT_PALETTE_TRANSITION_START_INDEX;
@@ -830,19 +861,31 @@ void VideoDisplayManager::_colorShiftCurrentPalette(uint startIndex, uint shiftA
 }
 
 void VideoDisplayManager::_fadeToPaletteObject(uint paletteId, double fadeTime, uint startIndex, uint colorCount) {
+<<<<<<< Updated upstream
 	PaletteActor *paletteActor = static_cast<PaletteActor *>(_vm->getImtGod()->getActorByIdAndType(paletteId, kActorTypePalette));
+=======
+	PaletteActor *paletteActor = static_cast<PaletteActor *>(_vm->getActorByIdAndType(paletteId, kActorTypePalette));
+>>>>>>> Stashed changes
 	Graphics::Palette *palette = paletteActor->_palette;
 	_fadeToPalette(fadeTime, *palette, startIndex, colorCount);
 }
 
 void VideoDisplayManager::_setToPaletteObject(uint paletteId, uint startIndex, uint colorCount) {
+<<<<<<< Updated upstream
 	PaletteActor *paletteActor = static_cast<PaletteActor *>(_vm->getImtGod()->getActorByIdAndType(paletteId, kActorTypePalette));
+=======
+	PaletteActor *paletteActor = static_cast<PaletteActor *>(_vm->getActorByIdAndType(paletteId, kActorTypePalette));
+>>>>>>> Stashed changes
 	Graphics::Palette *palette = paletteActor->_palette;
 	_setPalette(*palette, startIndex, colorCount);
 }
 
 void VideoDisplayManager::_setPercentToPaletteObject(double percent, uint paletteId, uint startIndex, uint colorCount) {
+<<<<<<< Updated upstream
 	PaletteActor *paletteActor = static_cast<PaletteActor *>(_vm->getImtGod()->getActorByIdAndType(paletteId, kActorTypePalette));
+=======
+	PaletteActor *paletteActor = static_cast<PaletteActor *>(_vm->getActorByIdAndType(paletteId, kActorTypePalette));
+>>>>>>> Stashed changes
 	Graphics::Palette *palette = paletteActor->_palette;
 	_setToPercentPalette(percent, *_registeredPalette, *palette, startIndex, colorCount);
 }
@@ -923,19 +966,30 @@ void VideoDisplayManager::imageBlit(
 		// non-transparent blitting, but we will just use simpleBlitFrom in both
 		// cases. It will pick the better method if there is no transparent
 		// color set.
+<<<<<<< Updated upstream
 		blitRectsClip(targetImage, destinationPoint, sourceImage, dirtyRegion, useTransBlit);
+=======
+		blitRectsClip(targetImage, destinationPoint, sourceImage->_image, dirtyRegion, useTransBlit);
+>>>>>>> Stashed changes
 		break;
 
 	case kRle8Blit | kClipEnabled:
 		rleBlitRectsClip(targetImage, destinationPoint, sourceImage, dirtyRegion);
 		break;
 
+<<<<<<< Updated upstream
 	case kColorCellCompressionBlit | kClipEnabled:
 		cccBlitRectsClip(targetImage, destinationPoint, sourceImage, dirtyRegion);
 		break;
 
 	case kColorCellCompressionTransparentBlit | kClipEnabled:
 		cccTransparentBlitRectsClip(targetImage, destinationPoint, sourceImage, dirtyRegion);
+=======
+	case kCccBlit | kClipEnabled:
+	case kCccTransparentBlit | kClipEnabled:
+		// CCC blitting is unimplemented for now because few, if any, titles actually use it.
+		warning("%s: CCC blitting not implemented yet", __func__);
+>>>>>>> Stashed changes
 		break;
 
 	case kPartialDissolve | kClipEnabled:
@@ -956,7 +1010,11 @@ void VideoDisplayManager::imageBlit(
 void VideoDisplayManager::blitRectsClip(
 	Graphics::ManagedSurface *dest,
 	const Common::Point &destLocation,
+<<<<<<< Updated upstream
 	const PixMapImage *source,
+=======
+	const Graphics::ManagedSurface &source,
+>>>>>>> Stashed changes
 	const Common::Array<Common::Rect> &dirtyRegion,
 	bool useTransBlit) {
 
@@ -969,9 +1027,15 @@ void VideoDisplayManager::blitRectsClip(
 			Common::Point originOnScreen(areaToRedraw.origin());
 			areaToRedraw.translate(-destLocation.x, -destLocation.y);
 			if (useTransBlit) {
+<<<<<<< Updated upstream
 				dest->transBlitFrom(source->_image, areaToRedraw, originOnScreen);
 			} else {
 				dest->simpleBlitFrom(source->_image, areaToRedraw, originOnScreen);
+=======
+				dest->transBlitFrom(source, areaToRedraw, originOnScreen);
+			} else {
+				dest->simpleBlitFrom(source, areaToRedraw, originOnScreen);
+>>>>>>> Stashed changes
 			}
 		}
 	}
@@ -1046,9 +1110,14 @@ void VideoDisplayManager::dissolveBlitRectsClip(
 
 	byte dissolveIndex = DISSOLVE_PATTERN_COUNT - 1;
 	if (integralDissolveFactor != 50) {
+<<<<<<< Updated upstream
 		dissolveIndex = ((integralDissolveFactor + 2) / 4);
 		dissolveIndex = CLIP<byte>(dissolveIndex, 0, (DISSOLVE_PATTERN_COUNT - 2));
+=======
+		dissolveIndex = ((integralDissolveFactor + 2) / 4) - 1;
+>>>>>>> Stashed changes
 	}
+	dissolveIndex = CLIP<byte>(dissolveIndex, 0, (DISSOLVE_PATTERN_COUNT - 1));
 
 	Common::Rect destRect(Common::Rect(destPos, source->width(), source->height()));
 	for (const Common::Rect &dirtyRect : dirtyRegion) {
@@ -1333,6 +1402,7 @@ Graphics::ManagedSurface VideoDisplayManager::decompressRle8Bitmap(
 	return dest;
 }
 
+<<<<<<< Updated upstream
 Graphics::ManagedSurface VideoDisplayManager::decompressCccBitmap(const PixMapImage *source) {
 	// In CCC (Color Cell Compression), the image is divided into 4x4 pixel blocks.
 	// Each block consists of color 1 (1 byte), color 2 (1 byte), and 4x4 bitmask (2 bytes).
@@ -1484,6 +1554,8 @@ Graphics::ManagedSurface VideoDisplayManager::decompressCccTransparentBitmap(con
 	return dest;
 }
 
+=======
+>>>>>>> Stashed changes
 void VideoDisplayManager::setGammaValues(double red, double green, double blue) {
 	_redGamma = red;
 	_blueGamma = blue;
@@ -1503,6 +1575,7 @@ void VideoDisplayManager::getGammaValues(double &red, double &green, double &blu
 	blue = _blueGamma;
 }
 
+<<<<<<< Updated upstream
 bool PrintManager::printerIsReady() {
 	// For this stub, we will just always report that †he printer is ready.
 	return true;
@@ -1524,4 +1597,6 @@ void PrintManager::flushToPrinter() {
 	warning("STUB: %s", __func__);
 }
 
+=======
+>>>>>>> Stashed changes
 } // End of namespace MediaStation

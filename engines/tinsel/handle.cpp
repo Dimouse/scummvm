@@ -330,7 +330,11 @@ void Handle::LoadFile(MEMHANDLE *pH) {
 FONT *Handle::GetFont(SCNHANDLE offset) {
 	byte *data = LockMem(offset);
 	const bool isBE = TinselV1Mac || TinselV1Saturn;
+<<<<<<< Updated upstream
 	const uint32 characterCount = GetFontCharacterCount(data);
+=======
+	const uint32 characterCount = GetFontCharacterCount(offset);
+>>>>>>> Stashed changes
 	const uint32 size = ((TinselVersion == 3) ? 12 * 4 : 11 * 4) + characterCount * 4;	// FONT struct size
 	Common::MemoryReadStreamEndian *stream = new Common::MemoryReadStreamEndian(data, size, isBE);
 
@@ -348,6 +352,7 @@ FONT *Handle::GetFont(SCNHANDLE offset) {
 	font->fontInit.objY = stream->readSint32();
 	font->fontInit.objZ = stream->readSint32();
 	font->fontDef.resize(characterCount);
+<<<<<<< Updated upstream
 	if (!TinselV1PSXJapan) {
 		for (uint32 i = 0; i < characterCount; i++) {
 			font->fontDef[i] = stream->readUint32();
@@ -357,12 +362,17 @@ FONT *Handle::GetFont(SCNHANDLE offset) {
 			font->fontDef[i] = GetPsxJapanFontCharHandle(i);
 		}
 	}
+=======
+	for (uint32 i = 0; i < characterCount; i++)
+		font->fontDef[i] = stream->readUint32();
+>>>>>>> Stashed changes
 
 	delete stream;
 
 	return font;
 }
 
+<<<<<<< Updated upstream
 uint32 Handle::GetFontCharacterCount(const byte *fontData) const {
 	// Multibyte fonts have variable numbers of characters, others have 256.
 	if (!g_bMultiByte) {
@@ -373,6 +383,29 @@ uint32 Handle::GetFontCharacterCount(const byte *fontData) const {
 		uint32 maxCharIndex = READ_32(fontData + 44);
 		return maxCharIndex + 1;
 	}
+=======
+uint32 Handle::GetFontCharacterCount(SCNHANDLE offset) const {
+	// All fonts have 256 characters, unless this is a multibyte language
+	if (!g_bMultiByte)
+		return 256;
+
+	// For multibyte languages, different platforms have different characters.
+	// There is only one font per font chunk, so we could use the font offset
+	// to read the chunk header, determine the chunk size, and calculate the
+	// character count. But since there are only three DW1 Japanese versions,
+	// for now we'll just hard-code their known values.
+	// TODO: Update this PSX number once we support its font format.
+	// Japanese PSX stores glyphs in MULTIBYT.FNT and appears to use a
+	// different font header that is larger than the normal header.
+	if (TinselV1Mac)
+		return 815;
+	if (TinselV1PSX)
+		return 667;
+	if (TinselV1Saturn)
+		return 662;
+
+	error("unknown mbs platform");
+>>>>>>> Stashed changes
 }
 
 /**

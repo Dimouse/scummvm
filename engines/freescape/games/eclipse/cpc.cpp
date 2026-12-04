@@ -66,20 +66,53 @@ byte kCPCPaletteEclipseBorderData[4][3] = {
 
 
 void EclipseEngine::loadHeartFramesCPC(Common::SeekableReadStream *file, int restOffset, int beatOffset) {
+<<<<<<< Updated upstream
 	// Decode heart frames as indexed (CLUT8) pixel data.
 	// The actual palette is applied at draw time from the current area's
 	// ink/paper colors, since CPC pen assignments change per area.
 	int offsets[2] = { beatOffset, restOffset };
 
+=======
+	// Decode into _eclipseSprites[0] (beat) and _eclipseSprites[1] (rest),
+	// matching the Atari ST convention for future unification.
+	// Uses loadFrameCPCIndexed (shared with Castle) for pixel decoding,
+	// then converts CLUT8→ARGB via convertImageFormatIfNecessary.
+	int offsets[2] = { beatOffset, restOffset };
+
+	byte palette[4 * 3];
+	for (int c = 0; c < 4; c++) {
+		uint8 r, g, b;
+		_gfx->selectColorFromFourColorPalette(c, r, g, b);
+		palette[c * 3 + 0] = r;
+		palette[c * 3 + 1] = g;
+		palette[c * 3 + 2] = b;
+	}
+
+>>>>>>> Stashed changes
 	for (int f = 0; f < 2; f++) {
 		file->seek(offsets[f]);
 		int height = file->readByte();
 		int widthBytes = file->readByte();
 
+<<<<<<< Updated upstream
 		auto *indexed = new Graphics::ManagedSurface();
 		indexed->create(widthBytes * 4, height, Graphics::PixelFormat::createFormatCLUT8());
 		loadFrameCPCIndexed(file, indexed, widthBytes, height);
 		_heartFramesIndexed.push_back(indexed);
+=======
+		Graphics::ManagedSurface clut8;
+		clut8.create(widthBytes * 4, height, Graphics::PixelFormat::createFormatCLUT8());
+		loadFrameCPCIndexed(file, &clut8, widthBytes, height);
+		clut8.setPalette(palette, 0, 4);
+
+		Graphics::Surface *converted = _gfx->convertImageFormatIfNecessary(&clut8);
+		auto *surf = new Graphics::ManagedSurface();
+		surf->copyFrom(*converted);
+		converted->free();
+		delete converted;
+
+		_eclipseSprites.push_back(surf);
+>>>>>>> Stashed changes
 	}
 }
 
@@ -122,23 +155,36 @@ void EclipseEngine::loadAssetsCPCFullGame() {
 		loadFonts(&file, 0x60bc);
 		loadMessagesFixedSize(&file, 0x326, 16, 34);
 		load8bitBinary(&file, 0x62b4, 16);
+<<<<<<< Updated upstream
 		_sound = loadSoundsCPC(&file, 0x0879, 104, 0x08E1, 165, 0x07E6, 147);
+=======
+		// TODO: loadSoundsCPC for Eclipse 2 - need to determine table offsets from TE2.BI2
+>>>>>>> Stashed changes
 	} else {
 		loadFonts(&file, 0x6076);
 		loadMessagesFixedSize(&file, 0x326, 16, 30);
 		load8bitBinary(&file, 0x626e, 16);
+<<<<<<< Updated upstream
 		_sound = loadSoundsCPC(&file, 0x07C9, 104, 0x0831, 165, 0x0736, 147);
+=======
+		loadSoundsCPC(&file, 0x07C9, 104, 0x0831, 165, 0x0736, 147);
+>>>>>>> Stashed changes
 	}
 
 	loadColorPalette();
 	swapPalette(1);
 
+<<<<<<< Updated upstream
 	if (isEclipse2()) {
 		loadHeartFramesCPC(&file, 0x0D8B, 0x0DBD);
 	} else {
 		loadHeartFramesCPC(&file, 0x0CDB, 0x0D0D);
 	}
 	updateHeartFramesCPC();
+=======
+	if (!isEclipse2())
+		loadHeartFramesCPC(&file, 0x0CDB, 0x0D0D);
+>>>>>>> Stashed changes
 
 	_indicators.push_back(loadBundledImage("eclipse_ankh_indicator"));
 
@@ -169,11 +215,18 @@ void EclipseEngine::loadAssetsCPCDemo() {
 	loadMessagesFixedSize(&file, 0x362, 16, 23);
 	loadMessagesFixedSize(&file, 0x570b, 264, 5);
 	load8bitBinary(&file, 0x65c6, 16);
+<<<<<<< Updated upstream
 	_sound = loadSoundsCPC(&file, 0x0805, 104, 0x086D, 165, 0x0772, 147);
 	loadColorPalette();
 	swapPalette(1);
 	loadHeartFramesCPC(&file, 0x0D17, 0x0D49);
 	updateHeartFramesCPC();
+=======
+	loadSoundsCPC(&file, 0x0805, 104, 0x086D, 165, 0x0772, 147);
+	loadColorPalette();
+	swapPalette(1);
+	loadHeartFramesCPC(&file, 0x0D17, 0x0D49);
+>>>>>>> Stashed changes
 
 	// This patch forces a solid color to the bottom of the chest in the area 5
 	// It was transparent in the original game
@@ -289,14 +342,23 @@ void EclipseEngine::drawCPCUI(Graphics::Surface *surface) {
 	if (energy < 0)
 		energy = 0;
 
+<<<<<<< Updated upstream
 	_gfx->readFromPalette(_currentArea->_paperColor, r, g, b);
 	uint32 waterColor = _gfx->_texturePixelFormat.ARGBToColor(0xFF, r, g, b);
+=======
+	_gfx->readFromPalette(19, r, g, b);
+	uint32 blue = _gfx->_texturePixelFormat.ARGBToColor(0xFF, r, g, b);
+>>>>>>> Stashed changes
 
 	Common::Rect jarBackground(124, 165, 148, 192);
 	surface->fillRect(jarBackground, back);
 
 	Common::Rect jarWater(124, 192 - energy, 148, 192);
+<<<<<<< Updated upstream
 	surface->fillRect(jarWater, waterColor);
+=======
+	surface->fillRect(jarWater, blue);
+>>>>>>> Stashed changes
 
 	drawHeartIndicator(surface, 176, 168);
 

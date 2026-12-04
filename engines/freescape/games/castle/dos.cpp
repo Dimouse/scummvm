@@ -298,6 +298,14 @@ void CastleEngine::loadAssetsDOSFullGame() {
 			Graphics::ManagedSurface *thunderFrame;
 
 			thunderFrame = loadFrameFromPlanes(stream, 16, 112);
+<<<<<<< Updated upstream
+=======
+			thunderFrame->convertToInPlace(_gfx->_texturePixelFormat, (byte *)&kEGADefaultPalette, 16);
+			_thunderFrames.push_back(thunderFrame);
+
+			stream->seek(-0x160,SEEK_CUR);
+			thunderFrame = loadFrameFromPlanes(stream, 16, 112);
+>>>>>>> Stashed changes
 			thunderFrame->convertToInPlace(_gfx->_texturePixelFormat, (byte *)&kEGADefaultPalette, 16);
 			_thunderFrames.push_back(thunderFrame);
 

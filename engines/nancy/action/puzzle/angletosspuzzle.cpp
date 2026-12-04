@@ -35,12 +35,21 @@ namespace Action {
 void AngleTossPuzzle::init() {
 	initViewportSurface();
 
+<<<<<<< Updated upstream
 	loadImage();
+=======
+	g_nancy->_resource->loadImage(_imageName, _image);
+	_image.setTransparentColor(_drawSurface.getTransparentColor());
+>>>>>>> Stashed changes
 
 	// Draw the initial angle and power indicators.
 	// The throw button sprite is NOT drawn here — the static background already shows the
 	// idle button state. The sprite (data+0x4d) is the launched/pressed overlay, drawn
+<<<<<<< Updated upstream
 	// only when LAUNCH is clicked.
+=======
+	// only when LAUNCH is clicked (mirroring the DAT_0059bfbd conditional in FUN_0044b1fa).
+>>>>>>> Stashed changes
 	_drawSurface.blitFrom(_image, _angleSprites[_curAngle], _angleDisplay);
 	_drawSurface.blitFrom(_image, _powerSprites[_curPower], _powerDisplay);
 }
@@ -51,7 +60,11 @@ void AngleTossPuzzle::readData(Common::SeekableReadStream &stream) {
 	// data+0x21..0x2c: 6 × uint16.
 	// _initialPower/_initialAngle: starting player position (copied to object+0x24/0x26 in original).
 	// _numPowers/_numAngles: UI control bounds.
+<<<<<<< Updated upstream
 	// _targetPower/_targetAngle: the correct answer for this round.
+=======
+	// _targetPower/_targetAngle: the correct answer for this round (compared in FUN_0044a6be).
+>>>>>>> Stashed changes
 	_initialPower = stream.readUint16LE();
 	_initialAngle = stream.readUint16LE();
 	_numPowers    = stream.readUint16LE();
@@ -77,7 +90,11 @@ void AngleTossPuzzle::readData(Common::SeekableReadStream &stream) {
 
 	_throwSquidScene.readData(stream);	// data+0x220, ends at data+0x238
 
+<<<<<<< Updated upstream
 	// WORKAROUND: We've skipped some of the flag data at this point,
+=======
+	// HACK: We've skipped some of the flag data at this point,
+>>>>>>> Stashed changes
 	// so go back to read them correctly
 	_throwSquidScene._flag.label = kEvNoEvent;
 	_throwSquidScene._flag.flag = 0;
@@ -102,13 +119,20 @@ void AngleTossPuzzle::execute() {
 
 		init();
 		registerGraphics();
+<<<<<<< Updated upstream
 		NancySceneState.setNoHeldItem();
+=======
+>>>>>>> Stashed changes
 
 		g_nancy->_sound->loadSound(_powerSound);
 		g_nancy->_sound->loadSound(_squeakSound);
 		g_nancy->_sound->loadSound(_chainSound);
 
+<<<<<<< Updated upstream
 		// Clear all result/hint flags before the player starts.
+=======
+		// FUN_0044a526: clear all result/hint flags before the player starts.
+>>>>>>> Stashed changes
 		NancySceneState.setEventFlag(_powerTooStrongFlag, g_nancy->_false);
 		NancySceneState.setEventFlag(_powerTooWeakFlag, g_nancy->_false);
 		NancySceneState.setEventFlag(_angleTooLeftFlag, g_nancy->_false);
@@ -119,11 +143,16 @@ void AngleTossPuzzle::execute() {
 		break;
 
 	case kRun:
+<<<<<<< Updated upstream
 		// Wait for the chain sound to finish, then evaluate the throw
+=======
+		// Wait for the chain sound to finish, then evaluate the throw (FUN_0044a6be)
+>>>>>>> Stashed changes
 		// and always transition to _throwSquidScene so the animation plays.
 		if (_isThrown && !g_nancy->_sound->isSoundPlaying(_chainSound)) {
 			_isThrown = false;
 
+<<<<<<< Updated upstream
 			// Set exactly one result flag based on how accurate the throw was.
 			// The animation scene reads these flags to decide what to show.
 			if (_curPower == _targetPower && _curAngle == _targetAngle) {
@@ -135,6 +164,24 @@ void AngleTossPuzzle::execute() {
 			} else if (_curAngle > _targetAngle) {
 				NancySceneState.setEventFlag(_angleTooRightFlag, g_nancy->_true);
 			} else if (_curAngle < _targetAngle) {
+=======
+			// FUN_0044a6be: set exactly one result flag based on how accurate the throw was.
+			// The animation scene reads these flags to decide what to show.
+			if (_curPower == _targetPower && _curAngle == _targetAngle) {
+				// Exact match of power and angle — player wins round!
+				NancySceneState.setEventFlag(_winFlag, g_nancy->_true);
+			} else if (_curPower > _targetPower) {
+				// Power too strong
+				NancySceneState.setEventFlag(_powerTooStrongFlag, g_nancy->_true);
+			} else if (_curPower < _targetPower) {
+				// Power too weak
+				NancySceneState.setEventFlag(_powerTooWeakFlag, g_nancy->_true);
+			} else if (_curAngle > _targetAngle) {
+				// Angle too far right
+				NancySceneState.setEventFlag(_angleTooRightFlag, g_nancy->_true);
+			} else if (_curAngle < _targetAngle) {
+				// Angle too far left
+>>>>>>> Stashed changes
 				NancySceneState.setEventFlag(_angleTooLeftFlag, g_nancy->_true);
 			}
 
@@ -169,7 +216,13 @@ void AngleTossPuzzle::handleInput(NancyInput &input) {
 	localMousePos -= Common::Point(vpPos.left, vpPos.top);
 
 	// Exit button
+<<<<<<< Updated upstream
 	if (hoverExitHotspot(input)) {
+=======
+	if (_exitHotspot.contains(localMousePos)) {
+		g_nancy->_cursor->setCursorType(g_nancy->_cursor->_puzzleExitCursor);
+
+>>>>>>> Stashed changes
 		if (input.input & NancyInput::kLeftMouseButtonUp) {
 			_exitPressed = true;
 			_state = kActionTrigger;
@@ -229,10 +282,18 @@ void AngleTossPuzzle::handleInput(NancyInput &input) {
 			g_nancy->_sound->playSound(_chainSound);
 			_isThrown = true;
 
+<<<<<<< Updated upstream
 			// Show the launched/pressed overlay sprite.
 			_drawSurface.blitFrom(_image, _throwSprite, _throwDisplay);
 			_needsRedraw = true;
 		}
+=======
+			// Show the launched/pressed overlay sprite (DAT_0059bfbd != 0 path in FUN_0044b1fa).
+			_drawSurface.blitFrom(_image, _throwSprite, _throwDisplay);
+			_needsRedraw = true;
+		}
+		return;
+>>>>>>> Stashed changes
 	}
 }
 

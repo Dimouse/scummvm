@@ -198,7 +198,11 @@ void DrillerEngine::loadAssetsC64FullGame() {
 	// the active player's SID is created.
 	_playerC64Sfx = new DrillerC64SFXPlayer();
 	_playerC64Sfx->destroySID();
+<<<<<<< Updated upstream
 	_playerMusic = new DrillerSIDPlayer();
+=======
+	_playerSid = new DrillerSIDPlayer();
+>>>>>>> Stashed changes
 
 	// C64 SFX index mapping
 	// Based on analysis of the C64 binary SFX routines
@@ -220,6 +224,7 @@ void DrillerEngine::loadAssetsC64FullGame() {
 	_soundIndexMissionComplete = 14; // SFX #14 - 3-step chord
 }
 
+<<<<<<< Updated upstream
 void DrillerEngine::toggleC64Sound() {
 	if (_c64UseSFX) {
 		if (_sound == _playerC64Sfx)
@@ -236,6 +241,28 @@ void DrillerEngine::toggleC64Sound() {
 			_playerC64Sfx->initSID();
 		if (_sound == nullptr)
 			_sound = _playerC64Sfx;
+=======
+void DrillerEngine::playSoundC64(int index) {
+	debugC(1, kFreescapeDebugMedia, "Playing C64 SFX %d", index);
+	if (_playerC64Sfx && _c64UseSFX)
+		_playerC64Sfx->playSfx(index);
+}
+
+void DrillerEngine::toggleC64Sound() {
+	if (_c64UseSFX) {
+		if (_playerC64Sfx)
+			_playerC64Sfx->destroySID();
+		if (_playerSid) {
+			_playerSid->initSID();
+			_playerSid->startMusic();
+		}
+		_c64UseSFX = false;
+	} else {
+		if (_playerSid)
+			_playerSid->destroySID();
+		if (_playerC64Sfx)
+			_playerC64Sfx->initSID();
+>>>>>>> Stashed changes
 		_c64UseSFX = true;
 	}
 }

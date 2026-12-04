@@ -19,6 +19,21 @@
  *
  */
 
+<<<<<<<< Updated upstream:engines/freescape/detection_zx_tape.cpp
 // Use a separate object for detection to avoid parallel builds writing to the
 // same object file as the engine plugin.
 #include "freescape/zx_tape.cpp"
+========
+#ifndef GRAPHICS_RISCOSCURSOR_H
+#define GRAPHICS_RISCOSCURSOR_H
+
+#include "graphics/cursor.h"
+
+namespace Graphics {
+
+Cursor *makeRiscOSCursor();
+
+} // namespace Graphics
+
+#endif
+>>>>>>>> Stashed changes:graphics/riscoscursor.h

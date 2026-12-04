@@ -19,8 +19,11 @@
  *
  */
 
+<<<<<<< Updated upstream
 #include "common/memstream.h"
 
+=======
+>>>>>>> Stashed changes
 #include "mediastation/mediascript/scriptresponse.h"
 #include "mediastation/debugchannels.h"
 #include "mediastation/mediastation.h"
@@ -29,6 +32,7 @@ namespace MediaStation {
 
 ScriptResponse::ScriptResponse(Chunk &chunk) {
 	_type = static_cast<EventType>(chunk.readTypedUint16());
+<<<<<<< Updated upstream
 	_argumentValue = ScriptValue(&chunk);
 	_bytecodeSize = chunk.readTypedUint32();
 	debugC(5, kDebugLoading, "%s: %s (%d) [%d bytes]",
@@ -38,6 +42,12 @@ ScriptResponse::ScriptResponse(Chunk &chunk) {
 	// fresh streams for each execution (necessary for recursive function calls).
 	_bytecodeBuffer = static_cast<byte *>(malloc(_bytecodeSize));
 	chunk.read(_bytecodeBuffer, _bytecodeSize);
+=======
+	debugC(5, kDebugLoading, "%s: %s (%d)", __func__, eventTypeToStr(_type), static_cast<uint>(_type));
+
+	_argumentValue = ScriptValue(&chunk);
+	_code = new CodeChunk(chunk);
+>>>>>>> Stashed changes
 }
 
 ScriptValue ScriptResponse::execute(uint actorId) {
@@ -48,18 +58,24 @@ ScriptValue ScriptResponse::execute(uint actorId) {
 	Common::String argValue = Common::String::format("(%s)", _argumentValue.getDebugString().c_str());
 	debugC(5, kDebugScript, "\n********** SCRIPT RESPONSE %s %s **********", actorAndType.c_str(), argValue.c_str());
 
+<<<<<<< Updated upstream
 	// Create a new stream for this execution to avoid conflicts with recursive calls.
 	Common::SeekableReadStream *baseStream = new Common::MemoryReadStream(_bytecodeBuffer, _bytecodeSize, DisposeAfterUse::NO);
 	ParameterReadStream *bytecodeStream = static_cast<ParameterReadStream *>(baseStream);
 	CodeChunk code(bytecodeStream);
 	ScriptValue returnValue = code.executeNextBlock();
 	delete bytecodeStream;
+=======
+	// The only argument that can be provided to a script response is the argument value.
+	ScriptValue returnValue = _code->execute();
+>>>>>>> Stashed changes
 
 	debugC(5, kDebugScript, "********** END SCRIPT RESPONSE %s %s **********", actorAndType.c_str(), argValue.c_str());
 	return returnValue;
 }
 
 ScriptResponse::~ScriptResponse() {
+<<<<<<< Updated upstream
 	free(_bytecodeBuffer);
 	_bytecodeBuffer = nullptr;
 }
@@ -108,6 +124,10 @@ Common::String ScriptResponse::decompile() const {
 	return Common::String::format("On %s %s%s\n%sEnd\n",
 		eventTypeToStr(_type), argumentText.c_str(),
 		argumentComment.c_str(), decompiledBody.c_str());
+=======
+	delete _code;
+	_code = nullptr;
+>>>>>>> Stashed changes
 }
 
 } // End of namespace MediaStation

@@ -149,14 +149,23 @@ void PrintingDialog::updatePreview() {
 		// In this mode, there is no "page", just fit the image exactly in the preview area
 		Common::Rect destRect = computePlacementInContainer(_surface.w, _surface.h, previewW, previewH, true, false);
 
+<<<<<<< Updated upstream
 		Common::SharedPtr<Graphics::ManagedSurface> fittedImage(new Graphics::ManagedSurface(destRect.width(), destRect.height(), g_gui.theme()->getPixelFormat()));
 		fittedImage->blitFrom(_surface, _surface.getBounds(), destRect);
+=======
+		Graphics::ManagedSurface fittedImage(destRect.width(), destRect.height(), g_gui.theme()->getPixelFormat());
+		fittedImage.blitFrom(_surface, _surface.getBounds(), destRect);
+>>>>>>> Stashed changes
 
 		int16 deltaX = (previewW - destRect.width()) / 2;
 		int16 deltaY = (previewH - destRect.height()) / 2;
 
 		_preview->resize(previewX + deltaX, destRect.top + deltaY, destRect.width(), destRect.height(), false);
+<<<<<<< Updated upstream
 		_preview->setGfx(fittedImage);
+=======
+		_preview->setGfx(&fittedImage, false);
+>>>>>>> Stashed changes
 		g_gui.scheduleTopDialogRedraw();
 		return;
 	}
@@ -182,8 +191,13 @@ void PrintingDialog::updatePreview() {
 
 	// Draw a white rectangle representing the page
 	Common::Rect pageInPreviewDims = computePlacementInContainer(paperDim.width(), paperDim.height(), previewW, previewH, true, true);
+<<<<<<< Updated upstream
 	Common::SharedPtr<Graphics::ManagedSurface> page(new Graphics::ManagedSurface(pageInPreviewDims.width(), pageInPreviewDims.height(), g_gui.theme()->getPixelFormat()));
 	page->fillRect(page->getBounds(), page->format.RGBToColor(255, 255, 255));
+=======
+	Graphics::ManagedSurface page(pageInPreviewDims.width(), pageInPreviewDims.height(), g_gui.theme()->getPixelFormat());
+	page.fillRect(page.getBounds(), page.format.RGBToColor(255, 255, 255));
+>>>>>>> Stashed changes
 
 	// Blit the image to the page surface, taking into account the printable area offset and the "fit to page" and "center" options.
 	double pageToPreviewScale = (double)pageInPreviewDims.width() / paperDim.width();
@@ -198,14 +212,22 @@ void PrintingDialog::updatePreview() {
 	imageInPagePreview.bottom = (int16)round(imageOnPageDims.bottom * pageToPreviewScale);
 
 	if (!imageInPagePreview.isEmpty())
+<<<<<<< Updated upstream
 		page->blitFrom(_surface, _surface.getBounds(), imageInPagePreview);
+=======
+		page.blitFrom(_surface, _surface.getBounds(), imageInPagePreview);
+>>>>>>> Stashed changes
 
 	// Update the preview widget
 	int16 deltaX = (previewW - pageInPreviewDims.width()) / 2;
 	int16 deltaY = (previewH - pageInPreviewDims.height()) / 2;
 
 	_preview->resize(previewX + deltaX, previewY + deltaY, pageInPreviewDims.width(), pageInPreviewDims.height(), false);
+<<<<<<< Updated upstream
 	_preview->setGfx(page);
+=======
+	_preview->setGfx(&page, false);
+>>>>>>> Stashed changes
 	g_gui.scheduleTopDialogRedraw();
 }
 

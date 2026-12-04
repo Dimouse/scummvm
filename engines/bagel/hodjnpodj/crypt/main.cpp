@@ -773,8 +773,13 @@ void CMainWindow::OnLButtonDown(unsigned int nFlags, CPoint point) {
 	else if (skullRect.PtInRect(point)) {
 		pDC = GetDC();
 		pSprite = new CSprite;
+<<<<<<< Updated upstream
 		pSprite->SharePalette(pGamePalette);
 		bSuccess = pSprite->LoadCels(pDC, "art\\skull.bmp", NUM_SKULL_CELS);
+=======
+		(*pSprite).SharePalette(pGamePalette);
+		bSuccess = (*pSprite).LoadCels(pDC, "art\\skull.bmp", NUM_SKULL_CELS);
+>>>>>>> Stashed changes
 		ASSERT(bSuccess);
 		pSprite->SetMasked(false);
 		pSprite->SetMobile(false);
@@ -834,8 +839,13 @@ void CMainWindow::OnLButtonDown(unsigned int nFlags, CPoint point) {
 	} else if (urn1Rect.PtInRect(point)) {
 		pDC = GetDC();
 		pSprite = new CSprite;
+<<<<<<< Updated upstream
 		pSprite->SharePalette(pGamePalette);
 		bSuccess = pSprite->LoadCels(pDC, "art\\urn01.bmp", NUM_URN1_CELS);
+=======
+		(*pSprite).SharePalette(pGamePalette);
+		bSuccess = (*pSprite).LoadCels(pDC, "art\\urn01.bmp", NUM_URN1_CELS);
+>>>>>>> Stashed changes
 		ASSERT(bSuccess);
 		pSprite->SetMasked(false);
 		pSprite->SetMobile(false);
@@ -859,8 +869,13 @@ void CMainWindow::OnLButtonDown(unsigned int nFlags, CPoint point) {
 	} else if (urn2Rect.PtInRect(point)) {
 		pDC = GetDC();
 		pSprite = new CSprite;
+<<<<<<< Updated upstream
 		pSprite->SharePalette(pGamePalette);
 		bSuccess = pSprite->LoadCels(pDC, "art\\urn02.bmp", NUM_URN2_CELS);
+=======
+		(*pSprite).SharePalette(pGamePalette);
+		bSuccess = (*pSprite).LoadCels(pDC, "art\\urn02.bmp", NUM_URN2_CELS);
+>>>>>>> Stashed changes
 		ASSERT(bSuccess);
 		pSprite->SetMasked(false);
 		pSprite->SetMobile(false);
@@ -884,8 +899,13 @@ void CMainWindow::OnLButtonDown(unsigned int nFlags, CPoint point) {
 	} else if (urn3Rect.PtInRect(point)) {
 		pDC = GetDC();
 		pSprite = new CSprite;
+<<<<<<< Updated upstream
 		pSprite->SharePalette(pGamePalette);
 		bSuccess = pSprite->LoadCels(pDC, "art\\urn03.bmp", NUM_URN3_CELS);
+=======
+		(*pSprite).SharePalette(pGamePalette);
+		bSuccess = (*pSprite).LoadCels(pDC, "art\\urn03.bmp", NUM_URN3_CELS);
+>>>>>>> Stashed changes
 		ASSERT(bSuccess);
 		pSprite->SetMasked(false);
 		pSprite->SetMobile(false);

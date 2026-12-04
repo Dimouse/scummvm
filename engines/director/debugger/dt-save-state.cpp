@@ -98,12 +98,15 @@ void saveCurrentState() {
 	json["CastWindow"] = new Common::JSONValue(_state->_castWindow);
 	json["IgnoreMouse"] = new Common::JSONValue(_state->_ignoreMouse);
 	json["EnableMultiViewport"] = new Common::JSONValue(_state->_enableMultiViewport);
+<<<<<<< Updated upstream
 
 	// Rebindable shortcuts, keyed by their stable action ids
 	Common::JSONObject shortcuts;
 	for (int i = 0; i < kActCount; i++)
 		shortcuts[kShortcutDefs[i].id] = new Common::JSONValue((long long int)_state->_shortcuts[i]);
 	json["Shortcuts"] = new Common::JSONValue(shortcuts);
+=======
+>>>>>>> Stashed changes
 
 	// Save the JSON
 	Common::JSONValue save(json);
@@ -206,6 +209,7 @@ void loadSavedState() {
 	} else {
 		io.ConfigFlags &= ~ImGuiConfigFlags_ViewportsEnable;
 	}
+<<<<<<< Updated upstream
 
 	// Rebindable shortcuts (optional; older saves omit it, keep the defaults).
 	if (saved->asObject().contains("Shortcuts") && saved->asObject()["Shortcuts"]->isObject()) {
@@ -215,6 +219,8 @@ void loadSavedState() {
 				_state->_shortcuts[i] = (ImGuiKeyChord)shortcuts[kShortcutDefs[i].id]->asIntegerNumber();
 		}
 	}
+=======
+>>>>>>> Stashed changes
 
 	free(data);
 	delete saved;

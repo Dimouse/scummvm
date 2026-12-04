@@ -364,7 +364,10 @@ const struct Quirk {
 	{ "flipper", Common::kPlatformWindows, &quirkPretend16Bit },
 	{ "incarnatia", Common::kPlatformMacintosh, &quirkPretend16Bit },
 	{ "incarnatia", Common::kPlatformWindows, &quirkPretend16Bit },
+<<<<<<< Updated upstream
 	{ "loewe4", Common::kPlatformWindows, &quirkPretend16Bit },
+=======
+>>>>>>> Stashed changes
 
 	// The standard FileIO xlib exists as both an XObject and Xtra version, with similar functionality
 	// but incompatible APIs.

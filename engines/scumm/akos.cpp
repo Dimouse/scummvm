@@ -642,6 +642,34 @@ void AkosRenderer::markRectAsDirty(Common::Rect rect) {
 	rect.left -= _vm->_virtscr[kMainVirtScreen].xstart & 7;
 	rect.right -= _vm->_virtscr[kMainVirtScreen].xstart & 7;
 	_vm->markRectAsDirty(kMainVirtScreen, rect, _actorID);
+<<<<<<< Updated upstream
+=======
+}
+
+void AkosRenderer::markAsDirty(const Common::Rect &rect, ByleRLEData &compData, bool &decode) {
+	if (_vm->_game.heversion >= 71) {
+		if (_clipOverride.right > _clipOverride.left && _clipOverride.bottom > _clipOverride.top) {
+			compData.boundsRect = _clipOverride;
+			compData.boundsRect.right += 1;
+			compData.boundsRect.bottom += 1;
+
+			compData.boundsRect.right = CLIP<int16>(compData.boundsRect.right, 0, _vm->_screenWidth);
+			compData.boundsRect.bottom = CLIP<int16>(compData.boundsRect.bottom, 0, _vm->_screenHeight);
+		}
+	}
+
+	if (_actorHitMode) {
+		if (_actorHitX < rect.left || _actorHitX >= rect.right || _actorHitY < rect.top || _actorHitY >= rect.bottom)
+			decode = false;
+	} else {
+		markRectAsDirty(rect);
+
+		if (_vm->_game.heversion >= 71) {
+			ActorHE *a = (ActorHE *)_vm->derefActor(_actorID, "paintCelByleRLE");
+			a->setActorUpdateArea(rect.left, rect.top, rect.right, rect.bottom + 1);
+		}
+	}
+>>>>>>> Stashed changes
 }
 
 void AkosRenderer::clipBoundsRect(Common::Rect &boundsRect) {

@@ -113,7 +113,11 @@ static const KeysRecord MENU_RECORDS[] = {
 	{ nullptr, nullptr, nullptr }
 };
 
+<<<<<<< Updated upstream
 static const KeysRecord GAMEPLAY_RECORDS[] = {
+=======
+static const KeysRecord OVERWORLD_RECORDS[] = {
+>>>>>>> Stashed changes
 	{ "ultima0", _s("Basic keys"), MINIMAL_KEYS },
 	{ "overworld", _s("Overworld keys"), OVERWORLD_KEYS },
 	{ nullptr, nullptr, nullptr }
@@ -129,7 +133,11 @@ static const KeysRecord *MODE_RECORDS[] = {
 	ALL_RECORDS,
 	MINIMAL_RECORDS,
 	MENU_RECORDS,
+<<<<<<< Updated upstream
 	GAMEPLAY_RECORDS,
+=======
+	OVERWORLD_RECORDS,
+>>>>>>> Stashed changes
 	DUNGEON_RECORDS,
 };
 

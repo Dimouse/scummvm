@@ -187,10 +187,13 @@ public:
 	Graphics::ManagedSurface *loadFrameFromPlanesVertical(Common::SeekableReadStream *file, int widthInBytes, int height);
 	Graphics::ManagedSurface *loadFrameFromPlanesInternalVertical(Common::SeekableReadStream *file, Graphics::ManagedSurface *surface, int width, int height, int plane);
 	Graphics::ManagedSurface *loadFrameFromPlanesInterleaved(Common::SeekableReadStream *file, int widthInWords, int height);
+<<<<<<< Updated upstream
 	Common::SeekableReadStream *openAmigaGameFile(const struct CastleAmigaLayout *&layout);
 	Common::SeekableReadStream *decompressCastle(Common::SeekableReadStream *file, uint32 packedOffset);
 	void loadThunderFramesAmiga(Common::SeekableReadStream *file, int offset);
 	void updateThunderFramesPalette();
+=======
+>>>>>>> Stashed changes
 
 	Common::Array<Graphics::ManagedSurface *>_keysBorderFrames;
 	Common::Array<Graphics::ManagedSurface *>_keysMenuFrames;
@@ -220,19 +223,25 @@ public:
 	Graphics::ManagedSurface *_spiritsMeterBgCLUT8;
 	Graphics::ManagedSurface *_spiritsMeterIndCLUT8;
 	Graphics::ManagedSurface *_keysBorderCLUT8;
+<<<<<<< Updated upstream
 	Graphics::ManagedSurface *_spiritsMeterSideCLUT8;
 	Common::Array<Graphics::ManagedSurface *> _keysBorderCLUT8Frames;
 	Common::Array<Graphics::ManagedSurface *> _keysMenuCLUT8Frames;
 	Graphics::ManagedSurface *_backgroundCLUT8;
+=======
+>>>>>>> Stashed changes
 	Common::Array<Graphics::ManagedSurface *> _flagCLUT8;
 	uint32 _cpcUIPalette[4]; // used by gate rendering
 	void convertCPCSprite(Graphics::ManagedSurface *clut8, Graphics::ManagedSurface *&argb, bool transparentInk0 = false);
 	Graphics::ManagedSurface *loadFrameWithHeaderCPCIndexed(Common::SeekableReadStream *file, int pos);
 	Common::Array<Graphics::ManagedSurface *> loadFramesWithHeaderCPCIndexed(Common::SeekableReadStream *file, int pos, int numFrames);
 	void updateCPCSpritesPalette();
+<<<<<<< Updated upstream
 	void updateCGASpritesPalette();
 	void updateCGAPalette(const byte *palette);
 	void updateFourColorSpritesPalette(const byte *palette);
+=======
+>>>>>>> Stashed changes
 
 	Common::String _notEnoughRoomMessage;
 	Common::String _tooWeakMessage;
@@ -242,7 +251,10 @@ public:
 	Common::String _ghostInAreaMessage;
 
 	Common::Array<byte> _modData; // Embedded ProTracker module (Amiga demo)
+<<<<<<< Updated upstream
 	MusicPlayer *_playerMusic;
+=======
+>>>>>>> Stashed changes
 	Common::Array<int> _keysCollected;
 	bool _useRockTravel;
 	int _spiritsMeter;

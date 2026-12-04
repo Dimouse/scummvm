@@ -98,7 +98,17 @@ static inline ImU32 U32(const ImVec4 &c) {
 	return ImGui::GetColorU32(c);
 }
 
+<<<<<<< Updated upstream
 
+=======
+// helper to draw thin rectangles for table grid
+static void addThinRect(ImDrawList *dl, ImVec2 min, ImVec2 max, ImU32 col, float thickness = 0.1f) {
+	dl->AddLine(ImVec2(min.x, min.y), ImVec2(max.x, min.y), col, thickness); // top
+	dl->AddLine(ImVec2(max.x, min.y), ImVec2(max.x, max.y), col, thickness); // right
+	dl->AddLine(ImVec2(max.x, max.y), ImVec2(min.x, max.y), col, thickness); // bottom
+	dl->AddLine(ImVec2(min.x, max.y), ImVec2(min.x, min.y), col, thickness); // left
+}
+>>>>>>> Stashed changes
 
 // help to draw tool tip with wrapped text
 static void setTooltip(const char *fmt, ...) {
@@ -277,7 +287,11 @@ static void drawSidebar1(ImDrawList *dl, ImVec2 startPos, Score *score) {
 	}
 }
 
+<<<<<<< Updated upstream
 static void drawSidebar2(ImDrawList *dl, ImVec2 startPos, Score *score, Window *window) {
+=======
+static void drawSidebar2(ImDrawList *dl, ImVec2 startPos, Score *score) {
+>>>>>>> Stashed changes
 	float toggleColWidth = 20.0f;
 	float labelColWidth  = 40.0f;
 	float totalWidth = toggleColWidth + labelColWidth;
@@ -326,7 +340,10 @@ static void drawSidebar2(ImDrawList *dl, ImVec2 startPos, Score *score, Window *
 			setTooltip("Playback toggle");
 		if (ImGui::IsItemClicked()) { // determines what happens on toggle of the button
 			score->_channels[ch]->_hideFromStage = !isHiddenFromStage;
+<<<<<<< Updated upstream
 			_state->_windowToRedraw = window;
+=======
+>>>>>>> Stashed changes
 		}
 
 		// channel num and extra stuff if extended mode
@@ -395,7 +412,11 @@ static void drawModeSelector(ImVec2 startPos) {
 	}
 }
 
+<<<<<<< Updated upstream
 static void drawSpriteInspector(Score *score, Movie *movie, uint numFrames) {
+=======
+static void drawSpriteInspector(Score *score, Cast *cast, uint numFrames) {
+>>>>>>> Stashed changes
 
 	if (_state->_scoreFrameOffset >= (int)numFrames)
 		_state->_scoreFrameOffset = 1;
@@ -405,6 +426,7 @@ static void drawSpriteInspector(Score *score, Movie *movie, uint numFrames) {
 		CastMember *castMember = nullptr;
 		bool shape = false;
 
+<<<<<<< Updated upstream
 		if (_state->_selectedScoreCast.frame != -1 && !_state->_selectedScoreCast.isMainChannel
 				&& _state->_selectedScoreCast.frame < (int)score->_scoreCache.size()
 				&& _state->_selectedScoreCast.channel < (int)score->_scoreCache[_state->_selectedScoreCast.frame]->_sprites.size())
@@ -414,6 +436,13 @@ static void drawSpriteInspector(Score *score, Movie *movie, uint numFrames) {
 			// resolve through the movie: the member can live in any cast lib
 			// or the shared cast, not just the default one
 			castMember = movie->getCastMember(sprite->_castId);
+=======
+		if (_state->_selectedScoreCast.frame != -1 && !_state->_selectedScoreCast.isMainChannel)
+			sprite = score->_scoreCache[_state->_selectedScoreCast.frame]->_sprites[_state->_selectedScoreCast.channel];
+
+		if (sprite) {
+			castMember = cast->getCastMember(sprite->_castId.member, true);
+>>>>>>> Stashed changes
 
 			shape = sprite->isQDShape();
 		}
@@ -450,6 +479,7 @@ static void drawSpriteInspector(Score *score, Movie *movie, uint numFrames) {
 				ImGui::InvisibleButton("##canvas", ImVec2(32.f, 32.f));
 			}
 			ImGui::SameLine();
+<<<<<<< Updated upstream
 			ImGui::BeginGroup();
 			ImGui::Text("%s", sprite->_castId.asString().c_str());
 			ImGui::Text("%s", spriteType2str(sprite->_spriteType));
@@ -459,6 +489,10 @@ static void drawSpriteInspector(Score *score, Movie *movie, uint numFrames) {
 			else
 				ImGui::TextDisabled("none");
 			ImGui::EndGroup();
+=======
+			ImGui::Text("%s", sprite->_castId.asString().c_str());
+			ImGui::Text("%s", spriteType2str(sprite->_spriteType));
+>>>>>>> Stashed changes
 		}
 
 		ImGui::PopStyleColor();
@@ -488,9 +522,13 @@ static void drawSpriteInspector(Score *score, Movie *movie, uint numFrames) {
 		ImGui::PushStyleColor(ImGuiCol_ChildBg, ImGui::GetStyleColorVec4(ImGuiCol_FrameBg));
 		ImGui::BeginChild("Range", ImVec2(100.0f, 20.0f));
 
+<<<<<<< Updated upstream
 		if ((castMember || shape)
 				&& _state->_selectedScoreCast.channel < (int)_state->_continuationData.size()
 				&& _state->_selectedScoreCast.frame < (int)_state->_continuationData[_state->_selectedScoreCast.channel].size()) {
+=======
+		if (castMember || shape) {
+>>>>>>> Stashed changes
 			ImGui::TextUnformatted("\uf816"); ImGui::SameLine();	// line_start_circle
 			// the continuation data is 0-indexed but the frames are 1-indexed
 			ImGui::Text("%4d", _state->_continuationData[_state->_selectedScoreCast.channel][_state->_selectedScoreCast.frame].first + 1); ImGui::SameLine(50);
@@ -596,9 +634,14 @@ static void drawSpriteInspector(Score *score, Movie *movie, uint numFrames) {
 
 }
 
+<<<<<<< Updated upstream
 static void drawSpriteGrid(ImDrawList *dl, ImVec2 startPos, Score *score, Window *window) {
 	int total_frames = (int)score->_scoreCache.size();
 	Movie *movie = window->getCurrentMovie();
+=======
+static void drawSpriteGrid(ImDrawList *dl, ImVec2 startPos, Score *score, Cast *cast, Window *window) {
+	int total_frames = (int)score->_scoreCache.size();
+>>>>>>> Stashed changes
 
 	auto &cfg = _state->_scoreCfg;
 	float cellH = (_state->_scoreMode == kModeExtended) ? cfg._cellHeightExtended : cfg._cellHeight;
@@ -631,7 +674,10 @@ static void drawSpriteGrid(ImDrawList *dl, ImVec2 startPos, Score *score, Window
 			int rf = startFrame + f;
 			if (rf >= total_frames) break;
 			Frame &frame = *score->_scoreCache[rf];
+<<<<<<< Updated upstream
 			if (ch >= (int)frame._sprites.size()) continue;
+=======
+>>>>>>> Stashed changes
 			Sprite &sprite = *frame._sprites[ch];
 
 			if (!sprite._castId.member && !sprite.isQDShape()) continue;
@@ -645,6 +691,12 @@ static void drawSpriteGrid(ImDrawList *dl, ImVec2 startPos, Score *score, Window
 			float x1 = startPos.x + MAX<float>(spanStart - startFrame, 0) * cfg._cellWidth;
 			float x2 = MIN<float>(startPos.x + (spanEnd - startFrame + 1) * cfg._cellWidth, startPos.x + cfg._tableWidth);
 
+<<<<<<< Updated upstream
+=======
+			if (ch >= (int)_state->_continuationData.size()) continue;
+			if (rf >= (int)_state->_continuationData[ch].size()) break;
+
+>>>>>>> Stashed changes
 			bool startVisible = spanStart >= startFrame;
 			bool endVisible = spanEnd < startFrame + cfg._visibleFrames;
 
@@ -678,7 +730,11 @@ static void drawSpriteGrid(ImDrawList *dl, ImVec2 startPos, Score *score, Window
 				dl->AddRect(ImVec2(x2 - 7.0f, cy - 3.0f), ImVec2(x2 - 1.0f, cy + 3.0f), U32(_state->theme->line_color), 0.0f, 0, 1.5f);
 
 			float spanWidth = x2 - x1 - 8.0f; // available width inside the span bar
+<<<<<<< Updated upstream
 			CastMember *cm = movie->getCastMember(sprite._castId);
+=======
+			CastMember *cm = cast->getCastMember(sprite._castId.member, true);
+>>>>>>> Stashed changes
 			if (spanWidth < 4.0f) continue;
 
 			if (_state->_scoreMode == kModeExtended && startVisible && (sprite._castId.member || sprite.isQDShape())) {
@@ -689,7 +745,11 @@ static void drawSpriteGrid(ImDrawList *dl, ImVec2 startPos, Score *score, Window
 				Common::String member = cm ? getDisplayName(cm) : (sprite.isQDShape() ? "Q" : "");
 				Common::String behavior;
 				if (sprite._scriptId.member) {
+<<<<<<< Updated upstream
 					CastMember *sc = movie->getCastMember(sprite._scriptId);
+=======
+					CastMember *sc = cast->getCastMember(sprite._scriptId.member, true);
+>>>>>>> Stashed changes
 					if (sc) behavior = getDisplayName(sc);
 				}
 				Common::String ink = inkType2str(sprite._ink);
@@ -715,7 +775,11 @@ static void drawSpriteGrid(ImDrawList *dl, ImVec2 startPos, Score *score, Window
 					break;
 				case kModeBehavior:
 					if (sprite._scriptId.member) {
+<<<<<<< Updated upstream
 						CastMember *script = movie->getCastMember(sprite._scriptId);
+=======
+						CastMember *script = cast->getCastMember(sprite._scriptId.member, true);
+>>>>>>> Stashed changes
 						if (script) label = getDisplayName(script);
 					}
 					break;
@@ -745,8 +809,12 @@ static void drawSpriteGrid(ImDrawList *dl, ImVec2 startPos, Score *score, Window
 			if (rf >= total_frames) break;
 
 			// recompute span info for tooltip
+<<<<<<< Updated upstream
 			if (ch < (int)_state->_continuationData.size() && rf < (int)_state->_continuationData[ch].size()
 					&& ch < (int)score->_scoreCache[rf]->_sprites.size()) {
+=======
+			if (ch < (int)_state->_continuationData.size() && rf < (int)_state->_continuationData[ch].size()) {
+>>>>>>> Stashed changes
 				Frame &frame = *score->_scoreCache[rf];
 				Sprite &sprite = *frame._sprites[ch];
 				int spanStart = _state->_continuationData[ch][rf].first;
@@ -764,6 +832,7 @@ static void drawSpriteGrid(ImDrawList *dl, ImVec2 startPos, Score *score, Window
 					_state->_selectedScoreCast.channel = ch;
 					_state->_selectedScoreCast.isMainChannel = false;
 
+<<<<<<< Updated upstream
 					// Open cast member details window
 					if (sprite._castId.member) {
 						CastMember *clickedCM = movie->getCastMember(sprite._castId);
@@ -777,6 +846,11 @@ static void drawSpriteGrid(ImDrawList *dl, ImVec2 startPos, Score *score, Window
 					int playheadIdx = score->getCurrentFrameNum() - 1;
 					if (playheadIdx >= spanStart && playheadIdx <= spanEnd) {
 						_state->_selectedChannel = ch;
+=======
+					int playheadIdx = score->getCurrentFrameNum() - 1;
+					if (playheadIdx >= spanStart && playheadIdx <= spanEnd) {
+						Director::DT::setSelectedChannel(ch);
+>>>>>>> Stashed changes
 						_state->_windowToRedraw = window;
 					}
 				}
@@ -799,14 +873,22 @@ static void drawSpriteGrid(ImDrawList *dl, ImVec2 startPos, Score *score, Window
 					_state->_hoveredScoreCast.channel = ch;
 
 					if (sprite._castId.member || sprite.isQDShape()) {
+<<<<<<< Updated upstream
 						CastMember *cm = movie->getCastMember(sprite._castId);
+=======
+						CastMember *cm = cast->getCastMember(sprite._castId.member, true);
+>>>>>>> Stashed changes
 
 						if (_state->_scoreMode == kModeExtended) {
 							// build multi-line tooltip for extended mode
 							Common::String member = cm ? getDisplayName(cm) : (sprite.isQDShape() ? "Q" : "");
 							Common::String behavior;
 							if (sprite._scriptId.member) {
+<<<<<<< Updated upstream
 								CastMember *sc = movie->getCastMember(sprite._scriptId);
+=======
+								CastMember *sc = cast->getCastMember(sprite._scriptId.member, true);
+>>>>>>> Stashed changes
 								if (sc) behavior = getDisplayName(sc);
 							}
 							Common::String ink = inkType2str(sprite._ink);
@@ -831,7 +913,11 @@ static void drawSpriteGrid(ImDrawList *dl, ImVec2 startPos, Score *score, Window
 								break;
 							case kModeBehavior:
 								if (sprite._scriptId.member) {
+<<<<<<< Updated upstream
 									CastMember *sc = movie->getCastMember(sprite._scriptId);
+=======
+									CastMember *sc = cast->getCastMember(sprite._scriptId.member, true);
+>>>>>>> Stashed changes
 									if (sc) label = getDisplayName(sc);
 								}
 								break;
@@ -982,6 +1068,15 @@ static void drawMainChannelGrid(ImDrawList *dl, ImVec2 startPos, Score *score) {
 				case kChPalette: // open cast window focused on palette member
 					if (mc.palette.paletteId.member) {
 						_state->_w.cast = true;
+<<<<<<< Updated upstream
+=======
+						// select it in the cast so showCast() highlights it
+						for (auto &scriptCast : _state->_scriptCasts) {
+							if (scriptCast == mc.palette.paletteId) {
+								break;
+							}
+						}
+>>>>>>> Stashed changes
 					}
 					break;
 				case kChTransition:
@@ -997,6 +1092,7 @@ static void drawMainChannelGrid(ImDrawList *dl, ImVec2 startPos, Score *score) {
 				case kChScript: // open script in script editor
 					if (mc.actionId.member) {
 						ScriptContext *ctx = getScriptContext(mc.actionId);
+<<<<<<< Updated upstream
 						if (ctx) {
 							for (auto &handler : ctx->_functionHandlers) {
 								ImGuiScript script = toImGuiScript(kScoreScript, mc.actionId, handler._key);
@@ -1011,6 +1107,13 @@ static void drawMainChannelGrid(ImDrawList *dl, ImVec2 startPos, Score *score) {
 							script.type = kScoreScript;
 							script.moviePath = g_director->getCurrentMovie()->getArchive()->getPathName().toString();
 							script.handlerName = Common::String::format("Cast %d (source)", mc.actionId.member);
+=======
+						for (auto &handler : ctx->_functionHandlers) {
+							ImGuiScript script = toImGuiScript(kScoreScript, mc.actionId, handler._key);
+							script.byteOffsets = ctx->_functionByteOffsets[script.handlerId];
+							script.moviePath = g_director->getCurrentMovie()->getArchive()->getPathName().toString();
+							script.handlerName = formatHandlerName(ctx->_scriptId, mc.actionId.member, handler._key, kScoreScript, false);
+>>>>>>> Stashed changes
 							addToOpenHandlers(script);
 						}
 					}
@@ -1106,17 +1209,29 @@ static void drawLabelBar(ImDrawList *dl, ImVec2 pos, Score *score) {
 
 	for (int f = 0; f < cfg._visibleFrames; f++) {
 		int rf = startFrame + f;
+<<<<<<< Updated upstream
 		// labels are stored with 1-based frame numbers, rf is 0-based
 		Common::String labelName = score->getFrameLabel((uint)rf + 1);
+=======
+		Common::String *labelName = score->getFrameLabel((uint)rf);
+>>>>>>> Stashed changes
 		float x = cfg._cellWidth * (f + 0.5f) + pos.x;
 		float y = pos.y;
 
 		// Draw label triangle and add tooltip
+<<<<<<< Updated upstream
 		if (!labelName.empty()) {
 			float textY = y + (cfg._labelBarHeight - ImGui::GetTextLineHeight()) / 2.0f;
 
 			float iconW = ImGui::CalcTextSize(ICON_MS_BEENHERE).x;
 			float textW = ImGui::CalcTextSize(labelName.c_str()).x;
+=======
+		if (labelName && !labelName->empty()) {
+			float textY = y + (cfg._labelBarHeight - ImGui::GetTextLineHeight()) / 2.0f;
+
+			float iconW = ImGui::CalcTextSize(ICON_MS_BEENHERE).x;
+			float textW = ImGui::CalcTextSize(labelName->c_str()).x;
+>>>>>>> Stashed changes
 			float totalW = iconW + 2.0f + textW;
 
 			// draw background rect sized to icon + text
@@ -1130,12 +1245,20 @@ static void drawLabelBar(ImDrawList *dl, ImVec2 pos, Score *score) {
 			// draw text if it fits
 			float textX = x + 2.0f + iconW + 2.0f;
 			if (textX + textW < finalPos.x)
+<<<<<<< Updated upstream
 				dl->AddText(ImVec2(textX, textY), _state->theme->sidebarTextColor, labelName.c_str());
+=======
+				dl->AddText(ImVec2(textX, textY), _state->theme->sidebarTextColor, labelName->c_str());
+>>>>>>> Stashed changes
 
 			ImGui::SetCursorScreenPos(ImVec2(x, y));
 			ImGui::InvisibleButton(Common::String::format("##labelcell_%d", f).c_str(), ImVec2(cfg._cellWidth, cfg._labelBarHeight));
 			if (ImGui::IsItemHovered())
+<<<<<<< Updated upstream
 				setTooltip("%s", labelName.c_str());
+=======
+				setTooltip("%s", labelName->c_str());
+>>>>>>> Stashed changes
 
 		}
 	}
@@ -1191,7 +1314,11 @@ void showScore() {
 		if (!numFrames || _state->_selectedScoreCast.channel >= (int)score->_scoreCache[0]->_sprites.size())
 			_state->_selectedScoreCast.channel = 0;
 
+<<<<<<< Updated upstream
 		drawSpriteInspector(score, movie, numFrames);
+=======
+		drawSpriteInspector(score, cast, numFrames);
+>>>>>>> Stashed changes
 		int numChannels = MIN<int>(score->_scoreCache[0]->_sprites.size(), score->_maxChannelsUsed + 10);
 		handleScrolling(score, numChannels);
 
@@ -1204,8 +1331,13 @@ void showScore() {
 		drawMainChannelGrid(dl, layout.mainChannelGridPos, score);
 		drawModeSelector(layout.modeSelectorPos);
 		drawRuler(dl, layout.rulerPos);
+<<<<<<< Updated upstream
 		drawSidebar2(dl, layout.sidebar2Pos, score, selectedWindow);
 		drawSpriteGrid(dl, layout.gridPos, score, selectedWindow);
+=======
+		drawSidebar2(dl, layout.sidebar2Pos, score);
+		drawSpriteGrid(dl, layout.gridPos, score, cast, selectedWindow);
+>>>>>>> Stashed changes
 		drawPlayhead(dl, layout.rulerPos, layout.mainChannelGridPos, layout.gridPos, score);
 		drawSliderX(layout.sliderPos, score);
 		drawSliderY(layout.sliderYPos, numChannels);
@@ -1374,8 +1506,11 @@ void showChannels() {
 					if (ImGui::Checkbox(colN.c_str(), &channel._visible)) {
 						_state->_windowToRedraw = selectedWindow;
 					}
+<<<<<<< Updated upstream
 
 					// inkData
+=======
+>>>>>>> Stashed changes
 					ImGui::TableNextColumn();
 					ImGui::Text("0x%02x", sprite._inkData);
 

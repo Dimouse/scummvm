@@ -78,7 +78,10 @@ private:
 	int _filmSubtitlesResource;
 	AnimationPtr _processAnimation;
 	int _version;
+<<<<<<< Updated upstream
 	Common::Language _language;
+=======
+>>>>>>> Stashed changes
 
 private:
 	void debug(const char *str, ...);
@@ -141,7 +144,11 @@ private:
 	void removeScreenObject(const Common::String &name);
 
 public:
+<<<<<<< Updated upstream
 	Process(AGDSEngine *engine, const ObjectPtr &object, unsigned ip, int version, Common::Language language);
+=======
+	Process(AGDSEngine *engine, const ObjectPtr &object, unsigned ip, int version);
+>>>>>>> Stashed changes
 	unsigned entryPoint() const {
 		return _entryPoint;
 	}

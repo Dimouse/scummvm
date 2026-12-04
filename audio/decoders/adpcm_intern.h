@@ -168,7 +168,11 @@ public:
 		_streamPos[1] = _blockAlign;
 	}
 
+<<<<<<< Updated upstream
 	int readBuffer(int16 *buffer, const int numSamples) override;
+=======
+	virtual int readBuffer(int16 *buffer, const int numSamples);
+>>>>>>> Stashed changes
 };
 
 class MSIma_ADPCMStream : public Ima_ADPCMStream {

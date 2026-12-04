@@ -22,6 +22,10 @@
 #ifndef NUVIE_FILES_U6LIB_N_H
 #define NUVIE_FILES_U6LIB_N_H
 
+<<<<<<< Updated upstream
+=======
+#include "ultima/shared/std/containers.h"
+>>>>>>> Stashed changes
 #include "common/str.h"
 #include "common/stream.h"
 

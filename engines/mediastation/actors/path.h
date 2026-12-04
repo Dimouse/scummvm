@@ -46,11 +46,19 @@ public:
 
 private:
 	PathPlayState _playState = kPathStopped;
+<<<<<<< Updated upstream
+=======
+	double _percentComplete = 0.0;
+>>>>>>> Stashed changes
 	bool _useTimeForCompletion = false;
 	double _duration = 0.0;
 	double _stepRate = 0.0;
 	uint _stepDurationInMilliseconds = 0;
 	uint _currentStep = 0;
+<<<<<<< Updated upstream
+=======
+	uint _startTime = 0;
+>>>>>>> Stashed changes
 	uint _pauseTime = 0;
 	uint _totalSteps = 0;
 	uint _nextPathStepTime = 0;
@@ -66,6 +74,10 @@ private:
 
 	double getPercentComplete();
 	bool step();
+<<<<<<< Updated upstream
+=======
+	void timerEvent();
+>>>>>>> Stashed changes
 	void scheduleNextTimerEvent();
 };
 

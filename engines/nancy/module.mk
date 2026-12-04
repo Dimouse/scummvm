@@ -181,6 +181,7 @@ MODULE_OBJS = \
   puzzledata.o \
   renderobject.o \
   sound.o \
+<<<<<<< Updated upstream
   util.o
 
 # Nancy19 and newer, whose scenes are Lua scripts
@@ -255,6 +256,11 @@ MODULE_OBJS += \
   script/v5/widgets.o
 endif
 endif
+=======
+  sound_vorbis.o \
+  util.o \
+  video.o
+>>>>>>> Stashed changes
 
 # This module can be built as a plugin
 ifeq ($(ENABLE_NANCY), DYNAMIC_PLUGIN)

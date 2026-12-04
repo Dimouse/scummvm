@@ -29,6 +29,7 @@
 
 namespace Freescape {
 
+<<<<<<< Updated upstream
 // Code lengths and their bases, for the three escape coded fields of the packer
 // below. A field is read again with the next, shorter code whenever it comes
 // out with every bit set.
@@ -38,6 +39,29 @@ const byte kAtariPackLengthBits[5] = { 0x0a, 0x02, 0x01, 0x00, 0x00 };
 const byte kAtariPackLengthBase[5] = { 0x0a, 0x06, 0x04, 0x03, 0x02 };
 const byte kAtariPackOffsetBits[3] = { 0x0b, 0x04, 0x07 };
 const uint16 kAtariPackOffsetBase[3] = { 0x0120, 0x0000, 0x0020 };
+=======
+void DarkEngine::loadAssetsAtariFullGame() {
+	Common::File file;
+	file.open("0.drk");
+	_title = loadAndConvertNeoImage(&file, 0x13ec);
+
+	// Atari ST Dark Side: same COLOR5 cycling as Amiga.
+	{
+		static const uint16 kDarkSideCyclingTable[] = {
+			0x000, 0xE6D, 0x600, 0x900, 0xC00, 0xF00, 0xF30, 0xF60,
+			0xF90, 0xFC0, 0xFF0, 0xAF0, 0x5F0, 0x6F8, 0x7FD, 0x7EF,
+			0xBDF, 0xDDF, 0xBCF, 0x9BF, 0x7BF, 0x6BF, 0x5AF, 0x4AF,
+			0x29F, 0x18F, 0x07F, 0x04C, 0x02A, 0x007
+		};
+		for (int i = 0; i < 30; i++)
+			_gfx->_colorCyclingTable.push_back(kDarkSideCyclingTable[i]);
+	}
+	_gfx->_colorCyclingPaletteIndex = 5;
+	_gfx->_colorCyclingSpeed = 1;
+	_gfx->_colorCyclingTimer = 0;
+
+	file.close();
+>>>>>>> Stashed changes
 
 // The bit stream is read backwards, one byte at a time, each byte carrying a
 // set bit below its data to mark where it ends.
@@ -222,6 +246,7 @@ void DarkEngine::loadAssetsAtariFullGame() {
 	loadGlobalObjects(stream, 0x32f6, 24);
 	_sound = loadSoundsFx(stream, 0x266e8, 11);
 
+<<<<<<< Updated upstream
 	// DSMUSIC2.ST is an embedded GEMDOS executable, listed in the file table
 	// at stream offset $60.
 	{
@@ -244,6 +269,8 @@ void DarkEngine::loadAssetsAtariFullGame() {
 	loadJetpackRawFrames(stream, kAtariSpriteDelta);
 	free(palette);
 
+=======
+>>>>>>> Stashed changes
 	for (auto &area : _areaMap) {
 		// Center and pad each area name so we do not have to do it at each frame
 		area._value->_name = centerAndPadString(area._value->_name, 26);

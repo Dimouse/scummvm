@@ -35,10 +35,15 @@ namespace Freescape {
 
 DarkEngine::DarkEngine(OSystem *syst, const ADGameDescription *gd) : FreescapeEngine(syst, gd) {
 	_playerC64Sfx = nullptr;
+<<<<<<< Updated upstream
 	_playerMusic = nullptr;
 	_c64UseSFX = false;
 	_c64CompassInitialized = false;
 	_c64CompassPosition = 0;
+=======
+	_playerC64Music = nullptr;
+	_c64UseSFX = false;
+>>>>>>> Stashed changes
 
 	// These sounds can be overriden by the class of each platform
 	_soundIndexShoot = 1;
@@ -101,6 +106,7 @@ DarkEngine::DarkEngine(OSystem *syst, const ADGameDescription *gd) : FreescapeEn
 	_jetpackIndicatorTransitionFrame = 0;
 	_jetpackIndicatorTransitionDirection = 0;
 	_jetpackIndicatorNextFrameMillis = 0;
+<<<<<<< Updated upstream
 	_cpcActionIndicatorUntilMillis = 0;
 }
 
@@ -129,6 +135,13 @@ DarkEngine::~DarkEngine() {
 		indicator->free();
 		delete indicator;
 	}
+=======
+}
+
+DarkEngine::~DarkEngine() {
+	delete _playerC64Sfx;
+	delete _playerC64Music;
+>>>>>>> Stashed changes
 }
 
 void DarkEngine::addECDs(Area *area) {
@@ -353,8 +366,13 @@ void DarkEngine::initGameState() {
 		}
 	}
 
+<<<<<<< Updated upstream
 	if ((isC64() || isAtariST() || isDOS()) && _playerMusic)
 		_playerMusic->startMusic();
+=======
+	if (isC64() && _playerC64Music)
+		_playerC64Music->startMusic();
+>>>>>>> Stashed changes
 }
 
 void DarkEngine::loadAssets() {
@@ -782,8 +800,13 @@ void DarkEngine::pressedKey(const int keycode) {
 			// TODO: Reimplement inside Sound class using existing chip instances
 			SizedPCSpeaker *speaker = new SizedPCSpeaker();
 			float hzFreq = 1193180.0f / 0xd537;
+<<<<<<< Updated upstream
 			speaker->play(Audio::PCSpeaker::kWaveFormSquare, hzFreq, -1);
 			_mixer->playStream(Audio::Mixer::kSFXSoundType, &_soundFxHandleJetpack, speaker, -1, Audio::Mixer::kMaxChannelVolume, 0, DisposeAfterUse::YES);
+=======
+			_speaker->play(Audio::PCSpeaker::kWaveFormSquare, hzFreq, -1);
+			_mixer->playStream(Audio::Mixer::kSFXSoundType, &_soundFxHandleJetpack, _speaker, -1, Audio::Mixer::kMaxChannelVolume, 0, DisposeAfterUse::NO);
+>>>>>>> Stashed changes
 			insertTemporaryMessage(_messagesList[11], _countdown - 2);
 		} else {
 			_mixer->stopHandle(_soundFxHandleJetpack);
@@ -930,6 +953,7 @@ void DarkEngine::drawHorizontalCompass(int x, int y, float angle, uint32 front, 
 	// TODO implement different compass styles for C64, Amiga and Atari ST
 	uint32 transparent = _gfx->_texturePixelFormat.ARGBToColor(0x00, 0x00, 0x00, 0x00);
 
+<<<<<<< Updated upstream
 	bool isHercules = _renderMode == Common::kRenderHercG;
 	int scale = isHercules ? 2 : 1;
 	uint32 green = _gfx->_texturePixelFormat.ARGBToColor(0xff, 0x00, 0xaa, 0x00);
@@ -957,12 +981,25 @@ void DarkEngine::drawHorizontalCompass(int x, int y, float angle, uint32 front, 
 	  uint32 color = green;
 
 		if (charX >= x + 52 * scale && charX < x + 60 * scale) {
+=======
+	uint32 green = _gfx->_texturePixelFormat.ARGBToColor(0xff, 0x00, 0xaa, 0x00);
+
+	int delta = (angle - 180) / 5.5;
+	Common::String compass = "-N-E-S-W-N-E-S";
+
+	for (uint i = 0; i < compass.size(); i++) {
+	  int charX = delta + x + (i * 8);
+	  uint32 color = green;
+
+		if (charX >= x + 52 && charX < x + 60) {
+>>>>>>> Stashed changes
 			color = front;
 		}
 
 		drawStringInSurface(Common::String(compass[i]), charX, y, color, back, surface);
 	}
 
+<<<<<<< Updated upstream
 	surface->fillRect(Common::Rect(x - 20 * scale, y - 5, x + 40 * scale, y + 10), transparent);
 	surface->fillRect(Common::Rect(x + 80 * scale, y - 5, surface->w, y + 10), transparent);
 }
@@ -1008,6 +1045,10 @@ void DarkEngine::drawCPCIndicator(Graphics::Surface *surface, int xPosition, int
 		uint32 frame = (g_system->getMillis() / 40) & 1;
 		drawCPCSprite(surface, _cpcActionIndicators[frame], 256, 169);
 	}
+=======
+	surface->fillRect(Common::Rect(x - 20, y - 5, x + 40, y + 10), transparent);
+	surface->fillRect(Common::Rect(x + 80, y - 5, 320, y + 10), transparent);
+>>>>>>> Stashed changes
 }
 
 void DarkEngine::drawIndicator(Graphics::Surface *surface, int xPosition, int yPosition) {
@@ -1139,7 +1180,11 @@ void DarkEngine::drawInfoMenu() {
 					toggleC64Sound();
 					_eventManager->purgeKeyboardEvents();
 				} else if (isDOS() && event.customType == kActionToggleSound) {
+<<<<<<< Updated upstream
 					playSound(6, true);
+=======
+					playSound(6, true, _soundFxHandle);
+>>>>>>> Stashed changes
 					_eventManager->purgeKeyboardEvents();
 				} else if (event.customType == kActionEscape) {
 					_forceEndGame = true;

@@ -43,7 +43,11 @@ static const DebugChannelDef debugFlagList[] = {
 	DEBUG_CHANNEL_END
 };
 
+<<<<<<< Updated upstream
 class NancyMetaEngineDetection : public AdvancedMetaEngineDetection<ADGameDescription> {
+=======
+class NancyMetaEngineDetection : public AdvancedMetaEngineDetection<Nancy::NancyGameDescription> {
+>>>>>>> Stashed changes
 public:
 	NancyMetaEngineDetection() : AdvancedMetaEngineDetection(Nancy::gameDescriptions, Nancy::nancyGames) {
 		_maxScanDepth = 2;

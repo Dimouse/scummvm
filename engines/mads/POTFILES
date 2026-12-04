@@ -1,2 +1,7 @@
 engines/mads/metaengine.cpp
+<<<<<<< Updated upstream
 engines/mads/nebular/mac_menus.cpp
+=======
+engines/mads/nebular/dialogs_nebular.cpp
+engines/mads/phantom/dialogs_phantom.cpp
+>>>>>>> Stashed changes

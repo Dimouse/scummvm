@@ -71,6 +71,7 @@ MODULE_OBJS := \
 	softsynth/fluidsynth.o \
 	softsynth/eas.o \
 	softsynth/pcspk.o \
+<<<<<<< Updated upstream
 	softsynth/ay8912.o
 
 ifdef USE_HMI_AUDIO
@@ -87,6 +88,10 @@ MODULE_OBJS += \
 	effects/hmi/interfaces/ring_modulator.o \
 	effects/hmi/interfaces/stereo_delay.o
 endif
+=======
+	softsynth/ay8912.o \
+	softsynth/ym2149.o
+>>>>>>> Stashed changes
 
 ifndef DISABLE_NUKED_OPL
 MODULE_OBJS += \

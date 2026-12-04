@@ -1,3 +1,7 @@
+<<<<<<< Updated upstream
 [SCUMMVM_STX0.9.25:ScummVM Modern Theme Remastered:No Author]
+=======
+[SCUMMVM_STX0.9.21:ScummVM Modern Theme Remastered:No Author]
+>>>>>>> Stashed changes
 %using ../common
 %using ../common-svg

@@ -53,10 +53,13 @@ namespace Freescape {
 
 class Renderer;
 class Debugger;
+<<<<<<< Updated upstream
 
 bool isEncodedCPCDirectColor(uint8 index);
 uint8 encodeCPCDirectColor(uint8 index);
 uint8 decodeCPCDirectColor(uint8 index);
+=======
+>>>>>>> Stashed changes
 
 #define FREESCAPE_DATA_BUNDLE "freescape.dat"
 
@@ -114,7 +117,10 @@ enum FreescapeAction {
 	kActionSelectPrincess,
 	kActionQuit,
 	kActionToggleFlashlight,
+<<<<<<< Updated upstream
 	kActionToggleStereoscopic,
+=======
+>>>>>>> Stashed changes
 
 	// Demo actions
 	kActionUnknownKey,
@@ -370,6 +376,7 @@ public:
 	bool _useWASDControls;
 	bool _debugSimulateTouchscreen;
 	bool isTouchscreenActive() const;
+<<<<<<< Updated upstream
 	void setIOSGamepadControllerEnabled(bool enabled);
 	void restoreIOSGamepadControllerSettings();
 #ifdef IPHONE
@@ -383,6 +390,8 @@ public:
 	IOSGamepadControllerSetting _iosGamepadControllerMinimalLayout;
 	IOSGamepadControllerSetting _iosGamepadControllerDirectionalInput;
 #endif
+=======
+>>>>>>> Stashed changes
 	// Player movement state
 	bool _moveForward;
 	bool _moveBackward;
@@ -527,6 +536,7 @@ public:
 	void playWav(const Common::Path &filename);
 	void playMusic(const Common::Path &filename);
 
+<<<<<<< Updated upstream
 	virtual void playSoundFx(int index, bool sync, Sound::Type type = Sound::kTypeNormal) {}
 	Sound *loadSoundsFx(Common::SeekableReadStream *file, int offset, int number);
 	Sound *loadSoundsFxDOS(Common::SeekableReadStream *file, int offset, int number);
@@ -539,6 +549,31 @@ public:
 	Sound *loadSoundsAmiga(Common::SeekableReadStream *file, int offset, int numSounds, const Common::Path &sampleBank, int modOffset);
 	Sound *loadSoundsAtariCastle(Common::SeekableReadStream *file, int offset, int numSounds, int bankOffset);
 
+=======
+	void playSoundCPC(int index, Audio::SoundHandle &handle);
+	virtual void playSoundC64(int index);
+	virtual void playSoundFx(int index, bool sync);
+	virtual void loadSoundsFx(Common::SeekableReadStream *file, int offset, int number);
+	Common::HashMap<uint16, soundFx *> _soundsFx;
+	void loadSpeakerFxDOS(Common::SeekableReadStream *file, int offsetFreq, int offsetDuration, int numberSounds);
+	void loadSpeakerFxZX(Common::SeekableReadStream *file, int sfxTable, int sfxData);
+	Common::HashMap<uint16, soundSpeakerFx *> _soundsSpeakerFx;
+
+	virtual void playSoundZX(int index, Audio::SoundHandle &handle);
+	void playSoundZX(Common::Array<soundUnitZX> *data, Audio::SoundHandle &handle);
+	Common::HashMap<uint16, Common::Array<soundUnitZX>*> _soundsSpeakerFxZX;
+
+	void loadSoundsCPC(Common::SeekableReadStream *file, int offsetTone, int sizeTone, int offsetEnvelope, int sizeEnvelope, int offsetSoundDef, int sizeSoundDef);
+	Common::Array<byte> _soundsCPCToneTable;
+	Common::Array<byte> _soundsCPCEnvelopeTable;
+	Common::Array<byte> _soundsCPCSoundDefTable;
+
+	void loadSoundsAmigaDemo(Common::SeekableReadStream *file, int offset, int numSounds);
+	void playSoundAmiga(int index, Audio::SoundHandle &handle);
+	Common::Array<AmigaSfxEntry> _amigaSfxTable;
+	Common::Array<AmigaDmaSample> _amigaDmaSamples;
+
+>>>>>>> Stashed changes
 	int _soundIndexShoot;
 	int _soundIndexCollide;
 	int _soundIndexStepDown;

@@ -104,7 +104,10 @@ public:
 
 /* GridWidget */
 class GridWidget : public ContainerWidget, public CommandSender {
+<<<<<<< Updated upstream
 	friend class GridItemWidget;
+=======
+>>>>>>> Stashed changes
 public:
 	typedef bool (*FilterMatcher)(void *arg, int idx, const Common::U32String &item, const Common::U32String &token);
 
@@ -171,6 +174,7 @@ protected:
 	FilterMatcher _filterMatcher;
 	void *_filterMatcherArg;
 
+<<<<<<< Updated upstream
 	// Drag to scroll
 	bool _isMouseDown;
 	bool _isDragging;
@@ -183,6 +187,8 @@ protected:
 	bool _wasAnimating;
 	GridItemWidget *_highlightedItem = nullptr;
 
+=======
+>>>>>>> Stashed changes
 public:
 	int				_gridItemHeight;
 	int				_gridItemWidth;
@@ -238,7 +244,11 @@ public:
 	int getNewSel(int index);
 	int getVisualPos(int entryID) const;
 	void selectVisualRange(int startPos, int endPos);
+<<<<<<< Updated upstream
 	float getScrollPos() const { return _scrollPos; }
+=======
+	int getScrollPos() const { return _scrollPos; }
+>>>>>>> Stashed changes
 	int getSelected() const { return ((_selectedEntry == nullptr) ? -1 : _selectedEntry->entryID); }
 	int getThumbnailHeight() const { return _thumbnailHeight; }
 	int getThumbnailWidth() const { return _thumbnailWidth; }
@@ -257,9 +267,14 @@ public:
 	// We should implement keyboard navigation inside the widget too.
 	bool wantsFocus() override { return true; }
 
+<<<<<<< Updated upstream
 	void cancelDrag() override;
 	void cancelTickle() override;
 
+=======
+	bool handleKeyDown(Common::KeyState state) override;
+	bool handleKeyUp(Common::KeyState state) override;
+>>>>>>> Stashed changes
 	void openTrayAtSelected();
 	void scrollBarRecalc();
 

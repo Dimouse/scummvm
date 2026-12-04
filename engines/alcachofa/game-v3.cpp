@@ -236,10 +236,13 @@ public:
 		return Point(g_system->getWidth() / 2, g_system->getHeight() - 200);
 	}
 
+<<<<<<< Updated upstream
 	Point getObjectNameOffset() override {
 		return Point(0, -35);
 	}
 
+=======
+>>>>>>> Stashed changes
 	const char *getMenuRoom() override {
 		return "MENUPRINCIPAL";
 	}

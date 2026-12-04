@@ -1,5 +1,9 @@
 product scummvm
+<<<<<<< Updated upstream
     id "ScummVM 2026.4.1git"
+=======
+    id "ScummVM 2026.2.0"
+>>>>>>> Stashed changes
     image sw
         id "software"
         version 18

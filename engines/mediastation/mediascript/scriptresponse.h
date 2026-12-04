@@ -38,7 +38,10 @@ public:
 
 	int64 lengthInBytes() const;
 	ScriptValue execute(uint actorId);
+<<<<<<< Updated upstream
 	Common::String decompile() const;
+=======
+>>>>>>> Stashed changes
 	EventType _type;
 	ScriptValue _argumentValue;
 

@@ -34,6 +34,9 @@
 #include "SysexBuilder.h"
 #include "TVA.h"
 
+#define FORBIDDEN_SYMBOL_ALLOW_ALL
+#include "common/util.h"
+
 #if MT32EMU_MONITOR_SYSEX > 0
 #include "mmath.h"
 #endif
@@ -622,9 +625,21 @@ bool Synth::loadControlROM(const ROMImage &controlROMImage) {
 	memcpy(controlROMData, fileData, CONTROL_ROM_SIZE);
 
 	// Control ROM successfully loaded, now check whether it's a known type
+<<<<<<< Updated upstream
 	controlROMMap = getControlROMMap(controlROMInfo->shortName);
 	if (controlROMMap == NULL) {
 		controlROMFeatures = NULL;
+=======
+	controlROMMap = NULL;
+	controlROMFeatures = NULL;
+	for (unsigned int i = 0; i < ARRAYSIZE(ControlROMMaps); i++) {
+		if (strcmp(controlROMInfo->shortName, ControlROMMaps[i].shortName) == 0) {
+			controlROMMap = &ControlROMMaps[i];
+			controlROMFeatures = &controlROMMap->featureSet;
+			return true;
+		}
+	}
+>>>>>>> Stashed changes
 #if MT32EMU_MONITOR_INIT
 		printDebug("Control ROM failed to load");
 #endif

@@ -81,8 +81,11 @@ public:
 
 class Config {
 public:
+<<<<<<< Updated upstream
 	static constexpr const uint8 kMaxCursor = 3;
 
+=======
+>>>>>>> Stashed changes
 	inline bool &subtitles() { return _subtitles; }
 	inline bool &highQuality() { return _highQuality; }
 	inline bool &bits32() { return _bits32; }

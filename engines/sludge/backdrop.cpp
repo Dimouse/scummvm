@@ -296,7 +296,11 @@ void GraphicsManager::hardScroll(int distance) {
 	if (!distance)
 		return;
 
+<<<<<<< Updated upstream
 	Graphics::ManagedSurface tmp;
+=======
+	Graphics::Surface tmp;
+>>>>>>> Stashed changes
 	tmp.copyFrom(_backdropSurface);
 
 	// copy part of the backdrop to it

@@ -71,7 +71,11 @@ void CameraActor::readParameter(Chunk &chunk, ActorHeaderSectionType paramType) 
 
 	case kActorHeaderCameraImageActor: {
 		uint actorReference = chunk.readTypedUint16();
+<<<<<<< Updated upstream
 		CameraActor *referencedCamera = static_cast<CameraActor *>(g_engine->getImtGod()->getActorByIdAndType(actorReference, kActorTypeCamera));
+=======
+		CameraActor *referencedCamera = static_cast<CameraActor *>(g_engine->getActorByIdAndType(actorReference, kActorTypeCamera));
+>>>>>>> Stashed changes
 		_overlayImage = referencedCamera->_overlayImage;
 		break;
 	}
@@ -118,9 +122,15 @@ ScriptValue CameraActor::callMethod(BuiltInMethod methodId, Common::Array<Script
 
 	case kStartPanMethod: {
 		ARGCOUNTCHECK(3);
+<<<<<<< Updated upstream
 		int16 deltaX = static_cast<int16>(args[0].asFloat());
 		int16 deltaY = static_cast<int16>(args[1].asFloat());
 		double duration = args[2].asFloatOrTime();
+=======
+		int16 deltaX = static_cast<uint16>(args[0].asFloat());
+		int16 deltaY = static_cast<int16>(args[1].asFloat());
+		double duration = args[2].asTime();
+>>>>>>> Stashed changes
 		_nextViewportOrigin = Common::Point(deltaX, deltaY) + _currentViewportOrigin;
 		adjustCameraViewport(_nextViewportOrigin);
 		startPan(deltaX, deltaY, duration);
@@ -227,10 +237,17 @@ ScriptValue CameraActor::callMethod(BuiltInMethod methodId, Common::Array<Script
 
 		if (args.size() == 4) {
 			uint panSteps = static_cast<uint>(args[2].asFloat());
+<<<<<<< Updated upstream
 			double duration = args[3].asFloatOrTime();
 			panToByStepCount(x, y, panSteps, duration);
 		} else {
 			double duration = args[2].asFloatOrTime();
+=======
+			double duration = args[3].asFloat();
+			panToByStepCount(x, y, panSteps, duration);
+		} else {
+			double duration = args[2].asFloat();
+>>>>>>> Stashed changes
 			panToByTime(x, y, duration);
 		}
 		break;
@@ -242,10 +259,13 @@ ScriptValue CameraActor::callMethod(BuiltInMethod methodId, Common::Array<Script
 	return returnValue;
 }
 
+<<<<<<< Updated upstream
 void CameraActor::onEvent(const ActorEvent &event) {
 	runScriptResponseIfExists(event.type);
 }
 
+=======
+>>>>>>> Stashed changes
 void CameraActor::invalidateLocalBounds() {
 	if (_parentStage != nullptr) {
 		_parentStage->invalidateLocalBounds();
@@ -280,7 +300,10 @@ void CameraActor::addToStage() {
 	if (_parentStage != nullptr) {
 		_parentStage->addCamera(this);
 		invalidateLocalBounds();
+<<<<<<< Updated upstream
 		_addedToStage = true;
+=======
+>>>>>>> Stashed changes
 	}
 }
 
@@ -343,7 +366,10 @@ void CameraActor::drawUsingCamera(DisplayContext &destContext, const Common::Arr
 			if (_overlayImage == nullptr) {
 				// Draw this image directly to the provided display context.
 				debugC(6, kDebugGraphics, "(no overlay)");
+<<<<<<< Updated upstream
 				invalidateLocalBounds();
+=======
+>>>>>>> Stashed changes
 				drawObject(destContext, destContext, entityToDraw);
 			} else {
 				// Draw this image to our internal display context, so we can apply the
@@ -351,8 +377,11 @@ void CameraActor::drawUsingCamera(DisplayContext &destContext, const Common::Arr
 				debugC(6, kDebugGraphics, "(overlay)");
 				drawObject(destContext, _childrenWithOverlayContext, entityToDraw);
 			}
+<<<<<<< Updated upstream
 		} else {
 			debugC(6, kDebugGraphics, "(not visible)");
+=======
+>>>>>>> Stashed changes
 		}
 	}
 
@@ -372,16 +401,24 @@ void CameraActor::drawUsingCamera(DisplayContext &destContext, const Common::Arr
 
 void CameraActor::drawObject(DisplayContext &sourceContext, DisplayContext &destContext, SpatialEntity *objectToDraw) {
 	if (_parentStage == nullptr) {
+<<<<<<< Updated upstream
 		return;
 	}
 
 	// Draw object without any wrapping.
+=======
+		warning("[%s] %s: No parent stage", debugName(), __func__);
+		return;
+	}
+
+>>>>>>> Stashed changes
 	objectToDraw->setAdjustedBounds(kWrapNone);
 	Common::Rect visibleBounds = objectToDraw->getBbox();
 	if (sourceContext.rectIsInClip(visibleBounds)) {
 		objectToDraw->draw(destContext);
 	}
 
+<<<<<<< Updated upstream
 	// Draw object with only cylindrical X wrapping if required.
 	if (_parentStage->cylindricalX()) {
 		objectToDraw->setAdjustedBounds(kWrapRight);
@@ -439,6 +476,15 @@ void CameraActor::drawObject(DisplayContext &sourceContext, DisplayContext &dest
 		}
 	}
 
+=======
+	if (_parentStage->cylindricalX()) {
+		warning("[%s] %s: CylindricalX not handled yet", debugName(), __func__);
+	}
+
+	if (_parentStage->cylindricalY()) {
+		warning("[%s] %s: CylindricalY not handled yet", debugName(), __func__);
+	}
+>>>>>>> Stashed changes
 	objectToDraw->setAdjustedBounds(kWrapNone);
 }
 
@@ -466,6 +512,7 @@ void CameraActor::setXYDelta() {
 }
 
 void CameraActor::panToByTime(int16 x, int16 y, double duration) {
+<<<<<<< Updated upstream
 	if (duration == 0) {
 		error("%s: Pan duration can't be zero", __func__);
 	}
@@ -501,25 +548,68 @@ void CameraActor::panToByStepCount(int16 x, int16 y, uint panSteps, double durat
 	setXYDelta();
 	calcNewViewportOrigin();
 	g_engine->getTimerService()->startTimer(_timer, _durationBetweenStepEvents);
+=======
+	_panState = kCameraPanToByTime;
+	_panStart = _currentViewportOrigin;
+	_panDest = Common::Point(x, y);
+	_panDuration = duration;
+	_currentPanStep = 1;
+	_startTime = g_system->getMillis();
+	_nextPanStepTime = 0;
+	debugC(6, kDebugCamera, "[%s] %s: panStart: (%d, %d); panDest: (%d, %d); panDuration: %f",
+		debugName(), __func__, _panStart.x, _panStart.y, _panDest.x, _panDest.y, _panDuration);
+	setXYDelta();
+	calcNewViewportOrigin();
+}
+
+void CameraActor::panToByStepCount(int16 x, int16 y, uint panSteps, double duration) {
+	_panState = kCameraPanByStepCount;
+	_panStart = _currentViewportOrigin;
+	_panDest = Common::Point(x, y);
+	_panDuration = duration;
+	_currentPanStep = 1;
+	_maxPanStep = panSteps;
+	_startTime = g_system->getMillis();
+	_nextPanStepTime = 0;
+	debugC(6, kDebugCamera, "[%s] %s: panStart: (%d, %d); panDest: (%d, %d); panDuration: %f; maxPanStep: %d",
+		debugName(), __func__, _panStart.x, _panStart.y, _panDest.x, _panDest.y, _panDuration, _maxPanStep);
+	setXYDelta();
+	calcNewViewportOrigin();
+>>>>>>> Stashed changes
 }
 
 void CameraActor::startPan(uint xOffset, uint yOffset, double duration) {
 	_panState = kCameraPanningStarted;
+<<<<<<< Updated upstream
 	g_engine->getTimerService()->startTimer(_timer, duration);
 	_durationBetweenStepEvents = duration;
 	setXYDelta(xOffset, yOffset);
 
 	_currentPanStep = 0;
 	_maxPanStep = 0;
+=======
+	_panDuration = duration;
+	_startTime = g_system->getMillis();
+	_nextPanStepTime = 0;
+	_currentPanStep = 0;
+	_maxPanStep = 0;
+	setXYDelta(xOffset, yOffset);
+>>>>>>> Stashed changes
 	debugC(6, kDebugCamera, "[%s] %s: xOffset: %u, yOffset: %u, duration: %f", debugName(), __func__, xOffset, yOffset, duration);
 }
 
 void CameraActor::stopPan() {
 	_panState = kCameraNotPanning;
+<<<<<<< Updated upstream
 	g_engine->getTimerService()->stopTimer(_timer);
 
 	_totalPanDuration = 0.0;
 	_panStartTime = 0;
+=======
+	_panDuration = 0.0;
+	_startTime = 0;
+	_nextPanStepTime = 0;
+>>>>>>> Stashed changes
 	_currentPanStep = 0;
 	_maxPanStep = 0;
 	debugC(6, kDebugCamera, "[%s] %s: nextViewportOrigin: (%d, %d); actualViewportOrigin: (%d, %d)",
@@ -537,23 +627,59 @@ bool CameraActor::continuePan() {
 			panShouldContinue = false;
 		}
 	}
+<<<<<<< Updated upstream
 	debugC(6, kDebugCamera, "[%s] %s: %s", debugName(), __func__, panShouldContinue ? "true" : "false");
 	return panShouldContinue;
 }
 
 void CameraActor::timerEvent(const TimerEvent &event) {
+=======
+	debugC(6, kDebugCamera, "[%s] %s: %s", debugName(), __func__, panShouldContinue ? "true": "false");
+	return panShouldContinue;
+}
+
+void CameraActor::process() {
+	// Only process panning if we're actively panning.
+	if (_panState == kCameraNotPanning) {
+		return;
+	}
+
+	// Check if it's time for the next pan step.
+	uint currentTime = g_system->getMillis() - _startTime;
+	if (currentTime < _nextPanStepTime) {
+		return;
+	}
+
+	debugC(7, kDebugCamera, "*** START PAN STEP ***");
+	timerEvent();
+	debugC(7, kDebugCamera, "*** END PAN STEP ***");
+}
+
+void CameraActor::timerEvent() {
+>>>>>>> Stashed changes
 	if (_parentStage != nullptr) {
 		if (processViewportMove()) {
 			processNextPanStep();
 			if (continuePan()) {
 				if (cameraWithinStage(_nextViewportOrigin)) {
 					adjustCameraViewport(_nextViewportOrigin);
+<<<<<<< Updated upstream
 					Common::Rect advanceRect = getAdvanceRect();
 					_parentStage->preload(advanceRect, false);
 					g_engine->getTimerService()->startTimer(_timer, _durationBetweenStepEvents);
 				} else {
 					ActorEvent actorEvent(_id, kCameraPanAbortEvent);
 					g_engine->getEventLoop()->queueEvent(actorEvent);
+=======
+
+					// The original had logic to pre-load the items that were going to be scrolled
+					// into view next, but since we load actors more all-at-once, we don't actually need this.
+					// The calls that would be made are kept commented out.
+					// Common::Rect advanceRect = getAdvanceRect();
+					// _parentStage->preload(advanceRect);
+				} else {
+					runScriptResponseIfExists(kCameraPanAbortEvent);
+>>>>>>> Stashed changes
 					stopPan();
 				}
 			} else {
@@ -564,21 +690,33 @@ void CameraActor::timerEvent(const TimerEvent &event) {
 					success = processViewportMove();
 				}
 				if (success) {
+<<<<<<< Updated upstream
 					ActorEvent actorEvent(_id, kCameraPanEndEvent);
 					g_engine->getEventLoop()->queueEvent(actorEvent);
+=======
+					runScriptResponseIfExists(kCameraPanEndEvent);
+>>>>>>> Stashed changes
 					stopPan();
 				} else {
 					Common::Rect currentBounds = getBbox();
 					Common::Rect preloadBounds(_nextViewportOrigin, currentBounds.width(), currentBounds.height());
+<<<<<<< Updated upstream
 					_parentStage->preload(preloadBounds, false);
 					g_engine->getTimerService()->startTimer(_timer, _durationBetweenStepEvents);
+=======
+					_parentStage->preload(preloadBounds);
+>>>>>>> Stashed changes
 				}
 			}
 		} else {
 			Common::Rect currentBounds = getBbox();
 			Common::Rect preloadBounds(_nextViewportOrigin, currentBounds.width(), currentBounds.height());
+<<<<<<< Updated upstream
 			_parentStage->preload(preloadBounds, false);
 			g_engine->getTimerService()->startTimer(_timer, _durationBetweenStepEvents);
+=======
+			_parentStage->preload(preloadBounds);
+>>>>>>> Stashed changes
 		}
 	}
 }
@@ -608,12 +746,20 @@ void CameraActor::processNextPanStep() {
 	}
 
 	calcNewViewportOrigin();
+<<<<<<< Updated upstream
 	ActorEvent event(_id, kCameraPanStepEvent);
 	g_engine->getEventLoop()->queueEvent(event);
+=======
+	runScriptResponseIfExists(kCameraPanStepEvent);
+
+	uint stepDurationInMilliseconds = 20; // Visually smooth.
+	_nextPanStepTime += stepDurationInMilliseconds;
+>>>>>>> Stashed changes
 }
 
 void CameraActor::adjustCameraViewport(Common::Point &viewportToAdjust) {
 	if (_parentStage == nullptr) {
+<<<<<<< Updated upstream
 		return;
 	}
 
@@ -636,6 +782,18 @@ void CameraActor::adjustCameraViewport(Common::Point &viewportToAdjust) {
 		} else if (viewportToAdjust.y < 0) {
 			viewportToAdjust.y += stageExtent.y;
 		}
+=======
+		warning("[%s] %s: No parent stage", debugName(), __func__);
+		return;
+	}
+
+	if (_parentStage->cylindricalX()) {
+		warning("[%s] %s: CylindricalX not handled yet", debugName(), __func__);
+	}
+
+	if (_parentStage->cylindricalY()) {
+		warning("[%s] %s: CylindricalY not handled yet", debugName(), __func__);
+>>>>>>> Stashed changes
 	}
 }
 
@@ -662,6 +820,7 @@ void CameraActor::calcNewViewportOrigin() {
 }
 
 bool CameraActor::cameraWithinStage(const Common::Point &candidate) {
+<<<<<<< Updated upstream
 	bool result = true;
 	if (_parentStage == nullptr) {
 		return result;
@@ -669,25 +828,50 @@ bool CameraActor::cameraWithinStage(const Common::Point &candidate) {
 
 	// We can only be out of horizontal bounds if we have a requested delta and
 	// are not doing X wrapping.
+=======
+	if (_parentStage == nullptr) {
+		return true;
+	}
+
+	bool result = true;
+	// We can only be out of horizontal bounds if we have a requested delta and
+	// are not doing X axis wrapping.
+>>>>>>> Stashed changes
 	bool canBeOutOfHorizontalBounds = !_parentStage->cylindricalX() && _panDelta.x != 0;
 	if (canBeOutOfHorizontalBounds) {
 		int16 candidateRightBoundary = getBbox().width() + candidate.x;
 		bool cameraPastRightBoundary = _parentStage->extent().x < candidateRightBoundary;
+<<<<<<< Updated upstream
 		bool cameraPastLeftBoundary = candidate.x < 0;
 		if (cameraPastRightBoundary || cameraPastLeftBoundary) {
+=======
+		if (cameraPastRightBoundary) {
+			result = false;
+		} else if (candidate.x < 0) {
+>>>>>>> Stashed changes
 			result = false;
 		}
 		debugC(6, kDebugCamera, "[%s] %s: %s [rightBoundary: %d, extent: %d]", debugName(), __func__, result ? "true" : "false", candidateRightBoundary, _parentStage->extent().x);
 	}
 
 	// We can only be out of vertical bounds if we have a requested delta and
+<<<<<<< Updated upstream
 	// are not doing Y wrapping.
+=======
+	// are not doing Y axis wrapping.
+>>>>>>> Stashed changes
 	bool canBeOutOfVerticalBounds = !_parentStage->cylindricalY() && _panDelta.y != 0;
 	if (canBeOutOfVerticalBounds) {
 		int16 candidateBottomBoundary = getBbox().height() + candidate.y;
 		bool cameraPastBottomBoundary = _parentStage->extent().y < candidateBottomBoundary;
+<<<<<<< Updated upstream
 		bool cameraPastTopBoundary = candidate.y < 0;
 		if (cameraPastBottomBoundary || cameraPastTopBoundary) {
+=======
+		if (cameraPastBottomBoundary) {
+			result = false;
+		} else if (candidate.y < 0) {
+>>>>>>> Stashed changes
 			result = false;
 		}
 		debugC(6, kDebugCamera, "[%s] %s: %s [bottomBoundary: %d, extent: %d]", debugName(), __func__, result ? "true" : "false", candidateBottomBoundary, _parentStage->extent().y);
@@ -706,10 +890,17 @@ double CameraActor::percentComplete() {
 
 	case kCameraPanToByTime: {
 		const double MILLISECONDS_IN_ONE_SECOND = 1000.0;
+<<<<<<< Updated upstream
 		uint currentRuntime = g_engine->getTotalPlayTime();
 		uint elapsedTime = currentRuntime - _panStartTime;
 		double elapsedSeconds = elapsedTime / MILLISECONDS_IN_ONE_SECOND;
 		percentValue = elapsedSeconds / _totalPanDuration;
+=======
+		uint currentRuntime = g_system->getMillis();
+		uint elapsedTime = currentRuntime - _startTime;
+		double elapsedSeconds = elapsedTime / MILLISECONDS_IN_ONE_SECOND;
+		percentValue = elapsedSeconds / _panDuration;
+>>>>>>> Stashed changes
 		break;
 	}
 
@@ -722,6 +913,7 @@ double CameraActor::percentComplete() {
 	return percentValue;
 }
 
+<<<<<<< Updated upstream
 Common::Rect CameraActor::getAdvanceRect() {
 	Common::Rect viewportBounds = getViewportBounds();
 	Common::Point viewportBoundsOrigin = viewportBounds.origin();
@@ -764,4 +956,6 @@ Common::Rect CameraActor::getAdvanceRect() {
 	return advanceRect;
 }
 
+=======
+>>>>>>> Stashed changes
 } // End of namespace MediaStation

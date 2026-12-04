@@ -52,9 +52,12 @@ MediaStationEngine::MediaStationEngine(OSystem *syst, const ADGameDescription *g
 		Common::String directoryGlob = directoryGlobs[i];
 		SearchMan.addSubDirectoryMatching(_gameDataDir, directoryGlob, 0, 5);
 	}
+
+	_channelIdent = MKTAG('i', 'g', 'o', 'd'); // ImtGod
 }
 
 MediaStationEngine::~MediaStationEngine() {
+<<<<<<< Updated upstream
 	// The base Engine cleans up the debugger.
 	_imtGod->destroyAllContexts();
 	delete _deviceOwner;
@@ -74,23 +77,77 @@ MediaStationEngine::~MediaStationEngine() {
 	delete _timerService;
 	delete _eventLoop;
 	delete _profile;
+=======
+	for (auto it = _loadedContexts.begin(); it != _loadedContexts.end(); ++it) {
+		destroyContext(it->_value->_id, false);
+	}
+	_loadedContexts.clear();
+
+	// Only delete the document actor.
+	// The root stage is deleted from stage director, and
+	// the other actors are deleted from their contexts.
+	destroyActor(DocumentActor::DOCUMENT_ACTOR_ID);
+
+	delete _displayManager;
+	_displayManager = nullptr;
+
+	delete _cursorManager;
+	_cursorManager = nullptr;
+
+	delete _functionManager;
+	_functionManager = nullptr;
+
+	delete _document;
+	_document = nullptr;
+
+	delete _deviceOwner;
+	_deviceOwner = nullptr;
+
+	delete _stageDirector;
+	_stageDirector = nullptr;
+
+	unregisterWithStreamManager();
+	delete _streamFeedManager;
+	_streamFeedManager = nullptr;
+
+	delete _profile;
+	_profile = nullptr;
+
+	_contextReferences.clear();
+	_streamMap.clear();
+	_engineResourceDeclarations.clear();
+	_screenReferences.clear();
+	_fileMap.clear();
+	_actors.clear();
+>>>>>>> Stashed changes
 }
 
 Actor *ImtGod::getActorById(uint actorId) {
 	return _actors.getValOrDefault(actorId);
 }
 
+<<<<<<< Updated upstream
 Actor *ImtGod::getActorByIdAndType(uint actorId, ActorType expectedType) {
 	Actor *actor = getActorById(actorId);
 	if (actor == nullptr) {
 		error("[%s] %s: Actor doesn't exist", _vm->formatActorName(actorId).c_str(), __func__);
+=======
+Actor *MediaStationEngine::getActorByIdAndType(uint actorId, ActorType expectedType) {
+	Actor *actor = getActorById(actorId);
+	if (actor == nullptr) {
+		error("[%s] %s: Actor doesn't exist", g_engine->formatActorName(actorId).c_str(), __func__);
+>>>>>>> Stashed changes
 	} else if (actor->type() != expectedType) {
 		error("[%s] %s: Expected type %s, got %s", actor->debugName(), __func__, actorTypeToStr(actor->type()), actorTypeToStr(expectedType));
 	}
 	return actor;
 }
 
+<<<<<<< Updated upstream
 SpatialEntity *ImtGod::getSpatialEntityById(uint spatialEntityId) {
+=======
+SpatialEntity *MediaStationEngine::getSpatialEntityById(uint spatialEntityId) {
+>>>>>>> Stashed changes
 	Actor *actor = getActorById(spatialEntityId);
 	if (actor != nullptr) {
 		if (!actor->isSpatialActor()) {
@@ -101,8 +158,13 @@ SpatialEntity *ImtGod::getSpatialEntityById(uint spatialEntityId) {
 	return nullptr;
 }
 
+<<<<<<< Updated upstream
 ChannelClient *ImtGod::getChannelClientByChannelIdent(uint channelIdent) {
 	return _vm->getStreamFeedManager()->channelClientForChannel(channelIdent);
+=======
+ChannelClient *MediaStationEngine::getChannelClientByChannelIdent(uint channelIdent) {
+	return _streamFeedManager->channelClientForChannel(channelIdent);
+>>>>>>> Stashed changes
 }
 
 ScriptValue *ImtGod::getVariable(uint variableId) {
@@ -139,6 +201,7 @@ const char *MediaStationEngine::getAppName() const {
 	return _gameDescription->filesDescriptions[0].fileName;
 }
 
+<<<<<<< Updated upstream
 bool MediaStationEngine::hasFeature(EngineFeature f) const {
 	return (f == kSupportsReturnToLauncher);
 }
@@ -163,6 +226,57 @@ Common::Error MediaStationEngine::run() {
 	_deviceOwner = new ImtDeviceOwner;
 	_functionManager = new FunctionManager;
 	_displayUpdateManager = new DisplayUpdateManager;
+=======
+bool MediaStationEngine::isFirstGenerationEngine() {
+	return _versionInfo.major == 0;
+}
+
+Common::Error MediaStationEngine::run() {
+	initDisplayManager();
+	initCursorManager();
+	initFunctionManager();
+	initDocument();
+	initDeviceOwner();
+	initStageDirector();
+	initStreamFeedManager();
+	initProfile();
+	setupInitialStreamMap();
+
+	if (ConfMan.hasKey("entry_context")) {
+		// For development purposes, we can choose to start at an arbitrary context
+		// in this title. This might not work in all cases.
+		uint entryContextId = ConfMan.get("entry_context").asUint64();
+		warning("%s: Starting at user-requested context %d", __func__, entryContextId);
+		_document->beginTitle(entryContextId);
+	} else {
+		_document->beginTitle();
+	}
+
+	runEventLoop();
+	return Common::kNoError;
+}
+
+void MediaStationEngine::runEventLoop() {
+	while (true) {
+		dispatchSystemEvents();
+		if (shouldQuit()) {
+			break;
+		}
+		_document->process();
+
+		debugC(9, kDebugGraphics, "***** START SCREEN UPDATE ***");
+		for (auto it = _actors.begin(); it != _actors.end(); ++it) {
+			it->_value->process();
+		}
+		draw();
+		debugC(9, kDebugGraphics, "***** END SCREEN UPDATE ***");
+
+		g_system->delayMillis(10);
+	}
+}
+
+void MediaStationEngine::initDisplayManager() {
+>>>>>>> Stashed changes
 	_displayManager = new VideoDisplayManager(this);
 	_printManager = new PrintManager;
 	_document = new Document;
@@ -196,6 +310,7 @@ void MediaStationEngine::unregisterAudioSequence(AudioSequence *sequence) {
 	_activeAudioSequences.erase(sequence);
 }
 
+<<<<<<< Updated upstream
 void MediaStationEngine::serviceSounds() {
 	for (auto it = _activeAudioSequences.begin(); it != _activeAudioSequences.end(); ++it) {
 		AudioSequence *sequence = it->_value;
@@ -235,6 +350,95 @@ ImtGod::~ImtGod() {
 }
 
 void ImtGod::addConstructedActor(Actor *actorToAdd) {
+=======
+void MediaStationEngine::initDeviceOwner() {
+	_deviceOwner = new DeviceOwner();
+	_parameterClients.push_back(_deviceOwner);
+}
+
+void MediaStationEngine::initStageDirector() {
+	_stageDirector = new StageDirector;
+}
+
+void MediaStationEngine::initStreamFeedManager() {
+	_streamFeedManager = new StreamFeedManager;
+	registerWithStreamManager();
+}
+
+void MediaStationEngine::initProfile() {
+	_profile = new Profile();
+	_profile->load("PROFILE._ST");
+}
+
+void MediaStationEngine::setupInitialStreamMap() {
+	StreamInfo streamInfo;
+	streamInfo._actorId = 0;
+	streamInfo._fileId = MediaStationEngine::BOOT_STREAM_ID;
+	streamInfo._startOffsetInFile = 0;
+	_streamMap.setVal(streamInfo._fileId, streamInfo);
+
+	const Common::String BOOT_STM_FILENAME("BOOT.STM");
+	FileInfo fileInfo;
+	fileInfo._id = MediaStationEngine::BOOT_STREAM_ID;
+	fileInfo._name = BOOT_STM_FILENAME;
+	_fileMap.setVal(fileInfo._id, fileInfo);
+}
+
+void MediaStationEngine::dispatchSystemEvents() {
+	while (g_system->getEventManager()->pollEvent(_event)) {
+		debugC(9, kDebugEvents, "\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");
+		debugC(9, kDebugEvents, "@@@@   Dispatching system events");
+		debugC(9, kDebugEvents, "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n");
+
+		switch (_event.type) {
+		case Common::EVENT_MOUSEMOVE:
+			_stageDirector->handleMouseMovedEvent(_event);
+			break;
+
+		case Common::EVENT_KEYDOWN:
+			_stageDirector->handleKeyboardEvent(_event);
+			break;
+
+		case Common::EVENT_LBUTTONDOWN:
+			_stageDirector->handleMouseDownEvent(_event);
+			break;
+
+		case Common::EVENT_LBUTTONUP:
+			_stageDirector->handleMouseUpEvent(_event);
+			break;
+
+		case Common::EVENT_FOCUS_LOST:
+			_stageDirector->handleMouseOutOfFocusEvent(_event);
+			break;
+
+		case Common::EVENT_RBUTTONDOWN:
+			// We are using the right button as a quick exit since the Media
+			// Station engine doesn't seem to use the right button itself.
+			warning("%s: EVENT_RBUTTONDOWN: Quitting for development purposes", __func__);
+			quitGame();
+			break;
+
+		default:
+			// Avoid warnings about unimplemented cases by having an explicit
+			// default case.
+			break;
+		}
+	}
+}
+
+void MediaStationEngine::draw(bool dirtyOnly) {
+	if (dirtyOnly) {
+		_stageDirector->drawDirtyRegion();
+	} else {
+		_stageDirector->drawAll();
+	}
+	_stageDirector->clearDirtyRegion();
+	_displayManager->updateScreen();
+	_displayManager->doTransitionOnSync();
+}
+
+void MediaStationEngine::registerActor(Actor *actorToAdd) {
+>>>>>>> Stashed changes
 	if (getActorById(actorToAdd->id())) {
 		error("[%s] %s: Already defined in this title", actorToAdd->debugName(), __func__);
 	}
@@ -248,6 +452,7 @@ void ImtGod::destroyActor(uint actorId) {
 		delete _actors[actorId];
 		_actors.erase(actorId);
 	} else {
+<<<<<<< Updated upstream
 		warning("[%s] %s: Not currently loaded", _vm->formatActorName(actorId).c_str(), __func__);
 	}
 }
@@ -293,6 +498,46 @@ void ImtGod::clearAllContextLocks() {
 }
 
 void ImtGod::destroyActorsInContext(uint contextId) {
+=======
+		warning("[%s] %s: Not currently loaded", formatActorName(actorId).c_str(), __func__);
+	}
+}
+
+void MediaStationEngine::destroyContext(uint contextId, bool eraseFromLoadedContexts) {
+	debugC(5, kDebugScript, "%s: Context %d", __func__, contextId);
+	Context *context = _loadedContexts.getValOrDefault(contextId);
+	if (context == nullptr) {
+		warning("%s: Attempted to unload context %d that is not currently loaded", __func__, contextId);
+		return;
+	}
+
+	getRootStage()->deleteChildrenFromContextId(contextId);
+	destroyActorsInContext(contextId);
+	_functionManager->deleteFunctionsForContext(contextId);
+
+	delete context;
+	if (eraseFromLoadedContexts) {
+		// If we are deleting all contexts at once, we don't want to actually do this,
+		// as it will mess up our iterators - the whole structure should be cleared after this.
+		_loadedContexts.erase(contextId);
+	}
+}
+
+bool MediaStationEngine::contextIsLocked(uint contextId) {
+	for (auto it = _loadedContexts.begin(); it != _loadedContexts.end(); ++it) {
+		uint id = it->_key;
+		ContextReference contextReference = _contextReferences.getVal(id);
+		for (uint childContextId : contextReference._parentContextIds) {
+			if (childContextId == contextId) {
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+void MediaStationEngine::destroyActorsInContext(uint contextId) {
+>>>>>>> Stashed changes
 	// Collect actors to remove first, then delete them.
 	// This is necessary because calling erase on a hashmap invalidates
 	// the iterators, so collecting them all first makes more sense.
@@ -334,7 +579,11 @@ void ImtGod::readUnrecognizedFromStream(Chunk &chunk, uint sectionType) {
 	}
 }
 
+<<<<<<< Updated upstream
 void ImtGod::readChunk(Chunk &chunk) {
+=======
+void MediaStationEngine::readChunk(Chunk &chunk) {
+>>>>>>> Stashed changes
 	StreamType streamType = static_cast<StreamType>(chunk.readTypedUint16());
 	switch (streamType) {
 	case kDocumentDefStream:

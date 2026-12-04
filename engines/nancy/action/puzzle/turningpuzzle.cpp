@@ -473,6 +473,7 @@ void TurningPuzzle::execute() {
 			}
 			_objectCurrentlyTurning = -1;
 			_turnFrameID = 0;
+<<<<<<< Updated upstream
 		} else if (_timeLimit && g_nancy->getTotalPlayTime() > _timeoutTime) {
 			// Out of time: the puzzle plays its own sound, then sends the player elsewhere.
 			_timedOut = true;
@@ -481,6 +482,8 @@ void TurningPuzzle::execute() {
 			_solveState = kWaitForSound;
 			_objectCurrentlyTurning = -1;
 			_turnFrameID = 0;
+=======
+>>>>>>> Stashed changes
 		}
 
 		break;

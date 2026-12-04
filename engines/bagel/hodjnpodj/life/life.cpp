@@ -323,7 +323,11 @@ void CLife::evolution(CDC *pDC) {
 	CPoint sprite_loc;                  // center location of sprite on board
 	int i;                              // used to gen random village
 	int row, col;                           // indexs help find board cell
+<<<<<<< Updated upstream
 	colony colonyCopy(pColony->row(), pColony->col());
+=======
+	colony colonyCopy((*pColony).row(), (*pColony).col());
+>>>>>>> Stashed changes
 
 	// make copy of original pColony for later ref
 	colonyCopy = (*pColony);
@@ -337,7 +341,11 @@ void CLife::evolution(CDC *pDC) {
 	m_dScore = ((double) m_nCumLife) / ((double) m_nYears);
 
 	//Evolve internal board
+<<<<<<< Updated upstream
 	pColony->evolve(colonyCopy);
+=======
+	(*pColony).evolve(colonyCopy);
+>>>>>>> Stashed changes
 
 	// update score
 	if (m_nCumLife > LARGE && bIsInfiniteTurns) { // This prevents int overflow
@@ -351,12 +359,21 @@ void CLife::evolution(CDC *pDC) {
 
 	//Update visual board
 	if (colonyCopy != (*pColony))
+<<<<<<< Updated upstream
 		for (row = 0; row < pColony->row(); row++)
 			for (col = 0; col < pColony->col(); col++) {
 				pSprite = CSprite::GetSpriteChain();
 
 				// Any change for this particular cell?
 				if (colonyCopy.islife(row, col) == pColony->islife(row, col))
+=======
+		for (row = 0; row < (*pColony).row(); row++)
+			for (col = 0; col < (*pColony).col(); col++) {
+				pSprite = CSprite::GetSpriteChain();
+
+				// Any change for this particular cell?
+				if (colonyCopy.islife(row, col) == (*pColony).islife(row, col))
+>>>>>>> Stashed changes
 					continue;  // no change -- loop
 
 				if (pColony->islife(row, col)) { //Need to put a sprite there?

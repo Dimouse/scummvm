@@ -42,7 +42,12 @@ Room::Room(World *world, SeekableReadStream &stream)
 	if (g_engine->isV1()) {
 		readRoomV1(stream);
 		readObjects(stream);
+<<<<<<< Updated upstream
 	} else
+=======
+	}
+	else
+>>>>>>> Stashed changes
 		readRoomV2and3(stream, false);
 	initBackground();
 }
@@ -68,18 +73,28 @@ static ObjectBase *readRoomObject(Room *room, const String &type, SeekableReadSt
 	}
 	else if (type == InternetMenuButton::kClassName)
 		return new InternetMenuButton(room, stream);
+<<<<<<< Updated upstream
 	else if (type == OptionsMenuButton::kClassName) {
 		if (g_engine->isV2())
 			return new OptionsMenuButtonV2(room, stream);
 		else
 			return new OptionsMenuButton(room, stream);
 	}
+=======
+	else if (type == OptionsMenuButton::kClassName)
+		return new OptionsMenuButton(room, stream);
+>>>>>>> Stashed changes
 	else if (type == EditBox::kClassName) {
 		if (g_engine->isV2())
 			return new EditBoxV2(room, stream);
 		else
 			return new EditBoxV3(room, stream);
+<<<<<<< Updated upstream
 	} else if (type == PushButton::kClassName)
+=======
+	}
+	else if (type == PushButton::kClassName)
+>>>>>>> Stashed changes
 		return new PushButton(room, stream);
 	else if (type == CheckBox::kClassName)
 		return new CheckBox(room, stream);
@@ -90,7 +105,12 @@ static ObjectBase *readRoomObject(Room *room, const String &type, SeekableReadSt
 			return new SlideButtonV2(room, stream);
 		else
 			return new SlideButtonV3(room, stream);
+<<<<<<< Updated upstream
 	} else if (type == IRCWindow::kClassName)
+=======
+	}
+	else if (type == IRCWindow::kClassName)
+>>>>>>> Stashed changes
 		return new IRCWindow(room, stream);
 	else if (type == MessageBox::kClassName)
 		return new MessageBox(room, stream);
@@ -786,8 +806,13 @@ bool World::loadWorldFileV2(const char *path) {
 	};
 	readGlobalAnim(GlobalAnimationKind::GeneralFont, GlobalAnimationKind::DialogFont);
 	readGlobalAnim(GlobalAnimationKind::Cursor, GlobalAnimationKind::Count);
+<<<<<<< Updated upstream
 	readGlobalAnim(GlobalAnimationKind::FilemonIcon, GlobalAnimationKind::FilemonDisabledIcon);
 	readGlobalAnim(GlobalAnimationKind::MortadeloIcon, GlobalAnimationKind::MortadeloDisabledIcon);
+=======
+	readGlobalAnim(GlobalAnimationKind::MortadeloIcon, GlobalAnimationKind::MortadeloDisabledIcon);
+	readGlobalAnim(GlobalAnimationKind::FilemonIcon, GlobalAnimationKind::FilemonDisabledIcon);
+>>>>>>> Stashed changes
 	readGlobalAnim(GlobalAnimationKind::InventoryIcon, GlobalAnimationKind::InventoryDisabledIcon);
 
 	readRooms(file);
@@ -952,11 +977,14 @@ void World::loadLocalizedNames() {
 		// key#value
 		while (lineStart < fileEnd) {
 			char *lineEnd = find(lineStart, fileEnd, '\n');
+<<<<<<< Updated upstream
 			if (isEmptyLine(lineStart, lineEnd)) {
 				// empty lines are only in Corvino/Balones/Mamelucos
 				lineStart = lineEnd + 1;
 				continue;
 			}
+=======
+>>>>>>> Stashed changes
 			char *keyEnd = find(lineStart, lineEnd, '#');
 			if (keyEnd == lineStart || keyEnd == lineEnd || keyEnd + 1 == lineEnd)
 				error("Invalid localized name line separator");
@@ -1035,7 +1063,11 @@ GameFileReference World::readFileRef(SeekableReadStream &stream) const {
 		stream.skip(size);
 		return { name, (uint32)_files.size(), offset, size };
 	} else
+<<<<<<< Updated upstream
 		return GameFileReference(g_engine->game().reencodePath(name));
+=======
+		return GameFileReference(reencode(name));
+>>>>>>> Stashed changes
 }
 
 ScopedPtr<SeekableReadStream> World::openFileRef(const GameFileReference &ref) const {
@@ -1073,7 +1105,11 @@ public:
 		// e.g. c:\myf2000\textos\dialogos.txt
 		// but the filenames alone do not clash so we flatten everything
 
+<<<<<<< Updated upstream
 		skipVarString(*_file);
+=======
+		skipVarString(*file);
+>>>>>>> Stashed changes
 		uint32 totalSize = _file->readUint32LE();
 		int64 endPosition = _file->pos() + totalSize;
 		_file->skip(2);
@@ -1091,7 +1127,12 @@ public:
 			if (lastSep == String::npos)
 				lastSep = 0;
 			auto fileName = String::format("%s.%s", fullPath.c_str() + lastSep, extension.c_str());
+<<<<<<< Updated upstream
 			_members.emplace_back(new EmbeddedArchiveMember(fileName, *this, fileOffset, fileOffset + fileSize)); //-V1023
+=======
+			_members.emplace_back(
+				new EmbeddedArchiveMember(fileName, *this, fileOffset, fileOffset + fileSize));
+>>>>>>> Stashed changes
 		}
 
 		if (_file->pos() > endPosition)

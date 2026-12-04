@@ -34,7 +34,11 @@ namespace MediaStation {
 enum Platform {
 	kPlatformParamTokenUnknown = 0,
 	kPlatformParamTokenWindows = 0x76D,
+<<<<<<< Updated upstream
 	kPlatformParamTokenMacintosh = 0x76E
+=======
+	kPlatformParakTokenMacintosh = 0x76E
+>>>>>>> Stashed changes
 };
 
 class ScriptFunction {
@@ -74,6 +78,7 @@ public:
 	ScriptFunction *getFunctionById(uint functionId);
 	void deleteFunctionsForContext(uint contextId);
 
+<<<<<<< Updated upstream
 	MazeMinigame::Maze *_maze = nullptr;
 	CheckersMinigame::Checkers *_checkers = nullptr;
 
@@ -83,6 +88,10 @@ private:
 	Common::HashMap<uint, ScriptFunction *> _functions;
 	uint32 _timedIntervalStartInMs = 0.0;
 	Common::HashMap<Common::String, Common::HashMap<Common::String, ScriptValue>> _registry;
+=======
+private:
+	Common::HashMap<uint, ScriptFunction *> _functions;
+>>>>>>> Stashed changes
 
 	void script_GetPlatform(Common::Array<ScriptValue> &args, ScriptValue &returnValue);
 	void script_Random(Common::Array<ScriptValue> &args, ScriptValue &returnValue);
@@ -100,6 +109,7 @@ private:
 	void script_GetRegistry(Common::Array<ScriptValue> &args, ScriptValue &returnValue);
 	void script_SetProfile(Common::Array<ScriptValue> &args, ScriptValue &returnValue);
 	void script_DebugPrint(Common::Array<ScriptValue> &args, ScriptValue &returnValue);
+<<<<<<< Updated upstream
 	void script_EffectTransition(Common::Array<ScriptValue> &args, ScriptValue &returnValue);
 
 	// Barbie.
@@ -117,6 +127,18 @@ private:
 
 	// Puzzle Castle.
 	void script_MoveSophie(Common::Array<ScriptValue> &args, ScriptValue &returnValue);
+=======
+
+	// 101 Dalmatians.
+	void script_MazeGenerate(Common::Array<ScriptValue> &args, ScriptValue &returnValue);
+	void script_MazeApplyMoveMask(Common::Array<ScriptValue> &args, ScriptValue &returnValue);
+	void script_MazeSolve(Common::Array<ScriptValue> &args, ScriptValue &returnValue);
+	void script_BeginTimedInterval(Common::Array<ScriptValue> &args, ScriptValue &returnValue);
+	void script_EndTimedInterval(Common::Array<ScriptValue> &args, ScriptValue &returnValue);
+
+	// IBM/Crayola.
+	void script_Drawing(Common::Array<ScriptValue> &args, ScriptValue &returnValue);
+>>>>>>> Stashed changes
 };
 
 } // End of namespace MediaStation

@@ -407,12 +407,17 @@ void Search::drawTreasure() {
 
 void Search::drawItem() {
 	Treasure &treasure = g_globals->_treasure;
+<<<<<<< Updated upstream
 	_lineNum = 0;
 
 	// Only remove the treasure item once somebody can carry it,
 	// otherwise it's lost when every backpack is full
 	if (treasure.hasItems()) {
 		Character *recipient = nullptr;
+=======
+	int itemId = treasure.removeItem();
+	_lineNum = 0;
+>>>>>>> Stashed changes
 
 		for (uint i = 0; i < g_globals->_party.size(); ++i) {
 			Character &c = g_globals->_party[i];
@@ -445,11 +450,23 @@ void Search::drawItem() {
 			if (treasure.hasItems()) {
 				delaySeconds(2);
 				return;
+<<<<<<< Updated upstream
+=======
+			} else {
+				// Finished final item, so go down below to switch to items done
+				break;
+>>>>>>> Stashed changes
 			}
 		}
 	}
 
+<<<<<<< Updated upstream
 	// Finished the final item. Keep the existing acknowledgement timing.
+=======
+	// At this point we've either displayed the up to 3 item
+	// lines (in addition to gold and/or gems), or the party's backpacks
+	// were completely full up. Wait for 7 seconds and close the view
+>>>>>>> Stashed changes
 	setMode(GET_ITEMS_DONE);
 	delaySeconds(7);
 }

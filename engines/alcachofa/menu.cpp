@@ -119,6 +119,7 @@ void MenuV1::updateOpeningMenu() {
 	Menu::updateOpeningMenu();
 	if (willOpen)
 		switchToState(MainMenuAction::ConfirmSavestate);
+<<<<<<< Updated upstream
 }
 
 void MenuV2::updateOpeningMenu() {
@@ -126,6 +127,8 @@ void MenuV2::updateOpeningMenu() {
 	Menu::updateOpeningMenu();
 	if (willOpen)
 		toggleMessageBox(false);
+=======
+>>>>>>> Stashed changes
 }
 
 static int parseSavestateSlot(const String &filename) {
@@ -168,6 +171,7 @@ void MenuV1::updateSelectedSavefile(bool hasJustSaved) {
 	captureObject->toggle(isInCorrectState && !isOnNewSlot());
 }
 
+<<<<<<< Updated upstream
 void MenuV2::updateSelectedSavefile(bool hasJustSaved) {
 	Menu::updateSelectedSavefile(hasJustSaved);
 
@@ -190,6 +194,20 @@ void MenuV3::updateSelectedSavefile(bool hasJustSaved) {
 	getButton("CARGAR").isInteractable() = !isOnNewSlot();
 	getButton("ANTERIOR").toggle(_selectedSavefileI > 0);
 	getButton("SIGUIENTE").toggle(!isOnNewSlot());
+=======
+void MenuV3::updateSelectedSavefile(bool hasJustSaved) {
+	Menu::updateSelectedSavefile(hasJustSaved);
+
+	auto getButton = [ ] (const char *name) {
+		MenuButton *button = dynamic_cast<MenuButton *>(g_engine->player().currentRoom()->getObjectByName(name));
+		scumm_assert(button != nullptr);
+		return button;
+	};
+
+	getButton("CARGAR")->isInteractable() = !isOnNewSlot();
+	getButton("ANTERIOR")->toggle(_selectedSavefileI > 0);
+	getButton("SIGUIENTE")->toggle(!isOnNewSlot());
+>>>>>>> Stashed changes
 }
 
 bool Menu::tryReadOldSavefile() {
@@ -253,10 +271,15 @@ void Menu::triggerMainMenuAction(MainMenuAction action) {
 		g_engine->fadeExit();
 		break;
 	case MainMenuAction::NewGame:
+<<<<<<< Updated upstream
 		// this action is unused just like the only room it would appear: MENUPRINCIPALINICIO
 		// it also breaks the engine in very funny ways so let's not do anything instead
 		// g_engine->script().createProcess(MainCharacterKind::None, g_engine->world().initScriptName());
 		warning("MainMenuAction::NewGame triggered!");
+=======
+		// this action might be unused just like the only room it would appear: MENUPRINCIPALINICIO
+		g_engine->script().createProcess(MainCharacterKind::None, g_engine->world().initScriptName());
+>>>>>>> Stashed changes
 		break;
 	default:
 		g_engine->game().unknownMenuAction((int32)action);
@@ -306,7 +329,11 @@ void MenuV1::triggerMainMenuAction(MainMenuAction action) {
 	}
 }
 
+<<<<<<< Updated upstream
 void MenuV2::triggerMainMenuAction(MainMenuAction action) {
+=======
+void MenuV3::triggerMainMenuAction(MainMenuAction action) {
+>>>>>>> Stashed changes
 	switch (action) {
 	case MainMenuAction::NextSave:
 		if (_selectedSavefileI < _savefiles.size()) {
@@ -320,6 +347,7 @@ void MenuV2::triggerMainMenuAction(MainMenuAction action) {
 			updateSelectedSavefile(false);
 		}
 		break;
+<<<<<<< Updated upstream
 	case MainMenuAction::Exit:
 		toggleMessageBox(true);
 		break;
@@ -351,6 +379,10 @@ void MenuV3::triggerMainMenuAction(MainMenuAction action) {
 		break;
 	default:
 		Menu::triggerMainMenuAction(action);
+=======
+	default:
+		Menu::triggerMainMenuAction(action);
+>>>>>>> Stashed changes
 		break;
 	}
 }
@@ -403,7 +435,11 @@ void Menu::openOptionsMenu() {
 
 void MenuV1::setOptionsState() {}
 
+<<<<<<< Updated upstream
 void MenuV2::setOptionsState() {
+=======
+void MenuV3::setOptionsState() {
+>>>>>>> Stashed changes
 	Config &config = g_engine->config();
 	Room *optionsMenu = g_engine->world().getRoomByName("MENUOPCIONES");
 	scumm_assert(optionsMenu != nullptr);
@@ -539,6 +575,7 @@ void MenuV1::switchToState(MainMenuAction state) {
 	}
 }
 
+<<<<<<< Updated upstream
 void MenuV2::toggleMessageBox(bool show) {
 	auto getButton = [&] (const char *name) -> MenuButton& {
 		return g_engine->player().currentRoom()->getRequiredObjectByName<MenuButton>(name);
@@ -557,4 +594,6 @@ void MenuV2::toggleMessageBox(bool show) {
 	getButton("SALIR").toggle(!show);
 }
 
+=======
+>>>>>>> Stashed changes
 }

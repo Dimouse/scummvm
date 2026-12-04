@@ -58,9 +58,14 @@ void Player::resetCursor() {
 }
 
 void Player::updateCursor() {
+<<<<<<< Updated upstream
 	if (g_engine->isV2())
 		_cursorFrameI = g_engine->config().cursor();
 	else if (g_engine->isV1() || g_engine->menu().isOpen())
+=======
+	// TODO: V2 has additional cursor frames. How are they used?
+	if (g_engine->isV1() || g_engine->isV2() || g_engine->menu().isOpen())
+>>>>>>> Stashed changes
 		_cursorFrameI = 0;
 	else if (_selectedObject == nullptr)
 		_cursorFrameI = !g_engine->input().isMouseLeftDown() || _pressedObject != nullptr ? 6 : 7;
@@ -354,6 +359,7 @@ void Player::setActiveCharacter(MainCharacterKind kind) {
 }
 
 bool Player::isAllowedToOpenMenu() {
+<<<<<<< Updated upstream
 	return
 		!g_engine->menu().isOpen() &&
 		!g_engine->isInSpecialGameLoop() &&
@@ -372,6 +378,11 @@ Room *Player::lastGameRoom() const {
 
 	// save from ScumnmVM global menu or autosave in normal gameplay
 	return currentRoom(); // this *could* still return nullptr but only at the very start of the engine	
+=======
+	return !g_engine->menu().isOpen() &&
+		   g_engine->game().isAllowedToOpenMenu() &&
+		   !_isInTemporaryRoom; // we cannot reliably store this state across multiple room changes
+>>>>>>> Stashed changes
 }
 
 void Player::syncGame(Serializer &s) {

@@ -287,11 +287,14 @@ int16 loadVepciData() {
 }
 
 Graphics::Surface *loadFond(void) {
+<<<<<<< Updated upstream
 	if (g_vm->_videoMode == Common::kRenderEGA)
 		return ega_loadFond("FOND.EGA");
 	// Amiga FOND.BIN is the same planar format as EGA
 	if (g_vm->getPlatform() == Common::kPlatformAmiga)
 		return ega_loadFond("FOND.BIN");
+=======
+>>>>>>> Stashed changes
 	return loadSplash("FOND.BIN");
 }
 

@@ -4,8 +4,11 @@ MODULE_OBJS := \
 	3do_decoder.o \
 	4xm_decoder.o \
 	4xm_utils.o \
+<<<<<<< Updated upstream
 	asf.o \
 	asf_decoder.o \
+=======
+>>>>>>> Stashed changes
 	avi_decoder.o \
 	dxa_decoder.o \
 	flic_decoder.o \

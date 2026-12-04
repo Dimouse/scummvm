@@ -33,6 +33,7 @@
 
 namespace PhoenixVR {
 
+<<<<<<< Updated upstream
 static Common::String flattenSaveText(const Common::String &text) {
 	Common::String result = text;
 	for (uint i = 0; i < result.size(); ++i) {
@@ -42,6 +43,8 @@ static Common::String flattenSaveText(const Common::String &text) {
 	return result;
 }
 
+=======
+>>>>>>> Stashed changes
 static const ADExtraGuiOptionsMap optionsList[] = {
 	{GAMEOPTION_ORIGINAL_SAVELOAD,
 	 {_s("Use original save/load screens"),
@@ -159,7 +162,11 @@ SaveStateDescriptor PhoenixVRMetaEngine::querySaveMetaInfos(const char *target, 
 	SaveStateDescriptor desc;
 	desc.setSaveSlot(slotIdx);
 	desc.setDeletableFlag(true);
+<<<<<<< Updated upstream
 	desc.setDescription(PhoenixVR::flattenSaveText(state.game) + " " + PhoenixVR::flattenSaveText(state.info));
+=======
+	desc.setDescription(state.game + " " + state.info);
+>>>>>>> Stashed changes
 	Graphics::PixelFormat rgb565(2, 5, 6, 5, 0, 11, 5, 0, 0);
 	desc.setThumbnail(state.getThumbnail(rgb565, 160));
 	return desc;

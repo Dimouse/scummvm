@@ -40,7 +40,10 @@ enum DebugChannels {
 	kDebugEvents,
 	kDebugLoading,
 	kDebugSpriteMovie,
+<<<<<<< Updated upstream
 	kDebugMinigame,
+=======
+>>>>>>> Stashed changes
 };
 
 } // End of namespace MediaStation

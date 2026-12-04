@@ -41,23 +41,36 @@ QuizPuzzle::~QuizPuzzle() {
 	g_nancy->_input->setVKEnabled(false);
 	g_nancy->_sound->stopSound(_correctSound);
 	g_nancy->_sound->stopSound(_wrongSound);
+<<<<<<< Updated upstream
 	g_nancy->_sound->stopSound(_solveSound);
+=======
+	g_nancy->_sound->stopSound(_doneSound);
+>>>>>>> Stashed changes
 	g_nancy->_sound->stopSound(_activeBoxSound);
 }
 
 void QuizPuzzle::init() {
+<<<<<<< Updated upstream
 	// The text goes where the viewport is on the screen
 	Common::Rect screenClip = NancySceneState.getViewport().getScreenPosition();
 	const uint16 sceneId = NancySceneState.getSceneInfo().sceneID;
 	if (g_nancy->getGameType() == kGameTypeNancy9 && (sceneId == 6441 || sceneId == 6443))
 		screenClip.right += 20; // WORKAROUND for chess puzzle in Nancy 9: the rightmost answer box is partially off-screen
+=======
+	Common::Rect screenClip = NancySceneState.getViewport().getBounds();
+>>>>>>> Stashed changes
 	_screenPosition = screenClip;
 	_drawSurface.create(screenClip.width(), screenClip.height(), g_nancy->_graphics->getInputPixelFormat());
 	_drawSurface.clear(g_nancy->_graphics->getTransColor());
 	setTransparent(true);
 
+<<<<<<< Updated upstream
 	g_nancy->_input->setVKEnabled(!_isDisplayOnly);
 	PuzzleRecord::init();
+=======
+	g_nancy->_input->setVKEnabled(true);
+	RenderObject::init();
+>>>>>>> Stashed changes
 }
 
 // ---- Nancy 8 data format ----
@@ -75,6 +88,7 @@ void QuizPuzzle::init() {
 // 0x243   49    doneSound (readNormal)
 // 0x274   30    done subtitle (skip)
 // 0x292   25    cancelScene
+<<<<<<< Updated upstream
 // 0x2AB   16    unused; the record is a fixed 699 bytes
 void QuizPuzzle::readDataNancy8(Common::SeekableReadStream &stream) {
 	_fontID            = stream.readUint16LE();
@@ -122,6 +136,41 @@ void QuizPuzzle::readDataNancy8(Common::SeekableReadStream &stream) {
 }
 
 // ---- Nancy 9 - Nancy 14 data format ----
+=======
+void QuizPuzzle::readDataOld(Common::SeekableReadStream &stream) {
+	_fontID            = stream.readUint16LE();
+	_cursorBlinkInterval = stream.readUint16LE();
+	_numBoxes          = stream.readUint16LE();
+
+	for (int i = 0; i < 5; ++i) {
+		readRect(stream, _boxRects[i]);
+	}
+
+	char answerBuf[20];
+	for (int i = 0; i < 5; ++i) {
+		for (int j = 0; j < 3; ++j) {
+			stream.read(answerBuf, 20);
+			answerBuf[19] = '\0';
+			_answers[i][j] = answerBuf;
+		}
+		_answerFlags[i] = stream.readSint16LE();
+	}
+
+	_correctSound.readNormal(stream);
+	stream.skip(30); // correct subtitle
+
+	_wrongSound.readNormal(stream);
+	stream.skip(30); // wrong subtitle
+
+	_solveScene.readData(stream);
+	_doneSound.readNormal(stream);
+	stream.skip(30); // done subtitle
+
+	_cancelScene.readData(stream);
+}
+
+// ---- Nancy 9+ data format ----
+>>>>>>> Stashed changes
 // Header (0xB2 bytes):
 // 0x00  2   fontID
 // 0x02  2   blinkInterval
@@ -131,7 +180,11 @@ void QuizPuzzle::readDataNancy8(Common::SeekableReadStream &stream) {
 // 0x32  49  doneSound (readNormal)
 // 0x63  30  done subtitle (skip)
 // 0x81  25  cancelScene
+<<<<<<< Updated upstream
 // 0x9A  16  exitHotspot rect (4×sint32)
+=======
+// 0x9A  16  unknown (skip)
+>>>>>>> Stashed changes
 // 0xAA  2   correctSoundChannel
 // 0xAC  2   wrongSoundChannel
 // 0xAE  1   skipEmptyOnEnter flag
@@ -147,7 +200,11 @@ void QuizPuzzle::readDataNancy8(Common::SeekableReadStream &stream) {
 // +0x8F  33  wrong sound name
 // +0xB0  2   wrong sound volume
 // +0xB2  30  wrong subtitle (skip)
+<<<<<<< Updated upstream
 void QuizPuzzle::readDataNancy9(Common::SeekableReadStream &stream) {
+=======
+void QuizPuzzle::readDataNew(Common::SeekableReadStream &stream) {
+>>>>>>> Stashed changes
 	_fontID            = stream.readUint16LE();
 	_cursorBlinkInterval = stream.readUint16LE();
 	_cursorChar        = stream.readByte();
@@ -158,6 +215,7 @@ void QuizPuzzle::readDataNancy9(Common::SeekableReadStream &stream) {
 	_allowedChars = allowedBuf;
 
 	_solveScene.readData(stream);
+<<<<<<< Updated upstream
 	_solveSound.readNormal(stream);
 	_doneText = readSubtitleText(stream);
 
@@ -181,10 +239,34 @@ void QuizPuzzle::readDataNancy9(Common::SeekableReadStream &stream) {
 	for (uint i = 0; i < _boxes.size(); ++i) {
 		Box &box = _boxes[i];
 		readRect(stream, box.rect);
+=======
+	_doneSound.readNormal(stream);
+	stream.skip(30); // done subtitle
+
+	_cancelScene.readData(stream);
+	stream.skip(16); // unknown
+
+	_correctSoundChannel = stream.readUint16LE();
+	_wrongSoundChannel   = stream.readUint16LE();
+	_skipEmptyOnEnter    = (stream.readByte() != 0);
+	_autoCheck           = (stream.readByte() == 0); // 0 = auto-check ON
+	_numBoxes            = stream.readUint16LE();
+
+	if (_numBoxes > (uint16)kMaxBoxes) {
+		warning("QuizPuzzle: numBoxes %d exceeds maximum %d, clamping", _numBoxes, kMaxBoxes);
+		_numBoxes = kMaxBoxes;
+	}
+
+	char soundNameBuf[33];
+	char answerBuf[20];
+	for (int i = 0; i < _numBoxes; ++i) {
+		readRect(stream, _boxRects[i]);
+>>>>>>> Stashed changes
 
 		for (int j = 0; j < 3; ++j) {
 			stream.read(answerBuf, 20);
 			answerBuf[19] = '\0';
+<<<<<<< Updated upstream
 			if (answerBuf[0]) {
 				box.answers.push_back(answerBuf);
 				box.maxAnswerLength = MAX<uint16>(box.maxAnswerLength, box.answers.back().size());
@@ -374,10 +456,37 @@ void QuizPuzzle::readDataNancy16(Common::SeekableReadStream &stream) {
 
 		box.correctSound.readData(stream);
 		box.wrongSound.readData(stream);
+=======
+			_answers[i][j] = answerBuf;
+		}
+
+		_answerFlags[i] = stream.readSint16LE();
+
+		stream.read(soundNameBuf, 33);
+		soundNameBuf[32] = '\0';
+		_boxCorrectSoundName[i] = soundNameBuf;
+		_boxCorrectSoundVolume[i] = stream.readUint16LE();
+		stream.skip(30); // correct subtitle
+
+		stream.read(soundNameBuf, 33);
+		soundNameBuf[32] = '\0';
+		_boxWrongSoundName[i] = soundNameBuf;
+		_boxWrongSoundVolume[i] = stream.readUint16LE();
+		stream.skip(30); // wrong subtitle
+
+		// Precompute max answer length for auto-check mode
+		_boxMaxLen[i] = 0;
+		for (int j = 0; j < 3; ++j) {
+			uint16 len = (uint16)_answers[i][j].size();
+			if (len > _boxMaxLen[i])
+				_boxMaxLen[i] = len;
+		}
+>>>>>>> Stashed changes
 	}
 }
 
 void QuizPuzzle::readData(Common::SeekableReadStream &stream) {
+<<<<<<< Updated upstream
 	if (g_nancy->getGameType() == kGameTypeNancy8) {
 		readDataNancy8(stream);
 	} else if (g_nancy->getGameType() >= kGameTypeNancy16) {
@@ -457,12 +566,26 @@ void QuizPuzzle::showBoxSubtitle(const Common::String &perBoxText, const Common:
 void QuizPuzzle::executeNancy8() {
 	Box &box = _boxes[_currentBox];
 
+=======
+	if (g_nancy->getGameType() == kGameTypeNancy8)
+		readDataOld(stream);
+	else
+		readDataNew(stream);
+}
+
+// ---- Nancy 8 state machine ----
+void QuizPuzzle::executeOld() {
+>>>>>>> Stashed changes
 	switch (_internalState) {
 	case kTyping: {
 		if (_hasNewKey) {
 			_hasNewKey = false;
 
+<<<<<<< Updated upstream
 			Common::String &text = box.typedText;
+=======
+			Common::String &text = _typedText[_currentBox];
+>>>>>>> Stashed changes
 			bool hadCursor = !text.empty() && text.lastChar() == '-';
 			if (hadCursor)
 				text.deleteLastChar();
@@ -482,7 +605,11 @@ void QuizPuzzle::executeNancy8() {
 				}
 				_pendingReturn = false;
 			} else if (_pendingChar != 0) {
+<<<<<<< Updated upstream
 				if (text.size() < kMaxTypedLength)
+=======
+				if (text.size() < 16)
+>>>>>>> Stashed changes
 					text += _pendingChar;
 				drawText();
 				_pendingChar = 0;
@@ -493,7 +620,11 @@ void QuizPuzzle::executeNancy8() {
 		Time now = g_nancy->getTotalPlayTime();
 		if (now >= _nextBlinkTime) {
 			_nextBlinkTime = now + _cursorBlinkInterval;
+<<<<<<< Updated upstream
 			Common::String &text = _boxes[_currentBox].typedText;
+=======
+			Common::String &text = _typedText[_currentBox];
+>>>>>>> Stashed changes
 			if (!text.empty() && text.lastChar() == '-')
 				text.deleteLastChar();
 			else
@@ -519,9 +650,13 @@ void QuizPuzzle::executeNancy8() {
 			_solved = checkAllSolved();
 			_internalState = _solved ? kStartDone : kTyping;
 		} else {
+<<<<<<< Updated upstream
 			g_nancy->_sound->loadSound(_correctSound);
 			g_nancy->_sound->playSound(_correctSound);
 			showSubtitle(_correctText);
+=======
+			g_nancy->_sound->playSound(_correctSound);
+>>>>>>> Stashed changes
 			_internalState = kWaitCorrect;
 		}
 		_nextBlinkTime = 0;
@@ -540,15 +675,23 @@ void QuizPuzzle::executeNancy8() {
 		break;
 
 	case kStartWrong: {
+<<<<<<< Updated upstream
 		box.typedText.clear();
+=======
+		_typedText[_currentBox].clear();
+>>>>>>> Stashed changes
 		drawText();
 
 		if (_wrongSound.name == "NO SOUND") {
 			_internalState = kTyping;
 		} else {
+<<<<<<< Updated upstream
 			g_nancy->_sound->loadSound(_wrongSound);
 			g_nancy->_sound->playSound(_wrongSound);
 			showSubtitle(_wrongText);
+=======
+			g_nancy->_sound->playSound(_wrongSound);
+>>>>>>> Stashed changes
 			_internalState = kWaitWrong;
 		}
 		break;
@@ -563,19 +706,31 @@ void QuizPuzzle::executeNancy8() {
 		break;
 
 	case kStartDone: {
+<<<<<<< Updated upstream
 		if (!hasSolveSound()) {
 			_internalState = kFinish;
 		} else {
 			playSolveSound();
 			showSubtitle(_doneText);
+=======
+		if (_doneSound.name == "NO SOUND") {
+			_internalState = kFinish;
+		} else {
+			g_nancy->_sound->playSound(_doneSound);
+>>>>>>> Stashed changes
 			_internalState = kWaitDone;
 		}
 		break;
 	}
 
 	case kWaitDone:
+<<<<<<< Updated upstream
 		if (!isSolveSoundPlaying()) {
 			g_nancy->_sound->stopSound(_solveSound);
+=======
+		if (!g_nancy->_sound->isSoundPlaying(_doneSound)) {
+			g_nancy->_sound->stopSound(_doneSound);
+>>>>>>> Stashed changes
 			_internalState = kFinish;
 		}
 		break;
@@ -587,6 +742,7 @@ void QuizPuzzle::executeNancy8() {
 }
 
 // ---- Nancy 9+ state machine ----
+<<<<<<< Updated upstream
 void QuizPuzzle::executeNancy9() {
 	const bool isNancy15 = g_nancy->getGameType() >= kGameTypeNancy15;
 	Box &box = _boxes[_currentBox];
@@ -611,12 +767,19 @@ void QuizPuzzle::executeNancy9() {
 		}
 	}
 
+=======
+void QuizPuzzle::executeNew() {
+>>>>>>> Stashed changes
 	switch (_internalState) {
 	case kTyping: {
 		if (_hasNewKey) {
 			_hasNewKey = false;
 
+<<<<<<< Updated upstream
 			Common::String &text = box.typedText;
+=======
+			Common::String &text = _typedText[_currentBox];
+>>>>>>> Stashed changes
 			bool hadCursor = !text.empty() && text.lastChar() == _cursorChar;
 			if (hadCursor)
 				text.deleteLastChar();
@@ -624,6 +787,7 @@ void QuizPuzzle::executeNancy9() {
 			if (_pendingBackspace) {
 				if (!text.empty())
 					text.deleteLastChar();
+<<<<<<< Updated upstream
 
 				// Nancy 15 re-checks the shortened answer, and clears the flag
 				// of a box that is no longer right
@@ -664,6 +828,38 @@ void QuizPuzzle::executeNancy9() {
 							_internalState = kStartCorrect;
 							_wasCheckedByTyping = true;
 						} else if (!isNancy15 && text.size() >= box.maxAnswerLength) {
+=======
+				drawText();
+				_pendingBackspace = false;
+			} else if (_pendingReturn) {
+				if (text.empty()) {
+					if (hadCursor) text += _cursorChar;
+					if (!_skipEmptyOnEnter)
+						advanceToNextBox();
+				} else {
+					if (hadCursor) text += _cursorChar;
+					_internalState = kCheckAnswer;
+				}
+				_pendingReturn = false;
+			} else if (_pendingChar != 0) {
+				bool charAllowed = _allowedChars.empty();
+				if (!charAllowed) {
+					for (uint ci = 0; ci < _allowedChars.size(); ++ci) {
+						if (_allowedChars[ci] == _pendingChar) {
+							charAllowed = true;
+							break;
+						}
+					}
+				}
+				if (charAllowed && text.size() < 16) {
+					text += _pendingChar;
+
+					if (_autoCheck) {
+						bool correct = checkAnswerForCurrentBox();
+						if (correct) {
+							_internalState = kStartCorrect;
+						} else if ((uint16)text.size() > _boxMaxLen[_currentBox]) {
+>>>>>>> Stashed changes
 							_internalState = kStartWrong;
 						}
 					}
@@ -671,6 +867,7 @@ void QuizPuzzle::executeNancy9() {
 				drawText();
 				_pendingChar = 0;
 			}
+<<<<<<< Updated upstream
 
 			// Nancy 15 re-scores the box the cursor is still in after every key,
 			// so a box that is filled in and then left with the mouse - by
@@ -678,6 +875,8 @@ void QuizPuzzle::executeNancy9() {
 			if (isNancy15 && _internalState == kTyping) {
 				checkAnswerForCurrentBox(true);
 			}
+=======
+>>>>>>> Stashed changes
 		}
 
 		// Cursor blink (only while still typing)
@@ -685,7 +884,11 @@ void QuizPuzzle::executeNancy9() {
 			Time now = g_nancy->getTotalPlayTime();
 			if (now >= _nextBlinkTime) {
 				_nextBlinkTime = now + _cursorBlinkInterval;
+<<<<<<< Updated upstream
 				Common::String &text = _boxes[_currentBox].typedText;
+=======
+				Common::String &text = _typedText[_currentBox];
+>>>>>>> Stashed changes
 				if (!text.empty() && text.lastChar() == _cursorChar)
 					text.deleteLastChar();
 				else
@@ -703,6 +906,7 @@ void QuizPuzzle::executeNancy9() {
 	}
 
 	case kStartCorrect: {
+<<<<<<< Updated upstream
 		bool playing = playBoxSoundBlock(box.correctSound);
 		if (playing) {
 			showBoxSubtitle(box.correctText, _recordCorrectText);
@@ -727,6 +931,24 @@ void QuizPuzzle::executeNancy9() {
 			_internalState = kWaitCorrect;
 		}
 
+=======
+		_activeBoxSound.name         = _boxCorrectSoundName[_currentBox];
+		_activeBoxSound.channelID    = _correctSoundChannel;
+		_activeBoxSound.volume       = _boxCorrectSoundVolume[_currentBox];
+		_activeBoxSound.playCommands = 1;
+		_activeBoxSound.numLoops     = 1;
+
+		if (_activeBoxSound.name == "NO SOUND") {
+			advanceToNextBox();
+			_solved = checkAllSolved();
+			_internalState = _solved ? kStartDone : kTyping;
+		} else {
+			g_nancy->_sound->loadSound(_activeBoxSound);
+			g_nancy->_sound->playSound(_activeBoxSound);
+			advanceToNextBox();
+			_internalState = kWaitCorrect;
+		}
+>>>>>>> Stashed changes
 		_nextBlinkTime = 0;
 		drawText();
 		break;
@@ -743,6 +965,7 @@ void QuizPuzzle::executeNancy9() {
 		break;
 
 	case kStartWrong: {
+<<<<<<< Updated upstream
 		// Nancy 15 leaves the wrong answer in place for the player to correct
 		if (!isNancy15) {
 			box.typedText.clear();
@@ -763,6 +986,23 @@ void QuizPuzzle::executeNancy9() {
 			_nextBlinkTime = 0;
 		} else {
 			_internalState = playing ? kWaitWrong : kTyping;
+=======
+		_typedText[_currentBox].clear();
+		drawText();
+
+		_activeBoxSound.name         = _boxWrongSoundName[_currentBox];
+		_activeBoxSound.channelID    = _wrongSoundChannel;
+		_activeBoxSound.volume       = _boxWrongSoundVolume[_currentBox];
+		_activeBoxSound.playCommands = 1;
+		_activeBoxSound.numLoops     = 1;
+
+		if (_activeBoxSound.name == "NO SOUND") {
+			_internalState = kTyping;
+		} else {
+			g_nancy->_sound->loadSound(_activeBoxSound);
+			g_nancy->_sound->playSound(_activeBoxSound);
+			_internalState = kWaitWrong;
+>>>>>>> Stashed changes
 		}
 		break;
 	}
@@ -776,6 +1016,7 @@ void QuizPuzzle::executeNancy9() {
 		break;
 
 	case kStartDone: {
+<<<<<<< Updated upstream
 		if (isNancy15) {
 			_internalState = playBoxSoundBlock(_doneSoundBlock) ? kWaitDone : kFinish;
 		} else if (!hasSolveSound()) {
@@ -783,11 +1024,18 @@ void QuizPuzzle::executeNancy9() {
 		} else {
 			playSolveSound();
 			showSubtitle(_doneText);
+=======
+		if (_doneSound.name == "NO SOUND") {
+			_internalState = kFinish;
+		} else {
+			g_nancy->_sound->playSound(_doneSound);
+>>>>>>> Stashed changes
 			_internalState = kWaitDone;
 		}
 		break;
 	}
 
+<<<<<<< Updated upstream
 	case kWaitDone: {
 		SoundDescription &sound = isNancy15 ? _activeBoxSound : _solveSound;
 		if (!g_nancy->_sound->isSoundPlaying(sound)) {
@@ -796,6 +1044,14 @@ void QuizPuzzle::executeNancy9() {
 		}
 		break;
 	}
+=======
+	case kWaitDone:
+		if (!g_nancy->_sound->isSoundPlaying(_doneSound)) {
+			g_nancy->_sound->stopSound(_doneSound);
+			_internalState = kFinish;
+		}
+		break;
+>>>>>>> Stashed changes
 
 	case kFinish:
 		_state = kActionTrigger;
@@ -808,12 +1064,16 @@ void QuizPuzzle::execute() {
 	case kBegin: {
 		init();
 		registerGraphics();
+<<<<<<< Updated upstream
 		NancySceneState.setNoHeldItem();
+=======
+>>>>>>> Stashed changes
 		_nextBlinkTime = g_nancy->getTotalPlayTime() + _cursorBlinkInterval;
 		if (g_nancy->getGameType() == kGameTypeNancy8) {
 			g_nancy->_sound->loadSound(_correctSound);
 			g_nancy->_sound->loadSound(_wrongSound);
 		}
+<<<<<<< Updated upstream
 
 		if (g_nancy->getGameType() < kGameTypeNancy15) {
 			g_nancy->_sound->loadSound(_solveSound);
@@ -824,6 +1084,28 @@ void QuizPuzzle::execute() {
 		// Start the cursor on the first unsolved box
 		for (uint i = 0; i < _boxes.size(); ++i) {
 			if (!_boxes[i].correct) {
+=======
+		g_nancy->_sound->loadSound(_doneSound);
+
+		// Restore previously correct boxes from persistent puzzle data
+		QuizPuzzleData *qpd = (QuizPuzzleData *)NancySceneState.getPuzzleData(QuizPuzzleData::getTag());
+		if (qpd) {
+			uint16 key = _solveScene._sceneChange.sceneID;
+			if (qpd->boxCorrect.contains(key)) {
+				const auto &bc = qpd->boxCorrect[key];
+				const auto &tt = qpd->typedText[key];
+				for (uint i = 0; i < _numBoxes && i < bc.size(); ++i) {
+					if (bc[i]) {
+						_boxCorrect[i] = true;
+						_typedText[i] = tt[i];
+					}
+				}
+			}
+		}
+		// Start cursor on first unsolved box
+		for (uint i = 0; i < _numBoxes; ++i) {
+			if (!_boxCorrect[i]) {
+>>>>>>> Stashed changes
 				_currentBox = i;
 				break;
 			}
@@ -834,6 +1116,7 @@ void QuizPuzzle::execute() {
 	}
 		// fall through
 	case kRun:
+<<<<<<< Updated upstream
 		if (_boxes.empty() || _isDisplayOnly) {
 			// Nothing to type into; the record only draws
 			break;
@@ -852,6 +1135,19 @@ void QuizPuzzle::execute() {
 		} else if (_solved) {
 			_solveScene.execute();
 		}
+=======
+		if (g_nancy->getGameType() == kGameTypeNancy8)
+			executeOld();
+		else
+			executeNew();
+		break;
+
+	case kActionTrigger:
+		if (_cancelled)
+			_cancelScene.execute();
+		else if (_solved)
+			_solveScene.execute();
+>>>>>>> Stashed changes
 
 		g_nancy->_input->setVKEnabled(false);
 		finishExecution();
@@ -860,6 +1156,7 @@ void QuizPuzzle::execute() {
 }
 
 void QuizPuzzle::handleInput(NancyInput &input) {
+<<<<<<< Updated upstream
 	if (_internalState != kTyping || _isDisplayOnly || _boxes.empty()) {
 		return;
 	}
@@ -959,16 +1256,54 @@ void QuizPuzzle::handleInput(NancyInput &input) {
 		// Enhancement: Shift+Tab goes to the previous box, the way Tab goes to the next
 		_movesToPreviousBox = isNancy15 && key.keycode == Common::KEYCODE_TAB && key.hasFlags(Common::KBD_SHIFT);
 
+=======
+	if (_internalState != kTyping)
+		return;
+
+	char cursorChar = (g_nancy->getGameType() == kGameTypeNancy8) ? '-' : _cursorChar;
+
+	// Mouse click: select a different (unsolved) box
+	if (input.input & NancyInput::kLeftMouseButtonUp) {
+		for (uint i = 0; i < _numBoxes; ++i) {
+			if (_boxCorrect[i])
+				continue;
+			Common::Rect screenRect = NancySceneState.getViewport().convertViewportToScreen(_boxRects[i]);
+			if (screenRect.contains(input.mousePos)) {
+				if (i != _currentBox) {
+					Common::String &oldText = _typedText[_currentBox];
+					if (!oldText.empty() && oldText.lastChar() == cursorChar)
+						oldText.deleteLastChar();
+					_currentBox = i;
+					_nextBlinkTime = 0;
+					drawText();
+				}
+				break;
+			}
+		}
+	}
+
+	for (auto &key : input.otherKbdInput) {
+>>>>>>> Stashed changes
 		if (key.keycode == Common::KEYCODE_BACKSPACE) {
 			_pendingBackspace = true;
 			_hasNewKey = true;
 		} else if (key.keycode == Common::KEYCODE_TAB) {
+<<<<<<< Updated upstream
 			// Nancy 15 submits the box on Tab, exactly as it does on Enter. The
 			// earlier games have no Tab handling at all, so it does nothing there.
 			if (isNancy15) {
 				_pendingReturn = true;
 				_hasNewKey = true;
 			}
+=======
+			// Tab: advance to next unsolved box without submitting
+			Common::String &oldText = _typedText[_currentBox];
+			if (!oldText.empty() && oldText.lastChar() == cursorChar)
+				oldText.deleteLastChar();
+			advanceToNextBox();
+			_nextBlinkTime = 0;
+			drawText();
+>>>>>>> Stashed changes
 		} else if (key.keycode == Common::KEYCODE_RETURN ||
 		           key.keycode == Common::KEYCODE_KP_ENTER) {
 			_pendingReturn = true;
@@ -976,8 +1311,13 @@ void QuizPuzzle::handleInput(NancyInput &input) {
 		} else if (key.ascii != 0 && key.ascii != (byte)cursorChar) {
 			bool accept = false;
 			if (g_nancy->getGameType() == kGameTypeNancy8) {
+<<<<<<< Updated upstream
 				// Nancy 8 takes letters, digits and the space bar, nothing else
 				accept = Common::isAlnum(key.ascii) || key.ascii == ' ';
+=======
+				accept = Common::isAlnum(key.ascii) || key.ascii == '.' || key.ascii == '-' ||
+				         key.ascii == '\'' || Common::isSpace(key.ascii);
+>>>>>>> Stashed changes
 			} else {
 				accept = key.ascii >= 0x20 && key.ascii < 0x7f;
 			}
@@ -990,13 +1330,19 @@ void QuizPuzzle::handleInput(NancyInput &input) {
 }
 
 void QuizPuzzle::onPause(bool paused) {
+<<<<<<< Updated upstream
 	g_nancy->_input->setVKEnabled(!paused && !_isDisplayOnly);
 	PuzzleRecord::onPause(paused);
+=======
+	g_nancy->_input->setVKEnabled(!paused);
+	RenderActionRecord::onPause(paused);
+>>>>>>> Stashed changes
 }
 
 void QuizPuzzle::drawText() {
 	_drawSurface.clear(g_nancy->_graphics->getTransColor());
 
+<<<<<<< Updated upstream
 	if (g_nancy->getGameType() >= kGameTypeNancy16) {
 		drawTextNancy16();
 		return;
@@ -1049,22 +1395,46 @@ void QuizPuzzle::drawTextNancy16() {
 		// On a single line, at the left of the box and centered in its height
 		int y = bounds.top + (bounds.height() - systemFont->getFontHeight()) / 2;
 		systemFont->drawString(_drawSurface.surfacePtr(), text, bounds.left, y, bounds.width(), color);
+=======
+	const Graphics::Font *font = g_nancy->_graphics->getFont(_fontID);
+	if (!font)
+		return;
+
+	for (uint i = 0; i < _numBoxes; ++i) {
+		const Common::String &text = _typedText[i];
+		if (text.empty())
+			continue;
+
+		Common::Rect bounds = _boxRects[i];
+		bounds = NancySceneState.getViewport().convertViewportToScreen(bounds);
+		bounds = convertToLocal(bounds);
+
+		int y = bounds.bottom + 1 - font->getFontHeight();
+		font->drawString(&_drawSurface, text, bounds.left, y, bounds.width(), 0);
+>>>>>>> Stashed changes
 	}
 
 	_needsRedraw = true;
 }
 
 void QuizPuzzle::advanceToNextBox() {
+<<<<<<< Updated upstream
 	const uint step = _movesToPreviousBox ? _boxes.size() - 1 : 1;
 
 	for (uint n = 0; n < _boxes.size(); ++n) {
 		_currentBox = (_currentBox + step) % _boxes.size();
 		if (_cycleSolvedBoxes || !_boxes[_currentBox].correct)
+=======
+	for (uint n = 0; n < _numBoxes; ++n) {
+		_currentBox = (_currentBox + 1) % _numBoxes;
+		if (!_boxCorrect[_currentBox])
+>>>>>>> Stashed changes
 			return;
 	}
 }
 
 bool QuizPuzzle::checkAllSolved() const {
+<<<<<<< Updated upstream
 	for (uint i = 0; i < _boxes.size(); ++i) {
 		if (!_boxes[i].correct)
 			return false;
@@ -1088,12 +1458,32 @@ bool QuizPuzzle::checkAnswerForCurrentBox(bool silent) {
 	bool correct = false;
 	for (uint j = 0; j < box.answers.size(); ++j) {
 		if ((matchesEmptyAnswers || !box.answers[j].empty()) && input.equalsIgnoreCase(box.answers[j])) {
+=======
+	for (uint i = 0; i < _numBoxes; ++i) {
+		if (!_boxCorrect[i])
+			return false;
+	}
+	return true;
+}
+
+bool QuizPuzzle::checkAnswerForCurrentBox() {
+	Common::String input = _typedText[_currentBox];
+	char cursorChar = (g_nancy->getGameType() == kGameTypeNancy8) ? '-' : _cursorChar;
+	if (!input.empty() && input.lastChar() == cursorChar)
+		input.deleteLastChar();
+
+	bool correct = false;
+	for (int j = 0; j < 3; ++j) {
+		if (!_answers[_currentBox][j].empty() &&
+		        input.equalsIgnoreCase(_answers[_currentBox][j])) {
+>>>>>>> Stashed changes
 			correct = true;
 			break;
 		}
 	}
 
 	if (correct) {
+<<<<<<< Updated upstream
 		// Strip the cursor from the actual buffer, as the original does
 		if (!box.typedText.empty() && box.typedText.lastChar() == cursorChar)
 			box.typedText.deleteLastChar();
@@ -1208,6 +1598,30 @@ void QuizPuzzle::saveAnswer(uint boxIndex) {
 
 	boxCorrect[boxIndex] = _boxes[boxIndex].correct;
 	typedText[boxIndex] = _boxes[boxIndex].typedText;
+=======
+		// Strip cursor from actual buffer (matches original game state-1 behaviour)
+		if (!_typedText[_currentBox].empty() && _typedText[_currentBox].lastChar() == cursorChar)
+			_typedText[_currentBox].deleteLastChar();
+		_boxCorrect[_currentBox] = true;
+		if (_answerFlags[_currentBox] != -1)
+			NancySceneState.setEventFlag(_answerFlags[_currentBox], g_nancy->_true);
+
+		// Persist so the answered box survives scene re-entry
+		QuizPuzzleData *qpd = (QuizPuzzleData *)NancySceneState.getPuzzleData(QuizPuzzleData::getTag());
+		if (qpd) {
+			uint16 key = _solveScene._sceneChange.sceneID;
+			auto &bc = qpd->boxCorrect[key];
+			auto &tt = qpd->typedText[key];
+			if (bc.size() < _numBoxes) {
+				bc.resize(_numBoxes, false);
+				tt.resize(_numBoxes);
+			}
+			bc[_currentBox] = true;
+			tt[_currentBox] = _typedText[_currentBox];
+		}
+	}
+	return correct;
+>>>>>>> Stashed changes
 }
 
 } // End of namespace Action

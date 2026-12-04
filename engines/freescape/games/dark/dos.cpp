@@ -196,14 +196,21 @@ void DarkEngine::loadAssetsDOSFullGame() {
 		if (!file.isOpen())
 			error("Failed to open DSIDEC.EXE");
 
+<<<<<<< Updated upstream
 		_sound = loadSpeakerFxDOS(&file, 0x3077 + 0x200, 0x2f28 + 0x200, 20);
+=======
+		loadSpeakerFxDOS(&file, 0x3077 + 0x200, 0x2f28 + 0x200, 20);
+>>>>>>> Stashed changes
 		loadFonts(&file, 0x8496);
 		loadMessagesFixedSize(&file, 0x2d65, 16, 27);
 		loadGlobalObjects(&file, 0x2554, 23);
 		load8bitBinary(&file, 0x8600, 16);
 		_border = load8bitBinImage(&file, 0x210);
 		_border->setPalette((byte *)&kCGAPalettePinkBlue, 0, 4);
+<<<<<<< Updated upstream
 		loadIndicatorsDOS(&file);
+=======
+>>>>>>> Stashed changes
 
 		swapPalette(1);
 		updateIndicatorsDOS(_gfx->_palette);
@@ -294,23 +301,41 @@ void DarkEngine::drawDOSUI(Graphics::Surface *surface) {
 
 	if (shield >= 0) {
 		Common::Rect shieldBar;
+<<<<<<< Updated upstream
 		shieldBar = Common::Rect(hudX(72), 140 + lowerHudOffsetY, hudX(151 - (_maxShield - shield)), 141 + lowerHudOffsetY);
 		surface->fillRect(shieldBar, blue);
 		shieldBar = Common::Rect(hudX(72), 145 + lowerHudOffsetY, hudX(151 - (_maxShield - shield)), 146 + lowerHudOffsetY);
 		surface->fillRect(shieldBar, blue);
 
 		shieldBar = Common::Rect(hudX(72), 142 + lowerHudOffsetY, hudX(151 - (_maxShield - shield)), 144 + lowerHudOffsetY);
+=======
+		shieldBar = Common::Rect(72, 140, 151 - (_maxShield - shield), 141); // Upper outer shieldBar
+		surface->fillRect(shieldBar, blue);
+		shieldBar = Common::Rect(72, 145, 151 - (_maxShield - shield), 146); // Lower outer shieldBar
+		surface->fillRect(shieldBar, blue);
+
+		shieldBar = Common::Rect(72, 142, 151 - (_maxShield - shield), 144); // Inner shieldBar
+>>>>>>> Stashed changes
 		surface->fillRect(shieldBar, front);
 	}
 
 	if (energy >= 0) {
 		Common::Rect energyBar;
+<<<<<<< Updated upstream
 		energyBar = Common::Rect(hudX(72), 148 + lowerHudOffsetY, hudX(151 - (_maxEnergy - energy)), 149 + lowerHudOffsetY);
 		surface->fillRect(energyBar, blue);
 		energyBar = Common::Rect(hudX(72), 153 + lowerHudOffsetY, hudX(151 - (_maxEnergy - energy)), 154 + lowerHudOffsetY);
 		surface->fillRect(energyBar, blue);
 
 		energyBar = Common::Rect(hudX(72), 150 + lowerHudOffsetY, hudX(151 - (_maxEnergy - energy)), 152 + lowerHudOffsetY);
+=======
+		energyBar = Common::Rect(72, 148, 151 - (_maxEnergy - energy), 149); // Upper outer energyBar
+		surface->fillRect(energyBar, blue);
+		energyBar = Common::Rect(72, 153, 151 - (_maxEnergy - energy), 154); // Lower outer energyBar
+		surface->fillRect(energyBar, blue);
+
+		energyBar = Common::Rect(72, 150, 151 - (_maxEnergy - energy), 152); // Inner energyBar
+>>>>>>> Stashed changes
 		surface->fillRect(energyBar, front);
 	}
 	uint32 clockColor = _renderMode == Common::kRenderEGA ? _gfx->_texturePixelFormat.ARGBToColor(0xFF, 0xFF, 0xFF, 0xFF) : front;

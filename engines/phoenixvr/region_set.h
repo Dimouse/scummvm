@@ -49,7 +49,11 @@ class RegionSet {
 	Common::Array<Region> _regions;
 
 public:
+<<<<<<< Updated upstream
 	RegionSet(Common::SeekableReadStream &s, bool vr);
+=======
+	RegionSet(Common::SeekableReadStream &s);
+>>>>>>> Stashed changes
 	uint size() const { return _regions.size(); }
 	const Common::Array<Region> &getRegions() const { return _regions; }
 	const Region &getRegion(uint idx) const {

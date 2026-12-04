@@ -119,6 +119,7 @@ struct AssemblyPuzzleData : public SimplePuzzleData {
 	static constexpr uint32 getTag() { return MKTAG('A', 'S', 'M', 'B'); }
 };
 
+<<<<<<< Updated upstream
 // Placed bead-type ids on the thread.
 struct BeadPuzzleData : public PuzzleData {
 	BeadPuzzleData() {}
@@ -170,6 +171,8 @@ struct GridMapPuzzleData : public PuzzleData {
 	Common::Array<int16> itemState;
 };
 
+=======
+>>>>>>> Stashed changes
 struct QuizPuzzleData : public PuzzleData {
 	QuizPuzzleData() {}
 	virtual ~QuizPuzzleData() {}
@@ -177,12 +180,19 @@ struct QuizPuzzleData : public PuzzleData {
 	static constexpr uint32 getTag() { return MKTAG('Q', 'U', 'I', 'Z'); }
 	virtual void synchronize(Common::Serializer &ser);
 
+<<<<<<< Updated upstream
 	// Keyed by solve-scene ID up to Nancy 14, so that multiple QuizPuzzle
 	// instances (e.g. a two-page Nancy 9 puzzle) each maintain their own state.
 	// Nancy 15 keys by (scene ID << 16 | record index), as the original does,
 	// since one scene can hold several quiz records sharing a solve scene.
 	Common::HashMap<uint32, Common::Array<bool>> boxCorrect;
 	Common::HashMap<uint32, Common::Array<Common::String>> typedText;
+=======
+	// Keyed by solve-scene ID so that multiple QuizPuzzle instances
+	// (e.g. a two-page Nancy 9 puzzle) each maintain their own state.
+	Common::HashMap<uint16, Common::Array<bool>> boxCorrect;
+	Common::HashMap<uint16, Common::Array<Common::String>> typedText;
+>>>>>>> Stashed changes
 };
 
 struct JournalData : public PuzzleData {

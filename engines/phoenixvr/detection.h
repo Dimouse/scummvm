@@ -34,10 +34,13 @@ enum PhoenixVRDebugChannels {
 	kDebugScript,
 };
 
+<<<<<<< Updated upstream
 enum PhoenixVRGameFlag {
 	PHOENIXVR_V2 = (1 << 0),
 };
 
+=======
+>>>>>>> Stashed changes
 extern const PlainGameDescriptor phoenixvrGames[];
 
 extern const ADGameDescription gameDescriptions[];

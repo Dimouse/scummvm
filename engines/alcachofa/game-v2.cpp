@@ -19,8 +19,11 @@
  *
  */
 
+<<<<<<< Updated upstream
 #include "gui/message.h"
 
+=======
+>>>>>>> Stashed changes
 #include "alcachofa/alcachofa.h"
 #include "alcachofa/game.h"
 #include "alcachofa/script.h"
@@ -93,8 +96,13 @@ static constexpr const ScriptKernelTask kScriptKernelTaskMap[] = {
 	ScriptKernelTask::LerpOrSetCam,
 	ScriptKernelTask::Drop,
 	ScriptKernelTask::CharacterDrop,
+<<<<<<< Updated upstream
 	ScriptKernelTask::Nop,
 	ScriptKernelTask::Disguise,
+=======
+	ScriptKernelTask::ChangeDoor,
+	ScriptKernelTask::CamShake,
+>>>>>>> Stashed changes
 	ScriptKernelTask::ToggleRoomFloor,
 	ScriptKernelTask::SetDialogLineReturn,
 	ScriptKernelTask::DialogMenu,
@@ -102,12 +110,16 @@ static constexpr const ScriptKernelTask kScriptKernelTaskMap[] = {
 	ScriptKernelTask::PlayMusic,
 	ScriptKernelTask::StopMusic,
 	ScriptKernelTask::WaitForMusicToEnd,
+<<<<<<< Updated upstream
 	ScriptKernelTask::SayTextOnlySound, // only used in secta/escarabajo with subtitles off (speaking with YAFAR)
 	ScriptKernelTask::AnimateCharacter, // from here on only corvino
 	ScriptKernelTask::AnimateTalking,
 	ScriptKernelTask::ClearInventory,
 	ScriptKernelTask::WaitForMouseClick,
 	ScriptKernelTask::KillProcesses
+=======
+	ScriptKernelTask::SayTextV2
+>>>>>>> Stashed changes
 };
 
 class GameWithVersion2 : public Game {
@@ -133,11 +145,15 @@ public:
 	}
 	
 	Point getSubtitlePos() override {
+<<<<<<< Updated upstream
 		return Point(g_system->getWidth() / 2, g_system->getHeight() - 200);
 	}
 
 	Point getObjectNameOffset() override {
 		return Point(0, -50);
+=======
+		return Point(g_system->getWidth() / 2, 150); // TODO: Check subtitle position
+>>>>>>> Stashed changes
 	}
 
 	const char *getMenuRoom() override {
@@ -162,15 +178,30 @@ public:
 		script.variable("textoson") = g_engine->config().subtitles() ? 1 : 0;
 	}
 
+<<<<<<< Updated upstream
+=======
+	Path getVideoPath(int32 videoId) override {
+		return Path(String::format("Bin/DATA%02d.BIN", videoId));
+	}
+
+>>>>>>> Stashed changes
 	String getSoundPath(const char *filename) override {
 		return String("Sonidos/") + filename;
 	}
 
+<<<<<<< Updated upstream
+=======
+	String getMusicPath(int32 trackId) override {
+		return String::format("Music/Track%02d", trackId);
+	}
+
+>>>>>>> Stashed changes
 	int32 getCharacterJingle(MainCharacterKind kind) override {
 		return g_engine->script().variable(
 			kind == MainCharacterKind::Mortadelo ? "PistaMorta" : "PistaFile");
 	}
 
+<<<<<<< Updated upstream
 	bool shouldMusicLoop() override {
 		// The credits cutscene is slightly longer than the
 		// so we just disable looping and keep the last couple seconds quiet
@@ -184,6 +215,10 @@ public:
 
 	bool shouldFilterTexturesByDefault() override {
 		return true;
+=======
+	bool shouldFilterTexturesByDefault() override {
+		return true; // TODO: Check this!
+>>>>>>> Stashed changes
 	}
 
 	bool shouldClipCamera() override {
@@ -195,7 +230,11 @@ public:
 	}
 
 	bool isAllowedToInteract() override {
+<<<<<<< Updated upstream
 		return g_engine->player().semaphore().isReleased();
+=======
+		return true; // original would be checking an unused script variable "Ocupados"
+>>>>>>> Stashed changes
 	}
 
 	bool shouldScriptLockInteraction() override {
@@ -217,6 +256,7 @@ public:
 	bool doesRoomHaveBackground(const Room *room) override {
 		return !room->name().equalsIgnoreCase("Global");
 	}
+<<<<<<< Updated upstream
 
 	String alternativeAnimationName(const String &path, int variant) override {
 		U32String u32String = path.decode(Common::CodePage::kUtf8);
@@ -356,6 +396,8 @@ public:
 			return Game::unknownCamLerpTarget(action, name);
 		return nullptr;
 	}
+=======
+>>>>>>> Stashed changes
 };
 
 static constexpr const char *kMapFilesSecta[] = {
@@ -364,6 +406,7 @@ static constexpr const char *kMapFilesSecta[] = {
 	"Mapas/global.emc",
 	nullptr
 };
+<<<<<<< Updated upstream
 static const char *const *const kMapFilesCorvino = kMapFilesSecta;
 
 static constexpr const char *kMapFilesMoscu[] = {
@@ -400,10 +443,16 @@ public:
 		g_engine->script().variable("EsJuegoCompleto") = 0;
 	}
 
+=======
+
+class GameSecta : public GameWithVersion2 {
+public:
+>>>>>>> Stashed changes
 	const char *const *getMapFiles() override {
 		return kMapFilesSecta;
 	}
 
+<<<<<<< Updated upstream
 	String getMusicPath(int32 trackId) override {
 		const Room *room = g_engine->player().lastGameRoom();
 		const char *dirName = room != nullptr && room->mapIndex() == 1 ? "Music_Cleopatra" : "Music";
@@ -623,6 +672,10 @@ public:
 		if (filename.equalsIgnoreCase("Sonidos/T2"))
 			return;
 		GameWithVersion2_1::missingSound(filename);
+=======
+	char getTextFileKey() override {
+		return static_cast<char>(0xA3);
+>>>>>>> Stashed changes
 	}
 };
 
@@ -630,6 +683,7 @@ Game *Game::createForSecta() {
 	return new GameSecta();
 }
 
+<<<<<<< Updated upstream
 Game *Game::createForMoscu() {
 	return new GameMoscu();
 }
@@ -650,4 +704,6 @@ Game *Game::createForMamelucos() {
 	return new GameMamelucos();
 }
 
+=======
+>>>>>>> Stashed changes
 }

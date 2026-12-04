@@ -66,5 +66,9 @@ sphinxcontrib-qthelp==2.0.0
     # via sphinx
 sphinxcontrib-serializinghtml==2.0.0
     # via sphinx
+<<<<<<< Updated upstream
 urllib3==2.8.0
+=======
+urllib3==2.6.3
+>>>>>>> Stashed changes
     # via requests

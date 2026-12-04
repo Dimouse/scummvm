@@ -1,4 +1,5 @@
 engines/ultima/metaengine.cpp
+<<<<<<< Updated upstream
 engines/ultima/shared/engine/graphics_options.cpp
 engines/ultima/ultima0/metaengine.cpp
 engines/ultima/ultima1/gfx/render_mode.cpp
@@ -7,6 +8,11 @@ engines/ultima/ultima2/data/data.cpp
 engines/ultima/ultima2/metaengine.cpp
 engines/ultima/ultima3/data/data.cpp
 engines/ultima/ultima3/metaengine.cpp
+=======
+engines/ultima/shared/early/ultima_early.cpp
+engines/ultima/shared/engine/data_archive.cpp
+engines/ultima/ultima0/metaengine.cpp
+>>>>>>> Stashed changes
 engines/ultima/ultima4/metaengine.cpp
 engines/ultima/nuvie/keybinding/key_help_dialog.cpp
 engines/ultima/nuvie/keybinding/keys.cpp

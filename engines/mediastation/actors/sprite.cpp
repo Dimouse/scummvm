@@ -33,8 +33,13 @@ Common::String SpriteMovieClip::getDebugString() const {
 	return Common::String::format("%s: [%d, %d]", g_engine->formatParamTokenName(id).c_str(), firstFrameIndex, lastFrameIndex);
 }
 
+<<<<<<< Updated upstream
 SpriteFrame::SpriteFrame(Chunk &chunk, uint index, Common::Point offset, const ImageInfo &imageInfo, bool decompressInPlace) :
 	PixMapImage(chunk, imageInfo, decompressInPlace), _index(index), _origin(offset) {
+=======
+SpriteFrame::SpriteFrame(Chunk &chunk, uint index, Common::Point offset, const ImageInfo &imageInfo) :
+	PixMapImage(chunk, imageInfo), _index(index), _origin(offset) {
+>>>>>>> Stashed changes
 	debugC(5, kDebugLoading, "%s: frame 0x%x", __func__, _index);
 }
 
@@ -65,7 +70,11 @@ void SpriteMovieActor::readParameter(Chunk &chunk, ActorHeaderSectionType paramT
 		break;
 
 	case kActorHeaderLoadType:
+<<<<<<< Updated upstream
 		_decompressInPlace = static_cast<bool>(chunk.readTypedByte());
+=======
+		_decompressImmediately = static_cast<bool>(chunk.readTypedByte());
+>>>>>>> Stashed changes
 		break;
 
 	case kActorHeaderSpriteChunkCount:
@@ -87,7 +96,11 @@ void SpriteMovieActor::readParameter(Chunk &chunk, ActorHeaderSectionType paramT
 
 	case kActorHeaderActorReference: {
 		_actorReference = chunk.readTypedUint16();
+<<<<<<< Updated upstream
 		SpriteMovieActor *referencedSprite = static_cast<SpriteMovieActor *>(g_engine->getImtGod()->getActorByIdAndType(_actorReference, kActorTypeSprite));
+=======
+		SpriteMovieActor *referencedSprite = static_cast<SpriteMovieActor *>(g_engine->getActorByIdAndType(_actorReference, kActorTypeSprite));
+>>>>>>> Stashed changes
 		_asset = referencedSprite->_asset;
 		break;
 	}
@@ -201,6 +214,7 @@ ScriptValue SpriteMovieActor::callMethod(BuiltInMethod methodId, Common::Array<S
 
 	default:
 		returnValue = SpatialEntity::callMethod(methodId, args);
+<<<<<<< Updated upstream
 	}
 	return returnValue;
 }
@@ -213,7 +227,10 @@ void SpriteMovieActor::onEvent(const ActorEvent &event) {
 
 	default:
 		Actor::onEvent(event);
+=======
+>>>>>>> Stashed changes
 	}
+	return returnValue;
 }
 
 bool SpriteMovieActor::activateNextFrame() {
@@ -294,7 +311,10 @@ void SpriteMovieActor::play() {
 void SpriteMovieActor::stop() {
 	_nextFrameTime = 0;
 	_isPlaying = false;
+<<<<<<< Updated upstream
 	g_engine->getTimerService()->stopTimer(_timer);
+=======
+>>>>>>> Stashed changes
 	debugC(3, kDebugSpriteMovie, "[%s] %s", debugName(), __func__);
 }
 
@@ -334,12 +354,24 @@ void SpriteMovieActor::setCurrentFrameToFinal() {
 	}
 }
 
+<<<<<<< Updated upstream
+=======
+void SpriteMovieActor::process() {
+	updateFrameState();
+	// Sprites don't have time script responses, separate timers do time handling.
+}
+
+>>>>>>> Stashed changes
 void SpriteMovieActor::readChunk(Chunk &chunk) {
 	// Read one frame from the sprite.
 	ImageInfo imageInfo(chunk);
 	uint index = chunk.readTypedUint16();
 	Common::Point offset = chunk.readTypedPoint();
+<<<<<<< Updated upstream
 	SpriteFrame *frame = new SpriteFrame(chunk, index, offset, imageInfo, _decompressInPlace);
+=======
+	SpriteFrame *frame = new SpriteFrame(chunk, index, offset, imageInfo);
+>>>>>>> Stashed changes
 	_asset->frames.push_back(frame);
 
 	// TODO: Are these in exactly reverse order? If we can just reverse the
@@ -381,6 +413,7 @@ void SpriteMovieActor::scheduleNextFrame() {
 }
 
 void SpriteMovieActor::scheduleNextTimerEvent() {
+<<<<<<< Updated upstream
 	uint32 frameDurationInMilliseconds = 1000 / _frameRate;
 	// Catch up if we are behind.
 	_nextFrameTime += frameDurationInMilliseconds;
@@ -394,6 +427,33 @@ void SpriteMovieActor::scheduleNextTimerEvent() {
 }
 
 void SpriteMovieActor::timerEvent(const TimerEvent &event) {
+=======
+	uint frameDuration = 1000 / _frameRate;
+	_nextFrameTime += frameDuration;
+	debugC(3, kDebugSpriteMovie, "[%s] %s", debugName(), __func__);
+}
+
+void SpriteMovieActor::updateFrameState() {
+	if (!_isPlaying) {
+		return;
+	}
+
+	uint currentTime = g_system->getMillis() - _startTime;
+	bool drawNextFrame = currentTime >= _nextFrameTime;
+	debugC(3, kDebugSpriteMovie, "[%s] %s: nextFrameTime: %d; startTime: %d, currentTime: %d",
+		debugName(), __func__, _nextFrameTime, _startTime, currentTime);
+	if (drawNextFrame) {
+		timerEvent();
+	}
+}
+
+void SpriteMovieActor::timerEvent() {
+	if (!_isPlaying) {
+		warning("[%s] %s: Not playing", debugName(), __func__);
+		return;
+	}
+
+>>>>>>> Stashed changes
 	bool moreFramesToShow = activateNextFrame();
 	if (moreFramesToShow) {
 		postMovieEndEventIfNecessary();
@@ -415,8 +475,12 @@ void SpriteMovieActor::postMovieEndEventIfNecessary() {
 
 	ScriptValue value;
 	value.setToParamToken(_activeClip.id);
+<<<<<<< Updated upstream
 	ActorEvent actorEvent(_id, kSpriteMovieEndEvent, value);
 	g_engine->getEventLoop()->queueEvent(actorEvent);
+=======
+	runScriptResponseIfExists(kSpriteMovieEndEvent, value);
+>>>>>>> Stashed changes
 }
 
 void SpriteMovieActor::draw(DisplayContext &displayContext) {

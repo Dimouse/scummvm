@@ -75,9 +75,15 @@ public:
 	void drawToPoint(ManagedSurface *g, Common::Rect srcRect, Common::Point dstPoint);
 	void drawToPoint(ManagedSurface *g, Common::Point dstPoint);
 
+<<<<<<< Updated upstream
 	ManagedSurface *getRawSurface() { return _canvas._surface; }
 	ManagedSurface *getGlyphMask() { return _glyphMaskSurface; }
 	ManagedSurface *getCharBoxMask() { return _charBoxMaskSurface; }
+=======
+	ManagedSurface *getSurface() { return _canvas._surface; }
+	ManagedSurface *getGlyphMask() { return _canvas._glyphMask; }
+	ManagedSurface *getCharBoxMask() { return _canvas._charBoxMask; }
+>>>>>>> Stashed changes
 
 	int getInterLinear() { return _canvas._interLinear; }
 	void setInterLinear(int interLinear);

@@ -19,10 +19,14 @@
  *
  */
 
+<<<<<<< Updated upstream:engines/mads/forest/mads/inventory.h
 #ifndef MADS_FOREST_MADS_INVENTORY_H
 #define MADS_FOREST_MADS_INVENTORY_H
 
 #include "common/scummsys.h"
+=======
+#include "mads/forest/globals_forest.h"
+>>>>>>> Stashed changes:engines/mads/forest/globals_forest.cpp
 
 namespace MADS {
 namespace Forest {
@@ -45,7 +49,20 @@ enum {
 	forked_stick   = 15
 };
 
+<<<<<<< Updated upstream:engines/mads/forest/mads/inventory.h
 } // namespace Forest
 } // namespace MADS
 
 #endif
+=======
+void ForestGlobals::synchronize(Common::Serializer &s) {
+	Globals::synchronize(s);
+
+	_spriteIndexes.synchronize(s);
+	_sequenceIndexes.synchronize(s);
+	_animationIndexes.synchronize(s);
+}
+
+} // End of namespace Forest
+} // End of namespace MADS
+>>>>>>> Stashed changes:engines/mads/forest/globals_forest.cpp

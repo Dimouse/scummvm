@@ -49,10 +49,18 @@ public:
 
 	bool _useAutomaticDrilling;
 
+<<<<<<< Updated upstream
 	MusicPlayer *_playerMusic;
 	DrillerC64SFXPlayer *_playerC64Sfx;
 	bool _c64UseSFX;
 
+=======
+	DrillerSIDPlayer *_playerSid;
+	DrillerC64SFXPlayer *_playerC64Sfx;
+	bool _c64UseSFX;
+
+	void playSoundC64(int index) override;
+>>>>>>> Stashed changes
 	void toggleC64Sound();
 
 	// Only used for Amiga and Atari ST
@@ -71,6 +79,7 @@ public:
 
 	void gotoArea(uint16 areaID, int entranceID) override;
 
+	void playSoundZX(int index, Audio::SoundHandle &handle) override;
 	void drawInfoMenu() override;
 	void drawSensorShoot(Sensor *sensor) override;
 	void drawCompass(Graphics::Surface *surface, int x, int y, double degrees, double magnitude, double fov, uint32 color);

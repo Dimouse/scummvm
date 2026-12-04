@@ -39,10 +39,17 @@ void SoundMatchPuzzle::readData(Common::SeekableReadStream &stream) {
 	_feedbackSoundWrong.readNormal(stream);	// 0x021: played on incorrect whale click
 	_feedbackSoundRight.readNormal(stream); // 0x052: played on correct whale click
 
+<<<<<<< Updated upstream
 	_resetOnWrong = stream.readByte() != 0;
 
 	_solveScene.readData(stream);	// 0x084
 	_solveSound.readNormal(stream);	// 0x09d
+=======
+	stream.skip(1);	// 0x083
+
+	_winScene.readData(stream);	// 0x084
+	_winSound.readNormal(stream);	// 0x09d
+>>>>>>> Stashed changes
 	_exitScene.readData(stream);	// 0x0ce
 
 	readRect(stream, _exitHotspot);	// 0x0e7
@@ -91,10 +98,16 @@ void SoundMatchPuzzle::init() {
 		_whaleButtons[i].matched = false;
 	}
 
+<<<<<<< Updated upstream
 	_matchedPairs       = 0;
 	_isExiting          = false;
 	_solveSubState      = kIdle;
 	_whaleClickEnabled  = false;
+=======
+	_matchedPairs  = 0;
+	_isExiting     = false;
+	_solveSubState = kIdle;
+>>>>>>> Stashed changes
 
 	redraw();
 }
@@ -125,9 +138,15 @@ void SoundMatchPuzzle::execute() {
 			if (!g_nancy->_sound->isSoundPlaying(_soundButtons[_selectedSoundButton].sound)) {
 				g_nancy->_sound->stopSound(_soundButtons[_selectedSoundButton].sound);
 				NancySceneState.getTextbox().clear();
+<<<<<<< Updated upstream
 				_whaleClickEnabled = true;
 				_solveSubState = kIdle;
 				redraw();
+=======
+				_selectedSoundButton = -1;
+				redraw();
+				_solveSubState = kIdle;
+>>>>>>> Stashed changes
 			}
 			break;
 
@@ -139,7 +158,14 @@ void SoundMatchPuzzle::execute() {
 				if (_feedbackSoundRight.name == "NO SOUND" ||
 				    !g_nancy->_sound->isSoundPlaying(_feedbackSoundRight)) {
 					if (_matchedPairs >= _requiredPairs) {
+<<<<<<< Updated upstream
 						playSolveSound();
+=======
+						if (_winSound.name != "NO SOUND") {
+							g_nancy->_sound->loadSound(_winSound);
+							g_nancy->_sound->playSound(_winSound);
+						}
+>>>>>>> Stashed changes
 						_solveSubState = kWinSound;
 					} else {
 						_selectedSoundButton = -1;
@@ -157,8 +183,14 @@ void SoundMatchPuzzle::execute() {
 			break;
 
 		case kWinSound:
+<<<<<<< Updated upstream
 			if (!isSolveSoundPlaying()) {
 				g_nancy->_sound->stopSound(_solveSound);
+=======
+			if (_winSound.name == "NO SOUND" ||
+			    !g_nancy->_sound->isSoundPlaying(_winSound)) {
+				g_nancy->_sound->stopSound(_winSound);
+>>>>>>> Stashed changes
 				_state = kActionTrigger;
 			}
 			break;
@@ -170,11 +202,19 @@ void SoundMatchPuzzle::execute() {
 		g_nancy->_sound->stopSound(_feedbackSoundRight);
 		if (_selectedSoundButton >= 0)
 			g_nancy->_sound->stopSound(_soundButtons[_selectedSoundButton].sound);
+<<<<<<< Updated upstream
 		g_nancy->_sound->stopSound(_solveSound);
 		if (_isExiting)
 			_exitScene.execute();
 		else
 			_solveScene.execute();
+=======
+		g_nancy->_sound->stopSound(_winSound);
+		if (_isExiting)
+			_exitScene.execute();
+		else
+			_winScene.execute();
+>>>>>>> Stashed changes
 		finishExecution();
 		break;
 	}
@@ -187,9 +227,14 @@ void SoundMatchPuzzle::handleInput(NancyInput &input) {
 	Common::Rect vpScreen = NancySceneState.getViewport().getScreenPosition();
 	Common::Point mouseVP = input.mousePos - Common::Point(vpScreen.left, vpScreen.top);
 
+<<<<<<< Updated upstream
 	// Numbered button clicks — accepted only when idle. While a sound
 	// is playing, these buttons are disabled
 	if (_solveSubState == kIdle) {
+=======
+	// Numbered button clicks — accepted in idle or while a sound is playing
+	if (_solveSubState == kIdle || _solveSubState == kSoundPlaying) {
+>>>>>>> Stashed changes
 		for (int i = 0; i < kNumButtons; ++i) {
 			if (_soundButtons[i].matched)
 				continue; // already matched; numbered button is inactive
@@ -204,42 +249,70 @@ void SoundMatchPuzzle::handleInput(NancyInput &input) {
 					g_nancy->_sound->stopSound(_soundButtons[_selectedSoundButton].sound);
 
 				_selectedSoundButton = i;
+<<<<<<< Updated upstream
 				// Whales are blocked again until the new sound plays
 				// through
 				_whaleClickEnabled = false;
+=======
+>>>>>>> Stashed changes
 
 				if (_soundButtons[i].sound.name != "NO SOUND") {
 					g_nancy->_sound->loadSound(_soundButtons[i].sound);
 					g_nancy->_sound->playSound(_soundButtons[i].sound);
 				}
 
+<<<<<<< Updated upstream
 				showSubtitle(_soundButtons[i].text);
 
 				_solveSubState = kSoundPlaying;
 				redraw();
+=======
+				NancySceneState.getTextbox().clear();
+				if (!_soundButtons[i].text.empty())
+					NancySceneState.getTextbox().addTextLine(_soundButtons[i].text);
+
+				redraw();
+				_solveSubState = kSoundPlaying;
+>>>>>>> Stashed changes
 			}
 			return;
 		}
 	}
 
+<<<<<<< Updated upstream
 	// Whale button clicks — only after the per-button sound has fully
 	// played through, NOT while it's still playing.
 	if (_solveSubState == kIdle && _whaleClickEnabled && _selectedSoundButton >= 0) {
 		for (uint16 whaleButton = 0; whaleButton < kNumButtons; ++whaleButton) {
 			if (_whaleButtons[whaleButton].matched)
 				continue;
+=======
+	// Whale button clicks — only while a numbered button is selected and its sound plays
+	if (_solveSubState == kSoundPlaying) {
+		for (uint16 whaleButton = 0; whaleButton < kNumButtons; ++whaleButton) {
+>>>>>>> Stashed changes
 			if (!_whaleButtons[whaleButton].whaleDestRect.contains(mouseVP))
 				continue;
 
 			g_nancy->_cursor->setCursorType(CursorManager::kHotspot);
 
 			if (input.input & NancyInput::kLeftMouseButtonUp) {
+<<<<<<< Updated upstream
 				NancySceneState.getTextbox().clear();
 				_whaleClickEnabled = false;
 
 				uint16 soundButton = _soundButtonIndex[_selectedSoundButton] + 1;
 
 				if (soundButton == _whaleButtons[whaleButton].correctSound) {
+=======
+				// Stop the per-button sound now that the player has made a choice
+				g_nancy->_sound->stopSound(_soundButtons[_selectedSoundButton].sound);
+				NancySceneState.getTextbox().clear();
+
+				uint16 soundButton = _soundButtonIndex[_selectedSoundButton] + 1;
+
+				if (soundButton == _whaleButtons[whaleButton].correctSound && !_whaleButtons[whaleButton].matched) {
+>>>>>>> Stashed changes
 					// Correct whale - match!
 					_soundButtons[_selectedSoundButton].matched = true;
 					_whaleButtons[whaleButton].matched = true;
@@ -247,6 +320,7 @@ void SoundMatchPuzzle::handleInput(NancyInput &input) {
 					if (_feedbackSoundRight.name != "NO SOUND")
 						g_nancy->_sound->playSound(_feedbackSoundRight);
 				} else {
+<<<<<<< Updated upstream
 					// Wrong whale. If the chunk's "reset on wrong"
 					// flag is set, every previously-matched pair is
 					// cleared and the player has to start over.
@@ -257,6 +331,9 @@ void SoundMatchPuzzle::handleInput(NancyInput &input) {
 						}
 						_matchedPairs = 0;
 					}
+=======
+					// Wrong whale
+>>>>>>> Stashed changes
 					if (_feedbackSoundWrong.name != "NO SOUND")
 						g_nancy->_sound->playSound(_feedbackSoundWrong);
 				}
@@ -268,7 +345,12 @@ void SoundMatchPuzzle::handleInput(NancyInput &input) {
 		}
 	}
 
+<<<<<<< Updated upstream
 	if (hoverExitHotspot(input)) {
+=======
+	if (_exitHotspot.contains(mouseVP)) {
+		g_nancy->_cursor->setCursorType(g_nancy->_cursor->_puzzleExitCursor);
+>>>>>>> Stashed changes
 		if (input.input & NancyInput::kLeftMouseButtonUp) {
 			_isExiting = true;
 			_state = kActionTrigger;
@@ -279,6 +361,7 @@ void SoundMatchPuzzle::handleInput(NancyInput &input) {
 void SoundMatchPuzzle::redraw() {
 	_drawSurface.clear(_drawSurface.getTransparentColor());
 
+<<<<<<< Updated upstream
 	// Numbered-button lit overlay: ONLY drawn while a sound is actually
 	// playing.
 	if (_solveSubState == kSoundPlaying && _selectedSoundButton >= 0) {
@@ -289,6 +372,15 @@ void SoundMatchPuzzle::redraw() {
 
 	// Matched whales stay lit so the player can see their progress.
 	for (int i = 0; i < kNumButtons; ++i) {
+=======
+	for (int i = 0; i < kNumButtons; ++i) {
+		if (_soundButtons[i].matched || i == _selectedSoundButton) {
+			const Common::Rect &dest = _soundButtons[i].numDestRect;
+			_drawSurface.blitFrom(_imageLitButtons, _soundButtons[i].numSrcRect,
+			                      Common::Point(dest.left, dest.top));
+		}
+
+>>>>>>> Stashed changes
 		if (_whaleButtons[i].matched) {
 			const Common::Rect &dest = _whaleButtons[i].whaleDestRect;
 			_drawSurface.blitFrom(_imageLitButtons, _whaleButtons[i].whaleSrcRect,

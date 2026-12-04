@@ -58,12 +58,18 @@ void AudioSequence::start() {
 }
 
 void AudioSequence::pause() {
+<<<<<<< Updated upstream
 	playStateChanged(kSoundPlayStatePaused);
+=======
+>>>>>>> Stashed changes
 	g_engine->_mixer->pauseHandle(_handle, true);
 }
 
 void AudioSequence::resume() {
+<<<<<<< Updated upstream
 	playStateChanged(kSoundPlayStatePlaying);
+=======
+>>>>>>> Stashed changes
 	g_engine->_mixer->pauseHandle(_handle, false);
 }
 
@@ -125,6 +131,13 @@ void AudioSequence::readChunk(Chunk &chunk) {
 		error("%s: Unknown audio encoding 0x%x", __func__, static_cast<uint>(_bitsPerSample));
 	}
 	_streams.push_back(stream);
+<<<<<<< Updated upstream
+=======
+}
+
+bool AudioSequence::isActive() {
+	return g_engine->_mixer->isSoundHandleActive(_handle);
+>>>>>>> Stashed changes
 }
 
 } // End of namespace MediaStation

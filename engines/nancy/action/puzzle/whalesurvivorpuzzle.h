@@ -22,7 +22,11 @@
 #ifndef NANCY_ACTION_WHALESURVIVORPUZZLE_H
 #define NANCY_ACTION_WHALESURVIVORPUZZLE_H
 
+<<<<<<< Updated upstream
 #include "engines/nancy/action/puzzlerecord.h"
+=======
+#include "engines/nancy/action/actionrecord.h"
+>>>>>>> Stashed changes
 #include "engines/nancy/commontypes.h"
 
 #include "graphics/managed_surface.h"
@@ -34,7 +38,11 @@ namespace Action {
 // The player controls Dolly the dall's porpoise, eating fish while avoiding hazards
 // (sharks, octopuses, orcas, pollution) and periodically surfacing to breathe.
 // Win by reaching the score target. Two difficulty levels (easy/hard).
+<<<<<<< Updated upstream
 class WhaleSurvivorPuzzle : public PuzzleRecord {
+=======
+class WhaleSurvivorPuzzle : public RenderActionRecord {
+>>>>>>> Stashed changes
 public:
 	WhaleSurvivorPuzzle() : PuzzleRecord(7) {}
 	virtual ~WhaleSurvivorPuzzle() {}
@@ -49,6 +57,10 @@ public:
 
 protected:
 	Common::String getRecordTypeName() const override { return "WhaleSurvivorPuzzle"; }
+<<<<<<< Updated upstream
+=======
+	bool isViewportRelative() const override { return true; }
+>>>>>>> Stashed changes
 
 private:
 	// ---- Constants ----
@@ -156,6 +168,11 @@ private:
 	SoundDescription _sound5;        // 0x9ea - unused (silence)
 
 	SceneChangeWithFlag _lossScene;  // 0xa1b
+<<<<<<< Updated upstream
+=======
+	SoundDescription    _winSound;   // 0xa35
+	SceneChangeWithFlag _winScene;   // 0xa66
+>>>>>>> Stashed changes
 
 	SoundDescription _gameOverSound; // 0xa80
 	SoundDescription _tryAgainSound; // 0xab1
@@ -225,12 +242,15 @@ private:
 	int    _oxygenStage     = 0;     // 0=full, 8=dead
 	uint32 _oxygenNextTickMs = 0;
 
+<<<<<<< Updated upstream
 	// Underwater scoring multiplier — grows the longer the porpoise stays
 	// submerged. Per fish: score += scoreDivisor * multiplier.
 	float  _underwaterMultiplier = 1.0f; // original +0x200, clamped >= 1.0
 	uint32 _diveStartMs          = 0;    // original +0x204, set when diving
 	float  _deplPerMs            = 0.0f; // oxygenDeplSpeed / (oxygenTickMs * 8)
 
+=======
+>>>>>>> Stashed changes
 	// Score and lives
 	int    _score = 0;
 	int    _lives = kMaxLives;
@@ -251,7 +271,11 @@ private:
 	void updateGame(uint32 nowMs);
 	void checkCollisions();
 	void updateOxygen(uint32 nowMs);
+<<<<<<< Updated upstream
 	void loseLife();
+=======
+	void loseLife(uint32 nowMs);
+>>>>>>> Stashed changes
 	void redraw();
 	int  findFreeEntity() const;
 };

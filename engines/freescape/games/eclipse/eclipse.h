@@ -68,7 +68,10 @@ public:
 
 	bool _resting;
 	bool _flashlightOn;
+<<<<<<< Updated upstream
 	bool _atariAreaDark;
+=======
+>>>>>>> Stashed changes
 	int _lastThirtySeconds;
 	int _lastFiveSeconds;
 	int _lastHeartbeatSoundTick;
@@ -104,19 +107,27 @@ public:
 	void drawAnalogClock(Graphics::Surface *surface, int x, int y, uint32 colorHand1, uint32 colorHand2, uint32 colorBack);
 	void drawAnalogClockHand(Graphics::Surface *surface, int x, int y, double degrees, double magnitude, uint32 color);
 	void drawCompass(Graphics::Surface *surface, int x, int y, double degrees, double magnitude, uint32 color);
+<<<<<<< Updated upstream
 	int atariCompassPhaseFromRotationY(float rotationY) const;
 	int atariCompassTargetPhaseFromYaw(float yaw, int referencePhase) const;
 	bool isAtariDarkArea(uint16 areaID) const;
 	void onRotate(float xoffset, float yoffset, float zoffset) override;
+=======
+>>>>>>> Stashed changes
 	void drawEclipseIndicator(Graphics::Surface *surface, int x, int y, uint32 color1, uint32 color2, uint32 color3 = 0);
 	Common::String getScoreString(int score);
 	void drawScoreString(int score, int x, int y, uint32 front, uint32 back, Graphics::Surface *surface);
 
+<<<<<<< Updated upstream
+=======
+	soundFx *load1bPCM(Common::SeekableReadStream *file, int offset);
+>>>>>>> Stashed changes
 	void loadHeartFramesCPC(Common::SeekableReadStream *file, int restOffset, int beatOffset);
 	void loadHeartFramesZX(Common::SeekableReadStream *file, int restOffset, int beatOffset);
 	void loadHeartFramesDOS(Common::SeekableReadStream *file, int restOffset, int beatOffset);
 	void drawHeartIndicator(Graphics::Surface *surface, int x, int y);
 
+<<<<<<< Updated upstream
 	// Heart frames stored as indexed (CLUT8) for per-area re-paletting (CPC, CGA)
 	Common::Array<Graphics::ManagedSurface *> _heartFramesIndexed;
 	void updateHeartFramesCPC();
@@ -138,18 +149,26 @@ public:
 	MusicPlayer *_playerMusic;
 	void restartBackgroundMusic();
 	void stopBackgroundMusic();
+=======
+	Common::Array<byte> _musicData; // TEMUSIC.ST TEXT segment (Atari ST)
+>>>>>>> Stashed changes
 
 	// Atari ST UI sprites (extracted from binary, pre-converted to target format)
 	Font _fontScore; // Font B (10 score digit glyphs, 4-plane at $249BE)
 	Common::Array<Graphics::ManagedSurface *> _eclipseSprites; // 2 eclipse animation frames (16x13)
 	Common::Array<Graphics::ManagedSurface *> _eclipseProgressSprites;  // 16 eclipse animation frames (16x16)
+<<<<<<< Updated upstream
 	Graphics::ManagedSurface *_compassBackground; // Atari ST compass background at $20986
 	Graphics::ManagedSurface *_atariWaterBody; // Atari ST water body bitmap at $2003C
 	Common::Array<Graphics::ManagedSurface *> _compassSprites; // signed Atari compass needle bank addressed by the $1542 lookup table
+=======
+	Common::Array<Graphics::ManagedSurface *> _compassSprites; // 37 pre-composited compass frames (32x27)
+>>>>>>> Stashed changes
 	Common::Array<Graphics::ManagedSurface *> _lanternLightSprites;  // 6 lantern light animation frames (32x6)
 	Common::Array<Graphics::ManagedSurface *> _lanternSwitchSprites; // 2 lantern on/off frames (32x23)
 	Common::Array<Graphics::ManagedSurface *> _shootSprites;         // 2 shooting crosshair frames (32x25, 48x25)
 	Common::Array<Graphics::ManagedSurface *> _ankhSprites;          // 5 ankh fade-in frames (16x15)
+<<<<<<< Updated upstream
 	Common::Array<uint16> _atariDarkAreas;                           // Atari ST dark areas from the $2A520 runtime table
 	byte _eclipseFadePalettes[6][16 * 3];                            // 6 brightness levels from prog $10EB6 (post LSR.L #1)
 	void applyEclipseFadePalette(uint16 areaID, int brightnessLevel);
@@ -166,6 +185,11 @@ public:
 	int _atariLanternAnimationDirection;
 	int _atariLanternLastUpdateTick;
 	int _lanternBatteryLevel; // 5=full, 0=nearly dead, -1=dead (non-rechargeable)
+=======
+	Common::Array<Graphics::ManagedSurface *> _waterSprites;         // 9 water ripple frames (32x9)
+	Common::Array<Graphics::ManagedSurface *> _soundToggleSprites;   // 5 sound on/off toggle frames (16x11)
+	byte _compassLookup[72];  // direction-to-needle-frame lookup table
+>>>>>>> Stashed changes
 
 	// Atari ST on-screen control hotspots (from binary hotspot table at prog $869A)
 	bool onScreenControls(Common::Point mouse) override;

@@ -1348,6 +1348,14 @@ void Inter_v1::o1_palLoad(OpFuncParams &params) {
 }
 
 void Inter_v1::o1_keyFunc(OpFuncParams &params) {
+<<<<<<< Updated upstream
+=======
+	if (_vm->getGameType() != kGameTypeWeen && !_vm->_vidPlayer->isPlayingLive()) {
+		_vm->_draw->forceBlit();
+		_vm->_video->retrace();
+	}
+
+>>>>>>> Stashed changes
 	animPalette();
 	_vm->_draw->blitInvalidated();
 
@@ -1417,6 +1425,18 @@ void Inter_v1::o1_keyFunc(OpFuncParams &params) {
 			_vm->_util->delay(cmd);
 			_noBusyWait = true;
 		} else {
+<<<<<<< Updated upstream
+=======
+			if (_vm->getGameType() == kGameTypeAdibou2 || _vm->getGameType() == kGameTypeAdi4) {
+				// The engine calls updateLive() every 100ms while waiting there
+				while (cmd > 100) {
+					_vm->_vidPlayer->updateVideos();
+					_vm->_util->longDelay(100);
+					cmd -= 100;
+				}
+			}
+
+>>>>>>> Stashed changes
 			_vm->_util->longDelay(cmd);
 		}
 		break;

@@ -61,10 +61,15 @@ Channel::Channel(Score *sc, Sprite *sp, int priority) {
 	_filmLoopFrame = 0;
 
 	_visible = true;
+<<<<<<< Updated upstream
 	_widgetDirty = true;
 	_needsDraw = false;
 	_hideFromStage = false;
 	_lastTrail = false;
+=======
+	_dirty = true;
+	_hideFromStage = false;
+>>>>>>> Stashed changes
 
 	if (sp) {
 		_startFrame = sp->_spriteInfo.startFrame;
@@ -97,7 +102,11 @@ Channel& Channel::operator=(const Channel &channel) {
 	_filmLoopFrame = channel._filmLoopFrame;
 
 	_visible = channel._visible;
+<<<<<<< Updated upstream
 	_widgetDirty = channel._widgetDirty;
+=======
+	_dirty = channel._dirty;
+>>>>>>> Stashed changes
 	_hideFromStage = channel._hideFromStage;
 
 	_startFrame = channel._startFrame;
@@ -644,20 +653,30 @@ void Channel::replaceSprite(Sprite *nextSprite) {
 	if (!(_sprite->_puppet || _sprite->getAutoPuppet(kAPCast)) && (_sprite->_castId != nextSprite->_castId)) {
 		// if there's a video in the old sprite that's different, stop it before we continue
 		if (_sprite->_cast && _sprite->_cast->_type == kCastDigitalVideo) {
+<<<<<<< Updated upstream
 			((DigitalVideoCastMember *)_sprite->_cast)->stopVideo();
 			((DigitalVideoCastMember *)_sprite->_cast)->seekMovie(0);
 			((DigitalVideoCastMember *)_sprite->_cast)->setChannel(nullptr);
+=======
+			((DigitalVideoCastMember *)_sprite->_cast)->setChannel(nullptr);
+			((DigitalVideoCastMember *)_sprite->_cast)->stopVideo();
+			((DigitalVideoCastMember *)_sprite->_cast)->rewindVideo();
+>>>>>>> Stashed changes
 		}
 		// if there's a video in the new sprite that's different, start it before we continue
 		if (nextSprite->_cast && nextSprite->_cast->_type == kCastDigitalVideo) {
 			if (((DigitalVideoCastMember *)nextSprite->_cast)->loadVideoFromCast()) {
 				_movieTime = 0;
+<<<<<<< Updated upstream
 				_movieRate = 1.0;
 				((DigitalVideoCastMember *)nextSprite->_cast)->setChannel(this);
 				_startTime = 0;
 
 				_stopTime = ((DigitalVideoCastMember *)nextSprite->_cast)->getMovieTotalTime();
 				((DigitalVideoCastMember *)nextSprite->_cast)->rewindVideo();
+=======
+				((DigitalVideoCastMember *)nextSprite->_cast)->setChannel(this);
+>>>>>>> Stashed changes
 				((DigitalVideoCastMember *)nextSprite->_cast)->startVideo();
 			}
 		}
@@ -899,9 +918,15 @@ CastMemberID Channel::getSubChannelSound2() {
 }
 
 Common::String Channel::formatInfo() {
+<<<<<<< Updated upstream
 	return Common::String::format("[sprite: %s], visible: %d, constraint: %d, movieRate: %f, movieTime: %d (%f), filmLoopFrame: %d, startTime: %d, stopTime: %d",
 		_sprite->formatInfo().c_str(), _visible,
 		_constraint, _movieRate, _movieTime, (float)(_movieTime/60.0f), _filmLoopFrame, _startTime, _stopTime);
+=======
+	return Common::String::format("[sprite: %s], visible: %d, constraint: %d, movieRate: %f, movieTime: %d (%f), filmLoopFrame: %d",
+		_sprite->formatInfo().c_str(), _visible,
+		_constraint, _movieRate, _movieTime, (float)(_movieTime/60.0f), _filmLoopFrame);
+>>>>>>> Stashed changes
 }
 
 } // End of namespace Director

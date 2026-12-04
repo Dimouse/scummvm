@@ -3,9 +3,12 @@ MODULE := engines/phoenixvr
 MODULE_OBJS = \
 	arn.o \
 	bigf.o \
+<<<<<<< Updated upstream
 	commands.o \
 	commands_v1.o \
 	commands_v2.o \
+=======
+>>>>>>> Stashed changes
 	game_state.o \
 	console.o \
 	metaengine.o \
@@ -14,12 +17,16 @@ MODULE_OBJS = \
 	rectf.o \
 	region_set.o \
 	script.o \
+<<<<<<< Updated upstream
 	script_v1.o \
 	script_v2.o \
 	subtitles.o \
 	variables.o \
 	vr.o \
 	wise.o
+=======
+	vr.o
+>>>>>>> Stashed changes
 
 # This module can be built as a plugin
 ifeq ($(ENABLE_PHOENIXVR), DYNAMIC_PLUGIN)

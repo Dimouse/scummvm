@@ -19,12 +19,16 @@
  *
  */
 
+<<<<<<< Updated upstream
 #include "common/array.h"
 
+=======
+>>>>>>> Stashed changes
 #include "freescape/freescape.h"
 
 namespace Freescape {
 
+<<<<<<< Updated upstream
 struct soundSpeakerFx {
 	uint16 frequencyStart;
 	uint8 frequencyDuration;
@@ -80,6 +84,9 @@ private:
 };
 
 void SoundDOS::loadSpeakerFx(Common::SeekableReadStream *file, int offsetFreq, int offsetTable, int numberSounds) {
+=======
+void FreescapeEngine::loadSpeakerFxDOS(Common::SeekableReadStream *file, int offsetFreq, int offsetTable, int numberSounds) {
+>>>>>>> Stashed changes
 	debugC(1, kFreescapeDebugParser, "Reading PC speaker sound table for DOS");
 	for (int i = 1; i <= numberSounds; i++) {
 		debugC(1, kFreescapeDebugParser, "Reading sound table entry: %d ", i);
@@ -147,12 +154,17 @@ void SoundDOS::loadSpeakerFx(Common::SeekableReadStream *file, int offsetFreq, i
 	}
 }
 
+<<<<<<< Updated upstream
 uint16 SoundDOS::playSoundDOSSpeaker(uint16 frequencyStart, soundSpeakerFx *speakerFxInfo) {
+=======
+uint16 FreescapeEngine::playSoundDOSSpeaker(uint16 frequencyStart, soundSpeakerFx *speakerFxInfo) {
+>>>>>>> Stashed changes
 	uint8 frequencyStepsNumber = speakerFxInfo->frequencyStepsNumber;
 	int16 frequencyStep = speakerFxInfo->frequencyStep;
 	uint8 frequencyDuration = speakerFxInfo->frequencyDuration;
 
 	int16 freq = frequencyStart;
+<<<<<<< Updated upstream
 	// The DOS build advances the speaker sequencer from its timer IRQ, which
 	// the executable reprograms to ~300 Hz (PIT channel 0 reload = 3977, i.e.
 	// 1193182/3977). Each step holds its frequency for frequencyDuration timer
@@ -160,6 +172,10 @@ uint16 SoundDOS::playSoundDOSSpeaker(uint16 frequencyStart, soundSpeakerFx *spea
 	const int kTimerHz = 300;
 	int durationTicks = frequencyDuration ? frequencyDuration : 256;
 	int waveDuration = (1000000 / kTimerHz) * durationTicks; // microseconds
+=======
+	int waveDurationMultipler = 1800;
+	int waveDuration = waveDurationMultipler * (frequencyDuration + 1);
+>>>>>>> Stashed changes
 
 	while (true) {
 		if (freq > 0) {
@@ -178,7 +194,11 @@ uint16 SoundDOS::playSoundDOSSpeaker(uint16 frequencyStart, soundSpeakerFx *spea
 	return freq;
 }
 
+<<<<<<< Updated upstream
 void SoundDOS::playSoundDOS(soundSpeakerFx *speakerFxInfo) {
+=======
+void FreescapeEngine::playSoundDOS(soundSpeakerFx *speakerFxInfo, bool sync, Audio::SoundHandle &handle) {
+>>>>>>> Stashed changes
 	uint freq = speakerFxInfo->frequencyStart;
 
 	for (int i = 0; i < speakerFxInfo->repetitions; i++) {
@@ -190,6 +210,7 @@ void SoundDOS::playSoundDOS(soundSpeakerFx *speakerFxInfo) {
 		}
 	}
 
+<<<<<<< Updated upstream
 	_mixer->stopHandle(_soundFxHandle);
 	_mixer->playStream(Audio::Mixer::kSFXSoundType, &_soundFxHandle, _speaker, -1, Audio::Mixer::kMaxChannelVolume, 0, DisposeAfterUse::NO);
 }
@@ -198,6 +219,10 @@ Sound *FreescapeEngine::loadSpeakerFxDOS(Common::SeekableReadStream *file, int o
 	SoundDOS *sound = new SoundDOS(_mixer);
 	sound->loadSpeakerFx(file, offsetFreq, offsetTable, numberSounds);
 	return sound;
+=======
+	_mixer->stopHandle(handle);
+	_mixer->playStream(Audio::Mixer::kSFXSoundType, &handle, _speaker, -1, Audio::Mixer::kMaxChannelVolume, 0, DisposeAfterUse::NO);
+>>>>>>> Stashed changes
 }
 
 } // namespace Freescape

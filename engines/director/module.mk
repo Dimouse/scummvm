@@ -141,7 +141,12 @@ MODULE_OBJS = \
 	lingo/xlibs/m/msfile.o \
 	lingo/xlibs/m/myfolder.o \
 	lingo/xlibs/m/mystisle.o \
+	lingo/xlibs/b/blockthedrawingxobj.o \
+	lingo/xlibs/m/mazexobj.o \
 	lingo/xlibs/o/openbleedwindowxcmd.o \
+ 	lingo/xlibs/p/playsoundmoviexobj.o \
+ 	lingo/xlibs/s/savenrestorexobj.o \
+ 	lingo/xlibs/t/temnotaxobj.o \
 	lingo/xlibs/o/orthoplayxobj.o \
 	lingo/xlibs/p/paco.o \
 	lingo/xlibs/p/palxobj.o \
@@ -157,7 +162,10 @@ MODULE_OBJS = \
 	lingo/xlibs/q/qtcatmovieplayerxobj.o \
 	lingo/xlibs/q/qtmovie.o \
 	lingo/xlibs/q/qtsupport.o \
+<<<<<<< Updated upstream
 	lingo/xlibs/q/qtversionxfcn.o \
+=======
+>>>>>>> Stashed changes
 	lingo/xlibs/q/qtvr.o \
 	lingo/xlibs/q/quicktime.o \
 	lingo/xlibs/r/registercomponent.o \
@@ -195,6 +203,7 @@ MODULE_OBJS = \
 	lingo/xtras-cast/cursorxtra.o \
 	lingo/xtras-cast/textxtra.o \
 	lingo/xtras/a/audio.o \
+<<<<<<< Updated upstream
 	lingo/xtras/b/border.o \
 	lingo/xtras/b/budapi.o \
 	lingo/xtras/d/datetime.o \
@@ -214,11 +223,24 @@ MODULE_OBJS = \
 	lingo/xtras/o/openurl.o \
 	lingo/xtras/o/oscheck.o \
 	lingo/xtras/p/paintx.o \
+=======
+	lingo/xtras/d/directsound.o \
+	lingo/xtras/d/displayres.o \
+	lingo/xtras/f/filextra.o \
+	lingo/xtras/k/keypoll.o \
+	lingo/xtras/m/masterapp.o \
+	lingo/xtras/m/mui.o \
+	lingo/xtras/o/openurl.o \
+	lingo/xtras/o/oscheck.o \
+>>>>>>> Stashed changes
 	lingo/xtras/q/qtvrxtra.o \
 	lingo/xtras/r/registryreader.o \
 	lingo/xtras/r/rtk.o \
 	lingo/xtras/s/scrnutil.o \
+<<<<<<< Updated upstream
 	lingo/xtras/s/setmouse.o \
+=======
+>>>>>>> Stashed changes
 	lingo/xtras/s/smacker.o \
 	lingo/xtras/s/staytoonedball.o \
 	lingo/xtras/s/staytoonedglop.o \

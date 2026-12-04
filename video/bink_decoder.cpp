@@ -335,7 +335,11 @@ bool BinkDecoder::seekIntern(const Audio::Timestamp &time) {
 	findNextVideoTrack();
 
 	// Seek the audio tracks
+<<<<<<< Updated upstream
 	for (uint32 i = 0; i < _audioTrackCount; i++) {
+=======
+	for (uint32 i = 0; i < _audioTracks.size(); i++) {
+>>>>>>> Stashed changes
 		BinkAudioTrack *audioTrack = (BinkAudioTrack *)getTrack(i + 1);
 		audioTrack->seek(videoTrack->getFrameTime(keyFrame));
 	}

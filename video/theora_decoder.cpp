@@ -315,6 +315,12 @@ bool TheoraDecoder::TheoraVideoTrack::decodePacket(ogg_packet &oggPacket) {
 			th_decode_ycbcr_out(_theoraDecode, yuv);
 			translateYUVtoRGBA(yuv);
 		}
+<<<<<<< Updated upstream
+=======
+
+		// We set the current frame counter, delegating the calculation to libtheora 
+		_curFrame = (int) th_granule_frame(_theoraDecode, oggPacket.granulepos);
+>>>>>>> Stashed changes
 
 		// If we have a valid granule position for this packet, use it to calculate the next
 		// frame information. If we don't have a valid granule position, we need to do our

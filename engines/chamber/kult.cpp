@@ -257,6 +257,7 @@ Common::Error ChamberEngine::init() {
 
 	// Initialize graphics using following:
 	bool isCustomHerc = false;
+<<<<<<< Updated upstream
 	if (isEgaLikeRenderer()) {
 		// EGA and Amiga use the chunky 8bpp pipeline (1 byte/pixel, linear lines)
 		_screenW = 320;
@@ -290,6 +291,27 @@ Common::Error ChamberEngine::init() {
 		}
 	}
 
+=======
+	if (_videoMode == Common::RenderMode::kRenderHercG) {
+		isCustomHerc = true;
+		_videoMode = Common::RenderMode::kRenderCGA;
+	}
+	_screenW = 320;
+	_screenH = 200;
+	_screenBits = 2;
+	_screenPPB = 8 / _screenBits;
+	_screenBPL = _screenW / _screenPPB;
+	_line_offset = 0x2000;
+	_line_offset2 = 0x2000;
+	_fontHeight = 6;
+	_fontWidth = 4;
+	if (isCustomHerc) {
+		initGraphics(720, 348); 
+	} else {
+		initGraphics(_screenW, _screenH);
+	}
+	
+>>>>>>> Stashed changes
 	initSound();
 
 	/*TODO: DetectCPU*/
@@ -300,7 +322,10 @@ Common::Error ChamberEngine::init() {
 
 	/* Install timer callback */
 	initTimer();
+	
+	Graphics::Surface *splash = nullptr;
 
+<<<<<<< Updated upstream
 	Graphics::Surface *splash = nullptr;
 
 	if (getPlatform() == Common::kPlatformAmiga) {
@@ -344,6 +369,13 @@ Common::Error ChamberEngine::init() {
 			_shouldQuit = true;
 			return Common::kNoError;
 		}
+=======
+	if (g_vm->getLanguage() == Common::EN_USA) {
+		/* Load title screen */
+		splash = loadSplash("PRESCGA.BIN");
+		if (!splash)
+			exitGame();
+>>>>>>> Stashed changes
 
 		if (ifgm_loaded) {
 			/*TODO*/
@@ -361,6 +393,7 @@ Common::Error ChamberEngine::init() {
 			g_vm->_renderer->backBufferToRealFull();
 		}
 	} else {
+<<<<<<< Updated upstream
 		/* Multilingual CGA title screen */
 		splash = loadSplash("PRES.BIN");
 		if (!splash) {
@@ -388,14 +421,38 @@ Common::Error ChamberEngine::init() {
 		    g_vm->_videoMode != Common::kRenderAmiga)
 			splash->free();
 		delete splash;
+=======
+		/* Load title screen */
+		splash = loadSplash("PRES.BIN");
+		if (!splash)
+			exitGame();
 	}
 
+	if (!isCustomHerc) {
+		/* Select intense cyan-mageta palette */
+		cga_ColorSelect(0x30);
+		cga_BackBufferToRealFull();
+	} else {
+		/* Set authentic Hercules Green phosphor palette */
+		g_system->getPaletteManager()->setPalette(Graphics::HGC_G_PALETTE, 0, 2);
+		cga_BackBufferToRealFull();
+>>>>>>> Stashed changes
+	}
+
+    splash->free();
+    delete splash;
+   
 	/* Wait for a keypress */
 	clearKeyboard();
 	readKeyboardChar();
 
+<<<<<<< Updated upstream
 
 	if (!(_gameDescription->flags & GF_SPLASH2_DRAP)) {
+=======
+	
+	if (g_vm->getLanguage() == Common::EN_USA) {
+>>>>>>> Stashed changes
 		if (ifgm_loaded) {
 			/*TODO*/
 		}

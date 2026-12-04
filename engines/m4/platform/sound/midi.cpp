@@ -44,6 +44,7 @@ Midi::Midi() {
 	_pendingEndTrigger = -1;
 }
 
+<<<<<<< Updated upstream
 Midi::~Midi() {
 	stop();
 
@@ -52,6 +53,24 @@ Midi::~Midi() {
 		_driver->close();
 	}
 
+=======
+Midi::Midi() {
+	_driver = nullptr;
+	_paused = false;
+	_deviceType = MT_NULL;
+	_midiParser = nullptr;
+	_midiData = nullptr;
+}
+
+Midi::~Midi() {
+	stop();
+
+	if (_driver != nullptr) {
+		_driver->setTimerCallback(nullptr, nullptr);
+		_driver->close();
+	}
+
+>>>>>>> Stashed changes
 	Common::StackLock lock(_mutex);
 
 	delete _midiParser;
@@ -287,6 +306,7 @@ void Midi::onTimer(void* data) {
 
 	if (m->_midiParser != nullptr) {
 		m->_midiParser->onTimer();
+<<<<<<< Updated upstream
 		if (!m->_midiParser->isPlaying() && m->_midiEndTrigger >= 0) {
 			// This runs on the audio thread, so only record the trigger here.
 			// loop() dispatches it from the main thread - kernel_timing_trigger()
@@ -294,6 +314,12 @@ void Midi::onTimer(void* data) {
 			// must not happen underneath the engine.
 			m->_pendingEndTrigger = m->_midiEndTrigger;
 			m->_midiEndTrigger = -1;
+=======
+		if (!m->_midiParser->isPlaying() && _midiEndTrigger >= 0) {
+			// FIXME Can this trigger a deadlock on the mutex?
+			kernel_timing_trigger(10, _midiEndTrigger);
+			_midiEndTrigger = -1;
+>>>>>>> Stashed changes
 		}
 	}
 }

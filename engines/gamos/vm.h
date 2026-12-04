@@ -152,9 +152,13 @@ public:
 
     class Context {
     public:
+<<<<<<< Updated upstream
         Context(VM &vm): _vm(vm), _readAccess(vm), _writeAccess(vm) {
 			memset(_stack, 0, sizeof(_stack));
 		};
+=======
+        Context(VM &vm): _vm(vm), _readAccess(vm), _writeAccess(vm) {};
+>>>>>>> Stashed changes
 
         Common::String getString(int memtype, uint32 offset, uint32 maxLen = 256);
         Common::String getString(const ValAddr &addr, uint32 maxLen = 256);

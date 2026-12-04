@@ -1153,8 +1153,11 @@ void AGOSEngine::vc22_setPalette() {
 	byte *offs, *palptr, *src;
 	uint16 b, num;
 	const uint16 origB = b = vcReadNextWord();
+<<<<<<< Updated upstream
 	uint16 pnPalette[16];
 	const bool pnDayNightPaletteMode = isPNDayNightPaletteMode();
+=======
+>>>>>>> Stashed changes
 
 	// PC EGA version of Personal Nightmare uses standard EGA palette
 	if (getGameType() == GType_PN && (getFeatures() & GF_EGA))
@@ -1238,6 +1241,7 @@ void AGOSEngine::vc22_setPalette() {
 		pnPaletteIndex++;
 	} while (--num);
 
+<<<<<<< Updated upstream
 	if (pnDayNightPaletteMode) {
 		while (pnPaletteIndex < 16)
 			pnPalette[pnPaletteIndex++] = 0;
@@ -1251,6 +1255,8 @@ void AGOSEngine::vc22_setPalette() {
 
 	}
 
+=======
+>>>>>>> Stashed changes
 	if (getGameType() == GType_PN && origB == 9 &&
 			(getPlatform() == Common::kPlatformAtariST || getPlatform() == Common::kPlatformAmiga)) {
 		// Workaround for Atari ST and Amiga 'time passes' screen palette.

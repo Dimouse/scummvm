@@ -437,11 +437,19 @@ void WageEngine::performMagic(Chr *attacker, Chr *victim, Obj *magicalObject) {
 	int chance = _rnd->getRandomNumber(255);
 
 	// pass -1 to indicate a non physical hit
+<<<<<<< Updated upstream
 	if (chance < magicAcc)
 		attackHit(attacker, victim, magicalObject, -1);
 	else if (attacker->_playerCharacter)
 		appendText("The spell has no effect.");
 	else
+=======
+	if (chance < magicAcc) 
+		attackHit(attacker, victim, magicalObject, -1);
+	else if (attacker->_playerCharacter) 
+		appendText("The spell has no effect.");
+	else 
+>>>>>>> Stashed changes
 		appendText("A miss!");
 
 	decrementUses(magicalObject);
@@ -539,12 +547,18 @@ void WageEngine::performMove(Chr *chr, int validMoves) {
 
 	// The enemy always runs to the next room first.
 	Scene *currentScene = chr->_currentScene;
+<<<<<<< Updated upstream
 	Scene *destScene = NULL;
 	if (dir != -1) {
 		int destX = currentScene->_worldX + directionsX[dir];
 		int destY = currentScene->_worldY + directionsY[dir];
 		destScene = _world->getSceneAt(destX, destY);
 	}
+=======
+	int destX = currentScene->_worldX + directionsX[dir];
+	int destY = currentScene->_worldY + directionsY[dir];
+	Scene *destScene = _world->getSceneAt(destX, destY);
+>>>>>>> Stashed changes
 
 	if (destScene != NULL) {
 		char buf[256];

@@ -145,7 +145,10 @@ public:
 	bool isPlayingLive() const;
 	bool isSoundPlaying() const;
 
+<<<<<<< Updated upstream
 	void setAutoUpdate(int slot, bool value);
+=======
+>>>>>>> Stashed changes
 	void updateVideos(bool force = false, int exceptSlot = -1);
 	void liveVideosLoop();
 

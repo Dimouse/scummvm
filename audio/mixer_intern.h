@@ -108,15 +108,23 @@ public:
 	void pauseID(int id, bool paused) override;
 	void pauseHandle(SoundHandle handle, bool paused) override;
 
+<<<<<<< Updated upstream
 	bool isSoundIDActive(int id) const override;
 	int getSoundID(SoundHandle handle) const override;
 
 	bool isSoundHandleActive(SoundHandle handle) const override;
+=======
+	bool isSoundIDActive(int id) override;
+	int getSoundID(SoundHandle handle) override;
+
+	bool isSoundHandleActive(SoundHandle handle) override;
+>>>>>>> Stashed changes
 
 	void muteSoundType(SoundType type, bool mute) override;
 	bool isSoundTypeMuted(SoundType type) const override;
 
 	void setChannelVolume(SoundHandle handle, byte volume) override;
+<<<<<<< Updated upstream
 	byte getChannelVolume(SoundHandle handle) const override;
 	void setChannelBalance(SoundHandle handle, int8 balance) override;
 	int8 getChannelBalance(SoundHandle handle) const override;
@@ -134,6 +142,25 @@ public:
 	void loopChannel(SoundHandle handle) override;
 
 	bool hasActiveChannelOfType(SoundType type) const override;
+=======
+	byte getChannelVolume(SoundHandle handle) override;
+	void setChannelBalance(SoundHandle handle, int8 balance) override;
+	int8 getChannelBalance(SoundHandle handle) override;
+	void setChannelFaderL(SoundHandle handle, uint8 scaleL) override;
+	uint8 getChannelFaderL(SoundHandle handle) override;
+	void setChannelFaderR(SoundHandle handle, uint8 scaleR) override;
+	uint8 getChannelFaderR(SoundHandle handle) override;
+	void setChannelRate(SoundHandle handle, uint32 rate) override;
+	uint32 getChannelRate(SoundHandle handle) override;
+	void resetChannelRate(SoundHandle handle) override;
+
+	uint32 getSoundElapsedTime(SoundHandle handle) override;
+	Timestamp getElapsedTime(SoundHandle handle) override;
+
+	void loopChannel(SoundHandle handle) override;
+
+	bool hasActiveChannelOfType(SoundType type) override;
+>>>>>>> Stashed changes
 
 	void setVolumeForSoundType(SoundType type, int volume) override;
 	int getVolumeForSoundType(SoundType type) const override;
@@ -141,8 +168,11 @@ public:
 	uint getOutputRate() const override;
 	bool getOutputStereo() const override;
 	uint getOutputBufSize() const override;
+<<<<<<< Updated upstream
 	uint getOutputBytesPerSample() const override;
 	bool getClamping() const override;
+=======
+>>>>>>> Stashed changes
 
 protected:
 	void insertChannel(SoundHandle *handle, Channel *chan);

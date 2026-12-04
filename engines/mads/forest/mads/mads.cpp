@@ -19,7 +19,26 @@
  *
  */
 
+<<<<<<<< Updated upstream:engines/mads/forest/mads/mads.cpp
 #include "mads/forest/mads/inventory.h"
 #include "mads/forest/mads/quotes.h"
 #include "mads/forest/mads/sounds.h"
 #include "mads/forest/mads/words.h"
+========
+#ifndef SCUMM_DEBUGTOOLS_H
+#define SCUMM_DEBUGTOOLS_H
+
+namespace Scumm {
+
+namespace Editor {
+
+void onImGuiInit();
+void onImGuiRender();
+void onImGuiCleanup();
+
+} // namespace Editor
+
+} // namespace Scumm
+
+#endif
+>>>>>>>> Stashed changes:engines/scumm/debugger/debugtools.h

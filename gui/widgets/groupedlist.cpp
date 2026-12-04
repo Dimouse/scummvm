@@ -199,6 +199,7 @@ void GroupedListWidget::saveClosedGroups(const Common::U32String &groupName) {
 	ConfMan.flushToDisk();
 }
 
+<<<<<<< Updated upstream
 Common::Array<bool> GroupedListWidget::saveSelection() const {
 	return _selectedItems;
 }
@@ -257,10 +258,13 @@ void GroupedListWidget::loadSelection(const Common::Array<bool> &savedSelection)
 	markAsDirty();
 }
 
+=======
+>>>>>>> Stashed changes
 void GroupedListWidget::handleMouseDown(int x, int y, int button, int clickCount) {
 	if (!isEnabled())
 		return;
 
+<<<<<<< Updated upstream
 	_isMouseDown = true;
 	_isDragging = false;
 	_dragLastY = 0;
@@ -270,6 +274,24 @@ void GroupedListWidget::handleMouseDown(int x, int y, int button, int clickCount
 		_dragLastY = y;
 		_wasAnimating = _fluidScroller->isAnimating();
 		_fluidScroller->stopAnimation();
+=======
+	// First check whether the selection changed
+	int newSelectedItem = findItem(x, y);
+	if (newSelectedItem == -1)
+		return;
+
+	if (isGroupHeader(_listIndex[newSelectedItem])) {
+		int groupID = indexToGroupID(_listIndex[newSelectedItem]);
+		int oldSelection = getSelected();
+		_selectedItem = -1;
+		toggleGroup(groupID);
+		if (oldSelection != -1) {
+			_selectedItem = findDataIndex(oldSelection);
+			sendCommand(kListSelectionChangedCmd, _selectedItem);
+		}
+		markAsDirty();
+		return;
+>>>>>>> Stashed changes
 	}
 
 	// TODO: Determine where inside the string the user clicked and place the
@@ -277,6 +299,53 @@ void GroupedListWidget::handleMouseDown(int x, int y, int button, int clickCount
 	// See _editScrollOffset and EditTextWidget::handleMouseDown.
 	if (_editMode)
 		abortEditMode();
+<<<<<<< Updated upstream
+=======
+
+	int dataIndex = _listIndex[newSelectedItem];
+	if (dataIndex < 0)
+		return;
+
+	// Get modifier keys
+	int modifiers = g_system->getEventManager()->getModifierState();
+	bool ctrlClick = (modifiers & Common::KBD_CTRL) != 0;
+	bool shiftClick = (modifiers & Common::KBD_SHIFT) != 0;
+
+	// Only handle multi-select if it's enabled
+	if (_multiSelectEnabled && (shiftClick || ctrlClick)) {
+		if (shiftClick && _lastSelectionStartItem != -1) {
+			// Shift+Click: Select range in terms of underlying data indices
+			int startListIndex = _lastSelectionStartItem;
+			int endListIndex = newSelectedItem;              
+			selectItemRange(startListIndex, endListIndex);
+			_selectedItem = newSelectedItem;
+			_lastSelectionStartItem = newSelectedItem;
+			sendCommand(kListSelectionChangedCmd, _selectedItem);
+		} else if (ctrlClick) {
+			// Ctrl+Click: toggle selection for the underlying data index
+			if (isItemSelected(newSelectedItem)) {
+				markSelectedItem(newSelectedItem, false);
+			} else {
+				markSelectedItem(newSelectedItem, true);
+				_selectedItem = newSelectedItem;
+				_lastSelectionStartItem = newSelectedItem;
+			}
+			sendCommand(kListSelectionChangedCmd, _selectedItem);
+		}
+	} else {
+		// Regular click: clear selection and select only this underlying item
+		clearSelection();
+		_selectedItem = newSelectedItem;
+		markSelectedItem(newSelectedItem, true);
+		sendCommand(kListSelectionChangedCmd, _selectedItem);
+	}
+
+	// Notify clients if an item was clicked
+	if (newSelectedItem >= 0)
+		sendCommand(kListItemSingleClickedCmd, _selectedItem);
+
+	markAsDirty();
+>>>>>>> Stashed changes
 }
 
 void GroupedListWidget::handleMouseUp(int x, int y, int button, int clickCount) {
@@ -526,9 +595,12 @@ void GroupedListWidget::drawWidget() {
 			g_gui.theme()->drawText(r2, buffer, itemState, _drawAlign, inverted, _leftPadding, true);
 		}
 	}
+<<<<<<< Updated upstream
 
 	g_gui.theme()->swapClipRect(oldClip);
 
+=======
+>>>>>>> Stashed changes
 	if (_editMode)
 		EditableWidget::drawWidget();
 }

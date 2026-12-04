@@ -26,7 +26,10 @@
 #include "common/keyboard.h"
 
 #include "mediastation/datafile.h"
+<<<<<<< Updated upstream
 #include "mediastation/events.h"
+=======
+>>>>>>> Stashed changes
 #include "mediastation/mediascript/scriptresponse.h"
 #include "mediastation/mediascript/scriptconstants.h"
 #include "mediastation/mediascript/scriptvalue.h"
@@ -59,6 +62,7 @@ enum ActorType {
 	kActorTypeText = 0x001a, // TXT
 	kActorTypeFont = 0x001b, // FON
 	kActorTypeCamera = 0x001c, // CAM
+	kActorTypeDiskImageActor = 0x001d,
 	kActorTypeCanvas = 0x001e, // CVS
 	kActorTypeXsnd = 0x001f,
 	kActorTypeXsndMidi = 0x0020,
@@ -99,6 +103,7 @@ enum ActorHeaderSectionType {
 	kActorHeaderScaleY = 0x77d,
 	kActorHeaderActorName = 0x0bb8,
 	kStreamMovieProxyInfo = 0x06ac,
+<<<<<<< Updated upstream
 
 	// DISK IMAGE ACTOR FIELDS.
 	kActorHeaderDiskImageMaxStrips = 0x774,
@@ -107,6 +112,8 @@ enum ActorHeaderSectionType {
 	kActorHeaderDiskImageMaxImages = 0x777,
 	kActorHeaderDiskImageStripInfo = 0x778,
 	kActorHeaderDiskImageUnkRect = 0x779,
+=======
+>>>>>>> Stashed changes
 
 	// PATH FIELDS.
 	kActorHeaderStartPoint = 0x060e,
@@ -139,6 +146,7 @@ enum ActorHeaderSectionType {
 	kActorHeaderTextCursorIsVisible = 0x262,
 	kActorHeaderTextConstrainToWidth = 0x263,
 	kActorHeaderTextOverwriteMode = 0x264,
+<<<<<<< Updated upstream
 	kActorHeaderTextAcceptedCharRangeWithOffset = 0x265,
 	kActorHeaderTextAcceptedCharRange = 0x0266,
 
@@ -167,6 +175,14 @@ enum ActorHeaderSectionType {
 	kActorHeaderStalkingZazuAudioEnabled = 0x03f4,
 	kActorHeaderStalkingZazuObstaclesToShow = 0x03f5,
 	kActorHeaderStalkingZazuUnkPoint = 0x03f6,
+=======
+	kActorHeaderTextAcceptedCharRange = 0x265,
+	kActorHeaderTextAcceptedCharRangeWithOffset = 0x0266,
+
+	// SPRITE FIELDS.
+	kActorHeaderSpriteClip = 0x03e9,
+	kActorHeaderDefaultSpriteClip = 0x03ea
+>>>>>>> Stashed changes
 };
 
 enum CylindricalWrapMode : int;
@@ -195,7 +211,30 @@ enum MouseEventFlag {
 	// There is no key up event.
 };
 
+<<<<<<< Updated upstream
 class Polygon {
+=======
+// Argument count validation macros for built-in script methods.
+// For exact argument count.
+#define ARGCOUNTCHECK(n) \
+	if (args.size() != (n)) { \
+		warning("%s: Expected %d arguments, got %d", builtInMethodToStr(methodId), (n), args.size()); \
+	}
+
+// For a range of valid argument counts (min to max).
+#define ARGCOUNTRANGE(min, max) \
+	if ((int64)(min) > args.size() || args.size() > (int64)(max)) { \
+		warning("%s: Expected %d to %d arguments, got %d", builtInMethodToStr(methodId), (min), (max), args.size()); \
+	}
+
+// For minimum argument count (no maximum).
+#define ARGCOUNTMIN(min) \
+	if (args.size() < (min)) { \
+		warning("%s: Expected at least %d arguments, got %d", builtInMethodToStr(methodId), (min), args.size()); \
+	}
+
+class Actor {
+>>>>>>> Stashed changes
 public:
 	void loadFromParameterStream(Chunk &chunk);
 	bool containsPoint(const Common::Point &pointToCheck) const;
@@ -228,7 +267,12 @@ public:
 	Actor(ActorType type) : _type(type), _timer(this) {};
 	virtual ~Actor();
 
+<<<<<<< Updated upstream
 	virtual void timerEvent(const TimerEvent &event) { return; }
+=======
+	// Does any needed frame drawing, audio playing, script responses, etc.
+	virtual void process() { return; }
+>>>>>>> Stashed changes
 
 	// Runs built-in bytecode methods.
 	virtual ScriptValue callMethod(BuiltInMethod methodId, Common::Array<ScriptValue> &args);
@@ -236,9 +280,13 @@ public:
 	virtual void readParameter(Chunk &chunk, ActorHeaderSectionType paramType);
 	virtual void loadIsComplete();
 
+<<<<<<< Updated upstream
 	virtual void onEvent(const ActorEvent &event);
 	ScriptResponse *findNextTimeScriptResponseAfter(uint32 after) const;
 	bool hasScriptResponse(EventType eventType, const ScriptValue &arg) const;
+=======
+	void processTimeScriptResponses();
+>>>>>>> Stashed changes
 	void runScriptResponseIfExists(EventType eventType, const ScriptValue &arg);
 	void runScriptResponseIfExists(EventType eventType);
 
@@ -247,6 +295,7 @@ public:
 	uint contextId() const { return _contextId; }
 	void setId(uint id);
 	void setContextId(uint id) { _contextId = id; }
+<<<<<<< Updated upstream
 	virtual bool isSpatialActor() const { return false; }
 
 	// Helper functions for the debugger.
@@ -255,6 +304,10 @@ public:
 	const Common::HashMap<uint, Common::Array<ScriptResponse *> > &scriptResponses() const { return _scriptResponses; }
 
 	const char *debugName() const;
+=======
+	const char *debugName() const;
+	void updateDebugName();
+>>>>>>> Stashed changes
 
 protected:
 	ActorType _type = kActorTypeEmpty;
@@ -270,9 +323,14 @@ protected:
 	TimerEntry _timer;
 	uint _startTime = 0;
 	uint _lastProcessedTime = 0;
+<<<<<<< Updated upstream
 	bool setupNextScriptResponseTimer();
 	void triggerRemainingTimerEvents();
 	void processTimeScriptResponses();
+=======
+	uint _duration = 0;
+	Common::HashMap<uint, Common::Array<ScriptResponse *> > _scriptResponses;
+>>>>>>> Stashed changes
 };
 
 class SpatialEntity : public Actor {
@@ -284,9 +342,14 @@ public:
 	virtual ScriptValue callMethod(BuiltInMethod methodId, Common::Array<ScriptValue> &args) override;
 	virtual void readParameter(Chunk &chunk, ActorHeaderSectionType paramType) override;
 	virtual void loadIsComplete() override;
+<<<<<<< Updated upstream
 	virtual void preload(const Common::Rect &rect, bool fireStepEvent = true) {};
 	virtual bool isRectInMemory(const Common::Rect &rect) { return true; }
 	virtual bool isReadyToDraw(DisplayContext &displayContext) { return true; }
+=======
+	virtual void preload(const Common::Rect &rect) {};
+	virtual bool isRectInMemory(const Common::Rect &rect) { return true; }
+>>>>>>> Stashed changes
 	virtual bool isLoading() { return false; }
 
 	virtual bool isSpatialActor() const override { return true; }
@@ -294,8 +357,11 @@ public:
 	virtual Common::Rect getBbox() const { return _boundingBox; }
 	int zIndex() const { return _zIndex; }
 	void moveTo(int16 x, int16 y);
+<<<<<<< Updated upstream
 	void moveToCentered(int16 x, int16 y);
 	void setZIndex(int zIndex);
+=======
+>>>>>>> Stashed changes
 
 	virtual void currentMousePosition(Common::Point &point);
 	virtual void invalidateMouse();
@@ -324,21 +390,34 @@ public:
 	StageActor *getParentStage() const { return _parentStage; }
 
 	virtual void invalidateLocalBounds();
+<<<<<<< Updated upstream
 	virtual void setAdjustedBounds(CylindricalWrapMode wrapMode);
+=======
+	virtual void setAdjustedBounds(CylindricalWrapMode alignmentMode);
+>>>>>>> Stashed changes
 
 protected:
 	uint _stageId = 0;
 	int _zIndex = 0;
 	double _dissolveFactor = 1.0;
+<<<<<<< Updated upstream
 
 	double _parallaxFactorX = 0.0;
 	double _parallaxFactorY = 0.0;
+=======
+	double _scaleX = 0.0;
+	double _scaleY = 0.0;
+>>>>>>> Stashed changes
 	Common::Rect _boundingBox;
 	Common::Rect _originalBoundingBox;
 	bool _isVisible = false;
 	bool _hasTransparency = false;
 	StageActor *_parentStage = nullptr;
 
+<<<<<<< Updated upstream
+=======
+	void moveToCentered(int16 x, int16 y);
+>>>>>>> Stashed changes
 	void setBounds(const Common::Rect &bounds);
 	virtual void setMousePosition(int16 x, int16 y);
 

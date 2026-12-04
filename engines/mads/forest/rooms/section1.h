@@ -19,6 +19,7 @@
  *
  */
 
+<<<<<<<< Updated upstream:engines/mads/forest/rooms/section1.h
 #ifndef MADS_FOREST_SECTION1_H
 #define MADS_FOREST_SECTION1_H
 
@@ -34,5 +35,23 @@ extern void section_1_music();
 } // namespace Rooms
 } // namespace Forest
 } // namespace MADS
+========
+#ifndef GAMOS_DETECTION_H
+#define GAMOS_DETECTION_H
 
-#endif
+#include "engines/advancedDetector.h"
+
+namespace Gamos {
+
+struct GamosGameDescription {
+	AD_GAME_DESCRIPTION_HELPERS(desc);
+
+	ADGameDescription desc;
+	uint32 engineVersion;
+};
+
+} // End of namespace Gamos
+>>>>>>>> Stashed changes:engines/gamos/detection.h
+
+
+#endif // GAMOS_DETECTION_H

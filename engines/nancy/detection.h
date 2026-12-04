@@ -28,6 +28,7 @@ namespace Nancy {
 
 enum GameType {
 	kGameTypeNone 	 = 0,
+<<<<<<< Updated upstream
 	kGameTypeVampire = 1,	// The Vampire Diaries - 1996-11-01
 	kGameTypeNancy1  = 2,	// Secrets Can Kill - 1998-11-05
 	kGameTypeNancy2  = 3,	// Stay Tuned for Danger - 1999-11-13
@@ -66,6 +67,22 @@ enum GameType {
 	kGameTypeNancy32 = 36,	// Sea of Darkness - 2015-05-19
 	// Midnight in Salem was made with Unity
 	// Mystery of the Seven Keys was made with Unity
+=======
+	kGameTypeVampire = 1,
+	kGameTypeNancy1  = 2,
+	kGameTypeNancy2  = 3,
+	kGameTypeNancy3  = 4,
+	kGameTypeNancy4  = 5,
+	kGameTypeNancy5  = 6,
+	kGameTypeNancy6  = 7,
+	kGameTypeNancy7  = 8,
+	kGameTypeNancy8  = 9,
+	kGameTypeNancy9  = 10,
+	kGameTypeNancy10 = 11,
+	kGameTypeNancy11 = 12,
+	kGameTypeNancy12 = 13,
+	kGameTypeNancy13 = 14,
+>>>>>>> Stashed changes
 };
 
 struct GameIdToType {

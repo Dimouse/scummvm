@@ -169,6 +169,7 @@ static AudioStream *openAudio(const String &basePath) {
 	if (file->open(path.c_str()))
 		return makeWAVStream(file, DisposeAfterUse::YES);
 
+<<<<<<< Updated upstream
 	// Steam releases of V2 games use mp3 files
 	path.setChar('M', path.size() - 3);
 	path.setChar('P', path.size() - 2);
@@ -181,6 +182,8 @@ static AudioStream *openAudio(const String &basePath) {
 #endif
 	}
 
+=======
+>>>>>>> Stashed changes
 	delete file;
 	g_engine->game().missingSound(basePath);
 	return nullptr;

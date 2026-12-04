@@ -83,7 +83,11 @@ enum class ScriptKernelTask {
 	StopAndTurnMe,
 	ChangeCharacter,
 	SayText,
+<<<<<<< Updated upstream
 	SayTextOnlySound, // only used in secta with subtitles turned off...
+=======
+	SayTextV2, // TODO: Reverse engineer this variant
+>>>>>>> Stashed changes
 	Go,
 	Put,
 	ChangeCharacterRoom,
@@ -121,15 +125,25 @@ enum class ScriptKernelTask {
 	LerpCamToObjectWithScale,
 	LerpCamToObjectResettingZ,
 	LerpCamRotation,
+<<<<<<< Updated upstream
 	LerpOrSetCam, // only V1 and V2
+=======
+	LerpOrSetCam, // only V1
+>>>>>>> Stashed changes
 	FadeIn,
 	FadeOut,
 	FadeIn2,
 	FadeOut2,
 	LerpCamXYZ,
 	LerpCamToObjectKeepingZ,
+<<<<<<< Updated upstream
 	Disguise,
 	WaitForMouseClick // only V2.1
+=======
+
+	ChangeDoor, ///< some special-case V1 tasks, unknown yet
+	Disguise
+>>>>>>> Stashed changes
 };
 
 enum class ScriptFlags {

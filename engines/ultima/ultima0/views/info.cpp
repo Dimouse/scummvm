@@ -128,7 +128,11 @@ bool Info::msgGame(const GameMessage &msg) {
 Info::InfoObject::InfoObject(Info *parent, const Common::Point &pt, int id,
 		const Common::String &text) :
 		UIElement("InfoObject", parent), _id(id), _text(text) {
+<<<<<<< Updated upstream
 	_bounds = Gfx::TextRect(pt.x, pt.y, pt.x + text.size(), pt.y);
+=======
+	setBounds(Gfx::TextRect(pt.x, pt.y, pt.x + text.size(), pt.y));
+>>>>>>> Stashed changes
 }
 
 void Info::InfoObject::draw() {

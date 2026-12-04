@@ -21,6 +21,7 @@
 
 #include "phoenixvr/region_set.h"
 #include "common/debug.h"
+<<<<<<< Updated upstream
 #include "phoenixvr/math.h"
 #include "phoenixvr/phoenixvr.h"
 
@@ -60,6 +61,21 @@ RegionSet::RegionSet(Common::SeekableReadStream &s, bool vr) {
 		}
 	} else {
 		error("invalid version %d", version);
+=======
+#include "common/file.h"
+#include "phoenixvr/math.h"
+
+namespace PhoenixVR {
+RegionSet::RegionSet(Common::SeekableReadStream &s) {
+	auto n = s.readUint32LE();
+	while (n--) {
+		auto a = s.readFloatLE();
+		auto b = s.readFloatLE();
+		auto c = s.readFloatLE();
+		auto d = s.readFloatLE();
+		_regions.push_back(Region{MIN(a, b), MAX(a, b), MIN(c, d), MAX(c, d)});
+		debug("region %s", _regions.back().toString().c_str());
+>>>>>>> Stashed changes
 	}
 }
 
@@ -90,8 +106,12 @@ bool Region::contains3D(float angleX, float angleY) const {
 		y1 = t;
 	}
 	float ax_pi2 = angleX + kTau;
+<<<<<<< Updated upstream
 	float ax_mpi2 = angleX - kTau;
 	if ((angleX >= x0 && angleX <= x1) || (ax_pi2 >= x0 && ax_pi2 <= x1) || (ax_mpi2 >= x0 && ax_mpi2 <= x1)) {
+=======
+	if ((angleX >= x0 && angleX <= x1) || (ax_pi2 >= x0 && ax_pi2 <= x1)) {
+>>>>>>> Stashed changes
 		if (angleY >= y0 && angleY <= y1)
 			return true;
 

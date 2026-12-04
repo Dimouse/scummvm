@@ -60,7 +60,10 @@ public:
 	bool collides(const Math::AABB &boundingBox);
 	void draw(Freescape::Renderer *gfx, float offset = 0.0) override;
 	void setColor(uint idx, int color);
+<<<<<<< Updated upstream
 	bool isFullyTransparent() const;
+=======
+>>>>>>> Stashed changes
 	bool isDrawable() override;
 	bool isPlanar() override;
 	bool _cyclingColors;

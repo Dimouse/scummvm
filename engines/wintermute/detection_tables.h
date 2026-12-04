@@ -166,7 +166,11 @@ static const PlainGameDescriptor wintermuteGames[] = {
 	{"sotv2",           "Shadows on the Vatican - Act II: Wrath"},
 	{"strangechange",   "Strange Change"},
 	{"sunny",           "Sunny"},
+<<<<<<< Updated upstream
 	{"sunrise",         "Sunrise: The Game"},
+=======
+	{"sunrise",         "Sunrise: The game"},
+>>>>>>> Stashed changes
 	{"susanrose1",      "Susan Rose: Mysterious Child"},  // Даша Васильева: Личное дело Женщины-кошки
 	{"susanrose2",      "Susan Rose: Delicate Murder"},  // Евлампия Романова: Нежный Cупруг Oлигарха
 	{"tanya1",          "Tanya Grotter and the Magical Double Bass"},  // Таня Гроттер и магический контрабас
@@ -893,11 +897,14 @@ static const WMEGameDescription gameDescriptions[] = {
 		WME_ENTRY2s("actors.dcp", "170c7ade10edd7ff6d24b16f2eecd818", 453328582,
 					"stageplay.dcp", "ed67b4d6e35c19597241eb1d863aa315", 226453373), Common::EN_ANY, GF_3D, WME_1_8_10),
 
+<<<<<<< Updated upstream
 	// Dark Fall: Lost Souls (GOG)
 	WME_WINENTRY("darkfallls", "",
 		WME_ENTRY2s("actors.dcp", "170c7ade10edd7ff6d24b16f2eecd818", 453328582,
 					"stageplay.dcp", "64b8b1eff4ac386f61776fad63a1a177", 226458563), Common::EN_ANY, GF_3D, WME_1_8_10),
 
+=======
+>>>>>>> Stashed changes
 	// Dark Fall: Lost Souls (German)
 	WME_WINENTRY("darkfallls", "",
 		WME_ENTRY2s("actors.dcp", "17df9d381d49100d2bd79c5f3eefe53c", 454049405,
@@ -908,6 +915,12 @@ static const WMEGameDescription gameDescriptions[] = {
 	WME_WINENTRY("darkfallls", "",
 		WME_ENTRY2s("actors.dcp", "7201589b7cea09ec2554e9ce5aea826c", 385862728,
 					"stageplay.dcp", "1e434d76c15336c7463e0f30aa82ffc0", 183937509), Common::RU_RUS, GF_3D, WME_1_8_10),
+
+	// Dark Fall: Lost Souls (Russian)
+	// TRAC report #16527
+	WME_WINENTRY("darkfallls", "",
+		WME_ENTRY2s("actors.dcp", "7201589b7cea09ec2554e9ce5aea826c", 385862728,
+					"stageplay.dcp", "1e434d76c15336c7463e0f30aa82ffc0", 183937509), Common::RU_RUS, ADGF_UNSTABLE | GF_3D, WME_1_8_10),
 
 	// Twilight: Dark Summer (Ario) (Persian)
 	WME_WINENTRY("darksummer", "",
@@ -2024,6 +2037,11 @@ static const WMEGameDescription gameDescriptions[] = {
 	// TRAC report #16523
 	WME_WINENTRY("papasdaughters1", "",
 		WME_ENTRY1s("data.dcp", "772e4702ef20e146fe1dc6ba0c6aa882", 80342874), Common::RU_RUS, ADGF_NO_FLAGS, WME_HEROCRAFT),
+
+	// Papa's Daughters (Alawar)
+	// TRAC report #16523
+	WME_WINENTRY("papasdaughters1", "",
+		WME_ENTRY1s("data.dcp", "772e4702ef20e146fe1dc6ba0c6aa882", 80342874), Common::RU_RUS, ADGF_UNSTABLE, WME_HEROCRAFT),
 
 	// Papa's Daughters 2
 	WME_WINENTRY("papasdaughters2", "",
@@ -4928,6 +4946,10 @@ static const WMEGameDescription gameDescriptions[] = {
 	WME_SOTVENTRY("sotv1", "SD/HD Combo Version",
 		WME_ENTRY1s("SotV1.exe", "c7302599bcd570cfb8bdb9027e0ad344", 2335232), Common::UNK_LANG, GF_3D, WME_1_9_3),
 
+	// Shadows on the Vatican - Act I: Greed (SD/HD Combo Version) (Steam) (Multi-language)
+	WME_SOTVENTRY("sotv1", "SD/HD Combo Version",
+		WME_ENTRY1s("SotV1.exe", "c7302599bcd570cfb8bdb9027e0ad344", 2335232), Common::UNK_LANG, ADGF_UNSTABLE | GF_3D, WME_1_9_3),
+
 	// Shadows on the Vatican - Act II: Wrath (Legacy Version) (Steam, Oct 26th 2015) (English)
 	WME_WINENTRY("sotv2", "Legacy Version/Steam",
 		WME_ENTRY3s("data.dcp", "cfea0d6c7e4a96627d16887c3480266a", 273132663,
@@ -5568,6 +5590,10 @@ static const WMEGameDescription gameDescriptions[] = {
 	WME_SOTVENTRY("sotv2", "SD/HD Combo Version",
 		WME_ENTRY1s("SotV2.exe", "c7302599bcd570cfb8bdb9027e0ad344", 2335232), Common::UNK_LANG, GF_3D, WME_1_9_3),
 
+	// Shadows on the Vatican - Act II: Wrath (SD/HD Combo Version) (Steam) (Multi-language)
+	WME_SOTVENTRY("sotv2", "SD/HD Combo Version",
+		WME_ENTRY1s("SotV2.exe", "c7302599bcd570cfb8bdb9027e0ad344", 2335232), Common::UNK_LANG, ADGF_UNSTABLE | GF_3D, WME_1_9_3),
+
 	// Shelter (Demo)
 	WME_WINENTRY("shelter", "Demo",
 		WME_ENTRY1s("data.dcp", "789f15a26fc06a814cfca723e33fc5f7", 5417715), Common::EN_ANY, ADGF_DEMO, WME_1_6_2),
@@ -5620,6 +5646,13 @@ static const WMEGameDescription gameDescriptions[] = {
 		WME_ENTRY1s("data.dcp", "d06744fc60982a30e82d96075698c8bc", 134409552), Common::DE_DEU, ADGF_UNSTABLE | GF_3D, WME_1_7_93),
 
 	// Sunrise: The game (Russian)
+<<<<<<< Updated upstream
+=======
+	WME_WINENTRY("sunrise", "",
+		WME_ENTRY1s("data.dcp", "d0c9ac5a61b37ae9fcedb58fa1c98cd5", 135504102), Common::RU_RUS, ADGF_UNSTABLE | GF_3D, WME_1_7_93),
+
+	// Sunrise: The game (Spanish fanmade)
+>>>>>>> Stashed changes
 	WME_WINENTRY("sunrise", "",
 		WME_ENTRY1s("data.dcp", "d0c9ac5a61b37ae9fcedb58fa1c98cd5", 135504102), Common::RU_RUS, ADGF_UNSTABLE | GF_3D, WME_1_7_93),
 

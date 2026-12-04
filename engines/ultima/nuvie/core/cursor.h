@@ -23,6 +23,10 @@
 #define NUVIE_CORE_CURSOR_H
 
 #include "common/str.h"
+<<<<<<< Updated upstream
+=======
+#include "ultima/shared/std/containers.h"
+>>>>>>> Stashed changes
 
 
 namespace Ultima {

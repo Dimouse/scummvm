@@ -24,6 +24,7 @@
 #include "common/algorithm.h"
 #include "common/textconsole.h"
 
+<<<<<<< Updated upstream
 const char MidiParser_HMP::HEADER_HMI[] = "HMIMIDIR";
 const char MidiParser_HMP::HEADER_HMP[] = "HMIMIDIP";
 const char MidiParser_HMP::HEADER_HMP_VERSION_1[] = "\x00\x00\x00\x00\x00\x00";
@@ -31,6 +32,14 @@ const char MidiParser_HMP::HEADER_HMP_VERSION_013195[] = "013195";
 
 MidiParser_HMP::MidiParser_HMP(int8 source) : MidiParser_SMF(source) {
 	_version = HmpVersion::VERSION_HMP_1;
+=======
+const char MidiParser_HMP::HMP_HEADER[] = "HMIMIDIP";
+const char MidiParser_HMP::HMP_HEADER_VERSION_1[] = "\x00\x00\x00\x00\x00\x00";
+const char MidiParser_HMP::HMP_HEADER_VERSION_013195[] = "013195";
+
+MidiParser_HMP::MidiParser_HMP(int8 source) : MidiParser_SMF(source) {
+	_version = HmpVersion::VERSION_1;
+>>>>>>> Stashed changes
 	_branchOffset = 0;
 	_songLength = 0;
 	memset(_channelPriorities, 0, sizeof(_channelPriorities));
@@ -58,6 +67,7 @@ bool MidiParser_HMP::loadMusic(const byte *data, uint32 size) {
 	const byte *pos = data;
 
 	// Process header
+<<<<<<< Updated upstream
 	if (memcmp(pos, HEADER_HMI, 7)) {
 		warning("Could not find HMIMIDI header in HMI/HMP data");
 		return false;
@@ -95,10 +105,49 @@ bool MidiParser_HMP::loadMusic(const byte *data, uint32 size) {
 		}
 	}
 	if (_version == HmpVersion::VERSION_HMP_013195) {
+=======
+	if (memcmp(pos, HMP_HEADER, 8)) {
+		warning("Could not find HMIMIDIP header in HMP data");
+		return false;
+	}
+	pos += 8;
+	_version = determineVersion(pos);
+	// Skip version and padding bytes
+	pos += 24;
+
+	_branchOffset = READ_LE_UINT32(pos);
+	// Skip 3 reserved dwords
+	pos += 16;
+	_numTracks = 1;
+	_numSubtracks[0] = READ_LE_UINT32(pos);
+	pos += 4;
+	// Doesn't seem like this field is actually used...
+	//uint32 ppqn = READ_LE_UINT32(pos);
+	_ppqn = 60;
+	pos += 4;
+	uint32 bpm = READ_LE_UINT32(pos);
+	setTempo(60000000 / bpm);
+	pos += 4;
+	_songLength = READ_LE_UINT32(pos);
+	pos += 4;
+
+	for (int i = 0; i < 16; i++) {
+		_channelPriorities[i] = READ_LE_UINT32(pos);
+		pos += 4;
+	}
+	for (int i = 0; i < 5; i++) {
+		for (int j = 0; j < 32; j++) {
+			_deviceTrackMappings[j][i] = READ_LE_UINT32(pos);
+			pos += 4;
+		}
+	}
+	if (_version == HmpVersion::VERSION_013195) {
+>>>>>>> Stashed changes
 		Common::copy(pos, pos + 128, _restoreControllers);
 		pos += 128;
 	}
 
+<<<<<<< Updated upstream
 	_callbackPointer = readWord(pos, _version);
 	_callbackSegment = readWord(pos, _version);
 
@@ -112,6 +161,24 @@ bool MidiParser_HMP::loadMusic(const byte *data, uint32 size) {
 
 		_tracks[0][currTrack] = pos;
 		pos += (chunkSize - (isHmi ? 6 : 12));
+=======
+	_callbackPointer = READ_LE_UINT32(pos);
+	pos += 4;
+	_callbackSegment = READ_LE_UINT32(pos);
+	pos += 4;
+
+	// Read the tracks
+	for (uint currTrack = 0; currTrack < _numSubtracks[0]; currTrack++) {
+		//uint32 chunkNumber = READ_LE_UINT32(pos);
+		pos += 4;
+		uint32 chunkSize = READ_LE_UINT32(pos);
+		pos += 4;
+		//uint32 trackNumber = READ_LE_UINT32(pos);
+		pos += 4;
+
+		_tracks[0][currTrack] = pos;
+		pos += chunkSize - 12;
+>>>>>>> Stashed changes
 	}
 
 	// TODO Read branching data
@@ -123,6 +190,7 @@ int32 MidiParser_HMP::determineDataSize(Common::SeekableReadStream *stream) {
 	int64 startPos = stream->pos();
 
 	// Process header
+<<<<<<< Updated upstream
 	byte signatureBytes[14] = {0};
 	stream->readMultipleLE(*signatureBytes);
 	if (memcmp(signatureBytes, HEADER_HMI, 7)) {
@@ -159,6 +227,29 @@ int32 MidiParser_HMP::determineDataSize(Common::SeekableReadStream *stream) {
 		stream->skip(isHmi ? 2 : 4);
 		uint32 chunkSize = readWord(stream, version);
 		stream->skip(chunkSize - (isHmi ? 4 : 8));
+=======
+	if (strcmp(stream->readString('\x00', 8).c_str(), HMP_HEADER)) {
+		return -1;
+	}
+	byte versionBytes[6] = {0};
+	stream->readMultipleLE(*versionBytes);
+	HmpVersion version = determineVersion(versionBytes);
+	stream->skip(18);
+
+	// TODO Figure out size of branching data
+	//uint32 branchOffset = stream->readUint32LE();
+	stream->skip(4);
+	stream->skip(12);
+
+	uint32 numTracks = stream->readUint32LE();
+	stream->skip(version == HmpVersion::VERSION_013195 ? 852 : 724);
+
+	// Read tracks
+	for (uint currTrack = 0; currTrack < numTracks; currTrack++) {
+		stream->skip(4);
+		uint32 chunkSize = stream->readUint32LE();
+		stream->skip(chunkSize - 8);
+>>>>>>> Stashed changes
 	}
 
 	// stream should now be at the end of the HMP data
@@ -167,6 +258,7 @@ int32 MidiParser_HMP::determineDataSize(Common::SeekableReadStream *stream) {
 }
 
 MidiParser_HMP::HmpVersion MidiParser_HMP::determineVersion(const byte *pos) {
+<<<<<<< Updated upstream
 	if (!memcmp(pos, HEADER_HMI, 8)) {
 		return HmpVersion::VERSION_HMI;
 	} else if (memcmp(pos, HEADER_HMP, 8)) {
@@ -203,4 +295,16 @@ uint32 MidiParser_HMP::readWord(Common::SeekableReadStream *stream, MidiParser_H
 	return stream->readUint32LE();
 }
 
+=======
+	if (!memcmp(pos, HMP_HEADER_VERSION_1, 6)) {
+		return HmpVersion::VERSION_1;
+	} else if (!memcmp(pos, HMP_HEADER_VERSION_013195, 6)) {
+		return HmpVersion::VERSION_013195;
+	} else {
+		warning("Unknown HMP version '%c%c%c%c%c%c' - assuming version 1", pos[0], pos[1], pos[2], pos[3], pos[4], pos[5]);
+		return HmpVersion::VERSION_1;
+	}
+}
+
+>>>>>>> Stashed changes
 MidiParser *MidiParser::createParser_HMP(int8 source) { return new MidiParser_HMP(source); }

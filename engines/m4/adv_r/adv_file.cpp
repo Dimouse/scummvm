@@ -269,7 +269,11 @@ bool load_background(SysFile *pic_file, GrBuff **loadBuffer, RGB8 *palette) {
 
 	*loadBuffer = new GrBuff(file_x, file_y);
 
+<<<<<<< Updated upstream
 	Buffer *theBuff = (*loadBuffer)->get_buffer();
+=======
+	Buffer *theBuff = (**loadBuffer).get_buffer();
+>>>>>>> Stashed changes
 
 	for (int i = 0; i < num_y_tiles; i++) {
 		for (int j = 0; j < num_x_tiles; j++) {

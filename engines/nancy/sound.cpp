@@ -27,7 +27,11 @@
 
 #include "audio/audiostream.h"
 #include "audio/decoders/raw.h"
+<<<<<<< Updated upstream
 #include "engines/nancy/resource/sound_vorbis.h"
+=======
+#include "engines/nancy/sound_vorbis.h"
+>>>>>>> Stashed changes
 
 #include "engines/nancy/nancy.h"
 #include "engines/nancy/sound.h"

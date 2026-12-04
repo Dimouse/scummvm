@@ -2872,6 +2872,7 @@ bool BaseGame::scCallMethod(ScScript *script, ScStack *stack, ScStack *thisStack
 		stack->pushNULL();
 
 		return STATUS_OK;
+<<<<<<< Updated upstream
 	}
 	//////////////////////////////////////////////////////////////////////////
 	// SetGamma
@@ -2905,6 +2906,8 @@ bool BaseGame::scCallMethod(ScScript *script, ScStack *stack, ScStack *thisStack
 		stack->pushInt(gamma);
 
 		return STATUS_OK;
+=======
+>>>>>>> Stashed changes
 	} else {
 		return BaseObject::scCallMethod(script, stack, thisStack, name);
 	}

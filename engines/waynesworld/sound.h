@@ -44,6 +44,7 @@ private:
 	WaynesWorldEngine *_vm;
 	Audio::Mixer *_mixer;
 	Audio::SoundHandle *_effectsHandle;
+<<<<<<< Updated upstream
 	char _abtLookupTable[256] = {0};
 
 	byte decompDelta1(int16 *curVal, byte **src, byte **dst, byte count);
@@ -51,12 +52,18 @@ private:
 	byte decompDelta4(int16 *curVal, byte **src, byte **dst, byte count);
 	
 	byte* abtDecomp(Common::File *fd, int *size, int *freq);
+=======
+>>>>>>> Stashed changes
 
 public:
 	SoundManager(WaynesWorldEngine *vm, Audio::Mixer *mixer);
 	~SoundManager();
 
+<<<<<<< Updated upstream
 	void playSound(const char *filename, bool flag);
+=======
+	void playSound(const char *filename, int flag);
+>>>>>>> Stashed changes
 	bool isSFXPlaying();
 
 	void syncVolume();

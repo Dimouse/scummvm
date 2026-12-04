@@ -50,7 +50,11 @@ public:
 	void SetupHandleTable();
 
 	FONT *GetFont(SCNHANDLE offset);
+<<<<<<< Updated upstream
 	uint32 GetFontCharacterCount(const byte *fontData) const;
+=======
+	uint32 GetFontCharacterCount(SCNHANDLE offset) const;
+>>>>>>> Stashed changes
 	PALETTE *GetPalette(SCNHANDLE offset);
 	const IMAGE *GetImage(SCNHANDLE offset);
 	void SetImagePalette(SCNHANDLE offset, SCNHANDLE palHandle);

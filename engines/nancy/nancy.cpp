@@ -109,9 +109,15 @@ NancyEngine::~NancyEngine() {
 	}
 }
 
+<<<<<<< Updated upstream
 NancyEngine *NancyEngine::create(GameType type, OSystem *syst, const ADGameDescription *gd) {
 	if (type >= kGameTypeVampire && type <= kGameTypeNancy32) {
 		return new NancyEngine(type, syst, gd);
+=======
+NancyEngine *NancyEngine::create(GameType type, OSystem *syst, const NancyGameDescription *gd) {
+	if (type >= kGameTypeVampire && type <= kGameTypeNancy13) {
+		return new NancyEngine(syst, gd);
+>>>>>>> Stashed changes
 	}
 
 	error("Unknown GameType");
@@ -725,10 +731,16 @@ void NancyEngine::bootGameEngine() {
 	// Setup mixer
 	syncSoundSettings();
 
+<<<<<<< Updated upstream
 #ifdef ENABLE_NANCY_V4
 	if (getGameType() >= kGameTypeNancy19) {
 		bootScriptedGameEngine();
 		return;
+=======
+	if (getGameType() >= kGameTypeNancy13) {
+		// Nancy13+ games use 24/32bpp images, which we don't support yet.
+		error("Game not supported; Use console to inspect game data");
+>>>>>>> Stashed changes
 	}
 #endif
 
@@ -822,6 +834,7 @@ void NancyEngine::bootGameEngine() {
 	// Nancy 10+
 	// FONT chunk has been moved into a separate file
 	// FR0 chunk has been removed
+<<<<<<< Updated upstream
 	LOAD_BOOT(SHUI)	// Shared UI elements
 	LOAD_BOOT(TASK)	// Task bar (main UI)
 	LOAD_BOOT(UIIV)	// Inventory UI
@@ -865,6 +878,28 @@ void NancyEngine::bootGameEngine() {
 	// everything else has moved into the per-character CIF tree, where the popup UI
 	// is now described by one IFF per widget instead of a chunk per widget.
 
+=======
+	//LOAD_BOOT(SHUI)
+	//LOAD_BOOT(TASK)
+	//LOAD_BOOT(UIIV)
+	//LOAD_BOOT(UICO)
+	//LOAD_BOOT(UICL)
+	//LOAD_BOOT(UIBW)
+	//LOAD_BOOT(UINB)
+
+	// Nancy 11+
+	// LOAD_BOOT(SCTB)
+
+	// Nancy 12+
+	// HINT chunk has been removed
+	// LOAD_BOOT(EVNT)
+	// LOAD_BOOT(UIRC)
+
+	// Nancy 13+
+	// RCPR and RCLB chunks have been removed
+	// LOAD_BOOT(MMIX)
+	
+>>>>>>> Stashed changes
 	_cursor->init(iff->getChunkStream("CURS"));
 
 	_graphics->init();
@@ -875,6 +910,7 @@ void NancyEngine::bootGameEngine() {
 		IFF *fontIFF = _resource->loadIFF("font");
 		if (!fontIFF)
 			error("Failed to load font IFF");
+<<<<<<< Updated upstream
 
 		if (getGameType() >= kGameTypeNancy16) {
 			_graphics->loadSystemFonts(*fontIFF);
@@ -882,6 +918,10 @@ void NancyEngine::bootGameEngine() {
 			_graphics->loadFonts(fontIFF->getChunkStream("FONT"));
 		}
 
+=======
+		// TODO: font count is hardcoded to 18 for now
+		_graphics->loadFontsNew(fontIFF->getChunkStream("FONT"), 18);
+>>>>>>> Stashed changes
 		delete fontIFF;
 	}
 

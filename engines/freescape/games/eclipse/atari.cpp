@@ -233,7 +233,11 @@ void EclipseEngine::drawCPCUI(Graphics::Surface *surface) {
 
 // Border palette from CONSOLE.NEO (Atari ST 9-bit $0RGB, scaled to 8-bit).
 // Used for font rendering and sprite conversion.
+<<<<<<< Updated upstream
 extern const byte kBorderPalette[16 * 3] = {
+=======
+static const byte kBorderPalette[16 * 3] = {
+>>>>>>> Stashed changes
 	0, 0, 0,        // 0: $000 black
 	145, 72, 0,     // 1: $420 dark brown
 	182, 109, 36,   // 2: $531 medium brown
@@ -253,7 +257,11 @@ extern const byte kBorderPalette[16 * 3] = {
 };
 
 // Load raw 4-plane pixel data (no mask) from stream into a CLUT8 surface.
+<<<<<<< Updated upstream
 Graphics::ManagedSurface *loadAtariSTRawSprite(Common::SeekableReadStream *stream,
+=======
+static Graphics::ManagedSurface *loadAtariSTRawSprite(Common::SeekableReadStream *stream,
+>>>>>>> Stashed changes
 		int pixelOffset, int cols, int rows) {
 	stream->seek(pixelOffset);
 	Graphics::ManagedSurface *surface = new Graphics::ManagedSurface();
@@ -277,6 +285,7 @@ Graphics::ManagedSurface *loadAtariSTRawSprite(Common::SeekableReadStream *strea
 	return surface;
 }
 
+<<<<<<< Updated upstream
 float atariCompassAbs(float value) {
 	return value < 0.0f ? -value : value;
 }
@@ -433,6 +442,9 @@ void buildAtariSTCompassMirrorCache(Common::SeekableReadStream *stream, int pixe
 }
 
 Graphics::ManagedSurface *loadAtariSTSprite(Common::SeekableReadStream *stream,
+=======
+static Graphics::ManagedSurface *loadAtariSTSprite(Common::SeekableReadStream *stream,
+>>>>>>> Stashed changes
 		int maskOffset, int pixelOffset, int cols, int rows) {
 	// Read per-column mask (1 word per column, same for all rows)
 	stream->seek(maskOffset);
@@ -463,6 +475,7 @@ Graphics::ManagedSurface *loadAtariSTSprite(Common::SeekableReadStream *stream,
 	return surface;
 }
 
+<<<<<<< Updated upstream
 void drawAtariCompassNeedle(Graphics::Surface *surface, const Graphics::ManagedSurface *needle,
 		int x, int y, bool flipVertically, uint32 transparent) {
 	for (int destY = 0; destY < needle->h; destY++) {
@@ -607,6 +620,9 @@ void EclipseEngine::drawAmigaAtariSTUI(Graphics::Surface *surface) {
 		drawAtariDarknessMask(surface, _viewArea, _crossairPosition.x, _crossairPosition.y,
 			lanternRadius, _gfx->_texturePixelFormat);
 
+=======
+void EclipseEngine::drawAmigaAtariSTUI(Graphics::Surface *surface) {
+>>>>>>> Stashed changes
 	// Border palette colors for the 4-plane font (from CONSOLE.NEO).
 	// The Atari ST uses raster interrupts to switch palettes between
 	// the 3D viewport (area palette) and the border/UI area (border palette).
@@ -636,6 +652,7 @@ void EclipseEngine::drawAmigaAtariSTUI(Graphics::Surface *surface) {
 	} else if (!_currentAreaMessages.empty())
 		drawStringInSurface(_currentArea->_name, 85, 119, pal[1], pal[2], pal[0], surface);
 
+<<<<<<< Updated upstream
 	// Atari ST water indicator from TeDrawWaterIndicator at $1EF0:
 	// a fixed 32x31 body bitmap at $2003C and a highlighted top row at
 	// $2024C/$2025C.
@@ -656,6 +673,8 @@ void EclipseEngine::drawAmigaAtariSTUI(Graphics::Surface *surface) {
 			_atariWaterSurfaceMask, _atariWaterSurfacePixels, _gfx->_texturePixelFormat);
 	}
 
+=======
+>>>>>>> Stashed changes
 	// Step indicator: $CDC at x=$4C(76), y=$77(119)
 	// d7 = $42 + (2 - _playerStepIndex) * 2, drawChar chr = d7 + 31
 	{
@@ -731,6 +750,7 @@ void EclipseEngine::drawAmigaAtariSTUI(Graphics::Surface *surface) {
 		}
 	}
 
+<<<<<<< Updated upstream
 	// Compass at x=$B0(176), y=$97(151): restore the ST background, then overlay
 	// the animated needle.
 	if (_compassBackground) {
@@ -782,6 +802,31 @@ void EclipseEngine::drawAmigaAtariSTUI(Graphics::Surface *surface) {
 			surface->copyRectToSurface(*_lanternLightSprites[hudLanternFrame], 48, 139,
 				Common::Rect(_lanternLightSprites[hudLanternFrame]->w, _lanternLightSprites[hudLanternFrame]->h));
 		}
+=======
+	// Compass at x=$B0(176), y=$97(151) — from sprite header at prog $2097C/$2097E
+	if (_compassSprites.size() >= 37) {
+		// Normalize yaw to 0-359 first (C++ modulo can return negative), then map to table index
+		int deg = ((int)_yaw % 360 + 360) % 360;
+		int lookupIdx = deg / 5;
+		int needleFrame = _compassLookup[lookupIdx];
+		if (needleFrame < (int)_compassSprites.size()) {
+			surface->copyRectToSurface(*_compassSprites[needleFrame], 176, 151,
+				Common::Rect(_compassSprites[needleFrame]->w, _compassSprites[needleFrame]->h));
+		}
+	}
+
+	// Lantern switch at x=$30(48), y=$91(145) — only drawn when lantern is ON
+	if (_flashlightOn && _lanternSwitchSprites.size() >= 2) {
+		surface->copyRectToSurface(*_lanternSwitchSprites[0], 48, 145,
+			Common::Rect(_lanternSwitchSprites[0]->w, _lanternSwitchSprites[0]->h));
+	}
+
+	// Lantern light animation overlay at (48, 139) — 6 frames, 32x6, toggled with 'T' key
+	if (_flashlightOn && _lanternLightSprites.size() >= 6) {
+		int lightFrame = (_ticks / 8) % 6;
+		surface->copyRectToSurface(*_lanternLightSprites[lightFrame], 48, 139,
+			Common::Rect(_lanternLightSprites[lightFrame]->w, _lanternLightSprites[lightFrame]->h));
+>>>>>>> Stashed changes
 	}
 
 	// Shooting crosshair overlay at x=$80(128), y=$9F(159)
@@ -791,8 +836,12 @@ void EclipseEngine::drawAmigaAtariSTUI(Graphics::Surface *surface) {
 			Common::Rect(_shootSprites[shootFrame]->w, _shootSprites[shootFrame]->h));
 	}
 
+<<<<<<< Updated upstream
 	// The Atari border art uses a different clock pivot than the CPC-style UI.
 	// These coordinates are the center of the bezel drawn in CONSOLE.NEO.
+=======
+	// Analog clock — kept from existing implementation
+>>>>>>> Stashed changes
 	uint8 r, g, b;
 	uint32 color = _currentArea->_underFireBackgroundColor;
 	_gfx->readFromPalette(color, r, g, b);
@@ -808,8 +857,12 @@ void EclipseEngine::drawAmigaAtariSTUI(Graphics::Surface *surface) {
 	_gfx->readFromPalette(color, r, g, b);
 	uint32 other = _gfx->_texturePixelFormat.ARGBToColor(0xFF, r, g, b);
 
+<<<<<<< Updated upstream
 	drawAnalogClock(surface, kAtariClockCenterX, kAtariClockCenterY, back, other, front);
 	advanceAtariLanternAnimation(this);
+=======
+	drawAnalogClock(surface, 90, 172, back, other, front);
+>>>>>>> Stashed changes
 }
 
 void EclipseEngine::loadAssetsAtariFullGame() {
@@ -822,8 +875,12 @@ void EclipseEngine::loadAssetsAtariFullGame() {
 		_title = loadAndConvertNeoImage(&file, 0x17ac);
 		file.close();
 
+<<<<<<< Updated upstream
 		stream = decryptFileAmigaAtari("1.tec", "0.tec", 0x1774 - 4 * 1024);
 	}
+=======
+	Common::SeekableReadStream *stream = decryptFileAmigaAtari("1.tec", "0.tec", 0x1774 - 4 * 1024);
+>>>>>>> Stashed changes
 	parseAmigaAtariHeader(stream);
 
 	loadMessagesVariableSize(stream, 0x87a6, 28);
@@ -835,6 +892,7 @@ void EclipseEngine::loadAssetsAtariFullGame() {
 	// the start of the first region so all areas get palettes.
 	loadPalettes(stream, 0x29e52);
 
+<<<<<<< Updated upstream
 	// The original game uses a Timer-B raster interrupt to split the hardware
 	// palette mid-screen: colors 0-5 always come from the border (CONSOLE.NEO)
 	// palette, while only colors 6-15 are swapped per area.
@@ -862,6 +920,23 @@ void EclipseEngine::loadAssetsAtariFullGame() {
 	chars = getChars4Plane(stream, 0x24C5A, 85);
 	_font = Font(chars);
 
+=======
+	// Load TEMUSIC.ST (GEMDOS executable at file offset $11F5A, skip $1C header, TEXT size $11E8)
+	static const uint32 kTEMusicOffset = 0x11F5A;
+	static const uint32 kGemdosHeaderSize = 0x1C;
+	static const uint32 kTEMusicTextSize = 0x11E8;
+	stream->seek(kTEMusicOffset + kGemdosHeaderSize);
+	_musicData.resize(kTEMusicTextSize);
+	stream->read(_musicData.data(), kTEMusicTextSize);
+	debug(3, "TE-Atari: Loaded TEMUSIC.ST TEXT segment (%d bytes)", kTEMusicTextSize);
+
+	// UI font (Font A): 4-plane 16-color bordered font at prog $24C3E (file offset $24C5A)
+	// 85 characters: ASCII text (32-116) plus special indicator glyphs (65-84)
+	Common::Array<Graphics::ManagedSurface *> chars;
+	chars = getChars4Plane(stream, 0x24C5A, 85);
+	_font = Font(chars);
+
+>>>>>>> Stashed changes
 	// Score font (Font B): 4-plane 10-glyph font at prog $249BE (file offset $249DA)
 	// Dedicated score digits 0-9 with different bordered style
 	Common::Array<Graphics::ManagedSurface *> scoreChars;
@@ -873,6 +948,7 @@ void EclipseEngine::loadAssetsAtariFullGame() {
 	// convert program addresses to stream offsets.
 	static const int kHdr = 0x1C;
 
+<<<<<<< Updated upstream
 	_atariDarkAreas.clear();
 	Common::Array<uint16> parsedAreas;
 	uint32 streamSize = stream->size();
@@ -918,6 +994,8 @@ void EclipseEngine::loadAssetsAtariFullGame() {
 	for (uint i = 0; i < _atariDarkAreas.size(); i++)
 		applyEclipseFadePalette(_atariDarkAreas[i], _lanternBatteryLevel);
 
+=======
+>>>>>>> Stashed changes
 	// Heart indicator sprites: 2 frames, 16x13 pixels
 	// Descriptor at prog $1D2B8 (1 col × 13 rows), mask at +6, pixels at +8
 	// Frame 0 = heart visible, Frame 1 = heart hidden/dimmed
@@ -941,6 +1019,7 @@ void EclipseEngine::loadAssetsAtariFullGame() {
 			const_cast<byte *>(kBorderPalette), 16);
 	}
 
+<<<<<<< Updated upstream
 	// Compass background at $20986 and needle bank at $20B36.
 	_compassBackground = loadAtariSTRawSprite(stream, 0x20986 + kHdr, 2, 27);
 	_compassBackground->convertToInPlace(_gfx->_texturePixelFormat,
@@ -956,6 +1035,49 @@ void EclipseEngine::loadAssetsAtariFullGame() {
 				0x20B36 + kHdr + frame * 432, _gfx->_texturePixelFormat);
 		}
 		buildAtariSTCompassMirrorCache(stream, 0x20B36 + kHdr, _compassSprites, _gfx->_texturePixelFormat);
+=======
+	// Compass background at prog $20986 (32x27, raw 4-plane) and needle at prog $20B36
+	// (37 frames, 32x27 each, stride 432 bytes). Pre-composite background + needle.
+	{
+		Graphics::ManagedSurface *compassBG = loadAtariSTRawSprite(stream, 0x20986 + kHdr, 2, 27);
+
+		// Load compass direction lookup table (72 entries at prog $1542)
+		stream->seek(0x1542 + kHdr);
+		stream->read(_compassLookup, 72);
+
+		// Find max needle frame index
+		int maxFrame = 0;
+		for (int i = 0; i < 72; i++)
+			if (_compassLookup[i] < 200 && _compassLookup[i] > maxFrame)
+				maxFrame = _compassLookup[i];
+
+		int numFrames = maxFrame + 1;
+		_compassSprites.resize(numFrames);
+		for (int f = 0; f < numFrames; f++) {
+			// Load needle frame (raw 4-plane, no mask)
+			Graphics::ManagedSurface *needle = loadAtariSTRawSprite(stream,
+				0x20B36 + kHdr + f * 432, 2, 27);
+
+			// Composite: copy background, then overlay needle where non-zero
+			Graphics::ManagedSurface *composite = new Graphics::ManagedSurface();
+			composite->create(32, 27, Graphics::PixelFormat::createFormatCLUT8());
+			composite->copyFrom(*compassBG);
+			for (int y = 0; y < 27; y++) {
+				for (int x = 0; x < 32; x++) {
+					byte needlePixel = *(const byte *)needle->getBasePtr(x, y);
+					if (needlePixel != 0)
+						composite->setPixel(x, y, needlePixel);
+				}
+			}
+			delete needle;
+
+			// Convert to target format
+			composite->convertToInPlace(_gfx->_texturePixelFormat,
+				const_cast<byte *>(kBorderPalette), 16);
+			_compassSprites[f] = composite;
+		}
+		delete compassBG;
+>>>>>>> Stashed changes
 	}
 
 	// Lantern light animation: 6 frames, 32x6, at prog $2026A, stride 96 bytes
@@ -984,6 +1106,7 @@ void EclipseEngine::loadAssetsAtariFullGame() {
 			const_cast<byte *>(kBorderPalette), 16);
 	}
 
+<<<<<<< Updated upstream
 	// Water indicator data from TeDrawWaterIndicator at $1EF0:
 	// a 32x31 body bitmap at $2003C and a highlighted 32-pixel cap row at
 	// $2024C/$2025C.
@@ -1000,6 +1123,16 @@ void EclipseEngine::loadAssetsAtariFullGame() {
 	stream->seek(0x2025C + kHdr);
 	for (uint i = 0; i < _atariWaterSurfaceMask.size(); i++)
 		_atariWaterSurfaceMask[i] = stream->readUint16BE();
+=======
+	// Water ripple animation: 9 frames, 32x9, at prog $27714, stride 144 bytes
+	// Mask at prog $27710. Drawn at (0, 28) in left border strip.
+	_waterSprites.resize(9);
+	for (int i = 0; i < 9; i++) {
+		_waterSprites[i] = loadAtariSTSprite(stream, 0x27710 + kHdr, 0x27714 + kHdr + i * 144, 2, 9);
+		_waterSprites[i]->convertToInPlace(_gfx->_texturePixelFormat,
+			const_cast<byte *>(kBorderPalette), 16);
+	}
+>>>>>>> Stashed changes
 
 	// Shooting crosshair sprites: 2 frames with mask, at prog $1CC26 and $1CDC0
 	// Frame 0: 32x25 (2 cols), frame 1: 48x25 (3 cols)

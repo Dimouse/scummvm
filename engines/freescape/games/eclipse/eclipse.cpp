@@ -41,6 +41,7 @@
 
 namespace Freescape {
 
+<<<<<<< Updated upstream
 // Wally Beben table offsets for Total Eclipse Amiga TEMUSIC.AM
 const WBTableOffsets kEclipseAmigaMusicOffsets = {
 	0x0ACA, // periodTable
@@ -52,6 +53,11 @@ const WBTableOffsets kEclipseAmigaMusicOffsets = {
 	0x0D9E, // patternPtrTable (songTable + 16, overlaps Song 2 like Dark Side)
 	14, 14, 14 // numSamples, numInstruments, numEnvelopes
 };
+=======
+// Forward declaration (defined in atari.music.cpp)
+Audio::AudioStream *makeEclipseAtariMusicStream(const byte *data, uint32 dataSize,
+                                                  int songNum = 1, int rate = 44100);
+>>>>>>> Stashed changes
 
 EclipseEngine::EclipseEngine(OSystem *syst, const ADGameDescription *gd) : FreescapeEngine(syst, gd) {
 	_ankhIndicatorMask = nullptr;
@@ -129,6 +135,7 @@ EclipseEngine::EclipseEngine(OSystem *syst, const ADGameDescription *gd) : Frees
 	_atariAreaDark = false;
 	_resting = false;
 	_flashlightOn = false;
+<<<<<<< Updated upstream
 
 	_soundFx = nullptr;
 }
@@ -173,6 +180,8 @@ EclipseEngine::~EclipseEngine() {
 	delete _playerMusic;
 	if (_sound != _playerC64Sfx)
 		delete _playerC64Sfx;
+=======
+>>>>>>> Stashed changes
 }
 
 void EclipseEngine::initGameState() {
@@ -189,6 +198,7 @@ void EclipseEngine::initGameState() {
 	_lastFiveSeconds = seconds / 5;
 	_lastHeartbeatSoundTick = -1;
 	_lastHeartIndicatorFrame = 1;
+<<<<<<< Updated upstream
 	_atariCompassPhase = 0;
 	_atariCompassTargetPhase = 0;
 	_atariCompassTargetRemainder = 0.0f;
@@ -202,6 +212,13 @@ void EclipseEngine::initGameState() {
 	_resting = false;
 	_flashlightOn = false;
 	restartBackgroundMusic();
+=======
+	_resting = false;
+	_flashlightOn = false;
+
+	// Start playing music, if any, in any supported format
+	playMusic("Total Eclipse Theme");
+>>>>>>> Stashed changes
 }
 
 void EclipseEngine::loadAssets() {
@@ -463,6 +480,7 @@ void EclipseEngine::gotoArea(uint16 areaID, int entranceID) {
 	if (isAmiga() || isAtariST())
 		_currentArea->_skyColor = 15;
 
+<<<<<<< Updated upstream
 	if ((isAtariST() || isAmiga()) && entranceID > 0) {
 		Entrance *entrance = (Entrance *)_currentArea->entranceWithID(entranceID);
 		if (entrance) {
@@ -480,6 +498,12 @@ void EclipseEngine::gotoArea(uint16 areaID, int entranceID) {
 		Audio::AudioStream *musicStream = makeWallyBebenStream(
 			_musicData.data(), _musicData.size(), 1, 44100, true,
 			&kEclipseAmigaMusicOffsets);
+=======
+	// Start background music (Atari ST)
+	if (isAtariST() && !_musicData.empty() && !_mixer->isSoundHandleActive(_musicHandle)) {
+		Audio::AudioStream *musicStream = makeEclipseAtariMusicStream(
+			_musicData.data(), _musicData.size(), 1);
+>>>>>>> Stashed changes
 		if (musicStream) {
 			_mixer->playStream(Audio::Mixer::kMusicSoundType,
 				&_musicHandle, musicStream);
@@ -522,10 +546,13 @@ void EclipseEngine::drawBackground() {
 		} else if (isDOS() && _renderMode == Common::kRenderCGA) {
 			color1 = 2;
 			color2 = 8;
+<<<<<<< Updated upstream
 		} else if (isDOS() && _renderMode == Common::kRenderHercG) {
 			// A solid sun and a 50% moon, against the 75% sky
 			color1 = 2;
 			color2 = 12;
+=======
+>>>>>>> Stashed changes
 		}
 
 		_gfx->drawEclipse(color1, color2, progress);
@@ -691,6 +718,7 @@ void EclipseEngine::pressedKey(const int keycode) {
 		_pitch = 0;
 		updateCamera();
 	} else if (keycode == kActionToggleFlashlight) {
+<<<<<<< Updated upstream
 		if (isAtariST() || isAmiga()) {
 			if (_flashlightOn) {
 				_flashlightOn = false;
@@ -707,6 +735,9 @@ void EclipseEngine::pressedKey(const int keycode) {
 		} else {
 			_flashlightOn = !_flashlightOn;
 		}
+=======
+		_flashlightOn = !_flashlightOn;
+>>>>>>> Stashed changes
 	} else if (keycode == kActionRunModifier) {
 		// Shift-to-sprint: save current step, switch to max while held
 		if (_savedPlayerStepIndex < 0) {
@@ -716,6 +747,7 @@ void EclipseEngine::pressedKey(const int keycode) {
 	}
 }
 
+<<<<<<< Updated upstream
 void EclipseEngine::onRotate(float xoffset, float yoffset, float zoffset) {
 	(void)yoffset;
 	(void)zoffset;
@@ -768,6 +800,8 @@ void EclipseEngine::onRotate(float xoffset, float yoffset, float zoffset) {
 	}
 }
 
+=======
+>>>>>>> Stashed changes
 bool EclipseEngine::onScreenControls(Common::Point mouse) {
 	if (!isAmiga() && !isAtariST())
 		return false;
@@ -786,7 +820,12 @@ bool EclipseEngine::onScreenControls(Common::Point mouse) {
 		rotate(5, 0, 0);
 		return true;
 	} else if (_uTurnArea.contains(mouse)) {
+<<<<<<< Updated upstream
 		rotate(180, 0, 0);
+=======
+		_yaw += 180;
+		updateCamera();
+>>>>>>> Stashed changes
 		return true;
 	} else if (_faceForwardArea.contains(mouse)) {
 		pressedKey(kActionFaceForward);
@@ -979,6 +1018,7 @@ void fillCircle(Graphics::Surface *surface, int x, int y, int radius, int color)
 
 void EclipseEngine::drawEclipseIndicator(Graphics::Surface *surface, int x, int y, uint32 color1, uint32 color2, uint32 color3) {
 	uint32 black = _gfx->_texturePixelFormat.ARGBToColor(0xFF, 0x00, 0x00, 0x00);
+<<<<<<< Updated upstream
 	bool isHercules = _renderMode == Common::kRenderHercG;
 	// Measured from the original: the moon is a bit smaller than the sun
 	int radius = isHercules ? 15 : 7;
@@ -1005,6 +1045,26 @@ void EclipseEngine::drawEclipseIndicator(Graphics::Surface *surface, int x, int 
 					int py = moonY + dy;
 					// The checker follows unsquashed pixel pairs
 					if (((px + squash - 1) / squash + py) % 2 == 0) {
+=======
+	surface->fillRect(Common::Rect(x, y, x + 50, y + 20), black);
+	float progress = 0;
+	if (_countdown >= 0)
+		progress = float(_countdown) / _initialCountdown;
+	int difference = 14 * progress;
+	int radius = 7;
+	int sunX = x + 7;
+	int sunY = y + 10;
+	int moonX = x + 7 + difference;
+	int moonY = y + 10;
+	fillCircle(surface, sunX, sunY, radius, color1);
+	if (color3 != 0) {
+		for (int dy = -radius; dy <= radius; ++dy) {
+			for (int dx = -radius; dx <= radius; ++dx) {
+				if (dx * dx + dy * dy <= radius * radius) {
+					int px = moonX + dx;
+					int py = moonY + dy;
+					if ((px + py) % 2 == 0) {
+>>>>>>> Stashed changes
 						surface->setPixel(px, py, color2);
 					} else {
 						surface->setPixel(px, py, color3);
@@ -1013,7 +1073,11 @@ void EclipseEngine::drawEclipseIndicator(Graphics::Surface *surface, int x, int 
 			}
 		}
 	} else {
+<<<<<<< Updated upstream
 		fillSquashedCircle(surface, moonX, moonY, moonRadius, squash, color2);
+=======
+		fillCircle(surface, moonX, moonY, radius, color2);
+>>>>>>> Stashed changes
 	}
 }
 
@@ -1050,7 +1114,11 @@ void EclipseEngine::drawHeartIndicator(Graphics::Surface *surface, int x, int y)
 	int beatStart = MAX(beatCycle - 5, 0);
 	int frame = _lastHeartIndicatorFrame;
 
+<<<<<<< Updated upstream
 	if (shield <= 5 || _avoidRenderingFrames > 0 || _hasFallen) {
+=======
+	if (_avoidRenderingFrames > 0 || _hasFallen) {
+>>>>>>> Stashed changes
 		frame = 1;
 		_lastHeartIndicatorFrame = frame;
 	} else if (!_inWaitLoop) {
@@ -1058,7 +1126,11 @@ void EclipseEngine::drawHeartIndicator(Graphics::Surface *surface, int x, int y)
 		_lastHeartIndicatorFrame = frame;
 
 		if (!isPaused() && phase == beatStart && _lastHeartbeatSoundTick != _ticks) {
+<<<<<<< Updated upstream
 			playSound(1, false);
+=======
+			playSound(1, false, _soundFxHandle);
+>>>>>>> Stashed changes
 			_lastHeartbeatSoundTick = _ticks;
 		}
 	}
@@ -1150,7 +1222,11 @@ void EclipseEngine::drawScoreString(int score, int x, int y, uint32 front, uint3
 	// Font B has 10 glyphs (0-9) for digits. In the original, the score bytes
 	// have $2F subtracted to map '0'→glyph 0, '1'→glyph 1, etc.
 	// For drawChar: chr = glyph_index + 32, so digit '0' → chr 32, '9' → chr 41.
+<<<<<<< Updated upstream
 	if (isAtariST() || isAmiga()) {
+=======
+	if (isAtariST()) {
+>>>>>>> Stashed changes
 		_fontScore.setBackground(back);
 		_fontScore.setSecondaryColor(front);
 		// Font B uses palette indices 1-4 like Font A
@@ -1169,9 +1245,14 @@ void EclipseEngine::drawScoreString(int score, int x, int y, uint32 front, uint3
 	}
 
 	// Start in x,y and draw each digit, from left to right, adding a gap every 3 digits
+<<<<<<< Updated upstream
 	bool isHercules = _renderMode == Common::kRenderHercG;
 	int gapSize = isC64() ? 8 : (isHercules ? 8 : 4);
 	int charStep = isHercules ? 16 : 8;
+=======
+	int gapSize = isC64() ? 8 : 4;
+	int charStep = 8;
+>>>>>>> Stashed changes
 
 	Font *scoreFont = &_font;
 	scoreFont->setBackground(back);
@@ -1179,8 +1260,12 @@ void EclipseEngine::drawScoreString(int score, int x, int y, uint32 front, uint3
 
 	for (int i = 0; i < int(scoreStr.size()); i++) {
 		Common::String digit(scoreStr[i]);
+<<<<<<< Updated upstream
 		if (!isCPC())
 			digit.toUppercase();
+=======
+		digit.toUppercase();
+>>>>>>> Stashed changes
 		scoreFont->drawString(surface, digit, x, y, _screenW, front);
 		x += charStep;
 		if ((i - scoreStr.size() + 1) % 3 == 1)
@@ -1276,6 +1361,7 @@ Common::Error EclipseEngine::saveGameStreamExtended(Common::WriteStream *stream,
 }
 
 Common::Error EclipseEngine::loadGameStreamExtended(Common::SeekableReadStream *stream) {
+<<<<<<< Updated upstream
 	(void)stream;
 	_lastHeartbeatSoundTick = -1;
 	_lastHeartIndicatorFrame = 1;
@@ -1288,6 +1374,10 @@ Common::Error EclipseEngine::loadGameStreamExtended(Common::SeekableReadStream *
 	_atariLanternLightFrame = _flashlightOn ? 0 : -1;
 	_atariLanternLastUpdateTick = -1;
 	_atariAreaDark = (isAtariST() || isAmiga()) && _currentArea && isAtariDarkArea(_currentArea->getAreaID());
+=======
+	_lastHeartbeatSoundTick = -1;
+	_lastHeartIndicatorFrame = 1;
+>>>>>>> Stashed changes
 	return Common::kNoError;
 }
 

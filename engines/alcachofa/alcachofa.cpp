@@ -85,11 +85,19 @@ Common::Error AlcachofaEngine::run() {
 	_world.load();
 	_renderer.reset(IRenderer::createOpenGLRenderer(game().getResolution()));
 	_drawQueue.reset(new DrawQueue(_renderer.get()));
+<<<<<<< Updated upstream
 	_camera.reset(Camera::create());
 	_script.reset(new Script());
 	_player.reset(new Player());
 	_globalUI.reset(isV1() || isV2() ? static_cast<GlobalUI *>(new GlobalUIV1()) : new GlobalUIV3());
 	_menu.reset(Menu::create());
+=======
+	_camera.reset(isV1() ? static_cast<Camera *>(new CameraV1()) : new CameraV3());
+	_script.reset(new Script());
+	_player.reset(new Player());
+	_globalUI.reset(isV1() ? static_cast<GlobalUI *>(new GlobalUIV1()) : new GlobalUIV3());
+	_menu.reset(isV1() ? static_cast<Menu *>(new MenuV1()) : new MenuV3());
+>>>>>>> Stashed changes
 	setMillis(0);
 	game().onLoadedGameFiles();
 
@@ -320,7 +328,11 @@ void AlcachofaEngine::pauseEngineIntern(bool pause) {
 bool AlcachofaEngine::canLoadGameStateCurrently(U32String *msg) {
 	if (_menu == nullptr)
 		return false; // the autosave wants to trigger even during error() while starting the game
+<<<<<<< Updated upstream
 	if (isInSpecialGameLoop())
+=======
+	if (!_eventLoopSemaphore.isReleased())
+>>>>>>> Stashed changes
 		return false;
 	return
 		(menu().isOpen() && menu().interactionSemaphore().isReleased()) ||
@@ -457,7 +469,10 @@ void Config::registerDefaults() {
 	ConfMan.registerDefault("music_volume", c._musicVolume);
 	ConfMan.registerDefault("speech_volume", c._speechVolume);
 	ConfMan.registerDefault("sfx_volume", c._speechVolume);
+<<<<<<< Updated upstream
 	ConfMan.registerDefault("cursor", c._cursor);
+=======
+>>>>>>> Stashed changes
 }
 
 void Config::loadFromScummVM() {

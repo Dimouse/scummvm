@@ -38,7 +38,11 @@ void TextActor::readParameter(Chunk &chunk, ActorHeaderSectionType paramType) {
 
 	case kActorHeaderFontActorId: {
 		uint fontActorId = chunk.readTypedUint16();
+<<<<<<< Updated upstream
 		_fontActor = static_cast<FontActor *>(g_engine->getImtGod()->getActorByIdAndType(fontActorId, kActorTypeFont));
+=======
+		_fontActor = static_cast<FontActor *>(g_engine->getActorByIdAndType(fontActorId, kActorTypeFont));
+>>>>>>> Stashed changes
 		break;
 	}
 
@@ -61,8 +65,13 @@ void TextActor::readParameter(Chunk &chunk, ActorHeaderSectionType paramType) {
 	case kActorHeaderTextAcceptedCharRangeWithOffset: {
 		uint firstCharCode = chunk.readTypedUint16();
 		uint lastCharCode = chunk.readTypedUint16();
+<<<<<<< Updated upstream
 		uint standardizedCharCode = chunk.readTypedUint16();
 		addAcceptedChars(firstCharCode, lastCharCode, standardizedCharCode);
+=======
+		uint charCodeOffset = chunk.readTypedUint16();
+		addAcceptedChars(firstCharCode, lastCharCode, charCodeOffset);
+>>>>>>> Stashed changes
 		break;
 	}
 
@@ -78,6 +87,7 @@ void TextActor::readParameter(Chunk &chunk, ActorHeaderSectionType paramType) {
 		break;
 
 	case kActorHeaderTextCursorIsVisible:
+<<<<<<< Updated upstream
 		_cursorIsVisible = true;
 		break;
 
@@ -87,6 +97,17 @@ void TextActor::readParameter(Chunk &chunk, ActorHeaderSectionType paramType) {
 
 	case kActorHeaderTextOverwriteMode:
 		_overwriteMode = true;
+=======
+		_cursorIsVisible = static_cast<bool>(chunk.readTypedByte());
+		break;
+
+	case kActorHeaderTextConstrainToWidth:
+		_constrainToWidth = static_cast<bool>(chunk.readTypedByte());
+		break;
+
+	case kActorHeaderTextOverwriteMode:
+		_overwriteMode = static_cast<bool>(chunk.readTypedByte());
+>>>>>>> Stashed changes
 		break;
 
 	default:
@@ -138,7 +159,11 @@ ScriptValue TextActor::callMethod(BuiltInMethod methodId, Common::Array<ScriptVa
 	case kTextSetFontActorMethod: {
 		ARGCOUNTCHECK(1);
 		uint fontActorId = args[0].asActorId();
+<<<<<<< Updated upstream
 		_fontActor = static_cast<FontActor *>(g_engine->getImtGod()->getActorByIdAndType(fontActorId, kActorTypeFont));
+=======
+		_fontActor = static_cast<FontActor *>(g_engine->getActorByIdAndType(fontActorId, kActorTypeFont));
+>>>>>>> Stashed changes
 		invalidateLocalBounds();
 		break;
 	}
@@ -169,7 +194,11 @@ ScriptValue TextActor::callMethod(BuiltInMethod methodId, Common::Array<ScriptVa
 
 	case kGetLastPressedCharCodeMethod:
 		ARGCOUNTCHECK(0);
+<<<<<<< Updated upstream
 		returnValue.setToFloat(_lastCharCode);
+=======
+		returnValue.setToFloat(_pressedCharCode);
+>>>>>>> Stashed changes
 		break;
 
 	case kTextGetCursorPositionMethod:
@@ -244,10 +273,17 @@ ScriptValue TextActor::callMethod(BuiltInMethod methodId, Common::Array<ScriptVa
 
 	case kTextGetTranslatedCharCode: {
 		ARGCOUNTCHECK(1);
+<<<<<<< Updated upstream
 		uint charCode = args[0].asParamToken();
 		uint standardizedCharCode = _standardizedChars.getValOrDefault(charCode, 0);
 		if (standardizedCharCode != 0) {
 			returnValue.setToFloat(standardizedCharCode);
+=======
+		uint charId = args[0].asParamToken();
+		uint translatedChar = _acceptedChars.getValOrDefault(charId, 0);
+		if (translatedChar != 0) {
+			returnValue.setToFloat(translatedChar);
+>>>>>>> Stashed changes
 		} else {
 			// Character not found, so return the input as-is.
 			returnValue = args[0];
@@ -257,6 +293,7 @@ ScriptValue TextActor::callMethod(BuiltInMethod methodId, Common::Array<ScriptVa
 
 	case kTextAddAcceptedCharsMethod: {
 		ARGCOUNTMIN(2);
+<<<<<<< Updated upstream
 		uint startCharCode = static_cast<uint>(args[0].asFloat());
 		uint endCharCode = static_cast<uint>(args[1].asFloat());
 		uint firstStandardizedCharCode = 0;
@@ -265,19 +302,35 @@ ScriptValue TextActor::callMethod(BuiltInMethod methodId, Common::Array<ScriptVa
 		}
 
 		addAcceptedChars(startCharCode, endCharCode, firstStandardizedCharCode);
+=======
+		uint startCharId = static_cast<uint>(args[0].asFloat());
+		uint endCharId = static_cast<uint>(args[1].asFloat());
+		uint category = 0;
+		if (args.size() >= 3) {
+			category = static_cast<uint>(args[2].asFloat());
+		}
+
+		addAcceptedChars(startCharId, endCharId, category);
+>>>>>>> Stashed changes
 		break;
 	}
 
 	case kTextIsCharacterAcceptedMethod: {
 		ARGCOUNTCHECK(1);
+<<<<<<< Updated upstream
 		uint charCode = static_cast<uint>(args[0].asFloat());
 		bool isAccepted = _standardizedChars.contains(charCode);
+=======
+		uint charId = static_cast<uint>(args[0].asFloat());
+		bool isAccepted = _acceptedChars.contains(charId);
+>>>>>>> Stashed changes
 		returnValue.setToBool(isAccepted);
 		break;
 	}
 
 	case kTextEnableDisableCharacterMethod: {
 		ARGCOUNTCHECK(2);
+<<<<<<< Updated upstream
 		uint charCode = static_cast<uint>(args[0].asFloat());
 		bool shouldEnable = static_cast<bool>(args[1].asBool());
 		if (shouldEnable) {
@@ -286,6 +339,16 @@ ScriptValue TextActor::callMethod(BuiltInMethod methodId, Common::Array<ScriptVa
 		} else {
 			// No longer mark character as accepted.
 			_standardizedChars.erase(charCode);
+=======
+		uint charId = static_cast<uint>(args[0].asFloat());
+		bool shouldEnable = static_cast<bool>(args[1].asBool());
+		if (shouldEnable) {
+			// Mark character as accepted.
+			addAcceptedChars(charId, charId, 0);
+		} else {
+			// No longer mark character as accepted.
+			_acceptedChars.erase(charId);
+>>>>>>> Stashed changes
 		}
 		break;
 	}
@@ -346,6 +409,7 @@ uint16 TextActor::findActorToAcceptKeyboardEvents(uint16 charCode, uint16 eventM
 	uint16 result = 0;
 	if (_loadIsComplete && (eventMask & kKeyDownFlag) && _isEditable) {
 		// If we have accepted character restrictions, check if character is valid.
+<<<<<<< Updated upstream
 		if (!_standardizedChars.empty()) {
 			if (_standardizedChars.contains(charCode)) {
 				debugC(5, kDebugText, "[%s] %s: Accepted char %d", debugName(), __func__, charCode);
@@ -359,11 +423,22 @@ uint16 TextActor::findActorToAcceptKeyboardEvents(uint16 charCode, uint16 eventM
 
 		state.keyDown = this;
 		result = kKeyDownFlag;
+=======
+		if (!_acceptedChars.empty()) {
+			if (!_acceptedChars.contains(charCode)) {
+				return 0;
+			}
+		}
+
+		state.keyDown = this;
+		result = kNoFlag;
+>>>>>>> Stashed changes
 	}
 
 	return result;
 }
 
+<<<<<<< Updated upstream
 void TextActor::keyboardEvent(const KeyboardEvent &event) {
 	uint_least16_t charCode = event.getMediaStationCharCode();
 	uint standardizedCharCode = _standardizedChars.getValOrDefault(charCode, 0);
@@ -449,6 +524,27 @@ void TextActor::keyboardEvent(const KeyboardEvent &event) {
 	if (isDirty) {
 		invalidateLocalBounds();
 	}
+=======
+void TextActor::keyboardEvent(const Common::Event &event) {
+	// TODO: Implement this once we have a title that actually uses it.
+	warning("STUB: %s", __func__);
+}
+
+bool TextActor::hasScriptResponse(EventType eventType, const ScriptValue &arg) const {
+	const Common::Array<ScriptResponse *> &scriptResponses = _scriptResponses.getValOrDefault(eventType);
+	for (const ScriptResponse *scriptResponse : scriptResponses) {
+		const ScriptValue &argToCheck = scriptResponse->_argumentValue;
+
+		if (arg.getType() != argToCheck.getType()) {
+			continue;
+		}
+
+		if (arg == argToCheck) {
+			return true;
+		}
+	}
+	return false;
+>>>>>>> Stashed changes
 }
 
 void TextActor::setText() {
@@ -463,6 +559,7 @@ void TextActor::setText() {
 	// Apply character translation if we have any.
 	for (uint positionInString = 0; positionInString < _text.size(); positionInString++) {
 		char currentChar = _text[positionInString];
+<<<<<<< Updated upstream
 		uint standardizedCharCode = _standardizedChars.getValOrDefault(currentChar, currentChar);
 		_text.setChar(standardizedCharCode, positionInString);
 	}
@@ -475,6 +572,20 @@ void TextActor::addAcceptedChars(uint firstCharCode, uint lastCharCode, uint sta
 		}
 		if (standardizedCharCode != 0) {
 			standardizedCharCode++;
+=======
+		uint translatedChar = _acceptedChars.getValOrDefault(currentChar);
+		if (translatedChar != 0) {
+			_text.setChar(translatedChar, positionInString);
+		}
+	}
+}
+
+void TextActor::addAcceptedChars(uint firstCharCode, uint lastCharCode, uint charCodeOffset) {
+	for (uint charCode = firstCharCode; charCode <= lastCharCode; charCode++) {
+		_acceptedChars.setVal(charCode, charCodeOffset);
+		if (charCodeOffset != 0) {
+			charCodeOffset++;
+>>>>>>> Stashed changes
 		}
 	}
 }
@@ -520,7 +631,11 @@ void TextActor::drawCharacter(FontCharacter *glyph, int16 x, int16 y, DisplayCon
 }
 
 void TextActor::drawCursor(int16 x, int16 y, DisplayContext &displayContext) {
+<<<<<<< Updated upstream
 	FontCharacter *cursorChar = _fontActor->lookupCharacter(kCursorCharCode);
+=======
+	FontCharacter *cursorChar = _fontActor->lookupCharacter(CURSOR_CHAR_ID);
+>>>>>>> Stashed changes
 	if (cursorChar != nullptr) {
 		drawCharacter(cursorChar, x, y, displayContext);
 	}
@@ -544,7 +659,11 @@ int16 TextActor::calcPixelLength(const Common::String &text) {
 
 	// Add cursor width if we are needing to show the cursor.
 	if (_cursorPosition == _text.size() && _cursorIsVisible) {
+<<<<<<< Updated upstream
 		FontCharacter *cursorChar = _fontActor->lookupCharacter(kCursorCharCode);
+=======
+		FontCharacter *cursorChar = _fontActor->lookupCharacter(CURSOR_CHAR_ID);
+>>>>>>> Stashed changes
 		if (cursorChar != nullptr) {
 			totalXOffset += cursorChar->width();
 		}

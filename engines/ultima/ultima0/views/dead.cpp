@@ -28,7 +28,11 @@ namespace Ultima0 {
 namespace Views {
 
 Dead::Dead() : View("Dead") {
+<<<<<<< Updated upstream
 	_bounds = Common::Rect(0, DEFAULT_SCY - 4 * Gfx::GLYPH_HEIGHT, DEFAULT_SCX, DEFAULT_SCY);
+=======
+	setBounds(Common::Rect(0, DEFAULT_SCY - 4 * Gfx::GLYPH_HEIGHT, DEFAULT_SCX, DEFAULT_SCY));
+>>>>>>> Stashed changes
 }
 
 void Dead::draw() {

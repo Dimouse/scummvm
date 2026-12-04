@@ -45,7 +45,11 @@ void StageActor::readParameter(Chunk &chunk, ActorHeaderSectionType paramType) {
 		// In stages, this basically has the oppose meaning it has outside of stages. Here,
 		// it specifies an actor that is a parent of this stage.
 		uint parentActorId = chunk.readTypedUint16();
+<<<<<<< Updated upstream
 		_pendingParent = static_cast<SpatialEntity *>(g_engine->getImtGod()->getActorByIdAndType(parentActorId, kActorTypeStage));
+=======
+		_pendingParent = static_cast<SpatialEntity *>(g_engine->getActorByIdAndType(parentActorId, kActorTypeStage));
+>>>>>>> Stashed changes
 		break;
 	}
 
@@ -66,6 +70,7 @@ void StageActor::readParameter(Chunk &chunk, ActorHeaderSectionType paramType) {
 	}
 }
 
+<<<<<<< Updated upstream
 void StageActor::preload(const Common::Rect &rect, bool fireStepEvent) {
 	if (cylindricalX()) {
 		preloadTest(rect, kWrapLeft, fireStepEvent);
@@ -84,10 +89,31 @@ void StageActor::preloadTest(const Common::Rect &rect, CylindricalWrapMode wrapM
 		entity->setAdjustedBounds(wrapMode);
 		if (!entity->isRectInMemory(rect) && !entity->isLoading()) {
 			entity->preload(rect, fireStepEvent);
+=======
+void StageActor::preload(const Common::Rect &rect) {
+	if (cylindricalX()) {
+		preloadTest(rect, kWrapLeft);
+	}
+	if (cylindricalY()) {
+		preloadTest(rect, kWrapTop);
+	}
+	if (cylindricalX() && cylindricalY()) {
+		preloadTest(rect, kWrapLeftTop);
+	}
+	preloadTest(rect, kWrapNone);
+}
+
+void StageActor::preloadTest(const Common::Rect &rect, CylindricalWrapMode wrapMode) {
+	for (SpatialEntity *entity : _children) {
+		entity->setAdjustedBounds(wrapMode);
+		if (!entity->isRectInMemory(rect) && !entity->isLoading()) {
+			entity->preload(rect);
+>>>>>>> Stashed changes
 		}
 	}
 }
 
+<<<<<<< Updated upstream
 bool StageActor::inBounds(const Common::Point &point, const Common::Rect &bounds, const Polygon &polygon) {
 	if (_cameras.empty()) {
 		return inBoundsTest(point, bounds, polygon);
@@ -170,16 +196,25 @@ bool StageActor::inBoundsObject(const Common::Point &point, const Common::Rect &
 	return isInCameraBounds;
 }
 
+=======
+>>>>>>> Stashed changes
 bool StageActor::isRectInMemory(const Common::Rect &rect) {
 	bool result = true;
 	if (cylindricalX()) {
 		result = isRectInMemoryTest(rect, kWrapLeft);
 	}
 	if (result && cylindricalY()) {
+<<<<<<< Updated upstream
 		result = isRectInMemoryTest(rect, kWrapUp);
 	}
 	if (result && cylindricalY() && cylindricalX()) {
 		result = isRectInMemoryTest(rect, kWrapLeftUp);
+=======
+		result = isRectInMemoryTest(rect, kWrapTop);
+	}
+	if (result && cylindricalY() && cylindricalX()) {
+		result = isRectInMemoryTest(rect, kWrapLeftTop);
+>>>>>>> Stashed changes
 	}
 	if (result) {
 		result = isRectInMemoryTest(rect, kWrapNone);
@@ -190,7 +225,11 @@ bool StageActor::isRectInMemory(const Common::Rect &rect) {
 bool StageActor::isRectInMemoryTest(const Common::Rect &rect, CylindricalWrapMode wrapMode) {
 	for (SpatialEntity *entity : _children) {
 		entity->setAdjustedBounds(wrapMode);
+<<<<<<< Updated upstream
 		if (entity->isVisible() && !entity->isRectInMemory(rect)) {
+=======
+		if (!entity->isRectInMemory(rect)) {
+>>>>>>> Stashed changes
 			return false;
 		}
 	}
@@ -258,8 +297,14 @@ void StageActor::invalidateRect(const Common::Rect &rect) {
 	rectRelativeToParent.translate(origin.x, origin.y);
 
 	if (_parentStage != nullptr) {
+<<<<<<< Updated upstream
 		debugC(8, kDebugGraphics, "[%s] %s: (%d, %d, %d, %d) -> (%d, %d, %d, %d)",
 				debugName(), __func__, PRINT_RECT(rect), PRINT_RECT(rectRelativeToParent));
+=======
+		Common::Point origin = _boundingBox.origin();
+		Common::Rect rectRelativeToParent = rect;
+		rectRelativeToParent.translate(origin.x, origin.y);
+>>>>>>> Stashed changes
 
 		if (_cameras.size() == 0) {
 			_parentStage->invalidateRect(rectRelativeToParent);
@@ -267,8 +312,12 @@ void StageActor::invalidateRect(const Common::Rect &rect) {
 			invalidateUsingCameras(rectRelativeToParent);
 		}
 	} else {
+<<<<<<< Updated upstream
 		debugC(5, kDebugGraphics, "[%s] %s (%d, %d, %d, %d): Attempt to invalidate rect (%d, %d, %d, %d) without a parent stage",
 			debugName(), __func__, PRINT_RECT(_boundingBox), PRINT_RECT(rectRelativeToParent));
+=======
+		warning("[%s] %s: Attempt to invalidate rect without a parent stage", debugName(), __func__);
+>>>>>>> Stashed changes
 	}
 }
 
@@ -484,6 +533,7 @@ void StageActor::removeChildSpatialEntity(SpatialEntity *entity) {
 }
 
 uint16 StageActor::queryChildrenAboutMouseEvents(
+<<<<<<< Updated upstream
 	const Common::Point &point, uint16 eventMask, MouseActorState &state, bool clipMouseEvents, CylindricalWrapMode wrapMode) {
 
 	uint16 result = 0;
@@ -609,6 +659,149 @@ uint16 StageActor::findActorToAcceptMouseEvents(
 		result = findActorToAcceptMouseEventsCamera(mousePosRelativeToStageOrigin, eventMask, state, clipMouseEvents);
 	}
 
+=======
+	const Common::Point &point,
+	uint16 eventMask,
+	MouseActorState &state,
+	CylindricalWrapMode wrapMode) {
+
+	uint16 result = 0;
+	Common::Point mousePosRelativeToStageOrigin = point - _boundingBox.origin();
+	for (auto childIterator = _children.end(); childIterator != _children.begin();) {
+		--childIterator; // Decrement first, then dereference
+		SpatialEntity *child = *childIterator;
+		debugC(6, kDebugEvents, "  [%s] %s: Checking %s (mousePos: %d, %d -> %d, %d) (bounds: %d, %d, %d, %d) (z-index: %d) (eventMask: 0x%02x) (result: 0x%02x) (wrapMode: %d)",
+			debugName(), __func__, child->debugName(),
+			point.x, point.y, mousePosRelativeToStageOrigin.x, mousePosRelativeToStageOrigin.y,
+			PRINT_RECT(child->getBbox()), child->zIndex(), eventMask, result, wrapMode);
+
+		child->setAdjustedBounds(wrapMode);
+		uint16 handledEvents = child->findActorToAcceptMouseEvents(mousePosRelativeToStageOrigin, eventMask, state, true);
+		child->setAdjustedBounds(kWrapNone);
+
+		eventMask &= ~handledEvents;
+		result |= handledEvents;
+	}
+	return result;
+}
+
+uint16 StageActor::findActorToAcceptMouseEventsObject(
+	const Common::Point &point,
+	uint16 eventMask,
+	MouseActorState &state,
+	bool inBounds) {
+
+	uint16 result = 0;
+
+	uint16 handledEvents = queryChildrenAboutMouseEvents(point, eventMask, state, kWrapNone);
+	if (handledEvents != 0) {
+		eventMask &= ~handledEvents;
+		result |= handledEvents;
+	}
+
+	if ((eventMask != 0) && cylindricalX()) {
+		handledEvents = queryChildrenAboutMouseEvents(point, eventMask, state, kWrapLeft);
+		if (handledEvents != 0) {
+			eventMask &= ~handledEvents;
+			result |= handledEvents;
+		}
+	}
+
+	if ((eventMask != 0) && cylindricalX()) {
+		handledEvents = queryChildrenAboutMouseEvents(point, eventMask, state, kWrapRight);
+		if (handledEvents != 0) {
+			eventMask &= ~handledEvents;
+			result |= handledEvents;
+		}
+	}
+
+	if ((eventMask != 0) && cylindricalY()) {
+		handledEvents = queryChildrenAboutMouseEvents(point, eventMask, state, kWrapTop);
+		if (handledEvents != 0) {
+			eventMask &= ~handledEvents;
+			result |= handledEvents;
+		}
+	}
+
+	if ((eventMask != 0) && cylindricalY()) {
+		handledEvents = queryChildrenAboutMouseEvents(point, eventMask, state, kWrapBottom);
+		if (handledEvents != 0) {
+			eventMask &= ~handledEvents;
+			result |= handledEvents;
+		}
+	}
+
+	if ((eventMask != 0) && cylindricalY() && cylindricalX()) {
+		handledEvents = queryChildrenAboutMouseEvents(point, eventMask, state, kWrapLeftTop);
+		if (handledEvents != 0) {
+			eventMask &= ~handledEvents;
+			result |= handledEvents;
+		}
+	}
+
+	if ((eventMask != 0) && cylindricalY() && cylindricalX()) {
+		handledEvents = queryChildrenAboutMouseEvents(point, eventMask, state, kWrapRightBottom);
+		if (handledEvents != 0) {
+			result |= handledEvents;
+		}
+	}
+
+	return result;
+}
+
+uint16 StageActor::findActorToAcceptMouseEventsCamera(
+	const Common::Point &point,
+	uint16 eventMask,
+	MouseActorState &state,
+	bool inBounds) {
+
+	uint16 result = 0;
+	for (CameraActor *camera : _cameras) {
+		Common::Point mousePosRelativeToCamera = point;
+		setCurrentCamera(camera);
+
+		Common::Point cameraViewportOrigin = camera->getViewportOrigin();
+		mousePosRelativeToCamera.x += cameraViewportOrigin.x;
+		mousePosRelativeToCamera.y += cameraViewportOrigin.y;
+
+		if (!inBounds) {
+			Common::Rect viewportBounds = camera->getViewportBounds();
+			if (!viewportBounds.contains(mousePosRelativeToCamera)) {
+				inBounds = true;
+			}
+		}
+
+		result = findActorToAcceptMouseEventsObject(mousePosRelativeToCamera, eventMask, state, inBounds);
+	}
+
+	return result;
+}
+
+uint16 StageActor::findActorToAcceptMouseEvents(
+	const Common::Point &point,
+	uint16 eventMask,
+	MouseActorState &state,
+	bool inBounds) {
+
+	Common::Point mousePosRelativeToStageOrigin = point;
+	mousePosRelativeToStageOrigin.x -= _boundingBox.left;
+	mousePosRelativeToStageOrigin.y -= _boundingBox.top;
+	debugC(4, kDebugEvents, "[%s] %s: mousePos: (%d, %d), relativeToStage: (%d, %d)", debugName(), __func__,
+		point.x, point.y, mousePosRelativeToStageOrigin.x, mousePosRelativeToStageOrigin.y);
+
+	uint16 result;
+	if (_cameras.empty()) {
+		if (!inBounds) {
+			if (!_boundingBox.contains(point)) {
+				inBounds = true;
+			}
+		}
+		result = queryChildrenAboutMouseEvents(point, eventMask, state, kWrapNone);
+	} else {
+		result = findActorToAcceptMouseEventsCamera(mousePosRelativeToStageOrigin, eventMask, state, inBounds);
+	}
+
+>>>>>>> Stashed changes
 	return result;
 }
 
@@ -783,7 +976,11 @@ void RootStage::deleteChildrenFromContextId(uint contextId) {
 void RootStage::setMousePosition(int16 x, int16 y) {
 	x += _boundingBox.left;
 	y += _boundingBox.top;
+<<<<<<< Updated upstream
 	g_system->warpMouse(x, y);
+=======
+	warning("[%s] %s: STUB: (%d, %d)", debugName(), __func__, x, y);
+>>>>>>> Stashed changes
 }
 
 StageDirector::StageDirector() {
@@ -794,7 +991,11 @@ StageDirector::StageDirector() {
 }
 
 StageDirector::~StageDirector() {
+<<<<<<< Updated upstream
 	g_engine->getImtGod()->destroyActor(RootStage::ROOT_STAGE_ACTOR_ID);
+=======
+	g_engine->destroyActor(RootStage::ROOT_STAGE_ACTOR_ID);
+>>>>>>> Stashed changes
 	_rootStage = nullptr;
 }
 
@@ -852,7 +1053,11 @@ void StageDirector::handleMouseDownEvent(const MouseEvent &event) {
 	uint16 flags = _rootStage->findActorToAcceptMouseEvents(event.position, kMouseDownFlag, state, false);
 	if (flags & kMouseDownFlag) {
 		debugC(5, kDebugEvents, "%s: Dispatching to %s from root stage (mousePos: %d, %d) (bounds: %d, %d, %d, %d)",
+<<<<<<< Updated upstream
 			__func__, state.mouseDown->debugName(), event.position.x, event.position.y, PRINT_RECT(state.mouseDown->getBbox()));
+=======
+			__func__, state.mouseDown->debugName(), event.mouse.x, event.mouse.y, PRINT_RECT(state.mouseDown->getBbox()));
+>>>>>>> Stashed changes
 		state.mouseDown->mouseDownEvent(event);
 	}
 }
@@ -862,7 +1067,11 @@ void StageDirector::handleMouseUpEvent(const MouseEvent &event) {
 	uint16 flags = _rootStage->findActorToAcceptMouseEvents(event.position, kMouseUpFlag, state, false);
 	if (flags & kMouseUpFlag) {
 		debugC(5, kDebugEvents, "%s: Dispatching to %s from root stage (mousePos: %d, %d) (bounds: %d, %d, %d, %d)",
+<<<<<<< Updated upstream
 			__func__, state.mouseUp->debugName(), event.position.x, event.position.y, PRINT_RECT(state.mouseUp->getBbox()));
+=======
+			__func__, state.mouseUp->debugName(), event.mouse.x, event.mouse.y, PRINT_RECT(state.mouseUp->getBbox()));
+>>>>>>> Stashed changes
 		state.mouseUp->mouseUpEvent(event);
 	}
 }
@@ -877,7 +1086,11 @@ void StageDirector::handleMouseMovedEvent(const MouseEvent &event) {
 	sendMouseEnterExitEvent(flags, state, event);
 	if (flags & kMouseMovedFlag) {
 		debugC(5, kDebugEvents, "%s: Dispatching to %s (mousePos: %d, %d) (bounds: %d, %d, %d, %d)",
+<<<<<<< Updated upstream
 			__func__, state.mouseMoved->debugName(), event.position.x, event.position.y, PRINT_RECT(state.mouseMoved->getBbox()));
+=======
+			__func__, state.mouseMoved->debugName(), event.mouse.x, event.mouse.y, PRINT_RECT(state.mouseMoved->getBbox()));
+>>>>>>> Stashed changes
 		state.mouseMoved->mouseMovedEvent(event);
 	}
 }
@@ -903,8 +1116,18 @@ void StageDirector::handleMouseOutOfFocusEvent(const MouseEvent &event) {
 	}
 }
 
+<<<<<<< Updated upstream
 void StageDirector::sendMouseEnterExitEvent(uint16 flags, MouseActorState &state, const MouseEvent &event) {
 	if (state.mouseEnter != state.mouseExit) {
+=======
+void StageDirector::sendMouseEnterExitEvent(uint16 flags, MouseActorState &state, const Common::Event &event) {
+	if (state.mouseMoved != state.mouseEnter || state.mouseMoved != state.mouseExit) {
+		if (flags & kMouseEnterFlag) {
+			debugC(5, kDebugEvents, "%s: Dispatching mouse enter to %s", __func__, state.mouseEnter->debugName());
+			state.mouseEnter->mouseEnteredEvent(event);
+		}
+
+>>>>>>> Stashed changes
 		if (flags & kMouseExitFlag) {
 			debugC(5, kDebugEvents, "%s: Dispatching mouse exit to %s", __func__, state.mouseExit->debugName());
 			state.mouseExit->mouseExitedEvent(event);

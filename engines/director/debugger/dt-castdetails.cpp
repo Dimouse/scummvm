@@ -31,6 +31,7 @@
 #include "director/castmember/richtext.h"
 #include "director/castmember/shape.h"
 #include "director/castmember/bitmap.h"
+<<<<<<< Updated upstream
 #include "director/sprite.h"
 #include "director/castmember/filmloop.h"
 #include "director/castmember/movie.h"
@@ -41,12 +42,18 @@
 #include "director/sound.h"
 
 #include "director/movie.h"
+=======
+
+>>>>>>> Stashed changes
 #include "director/types.h"
 
 namespace Director {
 namespace DT {
 
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
 template<typename... Args>
 void showProperty(const Common::String &title,
 				  const ImVec4 *color,
@@ -93,7 +100,11 @@ void drawBitmapCMprops(BitmapCastMember *member) {
 		if (ImGui::CollapsingHeader("Media Properties")) {
 			if (ImGui::BeginTable("##BitmapMediaProperties", 2, ImGuiTableFlags_RowBg | ImGuiTableFlags_Borders)) {
 
+<<<<<<< Updated upstream
 				showProperty("paletteRef", "%s", (member->_clut.castLib > 0 ? "Custom Palette" : paletteType2str((PaletteType)member->_clut.member).c_str()));
+=======
+				showProperty("paletteRef", (member->_clut.castLib > 0 ? "Custom Palette" : paletteType2str((PaletteType)member->_clut.member).c_str()));
+>>>>>>> Stashed changes
 
 				showPropertyBool("centerRegPoint", (member->_flags1 & BitmapCastMember::kFlagCenterRegPoint) || (member->_flags1 & BitmapCastMember::kFlagCenterRegPointD4));
 
@@ -105,10 +116,15 @@ void drawBitmapCMprops(BitmapCastMember *member) {
 			if (ImGui::BeginTable("##BitmapPlaybackProperties", 2, ImGuiTableFlags_RowBg | ImGuiTableFlags_Borders)) {
 
 				if (info == nullptr) {
+<<<<<<< Updated upstream
 					showProperty("isExternal", "No Info");
 					showProperty("autohilite", "No Info");
 				} else {
 					showPropertyBool("isExternal", info->isExternal);
+=======
+					showProperty("autohilite", "No Info");
+				} else {
+>>>>>>> Stashed changes
 					showPropertyBool("autoHilite", info->autoHilite);
 				}
 
@@ -159,6 +175,7 @@ void drawBitmapCMprops(BitmapCastMember *member) {
 	}
 }
 
+<<<<<<< Updated upstream
 void showImageViewer() {
 	if (!_state->_w.imageViewer)
 		return;
@@ -329,14 +346,19 @@ void showImageViewer() {
 	ImGui::End();
 }
 
+=======
+>>>>>>> Stashed changes
 void drawTextCMprops(TextCastMember *member) {
 	assert(member != nullptr);
 	if (ImGui::BeginTabItem("Text")) {
 
+<<<<<<< Updated upstream
 		if (ImGui::Button("View")) {
 			openImageViewer(getTextID(member), member->getText());
 		}
 
+=======
+>>>>>>> Stashed changes
 		if (ImGui::CollapsingHeader("Text Properties")) {
 			if (ImGui::BeginTable("##TextProperties", 2, ImGuiTableFlags_RowBg | ImGuiTableFlags_Borders)) {
 
@@ -453,9 +475,15 @@ void drawRichTextCMprops(RichTextCastMember *member) {
 				for (int i = 7; i >= 0; i--) {
 					bool bitSet = (member->_cropFlags & (1 << i)) != 0;
 					if (bitSet) {
+<<<<<<< Updated upstream
 						ImGui::TextColored(_state->theme->var_color, "1");
 					} else {
 						ImGui::TextDisabled("0");
+=======
+						ImGui::TextColored(ImVec4(0.4f, 1.0f, 0.4f, 1.0f), "1");
+					} else {
+						ImGui::TextColored(ImVec4(0.5f, 0.5f, 0.5f, 1.0f), "0");
+>>>>>>> Stashed changes
 					}
 					if (i > 0) {
 						ImGui::SameLine();
@@ -526,8 +554,13 @@ void drawBaseCMprops(CastMember *member) {
 				if (info) {
 					showProperty("name", "%s", info->name.c_str());
 				} else {
+<<<<<<< Updated upstream
 					ImVec4 disabledColor = ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled);
 					showProperty("name", &disabledColor, "No Info");
+=======
+					ImVec4 grayColor = ImVec4(0.5f, 0.5f, 0.5f, 1.0f);
+					showProperty("name", &grayColor, "No Info");
+>>>>>>> Stashed changes
 				}
 
 				showProperty("number", "%d", member->getID());
@@ -537,8 +570,13 @@ void drawBaseCMprops(CastMember *member) {
 				if (info && !info->fileName.empty()) {
 					showProperty("fileName", "%s", info->fileName.c_str());
 				} else {
+<<<<<<< Updated upstream
 					ImVec4 disabledColor = ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled);
 					showProperty("fileName", &disabledColor, "...");
+=======
+					ImVec4 grayColor = ImVec4(0.5f, 0.5f, 0.5f, 1.0f);
+					showProperty("fileName", &grayColor, "...");
+>>>>>>> Stashed changes
 				}
 
 				showProperty("type", "#%s", castType2str(member->_type));
@@ -549,6 +587,7 @@ void drawBaseCMprops(CastMember *member) {
 				ImGui::TableSetColumnIndex(0);
 				ImGui::Text("scriptText");
 				ImGui::TableSetColumnIndex(1);
+<<<<<<< Updated upstream
 				{
 					CastMemberID scriptCastId(member->getID(), cast->_castLibID);
 					ScriptContext *scriptCtx = getScriptContext(scriptCastId);
@@ -595,34 +634,63 @@ void drawBaseCMprops(CastMember *member) {
 					} else {
 						ImGui::TextDisabled("...");
 					}
+=======
+				if (info && !info->script.empty()) {
+					ImGui::TextColored(ImVec4(0.7f, 0.7f, 1.0f, 1.0f), "...");
+					if (ImGui::IsItemHovered()) {
+						ImGui::SetTooltip("%s", info->script.c_str());
+					}
+				} else {
+					ImGui::TextColored(ImVec4(0.5f, 0.5f, 0.5f, 1.0f), "...");
+>>>>>>> Stashed changes
 				}
 
 				if (info && info->creationTime != 0) {
 					showProperty("creationDate", "%u", info->creationTime);
 				} else {
+<<<<<<< Updated upstream
 					ImVec4 disabledColor = ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled);
 					showProperty("creationDate", &disabledColor, "N/A");
+=======
+					ImVec4 grayColor = ImVec4(0.5f, 0.5f, 0.5f, 1.0f);
+					showProperty("creationDate", &grayColor, "...");
+>>>>>>> Stashed changes
 				}
 
 				if (info && info->modifiedTime != 0) {
 					showProperty("modifiedDate", "%u", info->modifiedTime);
 				} else {
+<<<<<<< Updated upstream
 					ImVec4 disabledColor = ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled);
 					showProperty("modifiedDate", &disabledColor, "N/A");
+=======
+					ImVec4 grayColor = ImVec4(0.5f, 0.5f, 0.5f, 1.0f);
+					showProperty("modifiedDate", &grayColor, "...");
+>>>>>>> Stashed changes
 				}
 
 				if (info && !info->modifiedBy.empty()) {
 					showProperty("modifiedBy", "%s", info->modifiedBy.c_str());
 				} else {
+<<<<<<< Updated upstream
 					ImVec4 disabledColor = ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled);
 					showProperty("modifiedBy", &disabledColor, "N/A");
+=======
+					ImVec4 grayColor = ImVec4(0.5f, 0.5f, 0.5f, 1.0f);
+					showProperty("modifiedBy", &grayColor, "...");
+>>>>>>> Stashed changes
 				}
 
 				if (info && !info->comments.empty()) {
 					showProperty("comments", "%s", info->comments.c_str());
 				} else {
+<<<<<<< Updated upstream
 					ImVec4 disabledColor = ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled);
 					showProperty("comments", &disabledColor, "N/A");
+=======
+					ImVec4 grayColor = ImVec4(0.5f, 0.5f, 0.5f, 1.0f);
+					showProperty("comments", &grayColor, "...");
+>>>>>>> Stashed changes
 				}
 
 				showProperty("purgePriority", "%d", member->_purgePriority);
@@ -642,8 +710,13 @@ void drawBaseCMprops(CastMember *member) {
 
 				ImGuiImage media = getImageID(member);
 
+<<<<<<< Updated upstream
 				ImVec4 disabledColor = ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled);
 				showProperty("media", &disabledColor, "%s", media.id == 0 ? "empty" : "...");
+=======
+				ImVec4 grayColor = ImVec4(0.5f, 0.5f, 0.5f, 1.0f);
+				showProperty("media", &grayColor, "%s", media.id == 0 ? "empty" : "...");
+>>>>>>> Stashed changes
 
 				// Not using showProperty() here because we want to show a
 				// thumbnail of the media instead of text.
@@ -723,6 +796,7 @@ void drawCastProps(Cast *cast) {
 	}
 }
 
+<<<<<<< Updated upstream
 void drawFilmLoopCMprops(FilmLoopCastMember *member) {
 	assert(member != nullptr);
 	if (ImGui::BeginTabItem("Film Loop")) {
@@ -1296,6 +1370,8 @@ void drawSoundCMprops(SoundCastMember *member) {
 	}
 }
 
+=======
+>>>>>>> Stashed changes
 void drawCMTypeProps(CastMember *member) {
 	assert(member != nullptr);
 	switch (member->_type) {
@@ -1314,6 +1390,7 @@ void drawCMTypeProps(CastMember *member) {
 	case kCastShape:
 		drawShapeCMprops(static_cast<ShapeCastMember *>(member));
 		break;
+<<<<<<< Updated upstream
 	case kCastFilmLoop:
 		drawFilmLoopCMprops(static_cast<FilmLoopCastMember *>(member));
 		break;
@@ -1330,6 +1407,17 @@ void drawCMTypeProps(CastMember *member) {
 	case kCastDigitalVideo:
 	case kCastLingoScript:
 	case kCastOLE:
+=======
+	case kCastTypeAny:
+	case kCastTypeNull:
+	case kCastFilmLoop:
+	case kCastPalette:
+	case kCastPicture:
+	case kCastSound:
+	case kCastMovie:
+	case kCastDigitalVideo:
+	case kCastLingoScript:
+>>>>>>> Stashed changes
 	case kCastTransition:
 	case kCastXtra:
 		// TODO
@@ -1338,8 +1426,11 @@ void drawCMTypeProps(CastMember *member) {
 }
 
 int columnSizeForThumbnail(const ImGuiImage& imgID, float imageDrawSize, float padding) {
+<<<<<<< Updated upstream
 	if (imgID.width <= 0 || imgID.height <= 0)
 		return (int)(imageDrawSize + padding);
+=======
+>>>>>>> Stashed changes
 	if (imgID.width > imgID.height) {
 		return imageDrawSize + padding;
 	} else {
@@ -1355,6 +1446,7 @@ void showCastDetails() {
 	ImGui::SetNextWindowSize(ImVec2(240, 480), ImGuiCond_FirstUseEver);
 
 	if (ImGui::Begin("Cast Details", &_state->_w.castDetails)) {
+<<<<<<< Updated upstream
 		// resolve in the movie of the window the member was opened from
 		Window *sourceWindow = findWindowByName(_state->_castDetails._window);
 		Movie *movie = sourceWindow ? sourceWindow->getCurrentMovie() : g_director->getCurrentMovie();
@@ -1364,6 +1456,10 @@ void showCastDetails() {
 			ImGui::End();
 			return;
 		}
+=======
+		CastMember *member = _state->_castDetails._castMember;
+		assert(member != nullptr);
+>>>>>>> Stashed changes
 
 		CastType memberType = member->_type;
 
@@ -1385,9 +1481,15 @@ void showCastDetails() {
 			// Move to the right of the Bitmap
 			ImGui::TableSetColumnIndex(1);
 
+<<<<<<< Updated upstream
 			// the name is game data and can contain '%'
 			ImGui::TextUnformatted(getDisplayName(member).c_str());
 			ImGui::TextUnformatted(castType2str(memberType));
+=======
+			// Show Name of member
+			ImGui::Text(getDisplayName(member).c_str());
+			ImGui::Text(castType2str(memberType));
+>>>>>>> Stashed changes
 
 			ImGui::EndTable();
 		}
@@ -1404,9 +1506,15 @@ void showCastDetails() {
 
 			ImGui::EndTabBar();
 		}
+<<<<<<< Updated upstream
 	}
 	// End() must be called regardless of what Begin() returned
 	ImGui::End();
+=======
+
+		ImGui::End();
+	}
+>>>>>>> Stashed changes
 }
 
 } // namespace DT

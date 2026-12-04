@@ -318,6 +318,7 @@ int MoviePlayer::processImageChunk() {
 		if (dtime > _frameTime) {
 			if (_soundBufferSize) {
 				_skippedFrames++;
+<<<<<<< Updated upstream
 				if (_skippedFrames != 8) {
 					_doUpdateScreen = false;
 					_screen->update();
@@ -325,6 +326,10 @@ int MoviePlayer::processImageChunk() {
 
 					return 1;
 				}
+=======
+				if (_skippedFrames != 8)
+					_doUpdateScreen = false;
+>>>>>>> Stashed changes
 			}
 		} else if (dtime < _frameTime) {
 			while (true) {

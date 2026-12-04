@@ -31,9 +31,21 @@
 
 namespace MediaStation {
 
+<<<<<<< Updated upstream
 class SoundActor : public Actor, public ChannelClient, public SoundClient, public ImtDeviceUser {
 public:
 	SoundActor() : Actor(kActorTypeSound), _sequence(this) {};
+=======
+enum SoundPlayState {
+	kSoundStopped = 1,
+	kSoundPlaying = 2,
+	kSoundPaused = 3,
+};
+
+class SoundActor : public Actor, public ChannelClient {
+public:
+	SoundActor() : Actor(kActorTypeSound) {};
+>>>>>>> Stashed changes
 	~SoundActor();
 
 	virtual void readParameter(Chunk &chunk, ActorHeaderSectionType paramType) override;
@@ -42,6 +54,7 @@ public:
 	virtual bool isActive() const override { return _playState == kSoundPlayStatePlaying; }
 	virtual bool giveUpDevice() override;
 
+<<<<<<< Updated upstream
 	virtual void onEvent(const ActorEvent &event) override;
 	virtual void timerEvent(const TimerEvent &event) override;
 	virtual void soundPlayStateChanged(SoundPlayState state, SoundStopReason why) override;
@@ -50,14 +63,28 @@ public:
 	void stop();
 	void pause();
 	void resume(bool restart);
+=======
+	virtual void readChunk(Chunk &chunk) override;
+>>>>>>> Stashed changes
 
 private:
 	ImtStreamFeed *_streamFeed = nullptr;
 	bool _isLoadedFromChunk = false;
 	bool _discardAfterUse = false;
+<<<<<<< Updated upstream
 	SoundPlayState _playState = kSoundPlayStateStopped;
 	AudioSequence _sequence;
 
+=======
+	SoundPlayState _playState = kSoundStopped;
+	AudioSequence _sequence;
+
+	void start();
+	void stop();
+	void pause();
+	void resume(bool restart);
+
+>>>>>>> Stashed changes
 	void openStream();
 };
 

@@ -76,8 +76,12 @@ public:
 	void draw(bool updateScreen = true);
 
 	void loadFonts(Common::SeekableReadStream *chunkStream);
+<<<<<<< Updated upstream
 	void loadSystemFonts(const IFF &fontIFF);
 	void loadSystemFonts(const ScriptBootData &boot);	// Nancy19+
+=======
+	void loadFontsNew(Common::SeekableReadStream *chunkStream, uint16 fontCount);
+>>>>>>> Stashed changes
 
 	void addObject(RenderObject *object);
 	void removeObject(RenderObject *object);

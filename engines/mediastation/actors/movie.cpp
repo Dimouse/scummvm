@@ -21,7 +21,10 @@
 
 #include "mediastation/actors/movie.h"
 #include "mediastation/debugchannels.h"
+<<<<<<< Updated upstream
 #include "mediastation/clients.h"
+=======
+>>>>>>> Stashed changes
 #include "mediastation/mediastation.h"
 
 namespace MediaStation {
@@ -92,9 +95,13 @@ MovieFrameImage::MovieFrameImage(Chunk &chunk, uint index, uint keyframeEndInMil
 }
 
 StreamMovieActor::~StreamMovieActor() {
+<<<<<<< Updated upstream
 	g_engine->getDeviceOwner()->releaseDevice(this, kImtDeviceTypeSound);
 	unregisterWithStreamManager();
 	unregisterForSyncCalls();
+=======
+	unregisterWithStreamManager();
+>>>>>>> Stashed changes
 	if (_streamFeed != nullptr) {
 		g_engine->getStreamFeedManager()->closeStreamFeed(_streamFeed);
 		_streamFeed = nullptr;
@@ -165,7 +172,11 @@ void StreamMovieActor::readParameter(Chunk &chunk, ActorHeaderSectionType paramT
 	}
 
 	case kActorHeaderSoundInfo:
+<<<<<<< Updated upstream
 		_streamSound->getAudioSequence().readParameters(chunk);
+=======
+		_streamSound->_audioSequence.readParameters(chunk);
+>>>>>>> Stashed changes
 		break;
 
 	case kStreamMovieProxyInfo: {
@@ -233,7 +244,11 @@ ScriptValue StreamMovieActor::callMethod(BuiltInMethod methodId, Common::Array<S
 
 	case kTimeStopMethod: {
 		ARGCOUNTCHECK(0);
+<<<<<<< Updated upstream
 		timeStop(false);
+=======
+		timeStop();
+>>>>>>> Stashed changes
 		break;
 	}
 
@@ -294,7 +309,11 @@ ScriptValue StreamMovieActor::callMethod(BuiltInMethod methodId, Common::Array<S
 				debugName(), __func__, g_engine->formatParamTokenName(scriptId).c_str());
 			break;
 		}
+<<<<<<< Updated upstream
 		StageActor *parentStage = static_cast<StageActor *>(g_engine->getImtGod()->getActorByIdAndType(targetStageId, kActorTypeStage));
+=======
+		StageActor *parentStage = static_cast<StageActor *>(g_engine->getActorByIdAndType(targetStageId, kActorTypeStage));
+>>>>>>> Stashed changes
 		if (parentStage == nullptr) {
 			warning("[%s] %s: Stream movie proxy with script ID %s has null parent stage",
 				debugName(), __func__, g_engine->formatParamTokenName(scriptId).c_str());
@@ -318,7 +337,11 @@ ScriptValue StreamMovieActor::callMethod(BuiltInMethod methodId, Common::Array<S
 		}
 
 		RootStage *rootStage = g_engine->getRootStage();
+<<<<<<< Updated upstream
 		StageActor *sourceStage = static_cast<StageActor *>(g_engine->getImtGod()->getActorByIdAndType(sourceStageId, kActorTypeStage));
+=======
+		StageActor *sourceStage = static_cast<StageActor *>(g_engine->getActorByIdAndType(sourceStageId, kActorTypeStage));
+>>>>>>> Stashed changes
 		if (sourceStage == nullptr) {
 			warning("[%s] %s: Stream movie proxy with script ID %s has null parent stage",
 				debugName(), __func__, g_engine->formatParamTokenName(scriptId).c_str());
@@ -334,6 +357,7 @@ ScriptValue StreamMovieActor::callMethod(BuiltInMethod methodId, Common::Array<S
 		returnValue = SpatialEntity::callMethod(methodId, args);
 	}
 	return returnValue;
+<<<<<<< Updated upstream
 }
 
 void StreamMovieActor::onEvent(const ActorEvent &event) {
@@ -380,10 +404,21 @@ bool StreamMovieActor::giveUpDevice() {
 }
 
 void StreamMovieActor::timePlay() {
+=======
+}
+
+void StreamMovieActor::timePlay() {
+	if (_streamFeed == nullptr) {
+		_streamFeed = g_engine->getStreamFeedManager()->openStreamFeed(_id);
+		_streamFeed->readData();
+	}
+
+>>>>>>> Stashed changes
 	if (_isPlaying) {
 		return;
 	}
 
+<<<<<<< Updated upstream
 	bool deviceGrantFailed = g_engine->getDeviceOwner()->grantDevice(this, kImtDeviceTypeSound);
 	if (deviceGrantFailed) {
 		warning("[%s] %s: Device grant failed", debugName(), __func__);
@@ -398,11 +433,15 @@ void StreamMovieActor::timePlay() {
 	setupNextScriptResponseTimer();
 	registerForSyncCalls();
 	_streamSound->getAudioSequence().start();
+=======
+	_streamSound->_audioSequence.play();
+>>>>>>> Stashed changes
 	_framesNotYetShown = _streamFrames->_frames;
 	_framesOnScreen.clear();
 	_isPlaying = true;
 	_startTime = g_engine->getTotalPlayTime();
 	_lastProcessedTime = 0;
+<<<<<<< Updated upstream
 
 	ActorEvent actorEvent(_id, kMovieBeginEvent);
 	g_engine->getEventLoop()->queueEvent(actorEvent);
@@ -415,6 +454,10 @@ void StreamMovieActor::timePlay() {
 	}
 
 	updateFrameState();
+=======
+	runScriptResponseIfExists(kMovieBeginEvent);
+	process();
+>>>>>>> Stashed changes
 }
 
 void StreamMovieActor::timeStop(bool isMovieEnd) {
@@ -422,6 +465,7 @@ void StreamMovieActor::timeStop(bool isMovieEnd) {
 		return;
 	}
 
+<<<<<<< Updated upstream
 	_isPlaying = false;
 	g_engine->getDeviceOwner()->releaseDevice(this, kImtDeviceTypeSound);
 	_streamSound->getAudioSequence().stop();
@@ -429,10 +473,18 @@ void StreamMovieActor::timeStop(bool isMovieEnd) {
 	unregisterForSyncCalls();
 
 	_framesNotYetShown.clear();
+=======
+	for (MovieFrame *frame : _framesOnScreen) {
+		invalidateRect(getFrameBoundingBox(frame));
+	}
+	_streamSound->_audioSequence.stop();
+	_framesNotYetShown.empty();
+>>>>>>> Stashed changes
 	if (_hasStill) {
 		_framesNotYetShown = _streamFrames->_frames;
 	}
 	_framesOnScreen.clear();
+<<<<<<< Updated upstream
 
 	EventType eventType = isMovieEnd ? kMovieEndEvent : kMovieStoppedEvent;
 	ActorEvent actorEvent(_id, eventType);
@@ -447,6 +499,12 @@ void StreamMovieActor::timeStop(bool isMovieEnd) {
 	}
 
 	updateFrameState();
+=======
+	_startTime = 0;
+	_lastProcessedTime = 0;
+	_isPlaying = false;
+	runScriptResponseIfExists(kMovieStoppedEvent);
+>>>>>>> Stashed changes
 }
 
 PreDisplaySyncState StreamMovieActor::preDisplaySync() {
@@ -456,6 +514,12 @@ PreDisplaySyncState StreamMovieActor::preDisplaySync() {
 
 	// Update frame state if visible.
 	if (_isVisible) {
+<<<<<<< Updated upstream
+=======
+		if (_isPlaying) {
+			processTimeScriptResponses();
+		}
+>>>>>>> Stashed changes
 		updateFrameState();
 		return kPreDisplaySyncForceScreenUpdate;
 	} else {
@@ -514,7 +578,16 @@ void StreamMovieActor::updateFrameState() {
 			it = _framesOnScreen.erase(it);
 
 			if (_framesOnScreen.empty() && movieTime >= _fullTime) {
+<<<<<<< Updated upstream
 				timeStop(true);
+=======
+				_isPlaying = false;
+				if (_hasStill) {
+					_framesNotYetShown = _streamFrames->_frames;
+					updateFrameState();
+				}
+				runScriptResponseIfExists(kMovieEndEvent);
+>>>>>>> Stashed changes
 				break;
 			}
 		} else {
@@ -578,6 +651,10 @@ void StreamMovieActor::invalidateLocalBounds() {
 	SpatialEntity::invalidateLocalBounds();
 }
 
+<<<<<<< Updated upstream
+=======
+
+>>>>>>> Stashed changes
 Common::Rect StreamMovieActor::getFrameBoundingBox(MovieFrame *frame) {
 	// Use _boundingBox directly (which may be temporarily offset by camera rendering)
 	// The camera offset is already applied to _boundingBox by pushBoundingBoxOffset()
@@ -642,6 +719,7 @@ void StreamMovieActorSound::readChunk(Chunk &chunk) {
 	_audioSequence.readChunk(chunk);
 }
 
+<<<<<<< Updated upstream
 void StreamMovieActorSound::soundPlayStateChanged(SoundPlayState state, SoundStopReason why) {
 	if (state == kSoundPlayStateStopped) {
 		if (why == kSoundStopForFailure) {
@@ -655,6 +733,11 @@ StreamMovieActor::StreamMovieActor() :
 	_framesOnScreen(StreamMovieActor::compareFramesByZIndex), SpatialEntity(kActorTypeMovie) {
 	_streamFrames = new StreamMovieActorFrames(this);
 	_streamSound = new StreamMovieActorSound(this);
+=======
+StreamMovieActor::StreamMovieActor() : _framesOnScreen(StreamMovieActor::compareFramesByZIndex), SpatialEntity(kActorTypeMovie) {
+	_streamFrames = new StreamMovieActorFrames(this);
+	_streamSound = new StreamMovieActorSound();
+>>>>>>> Stashed changes
 }
 
 void StreamMovieActor::readChunk(Chunk &chunk) {
@@ -697,7 +780,10 @@ void StreamMovieActor::decompressIntoAuxImage(MovieFrame *frame) {
 	frame->keyframeImage->_image.create(frame->keyframeImage->width(), frame->keyframeImage->height(), Graphics::PixelFormat::createFormatCLUT8());
 	frame->keyframeImage->_image.setTransparentColor(0);
 	g_engine->getDisplayManager()->imageBlit(origin, frame->keyframeImage, 1.0, nullptr, &frame->keyframeImage->_image);
+<<<<<<< Updated upstream
 	frame->keyframeImage->setCompressionType(kUncompressedBitmap);
+=======
+>>>>>>> Stashed changes
 }
 
 void StreamMovieActorFrames::readImageData(Chunk &chunk) {

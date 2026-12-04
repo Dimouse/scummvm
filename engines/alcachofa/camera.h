@@ -37,7 +37,10 @@ static constexpr const float kInvBaseScale = 1.0f / kBaseScale;
 
 class Camera {
 public:
+<<<<<<< Updated upstream
 	static Camera *create();
+=======
+>>>>>>> Stashed changes
 	virtual ~Camera();
 	virtual Math::Angle rotation() const = 0;
 	virtual float scale() const = 0;
@@ -92,6 +95,7 @@ public:
 	void syncGame(Common::Serializer &s) override;
 	void lerpOrSet(Common::Point target, int32 mode);
 
+<<<<<<< Updated upstream
 	WalkingCharacter *followTarget() const { return _followTarget; }
 
 	Task *disguise(Process &process, int32 duration);
@@ -106,11 +110,21 @@ protected:
 					 // in menus this variable stays in room space and is clipped to the one valid menu pos
 					 // as such it acts like the state backup in CameraV3
 		_target;
+=======
+	Task *disguise(Process &process, int32 duration);
+
+private:
+	friend struct CamV1DisguiseTask;
+
+	WalkingCharacter *_followTarget = nullptr;
+	Math::Vector3d _target;
+>>>>>>> Stashed changes
 	bool _isLerping = false;
 	float _lerpSpeed = 0.0f;
 	uint32 _lastUpdateTime = 0;
 };
 
+<<<<<<< Updated upstream
 // V2 is so similar that most can be reused from V1
 class CameraV2 final : public CameraV1 {
 public:
@@ -120,6 +134,9 @@ public:
 };
 
 class CameraV3 final : public Camera {
+=======
+class CameraV3 : public Camera {
+>>>>>>> Stashed changes
 public:
 	Math::Angle rotation() const override;
 	float scale() const override;

@@ -394,6 +394,10 @@ void ScriptedMovie::update(bool pauseAtFirstFrame) {
 						if (getId() == 12001
 						    && _vm->_state->getLocationRoom() == 1005 && _vm->_state->getLocationAge() == 10
 						    && nextFrame >= 200 && nextFrame < 250) {
+<<<<<<< Updated upstream
+=======
+							debug("effectiveStartframe for getId(): %d (room: %d, age: %d) is: %d", getId(), _vm->_state->getLocationRoom(), _vm->_state->getLocationAge(), effectiveStartFrame);
+>>>>>>> Stashed changes
 							// fix glitchy transition for rotation of the left turntable track (movie id 12001, room: 1005, age: 10),
 							// eg. when the left dial panel has no wood pegs
 							if (nextFrame >= 247) {
@@ -406,10 +410,15 @@ void ScriptedMovie::update(bool pauseAtFirstFrame) {
 							_bink.seekToFrame(nextFrame - 1);
 						}
 					}
+<<<<<<< Updated upstream
 					forceDrawNextFrame = true;
 					if (_scriptDriven) {
 						drawNextFrameToTexture();
 						forceDrawNextFrame = false;
+=======
+					if (_scriptDriven) {
+						drawNextFrameToTexture();
+>>>>>>> Stashed changes
 					}
 				}
 
@@ -430,9 +439,13 @@ void ScriptedMovie::update(bool pauseAtFirstFrame) {
 				}
 			} else {
 				drawNextFrameToTexture();
+<<<<<<< Updated upstream
 				if (!forceDrawNextFrame) {
 					_isLastFrame = _bink.getCurFrame() == effectiveEndFrame;
 				}
+=======
+				_isLastFrame = _bink.getCurFrame() == effectiveEndFrame;
+>>>>>>> Stashed changes
 			}
 
 			if (_nextFrameWriteVar) {

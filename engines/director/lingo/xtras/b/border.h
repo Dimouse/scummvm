@@ -19,6 +19,7 @@
  *
  */
 
+<<<<<<<< Updated upstream:engines/director/lingo/xtras/b/border.h
 #ifndef DIRECTOR_LINGO_XTRAS_B_BORDER_H
 #define DIRECTOR_LINGO_XTRAS_B_BORDER_H
 
@@ -46,5 +47,27 @@ void m_register(int nargs);
 } // End of namespace BorderXtra
 
 } // End of namespace Director
+========
+#ifndef WINTERMUTE_PROTECTION_H
+#define WINTERMUTE_PROTECTION_H
+
+#include "common/str.h"
+#include "engines/wintermute/base/base_scriptable.h"
+
+namespace Wintermute {
+
+class SXProtection : public BaseScriptable {
+public:
+	DECLARE_PERSISTENT(SXProtection, BaseScriptable)
+	ScValue *scGetProperty(const char *name) override;
+	bool scSetProperty(const char *name, ScValue *value) override;
+	bool scCallMethod(ScScript *script, ScStack *stack, ScStack *thisStack, const char *name) override;
+	const char *scToString() override;
+	SXProtection(BaseGame *inGame, ScStack *stack);
+	~SXProtection() override;
+};
+
+} // End of namespace Wintermute
+>>>>>>>> Stashed changes:engines/wintermute/ext/wme_protection.h
 
 #endif

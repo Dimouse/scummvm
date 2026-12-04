@@ -22,9 +22,13 @@
 namespace Ultima {
 
 #define GUI_OPTIONS_ULTIMA0	GUIO0()
+<<<<<<< Updated upstream
 #define GUI_OPTIONS_ULTIMA1	GUIO1(GAMEOPTION_ULTIMA1_PICTURE_DUNGEONS)
 #define GUI_OPTIONS_ULTIMA2	GUIO4(GAMEOPTION_ULTIMA2_STAT_BOOST, GAMEOPTION_ULTIMA2_MIXED_CASE, GAMEOPTION_LESS_HUNGER, GAMEOPTION_ULTIMA2_PICTURE_DUNGEONS)
 #define GUI_OPTIONS_ULTIMA3	GUIO6(GAMEOPTION_ULTIMA3_MORE_MONSTERS, GAMEOPTION_LESS_HUNGER, GAMEOPTION_ULTIMA3_MOON_ICONS, GAMEOPTION_ULTIMA3_MIDI_MUSIC, GAMEOPTION_ULTIMA3_TIMED_SOUNDS, GAMEOPTION_ULTIMA3_PICTURE_DUNGEONS)
+=======
+#define GUI_OPTIONS_ULTIMA1	GUIO0()
+>>>>>>> Stashed changes
 #define GUI_OPTIONS_ULTIMA4	GUIO1(GUIO_NOSPEECH)
 #define GUI_OPTIONS_ULTIMA6	GUIO0()
 #define GUI_OPTIONS_ULTIMA8	GUIO9(GAMEOPTION_ORIGINAL_SAVELOAD, GAMEOPTION_FRAME_SKIPPING, GAMEOPTION_FRAME_LIMITING, GAMEOPTION_CHEATS, GAMEOPTION_HIGH_RESOLUTION, GAMEOPTION_FOOTSTEP_SOUNDS, GAMEOPTION_JUMP_TO_MOUSE, GAMEOPTION_FONT_REPLACEMENT, GAMEOPTION_FONT_ANTIALIASING)
@@ -50,11 +54,17 @@ namespace Ultima {
 
 static const PlainGameDescriptor ULTIMA_GAMES[] = {
 	{ "akalabeth", "Akalabeth: World of Doom" },
+<<<<<<< Updated upstream
 	{ "ultima1", "Ultima I: The First Age of Darkness" },
 	{ "ultima2", "Ultima II: Revenge of the Enchantress" },
 	{ "ultima2_enh", "Ultima II: Revenge of the Enchantress - Enhanced" },
 	{ "ultima3", "Ultima III: Exodus" },
 	{ "ultima3_enh", "Ultima III: Exodus - Enhanced" },
+=======
+#ifndef RELEASE_BUILD
+	{ "ultima1", "Ultima I: The First Age of Darkness" },
+#endif
+>>>>>>> Stashed changes
 	{ "ultima4", "Ultima IV: Quest of the Avatar" },
 	{ "ultima4_enh", "Ultima IV: Quest of the Avatar - Enhanced" },
 	{ "ultima6", "Ultima VI: The False Prophet" },
@@ -715,13 +725,15 @@ static const UltimaGameDescription GAME_DESCRIPTIONS[] = {
 				{"tileindx.vga", 0, "6af67a836ee36ec0ee7c0d96a4be81b3", 4096},
 				AD_LISTEND
 			},
+<<<<<<< Updated upstream
+=======
 			Common::EN_ANY,
 			Common::kPlatformDOS,
 			ADGF_UNSTABLE,
 			GUI_OPTIONS_MARTIAN_DREAMS
 		},
 		GAME_MARTIAN_DREAMS,
-		GF_ENHANCED
+		GF_VGA_ENHANCED
 	},
 	// Martian Dreams - Enhanced V1.4 VGA - Time saving installation (available on GOG)
 	{
@@ -733,8 +745,57 @@ static const UltimaGameDescription GAME_DESCRIPTIONS[] = {
 				{"tileindx.vga", 0, "6af67a836ee36ec0ee7c0d96a4be81b3", 4096},
 				AD_LISTEND
 			},
+>>>>>>> Stashed changes
 			Common::EN_ANY,
 			Common::kPlatformDOS,
+			ADGF_UNSTABLE,
+			GUI_OPTIONS_MARTIAN_DREAMS
+		},
+		GAME_MARTIAN_DREAMS,
+		GF_ENHANCED
+	},
+<<<<<<< Updated upstream
+	// Martian Dreams - Enhanced V1.4 VGA - Time saving installation (available on GOG)
+	{
+		{
+			"martiandreams_enh",
+			"V1.4T/VGA",
+			{
+				{"talk.lzc", 0, "6efafc030cb552028c564897e40d87b5", 409705},
+				{"tileindx.vga", 0, "6af67a836ee36ec0ee7c0d96a4be81b3", 4096},
+=======
+
+	// REMARK: SE can have many versions, so the detection is a bit tricky:
+	//
+	// 	There are two known versions, V1.6 and V2.1.
+	// 	During installation theres an option to select between (Time/Space)-saving,
+	// 	which results in different data files.
+	// 	Also theres another option to select other graphic devices (Tandy/EGA/VGA),
+	// 	which also results in different data files.
+	// 	Installation comes with Time-saving and VGA, the conversion is done by the installer.
+	// 	So there are 12 different versions of datafile-sets for that game.
+	//
+	//         * talk.lzc    differs only from V1.6 to V2.1
+	//         * endgame.lzc differs in each generated version, but is not affected by V1.6 => V2.1
+	//         * tileindx.*  is the same for each graphics type and is not affected by V1.6 => V2.1
+
+	// REMARK: The next 4 versions are unsupported!
+
+	// The Savage Empire v1.6 Tandy - Space saving installation
+	{
+		{
+			"thesavageempire",
+			"V1.6S/TGA",
+			{
+				{"endgame.lzc", 0, "aed2d979ea10c4adf907f7babe82776e", 56905},
+				{"talk.lzc", 0, "bef60fbc3cc478b2a2e8f0883652b2f3", 160784},
+				{"tileindx.tga", 0, "bf8215818402b30e667cd57070248be1", 4096},
+>>>>>>> Stashed changes
+				AD_LISTEND
+			},
+			Common::EN_ANY,
+			Common::kPlatformDOS,
+<<<<<<< Updated upstream
 			ADGF_UNSTABLE,
 			GUI_OPTIONS_MARTIAN_DREAMS
 		},
@@ -771,6 +832,8 @@ static const UltimaGameDescription GAME_DESCRIPTIONS[] = {
 			},
 			Common::EN_ANY,
 			Common::kPlatformDOS,
+=======
+>>>>>>> Stashed changes
 			ADGF_UNSUPPORTED,
 			GUI_OPTIONS_SAVAGE_EMPIRE
 		},
@@ -798,6 +861,16 @@ static const UltimaGameDescription GAME_DESCRIPTIONS[] = {
 	},
 
 	// The Savage Empire v1.6 EGA - Space saving installation
+<<<<<<< Updated upstream
+	{
+		{
+			"thesavageempire",
+			"V1.6S/EGA",
+			{
+				{"endgame.lzc", 0, "e917bd55bb3b895b06e250abe269680a", 60695},
+				{"talk.lzc", 0, "bef60fbc3cc478b2a2e8f0883652b2f3", 160784},
+				{"tileindx.ega", 0, "b573bb150ec1a8890507c97576854168", 4096},
+=======
 	{
 		{
 			"thesavageempire",
@@ -853,8 +926,155 @@ static const UltimaGameDescription GAME_DESCRIPTIONS[] = {
 			GUI_OPTIONS_SAVAGE_EMPIRE
 		},
 		GAME_SAVAGE_EMPIRE,
+		GF_VGA_ENHANCED
+	},
+	// The Savage Empire v1.6 VGA - Time saving installation
+	{
+		{
+			"thesavageempire_enh",
+			"V1.6T/VGA",
+			{
+				{"endgame.lzc", 0, "04e34a7c9f2934507673ef8477a7763a", 172957},
+				{"talk.lzc", 0, "bef60fbc3cc478b2a2e8f0883652b2f3", 160784},
+				{"tileindx.vga", 0, "5a136e5ec3b8c28a2c685c25387c334e", 4096},
+				AD_LISTEND
+			},
+			Common::EN_ANY,
+			Common::kPlatformDOS,
+			ADGF_UNSTABLE,
+			GUI_OPTIONS_SAVAGE_EMPIRE
+		},
+		GAME_SAVAGE_EMPIRE,
+		GF_VGA_ENHANCED
+	},
+
+	// REMARK: The next 4 versions are unsupported!
+	// Reason: different graphic files depending on the installation type.
+	// Detailed: User can choose between (Time/Space) x (Tandy/EGA/VGA) during installation.
+	//           These files will be converted according to the selection.
+
+	// The Savage Empire v2.1 Tandy - Space saving installation
+	{
+		{
+			"thesavageempire",
+			"V2.1S/TGA",
+			{
+				{"endgame.lzc", 0, "aed2d979ea10c4adf907f7babe82776e", 56905},
+				{"talk.lzc", 0, "1bbb5a425e1d7e2e3aa9b887e511ffc6", 160931},
+				{"tileindx.tga", 0, "bf8215818402b30e667cd57070248be1", 4096},
+>>>>>>> Stashed changes
+				AD_LISTEND
+			},
+			Common::EN_ANY,
+			Common::kPlatformDOS,
+			ADGF_UNSUPPORTED,
+			GUI_OPTIONS_SAVAGE_EMPIRE
+		},
+		GAME_SAVAGE_EMPIRE,
+		0
+	},
+<<<<<<< Updated upstream
+	// The Savage Empire v1.6 EGA - Time saving installation
+	{
+		{
+			"thesavageempire",
+			"V1.6T/EGA",
+			{
+				{"endgame.lzc", 0, "893cd767e54711939f1694a87cace3b4", 99270},
+				{"talk.lzc", 0, "bef60fbc3cc478b2a2e8f0883652b2f3", 160784},
+				{"tileindx.ega", 0, "b573bb150ec1a8890507c97576854168", 4096},
+=======
+	// The Savage Empire v2.1 Tandy - Time saving installation
+	{
+		{
+			"thesavageempire",
+			"V2.1T/TGA",
+			{
+				{"endgame.lzc", 0, "e1c362564e5754fb9d79c01d33286e14", 168092},
+				{"talk.lzc", 0, "1bbb5a425e1d7e2e3aa9b887e511ffc6", 160931},
+				{"tileindx.tga", 0, "bf8215818402b30e667cd57070248be1", 4096},
+>>>>>>> Stashed changes
+				AD_LISTEND
+			},
+			Common::EN_ANY,
+			Common::kPlatformDOS,
+			ADGF_UNSUPPORTED,
+			GUI_OPTIONS_SAVAGE_EMPIRE
+		},
+		GAME_SAVAGE_EMPIRE,
+		0
+	},
+
+<<<<<<< Updated upstream
+	// The Savage Empire v1.6 VGA - Space saving installation
+	{
+		{
+			"thesavageempire_enh",
+			"V1.6S/VGA",
+			{
+				{"endgame.lzc", 0, "32bd4f1daf9b97816f906623753d657b", 100947},
+				{"talk.lzc", 0, "bef60fbc3cc478b2a2e8f0883652b2f3", 160784},
+=======
+	// The Savage Empire v2.1 EGA - Space saving installation
+	{
+		{
+			"thesavageempire",
+			"V2.1S/EGA",
+			{
+				{"endgame.lzc", 0, "e917bd55bb3b895b06e250abe269680a", 60695},
+				{"talk.lzc", 0, "1bbb5a425e1d7e2e3aa9b887e511ffc6", 160931},
+				{"tileindx.ega", 0, "b573bb150ec1a8890507c97576854168", 4096},
+				AD_LISTEND
+			},
+			Common::EN_ANY,
+			Common::kPlatformDOS,
+			ADGF_UNSUPPORTED,
+			GUI_OPTIONS_SAVAGE_EMPIRE
+		},
+		GAME_SAVAGE_EMPIRE,
+		0
+	},
+	// The Savage Empire v2.1 EGA - Time saving installation
+	{
+		{
+			"thesavageempire",
+			"V2.1T/EGA",
+			{
+				{"endgame.lzc", 0, "893cd767e54711939f1694a87cace3b4", 99270},
+				{"talk.lzc", 0, "1bbb5a425e1d7e2e3aa9b887e511ffc6", 160931},
+				{"tileindx.ega", 0, "b573bb150ec1a8890507c97576854168", 4096},
+				AD_LISTEND
+			},
+			Common::EN_ANY,
+			Common::kPlatformDOS,
+			ADGF_UNSUPPORTED,
+			GUI_OPTIONS_SAVAGE_EMPIRE
+		},
+		GAME_SAVAGE_EMPIRE,
+		0
+	},
+
+	// The Savage Empire v2.1 VGA - Space saving installation
+	{
+		{
+			"thesavageempire_enh",
+			"V2.1S/VGA",
+			{
+				{"endgame.lzc", 0, "32bd4f1daf9b97816f906623753d657b", 100947},
+				{"talk.lzc", 0, "1bbb5a425e1d7e2e3aa9b887e511ffc6", 160931},
+>>>>>>> Stashed changes
+				{"tileindx.vga", 0, "5a136e5ec3b8c28a2c685c25387c334e", 4096},
+				AD_LISTEND
+			},
+			Common::EN_ANY,
+			Common::kPlatformDOS,
+			ADGF_UNSTABLE,
+			GUI_OPTIONS_SAVAGE_EMPIRE
+		},
+		GAME_SAVAGE_EMPIRE,
 		GF_ENHANCED
 	},
+<<<<<<< Updated upstream
 	// The Savage Empire v1.6 VGA - Time saving installation
 	{
 		{
@@ -965,6 +1185,15 @@ static const UltimaGameDescription GAME_DESCRIPTIONS[] = {
 			"V2.1S/VGA",
 			{
 				{"endgame.lzc", 0, "32bd4f1daf9b97816f906623753d657b", 100947},
+=======
+	// The Savage Empire v2.1 VGA - Time saving installation
+	{
+		{
+			"thesavageempire_enh",
+			"V2.1T/VGA",
+			{
+				{"endgame.lzc", 0, "04e34a7c9f2934507673ef8477a7763a", 172957},
+>>>>>>> Stashed changes
 				{"talk.lzc", 0, "1bbb5a425e1d7e2e3aa9b887e511ffc6", 160931},
 				{"tileindx.vga", 0, "5a136e5ec3b8c28a2c685c25387c334e", 4096},
 				AD_LISTEND

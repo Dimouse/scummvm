@@ -19,9 +19,12 @@
  *
  */
 
+<<<<<<< Updated upstream
 #ifndef VIDEO_4XM_UTILS_H
 #define VIDEO_4XM_UTILS_H
 
+=======
+>>>>>>> Stashed changes
 #include "common/array.h"
 #include "common/compression/huffman.h"
 #include "common/debug.h"
@@ -29,6 +32,7 @@
 namespace Video {
 namespace FourXM {
 
+<<<<<<< Updated upstream
 struct RawDeltaReader {
 	const byte *data = nullptr;
 	uint32 size = 0;
@@ -61,6 +65,8 @@ struct RawDeltaReader {
 	uint32 readNibble();
 };
 
+=======
+>>>>>>> Stashed changes
 template<typename HuffmanType>
 HuffmanType loadStatistics(const byte *&huff, uint &offset) {
 	Common::Array<uint32> freqs, symbols;
@@ -87,12 +93,15 @@ HuffmanType loadStatistics(const byte *&huff, uint &offset) {
 }
 
 void idct(int16_t block[64], int shift = 6);
+<<<<<<< Updated upstream
 void buildRawMotionTables(int width, Common::Array<int> &fullOffsets, Common::Array<int> &expOffsets);
 void copyRawBlock(uint16 *dst, const uint16 *src, int stride, int width, int height, uint32 mode, int add = 0);
 void readRawCoefficients(RawDeltaReader &reader, int coeffs[3][64]);
 void transformRawCoefficients(int coeff[64], int dst[64], int scaleCode, bool chroma);
 void writeRawDctBlock(const int yBlock[64], const int cbBlock[64], const int crBlock[64],
 					  uint16 *dst, int stride);
+=======
+>>>>>>> Stashed changes
 
 inline int readInt(int value, unsigned n) {
 	if (n == 0)
@@ -109,5 +118,8 @@ inline int readInt(BitStream &bs, size_t n) {
 
 } // namespace FourXM
 } // namespace Video
+<<<<<<< Updated upstream
 
 #endif // VIDEO_4XM_UTILS_H
+=======
+>>>>>>> Stashed changes

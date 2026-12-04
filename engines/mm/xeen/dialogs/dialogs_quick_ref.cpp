@@ -91,7 +91,7 @@ void QuickReferenceDialog::execute() {
 		lines[0].c_str(), lines[1].c_str(), lines[2].c_str(),
 		lines[3].c_str(), lines[4].c_str(), lines[5].c_str(),
 		lines[6].c_str(), lines[7].c_str(),
-		party._gold, party._gems,
+		(unsigned long)party._gold, (unsigned long)party._gems,
 		food, getDaysPlurals(food)
 	);
 

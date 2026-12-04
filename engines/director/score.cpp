@@ -203,9 +203,15 @@ Common::String *Score::getLabelList() {
 	return res;
 }
 
+<<<<<<< Updated upstream
 Common::String Score::getFrameLabel(uint id) {
 	if (!_labels)
 		return Common::String();
+=======
+Common::String *Score::getFrameLabel(uint id) {
+	if (!_labels)
+		return new Common::String;
+>>>>>>> Stashed changes
 
 	for (auto &i : *_labels) {
 		if (i->number == id)
@@ -317,7 +323,11 @@ void Score::startPlay() {
 	updateSprites(kRenderForceUpdate, true);
 
 	// Stage has been set up, run the StartMovie script
+<<<<<<< Updated upstream
 	if (_haveInteractivity && _version >= kFileVer300)
+=======
+	if (_version >= kFileVer300)
+>>>>>>> Stashed changes
 		_movie->processEvent(kEventStartMovie);
 }
 
@@ -345,6 +355,7 @@ void Score::step() {
 					_movie->processEvent(kEventMouseWithin, _movie->_currentHoveredSpriteId);
 				}
 
+<<<<<<< Updated upstream
 				_soundManager->processCuePoints();
 			} else 	if (_version >= kFileVer500) {
 				// In D5, these events are only generated if a mouse button is pressed
@@ -352,6 +363,14 @@ void Score::step() {
 				if (_movie->_currentHoveredSpriteId && isButtonDown) {
 					_movie->processEvent(kEventMouseWithin, _movie->_currentHoveredSpriteId);
 				}
+=======
+			_soundManager->processCuePoints();
+		} else 	if (_version >= kFileVer500) {
+			// In D5, these events are only generated if a mouse button is pressed
+			bool isButtonDown = !Director::DT::isMouseInputIgnored() && (g_system->getEventManager()->getButtonState() != 0);
+			if (_movie->_currentHoveredSpriteId && isButtonDown) {
+				_movie->processEvent(kEventMouseWithin, _movie->_currentHoveredSpriteId);
+>>>>>>> Stashed changes
 			}
 		}
 	}
@@ -513,9 +532,12 @@ void Score::updateCurrentFrame() {
 		// This copies in the frame data and updates _curFrameNumber.
 		loadFrame(nextFrameNumberToLoad, true);
 
+<<<<<<< Updated upstream
 		for (uint ch = 0; ch < _channels.size(); ch++)
 			_channels[ch]->_sprite->releaseAutoPuppet(_currentFrame->_sprites[ch]->_copyBackMask);
 
+=======
+>>>>>>> Stashed changes
 		// Finally, update the channels and buffer any dirty rectangles.
 		// This will ignore any channel data that is overridden with the puppet flag.
 		updateSprites(kRenderModeNormal, true);
@@ -1038,7 +1060,11 @@ void Score::updateSprites(RenderMode mode, bool withClean) {
 	// We've updated the channels from the frame, reset the copyback mask so that e.g.
 	// disabling the puppet flag copies all the data as expected.
 	for (auto &it : _currentFrame->_sprites) {
+<<<<<<< Updated upstream
 		it->_copyBackMask = static_cast<uint32>(kSCBNoMask);
+=======
+		it->_copyBackMask = kSCBNoMask;
+>>>>>>> Stashed changes
 	}
 }
 
@@ -2235,7 +2261,11 @@ bool Score::loadFrame(int frameNum, bool loadCast) {
 	for (auto &it : _currentFrame->_sprites) {
 		if (frameNum <= (int)_curFrameNumber) {
 			// starting from rewind, copy back everything
+<<<<<<< Updated upstream
 			it->_copyBackMask = static_cast<uint32>(-1);
+=======
+			it->_copyBackMask = -1;
+>>>>>>> Stashed changes
 		} else {
 			// starting at delta, only copy back changes
 			it->_copyBackMask = 0;

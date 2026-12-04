@@ -99,10 +99,19 @@ public:
 	void readStartupInformation(Chunk &chunk);
 	void readContextLoadComplete(Chunk &chunk);
 
+<<<<<<< Updated upstream
 	void beginTitle();
 	void startContextLoad(uint contextId);
 	bool isContextLoadInProgress(uint contextId);
 	void branchToScreen(uint screenId, bool disableScreenAutoUpdate);
+=======
+	void beginTitle(uint overriddenEntryPointScreenId = 0);
+	void startContextLoad(uint contextId);
+	bool isContextLoadInProgress(uint contextId);
+	void branchToScreen();
+	void scheduleScreenBranch(uint screenActorId);
+	void scheduleContextRelease(uint contextId);
+>>>>>>> Stashed changes
 
 	void streamDidClose(uint streamId);
 	void streamDidFinish(uint streamId);
@@ -111,6 +120,7 @@ public:
 	void streamDidOpen(uint streamId) {};
 	void streamWillRead(uint streamId) {};
 
+<<<<<<< Updated upstream
 	uint contextIdForScreenActorId(uint screenActorId);
 	void addToContextLoadQueue(uint contextId);
 	void removeFromContextLoadQueue(uint contextId);
@@ -119,17 +129,30 @@ public:
 	void contextAlreadyReleased(uint contextId);
 
 	Common::String getDebugString();
+=======
+	void process();
+	uint contextIdForScreenActorId(uint screenActorId);
+>>>>>>> Stashed changes
 
 private:
 	uint _currentScreenActorId = 0;
 	StreamFeed *_currentStreamFeed = nullptr;
+<<<<<<< Updated upstream
 	Common::Array<uint> _contextLoadQueue;
+=======
+	Common::Array<uint> _requestedContextReleaseId;
+	Common::Array<uint> _contextLoadQueue;
+	uint _requestedScreenBranchId = 0;
+>>>>>>> Stashed changes
 	bool _entryPointScreenIdWasOverridden = false;
 	uint _entryPointScreenId = 0;
 	uint _entryPointStreamId = 0;
 	uint _loadingContextId = 0;
 	uint _loadingScreenActorId = 0;
+<<<<<<< Updated upstream
 	uint _disabledScreenAutoUpdateToken = 0;
+=======
+>>>>>>> Stashed changes
 
 	void contextLoadDidComplete();
 	void screenLoadDidComplete();
@@ -141,6 +164,11 @@ private:
 	void stopFeed();
 	void blowAwayCurrentScreen();
 	void preloadParentContexts(uint contextId);
+<<<<<<< Updated upstream
+=======
+	void addToContextLoadQueue(uint contextId);
+	bool isContextLoadQueued(uint contextId);
+>>>>>>> Stashed changes
 	void checkQueuedContextLoads();
 };
 

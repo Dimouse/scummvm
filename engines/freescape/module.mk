@@ -3,7 +3,10 @@ MODULE := engines/freescape
 MODULE_OBJS := \
 	area.o \
 	assets.o \
+<<<<<<< Updated upstream
 	copylock.o \
+=======
+>>>>>>> Stashed changes
 	debugger.o \
 	demo.o \
 	doodle.o \
@@ -39,10 +42,15 @@ MODULE_OBJS := \
 	games/driller/cpc.o \
 	games/driller/dos.o \
 	games/driller/driller.o \
+<<<<<<< Updated upstream
 	games/driller/opl.music.o \
+=======
+	games/driller/sounds.o \
+>>>>>>> Stashed changes
 	games/driller/zx.o \
 	games/eclipse/amiga.o \
 	games/eclipse/atari.o \
+	games/eclipse/atari.music.o \
 	games/eclipse/c64.o \
 	games/eclipse/c64.music.o \
 	games/eclipse/ay.music.o \
@@ -79,6 +87,7 @@ MODULE_OBJS := \
 	objects/sensor.o \
 	sweepAABB.o \
 	sound/amiga.o \
+<<<<<<< Updated upstream
 	sound/atari.o \
 	sound/common.o \
 	sound/3dck.o \
@@ -95,6 +104,15 @@ MODULE_OBJS := \
 	wb.o \
 	wb_atari.o \
 	zx_tape.o
+=======
+	sound/common.o \
+	sound/cpc.o \
+	sound/dos.o \
+	sound/zx.o \
+	ui.o \
+	unpack.o \
+	wb.o
+>>>>>>> Stashed changes
 
 ifdef USE_TINYGL
 MODULE_OBJS += \

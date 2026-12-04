@@ -521,11 +521,16 @@ public:
 			ScriptContext *context = resolveHandlerContext(obj, _script.id, *node->name);
 			if (context) {
 				ImGuiScript script = buildImGuiHandlerScript(context, _script.id.castLib, *node->name, _script.moviePath);
+<<<<<<< Updated upstream
 				// Open the definition in the window that hosts this script view
 				if (_state->_dbg._hostExecutionContext)
 					setScriptToDisplay(script);
 				else
 					addToOpenHandlers(script);
+=======
+				setScriptToDisplay(script);
+				_state->_dbg._goToDefinition = true;
+>>>>>>> Stashed changes
 			}
 		}
 		ImGui::SameLine();
@@ -818,11 +823,18 @@ private:
 		const float width = ImGui::GetContentRegionAvail().x;
 		const ImVec2 mid(pos.x + 7, pos.y + 7);
 
+<<<<<<< Updated upstream
 		// add/delBreakpoint invalidate bp, so copy its state into locals
 		const Director::Breakpoint *bp = getBreakpoint(_script.handlerId, _script.id.member, pc);
 		bool hasBp = bp != nullptr;
 		bool bpEnabled = bp && bp->enabled;
 		ImVec4 color = hasBp ? _state->theme->bp_color_enabled : _state->theme->bp_color_disabled;
+=======
+		ImVec4 color = _state->theme->bp_color_disabled;
+		const Director::Breakpoint *bp = getBreakpoint(_script.handlerId, _script.id.member, pc);
+		if (bp)
+			color = _state->theme->bp_color_enabled;
+>>>>>>> Stashed changes
 
 		// Need to give a new id for each button
 		Common::String id = _script.handlerId + _renderLineID;
@@ -833,10 +845,15 @@ private:
 
 		// click on breakpoint column?
 		if (ImGui::IsItemClicked(0)) {
+<<<<<<< Updated upstream
 			if (hasBp) {
 				g_lingo->delBreakpoint(bp->id);
 				hasBp = false;
 				bpEnabled = false;
+=======
+			if (color == _state->theme->bp_color_enabled) {
+				g_lingo->delBreakpoint(bp->id);
+>>>>>>> Stashed changes
 				color = _state->theme->bp_color_disabled;
 			} else {
 				Director::Breakpoint newBp;
@@ -845,8 +862,11 @@ private:
 				newBp.funcName = _script.handlerId;
 				newBp.funcOffset = pc;
 				g_lingo->addBreakpoint(newBp);
+<<<<<<< Updated upstream
 				hasBp = true;
 				bpEnabled = true;
+=======
+>>>>>>> Stashed changes
 				color = _state->theme->bp_color_enabled;
 			}
 			bp = nullptr;
@@ -866,7 +886,11 @@ private:
 		if (showCurrentStatement) {
 			dl->AddQuadFilled(ImVec2(pos.x, pos.y + 4.f), ImVec2(pos.x + 9.f, pos.y + 4.f), ImVec2(pos.x + 9.f, pos.y + 10.f), ImVec2(pos.x, pos.y + 10.f), ImColor(_state->theme->current_statement));
 			dl->AddTriangleFilled(ImVec2(pos.x + 8.f, pos.y), ImVec2(pos.x + 14.f, pos.y + 7.f), ImVec2(pos.x + 8.f, pos.y + 14.f), ImColor(_state->theme->current_statement));
+<<<<<<< Updated upstream
 			if (!_scrollDone && _scrollTo) {
+=======
+			if (!_scrollDone && _scrollTo && g_lingo->_state->callstack.size() != _state->_dbg._callstackSize) {
+>>>>>>> Stashed changes
 				ImGui::SetScrollHereY(0.5f);
 				_scrollDone = true;
 			}

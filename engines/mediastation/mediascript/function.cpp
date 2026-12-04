@@ -34,19 +34,31 @@ namespace MediaStation {
 // For exact argument count.
 #define FUNCARGCHECK(n) \
 	if (args.size() != (n)) { \
+<<<<<<< Updated upstream
 		warning("%s: expected %d argument%s, got %d", builtInFunctionToStr(functionId), (n), ((n) == 1 ? "" : "s"), args.size()); \
+=======
+		warning("%s: expected %d argument%s, got %d", builtInFunctionToStr(static_cast<BuiltInFunction>(functionId)), (n), ((n) == 1 ? "" : "s"), args.size()); \
+>>>>>>> Stashed changes
 	}
 
 // For a range of valid argument counts (min to max).
 #define FUNCARGRANGE(min, max) \
 	if (args.size() < (min) || args.size() > (max)) { \
+<<<<<<< Updated upstream
 		warning("%s: expected %d to %d argument, got %d", builtInFunctionToStr(functionId), (min), (max), args.size()); \
+=======
+		warning("%s: expected %d to %d argument, got %d", builtInFunctionToStr(static_cast<BuiltInFunction>(functionId)), (min), (max), args.size()); \
+>>>>>>> Stashed changes
 	}
 
 // For minimum argument count (no maximum).
 #define FUNCARGMIN(min) \
 	if (args.size() < (min)) { \
+<<<<<<< Updated upstream
 		warning("%s: expected at least %d argument%s, got %d", builtInFunctionToStr(functionId), (min), ((min) == 1 ? "" : "s"), args.size()); \
+=======
+		warning("%s: expected at least %d argument%s, got %d", builtInFunctionToStr(static_cast<BuiltInFunction>(functionId)), (min), ((min) == 1 ? "" : "s"), args.size()); \
+>>>>>>> Stashed changes
 	}
 
 ScriptFunction::ScriptFunction(Chunk &chunk) {
@@ -70,6 +82,7 @@ ScriptFunction::~ScriptFunction() {
 ScriptValue ScriptFunction::execute(Common::Array<ScriptValue> &args) {
 	Common::String name = g_engine->formatFunctionName(_id);
 	debugC(5, kDebugScript, "\n********** SCRIPT FUNCTION %s **********", name.c_str());
+<<<<<<< Updated upstream
 
 	// Create a new stream for this execution to avoid conflicts with recursive calls.
 	Common::SeekableReadStream *baseStream = new Common::MemoryReadStream(_bytecodeBuffer, _bytecodeSize, DisposeAfterUse::NO);
@@ -79,6 +92,10 @@ ScriptValue ScriptFunction::execute(Common::Array<ScriptValue> &args) {
 	delete bytecodeStream;
 
 	debugC(5, kDebugScript, "********** END SCRIPT FUNCTION %s **********", name.c_str());
+=======
+	ScriptValue returnValue = _code->execute(&args);
+	debugC(5, kDebugScript, "********** END SCRIPT FUNCTION **********");
+>>>>>>> Stashed changes
 	return returnValue;
 }
 
@@ -151,7 +168,11 @@ ScriptValue FunctionManager::call(uint functionId, Common::Array<ScriptValue> &a
 
 	case kEffectTransitionFunction:
 	case kLegacy_EffectTransitionFunction:
+<<<<<<< Updated upstream
 		script_EffectTransition(args, returnValue);
+=======
+		g_engine->getDisplayManager()->effectTransition(args);
+>>>>>>> Stashed changes
 		break;
 
 	case kEffectTransitionOnSyncFunction:
@@ -219,12 +240,18 @@ ScriptValue FunctionManager::call(uint functionId, Common::Array<ScriptValue> &a
 		break;
 
 	case kSetRegistryFunction:
+<<<<<<< Updated upstream
 		FUNCARGCHECK(3);
+=======
+>>>>>>> Stashed changes
 		script_SetRegistry(args, returnValue);
 		break;
 
 	case kGetRegistryFunction:
+<<<<<<< Updated upstream
 		FUNCARGCHECK(3);
+=======
+>>>>>>> Stashed changes
 		script_GetRegistry(args, returnValue);
 		break;
 
@@ -233,17 +260,26 @@ ScriptValue FunctionManager::call(uint functionId, Common::Array<ScriptValue> &a
 		break;
 
 	case kMazeGenerateFunction:
+<<<<<<< Updated upstream
 		// Barbie only.
+=======
+>>>>>>> Stashed changes
 		script_MazeGenerate(args, returnValue);
 		break;
 
 	case kMazeApplyMoveMaskFunction:
+<<<<<<< Updated upstream
 		// Barbie only.
+=======
+>>>>>>> Stashed changes
 		script_MazeApplyMoveMask(args, returnValue);
 		break;
 
 	case kMazeSolveFunction:
+<<<<<<< Updated upstream
 		// Barbie and Dalmatians.
+=======
+>>>>>>> Stashed changes
 		script_MazeSolve(args, returnValue);
 		break;
 
@@ -259,6 +295,7 @@ ScriptValue FunctionManager::call(uint functionId, Common::Array<ScriptValue> &a
 		script_Drawing(args, returnValue);
 		break;
 
+<<<<<<< Updated upstream
 	case kCheckersFunction:
 		FUNCARGMIN(1);
 		script_Checkers(args, returnValue);
@@ -274,6 +311,13 @@ ScriptValue FunctionManager::call(uint functionId, Common::Array<ScriptValue> &a
 		script_DebugPrint(args, returnValue);
 		break;
 
+=======
+	case kLegacy_DebugPrintFunction:
+		// We don't need to check arg counts here. This just prints however many args we have.
+		script_DebugPrint(args, returnValue);
+		break;
+
+>>>>>>> Stashed changes
 	default:
 		// If we got here, that means there was neither a title-defined nor a built-in function
 		// for this ID, so we can now declare it unimplemented. This is a warning instead of an error
@@ -285,10 +329,13 @@ ScriptValue FunctionManager::call(uint functionId, Common::Array<ScriptValue> &a
 	return returnValue;
 }
 
+<<<<<<< Updated upstream
 ScriptFunction *FunctionManager::getFunctionById(uint functionId) {
 	return _functions.getValOrDefault(functionId, nullptr);
 }
 
+=======
+>>>>>>> Stashed changes
 void FunctionManager::script_GetPlatform(Common::Array<ScriptValue> &args, ScriptValue &returnValue) {
 	Common::Platform platform = g_engine->getPlatform();
 	switch (platform) {
@@ -297,7 +344,11 @@ void FunctionManager::script_GetPlatform(Common::Array<ScriptValue> &args, Scrip
 		break;
 
 	case Common::Platform::kPlatformMacintosh:
+<<<<<<< Updated upstream
 		returnValue.setToParamToken(kPlatformParamTokenMacintosh);
+=======
+		returnValue.setToParamToken(kPlatformParamTokenWindows);
+>>>>>>> Stashed changes
 		break;
 
 	default:
@@ -382,6 +433,7 @@ void FunctionManager::script_Random(Common::Array<ScriptValue> &args, ScriptValu
 }
 
 void FunctionManager::script_TimeOfDay(Common::Array<ScriptValue> &args, ScriptValue &returnValue) {
+<<<<<<< Updated upstream
 	// Calculate seconds since midnight.
 	uint secondsSinceMidnight = g_engine->currentTimeInSeconds();
 	returnValue.setToTime(static_cast<double>(secondsSinceMidnight));
@@ -405,6 +457,15 @@ void FunctionManager::script_EffectTransition(Common::Array<ScriptValue> &args, 
 	}
 }
 
+=======
+	TimeDate timeDate;
+	// Calculate seconds since midnight.
+	g_system->getTimeAndDate(timeDate);
+	uint32 secondsSinceMidnight = (timeDate.tm_hour * 60 + timeDate.tm_min) * 60 + timeDate.tm_sec;
+	returnValue.setToTime(static_cast<double>(secondsSinceMidnight));
+}
+
+>>>>>>> Stashed changes
 void FunctionManager::script_SquareRoot(Common::Array<ScriptValue> &args, ScriptValue &returnValue) {
 	if (args[0].getType() != kScriptValueTypeFloat) {
 		error("%s: Numeric value required", __func__);
@@ -470,8 +531,13 @@ void FunctionManager::script_GetUniqueRandom(Common::Array<ScriptValue> &args, S
 
 void FunctionManager::script_CurrentRunTime(Common::Array<ScriptValue> &args, ScriptValue &returnValue) {
 	// The current runtime is expected to be returned in seconds.
+<<<<<<< Updated upstream
 	const uint32 MILLISECONDS_IN_ONE_SECOND = 1000;
 	double runtimeInSeconds = g_system->getMillis() / static_cast<double>(MILLISECONDS_IN_ONE_SECOND);
+=======
+	const uint MILLISECONDS_IN_ONE_SECOND = 1000;
+	double runtimeInSeconds = g_system->getMillis() / MILLISECONDS_IN_ONE_SECOND;
+>>>>>>> Stashed changes
 	returnValue.setToFloat(runtimeInSeconds);
 }
 
@@ -590,6 +656,7 @@ void FunctionManager::script_GetAudioVolume(Common::Array<ScriptValue> &args, Sc
 }
 
 void FunctionManager::script_SystemLanguagePreference(Common::Array<ScriptValue> &args, ScriptValue &returnValue) {
+<<<<<<< Updated upstream
 	warning("STUB: %s", __func__);
 }
 
@@ -621,6 +688,21 @@ void FunctionManager::script_GetRegistry(Common::Array<ScriptValue> &args, Scrip
 
 void FunctionManager::script_SetProfile(Common::Array<ScriptValue> &args, ScriptValue &returnValue) {
 	warning("STUB: %s", __func__);
+=======
+	warning("STUB: SystemLanguagePreference");
+}
+
+void FunctionManager::script_SetRegistry(Common::Array<ScriptValue> &args, ScriptValue &returnValue) {
+	warning("STUB: SetRegistry");
+}
+
+void FunctionManager::script_GetRegistry(Common::Array<ScriptValue> &args, ScriptValue &returnValue) {
+	warning("STUB: GetRegistry");
+}
+
+void FunctionManager::script_SetProfile(Common::Array<ScriptValue> &args, ScriptValue &returnValue) {
+	warning("STUB: SetProfile");
+>>>>>>> Stashed changes
 }
 
 void FunctionManager::script_DebugPrint(Common::Array<ScriptValue> &args, ScriptValue &returnValue) {
@@ -639,6 +721,7 @@ void FunctionManager::script_DebugPrint(Common::Array<ScriptValue> &args, Script
 	debug("%s", output.c_str());
 }
 
+<<<<<<< Updated upstream
 void FunctionManager::script_BeginTimedInterval(Common::Array<ScriptValue> &args, ScriptValue &returnValue) {
 	_timedIntervalStartInMs = g_engine->getTotalPlayTime();
 }
@@ -685,6 +768,30 @@ void FunctionManager::script_MazeSolve(Common::Array<ScriptValue> &args, ScriptV
 	} else {
 		error("%s: Got invalid number of args", __func__);
 	}
+=======
+void FunctionManager::script_MazeGenerate(Common::Array<ScriptValue> &args, ScriptValue &returnValue) {
+	warning("STUB: MazeGenerate");
+}
+
+void FunctionManager::script_MazeApplyMoveMask(Common::Array<ScriptValue> &args, ScriptValue &returnValue) {
+	warning("STUB: MazeApplyMoveMask");
+}
+
+void FunctionManager::script_MazeSolve(Common::Array<ScriptValue> &args, ScriptValue &returnValue) {
+	warning("STUB: MazeSolve");
+}
+
+void FunctionManager::script_BeginTimedInterval(Common::Array<ScriptValue> &args, ScriptValue &returnValue) {
+	warning("STUB: BeginTimedInterval");
+}
+
+void FunctionManager::script_EndTimedInterval(Common::Array<ScriptValue> &args, ScriptValue &returnValue) {
+	warning("STUB: EndTimedInterval");
+}
+
+void FunctionManager::script_Drawing(Common::Array<ScriptValue> &args, ScriptValue &returnValue) {
+	warning("STUB: Drawing");
+>>>>>>> Stashed changes
 }
 
 void FunctionManager::deleteFunctionsForContext(uint contextId) {

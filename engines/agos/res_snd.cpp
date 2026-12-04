@@ -21,7 +21,10 @@
 
 #include "common/config-manager.h"
 #include "common/array.h"
+<<<<<<< Updated upstream
 #include "common/compression/packice.h"
+=======
+>>>>>>> Stashed changes
 #include "common/file.h"
 #include "common/memstream.h"
 #include "common/textconsole.h"
@@ -111,6 +114,7 @@ static Common::Array<byte> unsquashAcornDesktopTracker(const byte *data, uint32 
 	}
 }
 
+<<<<<<< Updated upstream
 static bool isElvira1PackIcePrg(const Common::Array<byte> &data) {
 	return data.size() >= 0x26 && !memcmp(data.begin() + 0x1E, "Pack-Ice", 8);
 }
@@ -229,6 +233,8 @@ static Common::SeekableReadStream *openElvira1AtariSTPrg() {
 	return nullptr;
 }
 
+=======
+>>>>>>> Stashed changes
 // This data is hardcoded in the executable.
 const int AGOSEngine_Simon1::SIMON1_GMF_SIZE[] = {
 	8900, 12166,  2848,  3442,  4034,  4508,  7064,  9730,  6014,  4742,
@@ -652,18 +658,31 @@ void AGOSEngine::playMusic(uint16 music, uint16 track) {
 				return;
 			}
 
+<<<<<<< Updated upstream
 			Common::SeekableReadStream *stream = openElvira1AtariSTPrg();
 			if (!stream) {
 				warning("playMusic: Can't load Atari ST Elvira 1 PRG for music id %d", music);
+=======
+			Common::File *file = new Common::File();
+			if (!file->open(Common::Path("ELVIRA.PRG"))) {
+				warning("playMusic: Can't load Atari ST ELVIRA.PRG for music id %d", music);
+				delete file;
+>>>>>>> Stashed changes
 				return;
 			}
 
 			delete _elviraAtariSTPlayer;
 			_elviraAtariSTPlayer = nullptr;
 
+<<<<<<< Updated upstream
 			_elviraAtariSTPlayer = new ElviraAtariSTPlayer(stream, prgTune);
 			if (!_elviraAtariSTPlayer->isValid()) {
 				warning("playMusic: Unsupported or unreadable Atari ST Elvira 1 PRG, skipping music id %d", music);
+=======
+			_elviraAtariSTPlayer = new ElviraAtariSTPlayer(file, prgTune);
+			if (!_elviraAtariSTPlayer->isValid()) {
+				warning("playMusic: Unsupported or unreadable Atari ST ELVIRA.PRG, skipping music id %d", music);
+>>>>>>> Stashed changes
 				delete _elviraAtariSTPlayer;
 				_elviraAtariSTPlayer = nullptr;
 				return;

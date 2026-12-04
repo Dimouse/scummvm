@@ -1123,8 +1123,37 @@ bool MacMenu::draw(ManagedSurface *g, bool forceRedraw) {
 				int accOff = _align == kTextAlignRight ? it->bbox.width() - _font->getStringWidth(it->unicodeText) : 0;
 				Common::UnicodeBiDiText utxt(it->unicodeText);
 
+<<<<<<< Updated upstream
 				_font->drawString(s, utxt.visual, tx, ty, it->bbox.width(), color, _align, 0, true);
 				underlineAccelerator(s, _font, utxt, tx + accOff, ty, it->shortcutPos, color);
+=======
+		if (it->unicode) {
+			int accOff = _align == kTextAlignRight ? it->bbox.width() - _font->getStringWidth(it->unicodeText) : 0;
+			Common::UnicodeBiDiText utxt(it->unicodeText);
+
+			_font->drawString(s, utxt.visual, tx, ty, it->bbox.width(), color, _align, 0, true);
+			underlineAccelerator(s, _font, utxt, tx + accOff, ty, it->shortcutPos, color);
+		} else {
+            const Font *font = nullptr;
+            Common::String text = it->text;
+
+            if (text == "\xf0") {
+                font = _wm->_fontMan->getFont(Graphics::MacFont(kMacFontSymbol, 12, 0));
+
+                if (_wm->_fontMan->hasBuiltInFonts()) // Replace with (c) symbol if we have built-in fonts
+                    text = "\xa9";
+
+            } else {
+                font = getMenuFont(it->style);
+            }
+
+           font->drawString(s, text, tx, ty, it->bbox.width(), color, Graphics::kTextAlignLeft, 0, true);
+		}
+
+		if (!it->enabled) {
+			if (_wm->_pixelformat.bytesPerPixel == 1) {
+				drawMenuPattern<byte>(_tempSurface, _screen, _wm->getBuiltinPatterns()[kPatternCheckers2 - 1], x, y, it->bbox.width(), _wm->_colorGreen);
+>>>>>>> Stashed changes
 			} else {
 				const Font *font = nullptr;
 				Common::String text = it->text;

@@ -99,6 +99,7 @@ typedef struct ImGuiWindows {
 	bool archive = false;
 	bool watchedVars = false;
 	bool executionContext = false;
+<<<<<<< Updated upstream
 	bool scripts = false;
 	bool search = false;
 	bool imageViewer = false;
@@ -135,6 +136,16 @@ enum SearchMode {
 	kSearchHandlers,
 	kSearchVariables,
 	kSearchBody,
+=======
+	bool search = false;
+} ImGuiWindows;
+
+
+enum SearchMode {
+	kSearchAll = 0,
+	kSearchHandlerNames,
+	kSearchScriptBody,
+>>>>>>> Stashed changes
 };
 
 typedef struct ScriptData {
@@ -210,6 +221,7 @@ struct DebuggerTheme {
 	ImVec4 logger_warning;
 	ImVec4 logger_info;
 	ImVec4 logger_debug;
+<<<<<<< Updated upstream
 
 	// Profiler
 	ImVec4 prof_ruler_bg;
@@ -238,6 +250,8 @@ struct CastRowEntry {
 	CastMember *member = nullptr;
 	int id = 0;
 	Common::String name;
+=======
+>>>>>>> Stashed changes
 };
 
 typedef struct ImGuiState {
@@ -283,11 +297,15 @@ typedef struct ImGuiState {
 		Common::HashMap<Window *, ScriptData> _windowScriptData;
 	} _functions;
 	struct {
+<<<<<<< Updated upstream
 		// stored as an ID: raw CastMember pointers dangle on movie switch
 		CastMemberID _castMemberID;
 		// name of the window whose movie owns the member
 		Common::String _window;
 		Common::HashMap<CastMemberID, int> _filmLoopCurrentFrame;
+=======
+		CastMember *_castMember;
+>>>>>>> Stashed changes
 	} _castDetails;
 
 	struct {
@@ -368,9 +386,12 @@ typedef struct ImGuiState {
 	Common::Array<Common::Array<Common::Pair<uint, uint>>> _continuationData;
 	Common::String _loadedContinuationData;
 
+<<<<<<< Updated upstream
 	// archive paths of every window's movie, to detect movie switches
 	Common::String _movieSignature;
 
+=======
+>>>>>>> Stashed changes
 	Common::Array<WatchLogEntry> _watchLog;
 
 	Common::String _scoreWindow;
@@ -405,6 +426,7 @@ typedef struct ImGuiState {
 	bool _enableMultiViewport = true;
 
 	Window *_windowToRedraw = nullptr;
+<<<<<<< Updated upstream
 
 	// Cached UI lists. Kept in the state (not file-static) so their Common::Strings
 	// free in onImGuiCleanup while g_system is alive, not at process exit.
@@ -412,6 +434,8 @@ typedef struct ImGuiState {
 	Common::String _castRowsKey;
 	Common::Array<QuickOpenItem> _quickOpenItems;
 	bool _quickOpenGathered = false;
+=======
+>>>>>>> Stashed changes
 } ImGuiState;
 
 // debugtools.cpp
@@ -420,7 +444,10 @@ ImGuiScript toImGuiScript(ScriptType scriptType, CastMemberID id, const Common::
 ScriptContext *getScriptContext(CastMemberID id);
 ScriptContext *getScriptContext(uint32 nameIndex, CastMemberID castId, Common::String handler);
 ScriptContext *resolveHandlerContext(int32 nameIndex, const CastMemberID &refId, const Common::String &handlerName);
+<<<<<<< Updated upstream
 int getCastLibIDForContext(const ScriptContext *ctx);
+=======
+>>>>>>> Stashed changes
 ImGuiScript buildImGuiHandlerScript(ScriptContext *ctx, int castLibID, const Common::String &handlerName, const Common::String &moviePath);
 void maybeHighlightLastItem(const Common::String &text);
 void addToOpenHandlers(ImGuiScript handler);
@@ -442,6 +469,7 @@ Window *findWindowByName(const Common::String &name);
 bool selectableViewButton(const char *label, bool selected);
 Common::String formatHandlerName(int scriptId, int castId, Common::String handlerName, ScriptType scriptType, bool childScript);
 void setTheme(int themeIndex);
+<<<<<<< Updated upstream
 void openImageViewer(ImGuiImage image, const Common::String &text = "", const Common::String &title = "");
 
 // helper to draw thin rectangles for table grid
@@ -465,6 +493,12 @@ void initShortcuts();       // load defaults into _state->_shortcuts
 void resetShortcuts();      // restore defaults
 void showHelp();            // the Help window (shortcuts + tips)
 bool actionTriggered(DebuggerAction act);   // Shortcut() honouring the current binding
+=======
+
+void showCast();		// dt-cast.cpp
+void showCastDetails();	// dt-castdetails.cpp
+void showControlPanel();// dt-controlpanel.cpp
+>>>>>>> Stashed changes
 
 // dt-lists.cpp
 void showVars();

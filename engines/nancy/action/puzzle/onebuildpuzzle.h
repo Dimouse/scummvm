@@ -22,7 +22,11 @@
 #ifndef NANCY_ACTION_ONEBUILDPUZZLE_H
 #define NANCY_ACTION_ONEBUILDPUZZLE_H
 
+<<<<<<< Updated upstream
 #include "engines/nancy/action/puzzlerecord.h"
+=======
+#include "engines/nancy/action/actionrecord.h"
+>>>>>>> Stashed changes
 #include "engines/nancy/renderobject.h"
 
 namespace Nancy {
@@ -33,7 +37,11 @@ namespace Action {
 // Left-clicking an unplaced piece picks it up; right-clicking any piece rotates it.
 // If a piece is dropped (left-click) near its correct slot with correct rotation, it snaps in.
 // Otherwise it returns to its previous position (or home in free placement mode).
+<<<<<<< Updated upstream
 class OneBuildPuzzle : public PuzzleRecord {
+=======
+class OneBuildPuzzle : public RenderActionRecord {
+>>>>>>> Stashed changes
 public:
 	OneBuildPuzzle() : PuzzleRecord(7), _finalAnimOverlay(99), _counterDisplay(99), _closeupDisplay(99) {}
 	virtual ~OneBuildPuzzle() {}
@@ -50,6 +58,7 @@ public:
 
 protected:
 	Common::String getRecordTypeName() const override { return "OneBuildPuzzle"; }
+<<<<<<< Updated upstream
 
 	// Nancy 12 repurposed the piece's trailing flag byte into the rotation the
 	// piece must be in to be accepted, with this value standing in for the
@@ -80,11 +89,15 @@ protected:
 	};
 
 	static const uint kNumDigits = 10;
+=======
+	bool isViewportRelative() const override { return true; }
+>>>>>>> Stashed changes
 
 	struct Piece : RenderObject {
 		Piece() : RenderObject(0) {}
 
 		// File data
+<<<<<<< Updated upstream
 		Common::Rect srcRect;
 		Common::Rect altSrcRect;    // At-home art, shown until first pickup
 		Common::Rect slotRect;
@@ -100,12 +113,20 @@ protected:
 		Common::Rect closeupSrcRect;
 		Common::Rect closeupDestRect;
 		bool hasCloseupSound = false;
+=======
+		Common::Rect srcRect;       // Source rect in source image
+		Common::Rect slotRect;      // Correct placement rect (viewport coords)
+		Common::Rect homeRect;      // Starting position (viewport coords)
+		uint8 defaultRotation = 0;  // Rotation index that fits the slot
+		bool isPreRotated = false;  // Piece starts already in place (slotRect position)
+>>>>>>> Stashed changes
 
 		// Runtime
 		Common::Rect gameRect;      // Current viewport-space rect
 		int curRotation = 0;
 		bool placed = false;
 
+<<<<<<< Updated upstream
 		// Rotations 1-3 only built when canRotateAll or the piece starts rotated
 		Graphics::ManagedSurface rotateSurfaces[4];
 		bool hasSurface[4] = {};
@@ -113,17 +134,32 @@ protected:
 		Graphics::ManagedSurface altSurface;
 		bool useAltSurface = false;
 
+=======
+		// Up to 4 rotation surfaces (rotation 1-3 only exist if canRotateAll or isPreRotated)
+		Graphics::ManagedSurface rotateSurfaces[4];
+		bool hasSurface[4] = {};
+
+		void setZ(uint16 z) { _z = z; _needsRedraw = true; }
+
+	protected:
+>>>>>>> Stashed changes
 		bool isViewportRelative() const override { return true; }
 	};
 
 	// --- File data ---
 
+<<<<<<< Updated upstream
 	uint16 _numPieces = 0;         // Number of piece descriptions in the puzzle data
 	uint16 _totalPieces = 0;       // Number of pieces on screen; see init() for the extra ones
+=======
+	Common::Path _imageName;
+	uint16 _numPieces = 0;
+>>>>>>> Stashed changes
 	bool _freePlacement = false;   // Wrong drop restores to previous position, not home
 	bool _canRotateAll = false;    // All pieces can be rotated
 	int16 _slotTolerance = 0;      // Proximity for snapping to slot
 	bool _orderedPlacement = false; // Pieces must be placed in a specific order
+<<<<<<< Updated upstream
 	PlacementMode _placementMode = kPlacementNormal; // Nancy 12 only, earlier games are always normal
 	DropMode _dropMode = kDropNormal;
 	int16 _dropSlop = 0;           // kDropSlop from Nancy13 on
@@ -187,6 +223,12 @@ protected:
 	static const uint kCompletionSound = 5;
 	static const uint kCloseupSound = 6;
 
+=======
+	Common::Array<int16> _placementOrder; // 1-indexed piece IDs in required placement order
+
+	Common::Array<Piece> _pieces;
+
+>>>>>>> Stashed changes
 	SoundDescription _pickupSound;
 	SoundDescription _rotateSound;
 	SoundDescription _dropSound;
@@ -203,12 +245,26 @@ protected:
 	Common::String _badAlt2Filename;
 	Common::Array<Common::String> _badTexts;     // 3 entries
 
+<<<<<<< Updated upstream
 	Common::String _completionText;
 
 	SoundDescription _closeupSound;
 
 	// --- Runtime state ---
 
+=======
+	SceneChangeWithFlag _solveScene;
+	SoundDescription _completionSound;
+	Common::String _completionText;
+
+	SceneChangeWithFlag _cancelScene;
+	Common::Rect _exitHotspot;
+
+	// --- Runtime state ---
+
+	Graphics::ManagedSurface _image;
+
+>>>>>>> Stashed changes
 	int16 _pickedUpPiece = -1;   // Index of currently dragged piece, -1 if none
 	bool _isDragging = false;    // True while a piece is attached to the cursor
 	bool _isSolved = false;
@@ -218,13 +274,18 @@ protected:
 		kWaitTimer        = 1, // 300ms delay after pickup/drop before evaluating outcome
 		kWaitPlaceSound   = 2, // waiting for good/bad placement sound (or 1s timer) to finish
 		kWaitCompletion   = 3, // waiting for completion sound to finish before scene change
+<<<<<<< Updated upstream
 		kTriggerCompletion = 4, // play completion sound/text, then transition to kWaitCompletion
 		kAnimateFinal      = 5  // step the post-placement animation, then trigger completion
+=======
+		kTriggerCompletion = 4  // play completion sound/text, then transition to kWaitCompletion
+>>>>>>> Stashed changes
 	};
 	SolveState _solveState = kIdle;
 	bool _isDropSound = false;       // True if last sound played was a drop sound
 	bool _correctlyPlaced = false;   // True if the last drop was correctly placed
 	uint16 _piecesPlaced = 0;    // Number of pieces correctly placed so far
+<<<<<<< Updated upstream
 	uint16 _mistakes = 0;        // Number of pieces dropped in the wrong slot
 	uint32 _timerEnd = 0;        // Millisecond timestamp when the current timer expires
 
@@ -241,6 +302,10 @@ protected:
 	RenderObject _closeupDisplay;        // Nancy13 blown-up view of a single piece.
 	int16 _closeupPiece = -1;            // Piece whose close-up is showing, -1 if none.
 
+=======
+	uint32 _timerEnd = 0;        // Millisecond timestamp when the current timer expires
+
+>>>>>>> Stashed changes
 	// Previous drag position (for freePlacement restore on wrong drop)
 	Common::Rect _prevDragGameRect;
 
@@ -251,6 +316,7 @@ protected:
 	// Currently playing sound (scratch copy updated each time a sound is played)
 	SoundDescription _currentSound;
 
+<<<<<<< Updated upstream
 	// Initialization flag, used to ensure that the puzzle pieces have been initialized
 	// before drawing them on screen
 	bool _isInitialized = false;
@@ -284,10 +350,23 @@ protected:
 	void updateCounter();
 	void rotatePiece(int pieceIdx);
 	void updateDragPosition(Common::Point mouseVP);
+=======
+	// --- Internal methods ---
+
+	void playPickupSound();	// FUN_0047239c
+	void playRotateSoundAndStartTimer();	// FUN_0047212b
+	void playDropSound();	// FUN_004721dc
+	void playGoodPlacementSound();	// FUN_00472792
+	void playBadPlacementSound();	// FUN_00472440
+	void checkAllPlaced();	// FUN_00472ac6
+	void rotatePiece(int pieceIdx);	// FUN_004719a5
+	void updateDragPosition(Common::Point mouseVP);	// FUN_00471490
+>>>>>>> Stashed changes
 	// Update the render object for a piece (set _drawSurface and moveTo gameRect)
 	void updatePieceRender(int pieceIdx);
 	// Rotate a surface 90 degrees clockwise into dst (dst is allocated here)
 	static void rotateSurface90CW(const Graphics::ManagedSurface &src, Graphics::ManagedSurface &dst);
+<<<<<<< Updated upstream
 	// Clamp rect to viewport bounds while preserving dimensions
 	void clampRectToViewport(Common::Rect &rect);
 
@@ -297,6 +376,10 @@ protected:
 	// After a crank turn finishes: solve if every fork is placed, otherwise
 	// play the "bad" noise and let the player try again.
 	void finishCrankTurn();
+=======
+	// Clamp rect to viewport bounds while preserving dimensions - FUN_004713b8
+	void clampRectToViewport(Common::Rect &rect);
+>>>>>>> Stashed changes
 };
 
 } // End of namespace Action

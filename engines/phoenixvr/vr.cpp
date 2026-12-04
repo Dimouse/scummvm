@@ -23,6 +23,11 @@
 #include "common/array.h"
 #include "common/bitstream.h"
 #include "common/debug.h"
+<<<<<<< Updated upstream
+=======
+#include "common/file.h"
+#include "common/memstream.h"
+>>>>>>> Stashed changes
 #include "common/system.h"
 #include "common/textconsole.h"
 #include "graphics/screen.h"
@@ -44,6 +49,7 @@ namespace PhoenixVR {
 #define CHUNK_ANIMATION_BLOCK (0xa0b1c211)
 #define CHUNK_ANIMATION_RESTART (0xa0b1c221)
 
+<<<<<<< Updated upstream
 /* HEAD */
 #define V2_CHUNK_VR (0x44414548)
 /* STPC */
@@ -68,6 +74,10 @@ constexpr int kVRFaceSize = kVRTileSize * 2;
 constexpr int kVRImageWidth = kVRTileSize;
 constexpr int kVRImageHeight = kVRTileSize * kVRTilesPerFace * kVRCubeFaceCount;
 
+=======
+namespace {
+
+>>>>>>> Stashed changes
 template<typename T>
 T clip(T a) {
 	return a >= 0 ? a <= 255 ? a : 255 : 0;
@@ -85,13 +95,20 @@ unsigned reverseBits(unsigned value, unsigned n) {
 }
 
 uint32 YCbCr2RGB(const Graphics::PixelFormat &format, int16 y, int16 cb, int16 cr) {
+<<<<<<< Updated upstream
 	int r = clip(y + (cr << 4) / 10);
 	int g = clip(y - cb / 3 - (cr * 8) / 10);
 	int b = clip(y + cb * 2);
+=======
+	int r = clip(y + ((cr * 91881 + 32768) >> 16));
+	int g = clip(y - ((cb * 22553 + cr * 46801 + 32768) >> 16));
+	int b = clip(y + ((cb * 116129 + 32768) >> 16));
+>>>>>>> Stashed changes
 
 	return format.RGBToColor(r, g, b);
 }
 
+<<<<<<< Updated upstream
 void putRGB565DitheredBlock(Graphics::Surface &pic, int dstX, int dstY, int16 block[3][64]) {
 	int64 r[64], g[64], b[64];
 	for (int i = 0; i < 64; ++i) {
@@ -174,6 +191,8 @@ uint32 debugRegionColor(const Graphics::PixelFormat &format, float phase) {
 	}
 }
 
+=======
+>>>>>>> Stashed changes
 struct Quantisation {
 	int quantY[64];
 	int quantCbCr[64];
@@ -228,8 +247,15 @@ void unpack(Graphics::Surface &pic, const byte *huff, uint huffSize, const byte 
 	Common::BitStreamMemoryStream dcMs(dcPtr, dcSize);
 	Common::BitStreamMemory8MSB acBs(&acMs), dcBs(&dcMs);
 
+<<<<<<< Updated upstream
 	auto decodeBlock = [&](int16 block[3][64]) {
 		Common::fill(&block[0][0], &block[0][0] + 3 * 64, 0);
+=======
+	const auto dstPitch = pic.pitch / pic.format.bytesPerPixel - 8;
+	unsigned numBlocks = prefix ? prefix->size() : ((pic.w + 7) / 8) * ((pic.h + 7) / 8);
+	for (uint blockIdx = 0; blockIdx < numBlocks; ++blockIdx) {
+		int16 block[3][64] = {};
+>>>>>>> Stashed changes
 		for (unsigned channel = 0; channel != 3; ++channel) {
 			int16 *ac = block[channel];
 			int8 dc8 = static_cast<int8>(reverseBits(dcBs.getBits<8>(), 8));
@@ -257,6 +283,7 @@ void unpack(Graphics::Surface &pic, const byte *huff, uint huffSize, const byte 
 
 			Video::FourXM::idct(ac, 4);
 		}
+<<<<<<< Updated upstream
 	};
 
 	if (!prefix && pic.format.bytesPerPixel == 2 &&
@@ -332,6 +359,8 @@ void unpack(Graphics::Surface &pic, const byte *huff, uint huffSize, const byte 
 	for (uint blockIdx = 0; blockIdx < numBlocks; ++blockIdx) {
 		int16 block[3][64];
 		decodeBlock(block);
+=======
+>>>>>>> Stashed changes
 		int dstY;
 		int dstX;
 		if (prefix) {
@@ -359,7 +388,21 @@ void unpack(Graphics::Surface &pic, const byte *huff, uint huffSize, const byte 
 			}
 		} break;
 		case 2: {
+<<<<<<< Updated upstream
 			putRGB565DitheredBlock(pic, dstX, dstY, block);
+=======
+			auto *dstPixel = static_cast<uint16 *>(pic.getBasePtr(dstX, dstY));
+			uint srcIdx = 0;
+			for (uint by = 0; by < 8; ++by, dstPixel += dstPitch) {
+				for (uint bx = 0; bx < 8; ++bx, ++srcIdx) {
+					int16 y = block[0][srcIdx];
+					int16 cb = block[1][srcIdx];
+					int16 cr = block[2][srcIdx];
+
+					*dstPixel++ = YCbCr2RGB(pic.format, y + 128, cb, cr);
+				}
+			}
+>>>>>>> Stashed changes
 		} break;
 		}
 	}
@@ -369,6 +412,7 @@ void unpack(Graphics::Surface &pic, const byte *huff, uint huffSize, const byte 
 VR VR::loadStatic(const Graphics::PixelFormat &format, Common::SeekableReadStream &s) {
 	VR vr;
 	auto magic = s.readUint32LE();
+<<<<<<< Updated upstream
 	if (magic == CHUNK_VR) {
 		vr._v2 = false;
 	} else if (magic == V2_CHUNK_VR) {
@@ -376,13 +420,23 @@ VR VR::loadStatic(const Graphics::PixelFormat &format, Common::SeekableReadStrea
 	} else
 		error("wrong VR magic");
 
+=======
+	if (magic != CHUNK_VR) {
+		error("wrong VR magic");
+	}
+>>>>>>> Stashed changes
 	auto fsize = s.readUint32LE();
 	while (s.pos() < fsize) {
 		auto chunkPos = s.pos();
 		auto chunkId = s.readUint32LE();
 		auto chunkSize = s.readUint32LE();
+<<<<<<< Updated upstream
 		bool pic2d = chunkId == CHUNK_STATIC_2D || chunkId == V2_CHUNK_STATIC_2D;
 		bool pic3d = chunkId == CHUNK_STATIC_3D || chunkId == V2_CHUNK_STATIC_3D;
+=======
+		bool pic2d = chunkId == CHUNK_STATIC_2D;
+		bool pic3d = chunkId == CHUNK_STATIC_3D;
+>>>>>>> Stashed changes
 		if (pic2d || pic3d) {
 			auto quality = s.readUint32LE();
 			auto dataSize = s.readUint32LE();
@@ -397,6 +451,7 @@ VR VR::loadStatic(const Graphics::PixelFormat &format, Common::SeekableReadStrea
 			auto *pic = vr._pic.get();
 			if (pic3d) {
 				vr._vr = true;
+<<<<<<< Updated upstream
 
 				if (g_engine->gameIdMatches("dracula2") || g_engine->gameIdMatches("amerzone")) {
 					// Original engine seems to skip 1 pixel per tile.
@@ -411,6 +466,11 @@ VR VR::loadStatic(const Graphics::PixelFormat &format, Common::SeekableReadStrea
 				pic->create(kVRImageWidth, kVRImageHeight, format);
 			} else
 				pic->create(kStaticImageWidth, kStaticImageHeight, format);
+=======
+				pic->create(256, 6144, format);
+			} else
+				pic->create(640, 480, format);
+>>>>>>> Stashed changes
 			auto *huff = vrData.data() + 8;
 			uint acOffset = huffSize + 12;
 			auto *acPtr = vrData.data() + acOffset;
@@ -418,7 +478,11 @@ VR VR::loadStatic(const Graphics::PixelFormat &format, Common::SeekableReadStrea
 			auto *dcPtr = acPtr + 4 + dcOffset;
 			auto *dcEnd = vrData.data() + vrData.size();
 			unpack(*pic->surfacePtr(), huff, huffSize, acPtr, dcPtr - acPtr, dcPtr, dcEnd - dcPtr, quality);
+<<<<<<< Updated upstream
 		} else if (chunkId == CHUNK_ANIMATION || chunkId == V2_CHUNK_ANIMATION) {
+=======
+		} else if (chunkId == CHUNK_ANIMATION) {
+>>>>>>> Stashed changes
 			Animation animation;
 			animation.name = s.readString(0, 32);
 			auto numFrames = s.readUint32LE();
@@ -430,6 +494,7 @@ VR VR::loadStatic(const Graphics::PixelFormat &format, Common::SeekableReadStrea
 				auto animChunkSize = s.readUint32LE();
 				debug("animation frame at %08x: %08x %u", (uint32)animChunkPos, animChunkId, animChunkSize);
 				assert(animChunkSize >= 8);
+<<<<<<< Updated upstream
 				if (animChunkId == CHUNK_ANIMATION_BLOCK || animChunkId == V2_CHUNK_ANIMATION_BLOCK) {
 					Animation::Frame frame;
 					frame.blockData.resize(animChunkSize - 8);
@@ -450,6 +515,26 @@ VR VR::loadStatic(const Graphics::PixelFormat &format, Common::SeekableReadStrea
 			}
 			if (animation.frames.size() != numFrames)
 				warning("animation %s has %u frames, expected %u", animation.name.c_str(), animation.frames.size(), numFrames);
+=======
+				Animation::Frame frame;
+				if (animChunkId == CHUNK_ANIMATION_BLOCK) {
+					frame.blockData.resize(animChunkSize - 8);
+					s.read(frame.blockData.data(), frame.blockData.size());
+				} else if (animChunkId == CHUNK_ANIMATION_RESTART) {
+					assert(animChunkSize - 8 == 4);
+					byte buf[4] = {};
+					s.read(buf, sizeof(buf));
+					frame.restartAtFrame = READ_LE_INT32(buf);
+					debug("animation loop, frame: %d", frame.restartAtFrame);
+				} else {
+					Common::Array<byte> buf(animChunkSize - 8);
+					s.read(buf.data(), buf.size());
+					warning("unknown frame type");
+				}
+				animation.frames.push_back(Common::move(frame));
+				s.seek(animChunkPos + animChunkSize);
+			}
+>>>>>>> Stashed changes
 			vr._animations.push_back(Common::move(animation));
 		}
 		s.seek(chunkPos + chunkSize);
@@ -465,7 +550,11 @@ struct Cube {
 	int faceIdx;
 };
 
+<<<<<<< Updated upstream
 Cube toCube(float x, float y, float z, bool v2) {
+=======
+Cube toCube(float x, float y, float z) {
+>>>>>>> Stashed changes
 	Cube cube = {};
 
 	float absX = ABS(x);
@@ -482,37 +571,61 @@ Cube toCube(float x, float y, float z, bool v2) {
 		maxAxis = absX;
 		cx = y;
 		cy = z;
+<<<<<<< Updated upstream
 		cube.faceIdx = v2 ? 0 : 4;
+=======
+		cube.faceIdx = 4;
+>>>>>>> Stashed changes
 	}
 	if (!isXPositive && absX >= absY && absX >= absZ) {
 		maxAxis = absX;
 		cx = -y;
 		cy = z;
+<<<<<<< Updated upstream
 		cube.faceIdx = v2 ? 3 : 5;
+=======
+		cube.faceIdx = 5;
+>>>>>>> Stashed changes
 	}
 	if (isYPositive && absY >= absX && absY >= absZ) {
 		maxAxis = absY;
 		cx = -x;
 		cy = z;
+<<<<<<< Updated upstream
 		cube.faceIdx = v2 ? 1 : 3;
+=======
+		cube.faceIdx = 3;
+>>>>>>> Stashed changes
 	}
 	if (!isYPositive && absY >= absX && absY >= absZ) {
 		maxAxis = absY;
 		cx = x;
 		cy = z;
+<<<<<<< Updated upstream
 		cube.faceIdx = v2 ? 2 : 1;
+=======
+		cube.faceIdx = 1;
+>>>>>>> Stashed changes
 	}
 	if (isZPositive && absZ >= absX && absZ >= absY) {
 		maxAxis = absZ;
 		cx = y;
 		cy = -x;
+<<<<<<< Updated upstream
 		cube.faceIdx = v2 ? 5 : 0;
+=======
+		cube.faceIdx = 0;
+>>>>>>> Stashed changes
 	}
 	if (!isZPositive && absZ >= absX && absZ >= absY) {
 		maxAxis = absZ;
 		cx = y;
 		cy = x;
+<<<<<<< Updated upstream
 		cube.faceIdx = v2 ? 4 : 2;
+=======
+		cube.faceIdx = 2;
+>>>>>>> Stashed changes
 	}
 
 	// Convert range from −1 to 1 to 0 to 1
@@ -555,10 +668,14 @@ void VR::playAnimation(const Common::String &name, const Common::String &variabl
 		return;
 	}
 	auto &animation = *it;
+<<<<<<< Updated upstream
 	if (animation.active)
 		return;
 	animation.active = true;
 	animation.stopRequested = false;
+=======
+	animation.active = true;
+>>>>>>> Stashed changes
 	animation.frameIndex = 0;
 	animation.t = 0;
 	animation.speed = speed;
@@ -576,6 +693,7 @@ void VR::stopAnimation(const Common::String &name) {
 		return;
 	}
 	auto &animation = *it;
+<<<<<<< Updated upstream
 	if (!animation.active)
 		return;
 	if (_v2) {
@@ -584,11 +702,15 @@ void VR::stopAnimation(const Common::String &name) {
 	} else {
 		animation.stopRequested = true;
 	}
+=======
+	animation.active = false;
+>>>>>>> Stashed changes
 }
 
 void VR::Animation::renderNextFrame(Graphics::Surface &pic) {
 	assert(active);
 	if (frameIndex < frames.size()) {
+<<<<<<< Updated upstream
 		frames[frameIndex++].render(pic);
 	}
 	if (frameIndex >= frames.size()) {
@@ -600,6 +722,18 @@ void VR::Animation::renderNextFrame(Graphics::Surface &pic) {
 			frameIndex = 0;
 			g_engine->setVariable(variable, variableValue);
 		}
+=======
+		auto &frame = frames[frameIndex++];
+		frame.render(pic);
+		if (frame.restartAtFrame >= 0) {
+			frameIndex = frame.restartAtFrame;
+			t = 1;
+		}
+	}
+	if (frameIndex >= frames.size()) {
+		active = false;
+		g_engine->setVariable(variable, variableValue);
+>>>>>>> Stashed changes
 	}
 }
 
@@ -652,10 +786,13 @@ void VR::renderVR(Graphics::Screen *screen, float ax, float ay, float fov, float
 	if (_showWaves)
 		_wavesT += dt * 20;
 
+<<<<<<< Updated upstream
 	int faceSize = kVRFaceSize;
 	if (_ignoreRightPixel)
 		--faceSize;
 
+=======
+>>>>>>> Stashed changes
 	ColorType *dstPixels = static_cast<ColorType *>(screen->getPixels());
 	const auto dstPixelsPitchIncrement = screen->pitch / sizeof(ColorType);
 	for (int dstY = 0; dstY != h; ++dstY, line += incrementY, dstPixels += dstPixelsPitchIncrement) {
@@ -676,6 +813,7 @@ void VR::renderVR(Graphics::Screen *screen, float ax, float ay, float fov, float
 			dst += y * dstPixelsPitchIncrement;
 		}
 		Vector3d ray = line;
+<<<<<<< Updated upstream
 
 		for (int dstX = 0; dstX != w; ++dstX, ray += incrementX, ++dst) {
 			auto cube = toCube(ray.x(), ray.y(), ray.z(), _v2);
@@ -703,6 +841,35 @@ void VR::renderVR(Graphics::Screen *screen, float ax, float ay, float fov, float
 					}
 				}
 				*dst = color;
+=======
+		int dx = regSet ? static_cast<int>(5 * cosf(hint + 100.0f * dstY / h)) : 0;
+
+		for (int dstX = 0; dstX != w; ++dstX, ray += incrementX, ++dst) {
+			auto cube = toCube(ray.x(), ray.y(), ray.z());
+			int srcX = static_cast<int>(512 * cube.x);
+			int srcY = static_cast<int>(512 * cube.y);
+			int tileId = cube.faceIdx << 2;
+			tileId += (srcY < 256) ? (srcX < 256 ? 0 : 1) : (srcX < 256 ? 3 : 2);
+			srcX &= 0xff;
+			srcY &= 0xff;
+			srcY += (tileId << 8);
+			auto color = _pic->getPixel(srcX, srcY);
+			if (regSet) {
+				int x = 0;
+				regX += regDX;
+				if (regX >= kTau)
+					regX -= kTau;
+				for (auto &reg : regSet->getRegions()) {
+					if (reg.contains3D(regX, kTau - regY)) {
+						x += dx;
+					}
+				}
+				if (dstX + x < 0)
+					x = 0;
+				else if (dstX + x >= screen->w)
+					x = screen->w - 1 - dstX;
+				dst[x] = color;
+>>>>>>> Stashed changes
 			} else
 				*dst = color;
 		}
@@ -732,7 +899,11 @@ void VR::render(Graphics::Screen *screen, float ax, float ay, float fov, float d
 		if (regSet) {
 			for (auto &rect : regSet->getRegions()) {
 				auto dstRect = rect.toRect().toRect();
+<<<<<<< Updated upstream
 				if (dstRect.isValidRect() && !dstRect.isEmpty())
+=======
+				if (dstRect.isValidRect())
+>>>>>>> Stashed changes
 					screen->drawRoundRect(dstRect, 4, _pic->format.RGBToColor(255, 255, 255), false);
 			}
 		}
@@ -744,8 +915,11 @@ void VR::render(Graphics::Screen *screen, float ax, float ay, float fov, float d
 		case 4:
 			renderVR<uint32>(screen, ax, ay, fov, dt, regSet);
 			break;
+<<<<<<< Updated upstream
 		default:
 			error("Unsupported screen format for VR rendering");
+=======
+>>>>>>> Stashed changes
 		}
 	}
 }

@@ -22,13 +22,19 @@
 #ifndef NANCY_ACTION_QUIZPUZZLE_H
 #define NANCY_ACTION_QUIZPUZZLE_H
 
+<<<<<<< Updated upstream
 #include "engines/nancy/action/puzzlerecord.h"
 #include "engines/nancy/commontypes.h"
 #include "engines/nancy/util.h"
+=======
+#include "engines/nancy/action/actionrecord.h"
+#include "engines/nancy/commontypes.h"
+>>>>>>> Stashed changes
 
 namespace Nancy {
 namespace Action {
 
+<<<<<<< Updated upstream
 // Text-entry quiz with multiple text boxes. Four data formats: Nancy 8,
 // Nancy 9 - Nancy 14, Nancy 15, which rewrote the record around count-prefixed
 // answer lists and RandomSoundBlocks, and Nancy 16, which draws with a named
@@ -36,6 +42,14 @@ namespace Action {
 class QuizPuzzle : public PuzzleRecord {
 public:
 	QuizPuzzle() : PuzzleRecord(7) {}
+=======
+// Text-entry quiz with multiple text boxes.
+// Different implementation for Nancy 8 vs Nancy 9+ (which has more
+// features and a different data format)
+class QuizPuzzle : public RenderActionRecord {
+public:
+	QuizPuzzle() : RenderActionRecord(7) {}
+>>>>>>> Stashed changes
 	virtual ~QuizPuzzle();
 
 	void init() override;
@@ -49,6 +63,7 @@ protected:
 	Common::String getRecordTypeName() const override { return "QuizPuzzle"; }
 
 private:
+<<<<<<< Updated upstream
 	// Sanity cap. Nancy 8 and Nancy 9 store a fixed five boxes; Nancy 15 keeps
 	// 30 slots of 27 bytes per save slot, so 30 is the engine's own maximum.
 	static const uint kMaxBoxes = 30;
@@ -157,6 +172,66 @@ private:
 	uint _currentBox = 0;		// which box currently receives keyboard input
 	bool _solved = false;		// all boxes answered correctly
 	bool _cancelled = false;	// user gave up
+=======
+	static const int kMaxBoxes = 8;
+
+	// Format-specific read/execute implementations
+	void readDataOld(Common::SeekableReadStream &stream); // Nancy 8
+	void readDataNew(Common::SeekableReadStream &stream); // Nancy 9+
+	void executeOld(); // Nancy 8 state machine
+	void executeNew(); // Nancy 9+ state machine
+
+	// Helpers (shared by Nancy 8 and Nancy 9)
+	void drawText();
+	void advanceToNextBox();
+	bool checkAllSolved() const;
+	bool checkAnswerForCurrentBox(); // checks, marks correct, sets event flag
+
+	// ---- Data (Nancy 8) ----
+	uint16 _fontID = 0;
+	uint16 _cursorBlinkInterval = 500;
+	uint16 _numBoxes = 0;
+
+	// Text-box screen rects (viewport-relative), up to kMaxBoxes stored
+	Common::Rect _boxRects[kMaxBoxes];
+
+	// Per-box answer data: up to 3 valid answers (case-insensitive match), plus
+	// an optional event flag to set when that box is answered correctly.
+	Common::String _answers[kMaxBoxes][3];
+	int16 _answerFlags[kMaxBoxes] = { -1, -1, -1, -1, -1, -1, -1, -1 };
+
+	SoundDescription _correctSound;  // Nancy 8: global correct sound
+	SoundDescription _wrongSound;    // Nancy 8: global wrong sound
+	SoundDescription _doneSound;     // done sound (both Nancy 8 and Nancy 9)
+
+	SceneChangeWithFlag _solveScene;   // scene to go to when all boxes are solved
+	SceneChangeWithFlag _cancelScene;  // scene to go to on cancel
+
+	// ---- Data (Nancy 9+) ----
+	char _cursorChar = '-';              // cursor character (configurable in Nancy 9)
+	Common::String _allowedChars;        // allowed typing chars (empty = all allowed)
+	bool _autoCheck = false;             // check answer after each char typed
+	bool _skipEmptyOnEnter = false;      // if true, Enter on empty box does nothing
+
+	uint16 _correctSoundChannel = 0;    // global channel for per-box correct sounds
+	uint16 _wrongSoundChannel = 0;      // global channel for per-box wrong sounds
+
+	// Per-box sounds for Nancy 9 (name + volume; channel from global above)
+	Common::String _boxCorrectSoundName[kMaxBoxes];
+	uint16 _boxCorrectSoundVolume[kMaxBoxes] = {};
+	Common::String _boxWrongSoundName[kMaxBoxes];
+	uint16 _boxWrongSoundVolume[kMaxBoxes] = {};
+
+	// Per-box max answer length (computed from answer strings, used in auto-check mode)
+	uint16 _boxMaxLen[kMaxBoxes] = {};
+
+	// ---- Runtime state (shared) ----
+	Common::String _typedText[kMaxBoxes]; // current text in each box (may end with cursor char)
+	bool _boxCorrect[kMaxBoxes] = {};     // true when box i has been answered correctly
+	uint16 _currentBox = 0;              // which box currently receives keyboard input
+	bool _solved = false;                 // all boxes answered correctly
+	bool _cancelled = false;             // user cancelled
+>>>>>>> Stashed changes
 
 	enum SolveState {
 		kTyping          = 0, // waiting for key input; cursor blinks
@@ -177,12 +252,19 @@ private:
 	bool _hasNewKey = false;
 	bool _pendingReturn = false;
 	bool _pendingBackspace = false;
+<<<<<<< Updated upstream
 	bool _movesToPreviousBox = false;	// the last key was Shift+Tab
+=======
+>>>>>>> Stashed changes
 	char _pendingChar = 0;
 
 	Time _nextBlinkTime = 0;
 
+<<<<<<< Updated upstream
 	// The per-box sound currently playing, so it can be waited on and stopped
+=======
+	// Runtime: assembled sound description for current per-box sound (Nancy 9)
+>>>>>>> Stashed changes
 	SoundDescription _activeBoxSound;
 };
 

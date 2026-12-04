@@ -64,6 +64,10 @@ struct DrawOp {
 	int fillType;
 	int borderThickness;
 	int borderFillType;
+<<<<<<< Updated upstream
+=======
+	int lineSize;
+>>>>>>> Stashed changes
 };
 
 class Design {

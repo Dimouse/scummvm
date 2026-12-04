@@ -21,7 +21,10 @@
 
 #include "freescape/debugger.h"
 #include "freescape/freescape.h"
+<<<<<<< Updated upstream
 #include "freescape/games/eclipse/eclipse.h"
+=======
+>>>>>>> Stashed changes
 #include "freescape/gfx.h"
 #include "freescape/objects/object.h"
 #include "freescape/area.h"
@@ -40,13 +43,20 @@ Debugger::Debugger(FreescapeEngine *vm) : GUI::Debugger(), _vm(vm) {
 	registerCmd("iso", WRAP_METHOD(Debugger, cmdHighlightID)); // isolate object
 	registerCmd("obj_pos", WRAP_METHOD(Debugger, cmdObjPos)); // get object pos
 	registerCmd("obj_mov", WRAP_METHOD(Debugger, cmdSetObjPos)); // move object
+<<<<<<< Updated upstream
 	registerCmd("goto", WRAP_METHOD(Debugger, cmdGoto)); // teleport to area/entrance or position
+=======
+	registerCmd("goto", WRAP_METHOD(Debugger, cmdGoto)); // teleport to a position
+>>>>>>> Stashed changes
 	registerCmd("sort_order", WRAP_METHOD(Debugger, cmdSortOrder)); // print current draw order of objects
 	registerCmd("occ", WRAP_METHOD(Debugger, cmdShowOcclusion)); // toggle occlussion boxes
 	registerCmd("area", WRAP_METHOD(Debugger, cmdArea)); // show current area info
 	registerCmd("pos", WRAP_METHOD(Debugger, cmdPos)); // show camera position and direction
 	registerCmd("win", WRAP_METHOD(Debugger, cmdWin)); // trigger the current game's win condition
+<<<<<<< Updated upstream
 	registerCmd("ankh", WRAP_METHOD(Debugger, cmdAnkh)); // set ankh count (Total Eclipse only)
+=======
+>>>>>>> Stashed changes
 }
 
 Debugger::~Debugger() {}
@@ -169,6 +179,7 @@ bool Debugger::cmdSetObjPos(int argc, const char **argv) {
 }
 
 bool Debugger::cmdGoto(int argc, const char **argv) {
+<<<<<<< Updated upstream
 	if (argc == 3) {
 		uint16 areaID = atoi(argv[1]);
 		int entranceID = atoi(argv[2]);
@@ -188,6 +199,17 @@ bool Debugger::cmdGoto(int argc, const char **argv) {
 
 	debugPrintf("Usage: goto <area> <entrance>\n");
 	debugPrintf("       goto <x> <y> <z>\n");
+=======
+	if (argc < 4) {
+		debugPrintf("Usage: goto <x> <y> <z>\n");
+		return true;
+	}
+	float x = atof(argv[1]);
+	float y = atof(argv[2]);
+	float z = atof(argv[3]);
+	_vm->_position = Math::Vector3d(x, y, z);
+	debugPrintf("Teleported to %f %f %f\n", x, y, z);
+>>>>>>> Stashed changes
 	return true;
 }
 
@@ -218,7 +240,11 @@ bool Debugger::cmdShowOcclusion(int argc, const char **argv) {
 	return true;
 }
 
+<<<<<<< Updated upstream
 const char *const objectTypeNames[] = {
+=======
+static const char *objectTypeNames[] = {
+>>>>>>> Stashed changes
 	"Entrance",
 	"Cube",
 	"Sensor",
@@ -315,6 +341,7 @@ bool Debugger::cmdWin(int argc, const char **argv) {
 	return true;
 }
 
+<<<<<<< Updated upstream
 bool Debugger::cmdAnkh(int argc, const char **argv) {
 	if (!_vm->isEclipse()) {
 		debugPrintf("This command is only available in Total Eclipse.\n");
@@ -333,4 +360,6 @@ bool Debugger::cmdAnkh(int argc, const char **argv) {
 	return true;
 }
 
+=======
+>>>>>>> Stashed changes
 }

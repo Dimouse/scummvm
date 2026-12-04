@@ -20,6 +20,7 @@
  */
 
 #include "freescape/freescape.h"
+<<<<<<< Updated upstream
 
 namespace Freescape {
 
@@ -71,6 +72,21 @@ private:
 
 void SoundZX::loadSpeakerFx(Common::SeekableReadStream *file, int sfxTable, int sfxData, int numberSounds) {
 	debugC(1, kFreescapeDebugParser, "Reading sound table for ZX");
+=======
+#include "freescape/games/eclipse/eclipse.h"
+
+namespace Freescape {
+
+void FreescapeEngine::loadSpeakerFxZX(Common::SeekableReadStream *file, int sfxTable, int sfxData) {
+	debugC(1, kFreescapeDebugParser, "Reading sound table for ZX");
+	int numberSounds = 25;
+
+	if (isDark())
+		numberSounds = 34;
+
+	if (isEclipse() && (_variant & GF_ZX_DEMO_MICROHOBBY))
+		numberSounds = 21;
+>>>>>>> Stashed changes
 
 	for (int i = 1; i < numberSounds; i++) {
 		debugC(1, kFreescapeDebugParser, "Reading sound table entry: %d ", i);
@@ -265,7 +281,11 @@ void SoundZX::loadSpeakerFx(Common::SeekableReadStream *file, int sfxTable, int 
 	//assert(0);
 }
 
+<<<<<<< Updated upstream
 void SoundZX::playSoundZX(Common::Array<soundUnitZX> *data) {
+=======
+void FreescapeEngine::playSoundZX(Common::Array<soundUnitZX> *data, Audio::SoundHandle &handle) {
+>>>>>>> Stashed changes
 	for (auto &it : *data) {
 		soundUnitZX value = it;
 
@@ -291,6 +311,7 @@ void SoundZX::playSoundZX(Common::Array<soundUnitZX> *data) {
 	}
 
 	_mixer->stopHandle(_soundFxHandle);
+<<<<<<< Updated upstream
 	_mixer->playStream(Audio::Mixer::kSFXSoundType, &_soundFxHandle, _speaker, -1, Audio::Mixer::kMaxChannelVolume, 0, DisposeAfterUse::NO);
 }
 
@@ -408,6 +429,13 @@ void SoundDrillerZX::playSound(int index, Type type) {
 Sound *FreescapeEngine::loadSpeakerFxDrillerZX() {
 	SoundZX *sound = new SoundDrillerZX(_mixer);
 	return sound;
+=======
+	_mixer->playStream(Audio::Mixer::kSFXSoundType, &handle, _speaker, -1, Audio::Mixer::kMaxChannelVolume, 0, DisposeAfterUse::NO);
+}
+
+void FreescapeEngine::playSoundZX(int index, Audio::SoundHandle &handle) {
+	playSoundZX(_soundsSpeakerFxZX[index], handle);
+>>>>>>> Stashed changes
 }
 
 } // namespace Freescape

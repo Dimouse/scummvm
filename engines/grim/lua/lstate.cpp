@@ -213,7 +213,11 @@ void lua_open() {
 	luaT_init();
 	luaB_predefine();
 	luaL_addlibtolist(stdErrorRimFunc, ARRAYSIZE(stdErrorRimFunc));
+<<<<<<< Updated upstream
 	if (Debug::isChannelEnabled(Debug::LuaTrace))
+=======
+	if (Debug::isChannelEnabled(Debug::Lua))
+>>>>>>> Stashed changes
 		lua_callhook = callHook;
 }
 

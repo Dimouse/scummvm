@@ -22,7 +22,10 @@
 #include "audio/sid.h"
 #include "audio/softsynth/sid.h"
 
+<<<<<<< Updated upstream
 #include "common/str.h"
+=======
+>>>>>>> Stashed changes
 #include "common/textconsole.h"
 
 namespace SID {
@@ -37,6 +40,7 @@ SID *Config::create(SidType type) {
 #endif
 }
 
+<<<<<<< Updated upstream
 Config::SidType Config::parseSidType(const Common::String &str) {
 	if (str.equalsIgnoreCase("ntsc"))
 		return kSidNTSC;
@@ -45,6 +49,8 @@ Config::SidType Config::parseSidType(const Common::String &str) {
 	error("parseSidType: Unknown SID type '%s'", str.c_str());
 }
 
+=======
+>>>>>>> Stashed changes
 bool SID::_hasInstance = false;
 
 SID::SID() {

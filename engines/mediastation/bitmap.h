@@ -51,13 +51,21 @@ public:
 
 class PixMapImage {
 public:
+<<<<<<< Updated upstream
 	PixMapImage(Chunk &chunk, const ImageInfo &imageInfo, bool decompressInPlace = false);
 	PixMapImage(const ImageInfo &imageInfo, bool decompressInPlace = false);
+=======
+	PixMapImage(Chunk &chunk, const ImageInfo &imageInfo);
+	PixMapImage(const ImageInfo &imageInfo);
+>>>>>>> Stashed changes
 	virtual ~PixMapImage();
 
 	bool isCompressed() const;
 	BitmapCompressionType getCompressionType() const { return _imageInfo._compressionType; }
+<<<<<<< Updated upstream
 	void setCompressionType(BitmapCompressionType compressionType) { _imageInfo._compressionType = compressionType; }
+=======
+>>>>>>> Stashed changes
 	int16 width() const { return _imageInfo._dimensions.x; }
 	int16 height() const { return _imageInfo._dimensions.y; }
 	int16 stride() const { return _imageInfo._stride; }
@@ -67,7 +75,10 @@ public:
 
 private:
 	ImageInfo _imageInfo;
+<<<<<<< Updated upstream
 	void decompress();
+=======
+>>>>>>> Stashed changes
 };
 
 } // End of namespace MediaStation

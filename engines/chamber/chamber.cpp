@@ -120,4 +120,12 @@ int ChamberEngine::getY(int original_y) {
 	return original_y;
 }
 
+int ChamberEngine::getX(int original_x) {
+	return original_x; 
+}
+
+int ChamberEngine::getY(int original_y) {
+	return original_y;
+}
+
 } // End of namespace Chamber

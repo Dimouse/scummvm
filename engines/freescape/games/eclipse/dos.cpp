@@ -85,6 +85,7 @@ void EclipseEngine::loadHeartFramesDOS(Common::SeekableReadStream *file, int res
 			converted->free();
 			delete converted;
 			_eclipseSprites.push_back(surf);
+<<<<<<< Updated upstream
 		} else if (_renderMode == Common::kRenderHercG) {
 			// Hercules: one bit per pixel, greys are dithered in the artwork
 			Graphics::ManagedSurface clut8;
@@ -105,6 +106,8 @@ void EclipseEngine::loadHeartFramesDOS(Common::SeekableReadStream *file, int res
 			converted->free();
 			delete converted;
 			_eclipseSprites.push_back(surf);
+=======
+>>>>>>> Stashed changes
 		} else {
 			// CGA: packed 2-bit pixels (4 pixels per byte), no planes.
 			Graphics::ManagedSurface clut8;
@@ -117,14 +120,26 @@ void EclipseEngine::loadHeartFramesDOS(Common::SeekableReadStream *file, int res
 						clut8.setPixel(col * 4 + px, y, (b >> (6 - px * 2)) & 3);
 				}
 
+<<<<<<< Updated upstream
 			// Kept indexed, since the CGA palette changes per area
 			auto *indexed = new Graphics::ManagedSurface();
 			indexed->copyFrom(clut8);
 			_heartFramesIndexed.push_back(indexed);
+=======
+			clut8.setPalette((byte *)kCGAPaletteRedGreenBright, 0, 4);
+
+			Graphics::Surface *converted = _gfx->convertImageFormatIfNecessary(&clut8);
+			auto *surf = new Graphics::ManagedSurface();
+			surf->copyFrom(*converted);
+			converted->free();
+			delete converted;
+			_eclipseSprites.push_back(surf);
+>>>>>>> Stashed changes
 		}
 	}
 }
 
+<<<<<<< Updated upstream
 // The bundle has no CGA or Hercules ankh, so the EGA one is reduced to a mask and
 // colored here. The solid ankh over collected slots is lifted from the border.
 void EclipseEngine::loadAnkhCollectedMask() {
@@ -194,6 +209,8 @@ void EclipseEngine::updateAnkhIndicator(const byte *palette) {
 	}
 }
 
+=======
+>>>>>>> Stashed changes
 void EclipseEngine::loadAssetsDOSFullGame() {
 	Common::File file;
 	if (_renderMode == Common::kRenderEGA) {
@@ -237,14 +254,24 @@ void EclipseEngine::loadAssetsDOSFullGame() {
 			error("Failed to open TOTEC.EXE");
 
 		loadMessagesFixedSize(&file, 0x594f, 16, 20);
+<<<<<<< Updated upstream
 		_soundFx = loadSoundsFxDOS(&file, 0xb9f0, 5);
 		_sound = loadSpeakerFxDOS(&file, 0x5BD6 + 0x200, 0x5AE1 + 0x200, 20);
+=======
+		loadSoundsFx(&file, 0xb9f0, 5);
+		loadSpeakerFxDOS(&file, 0x5BD6 + 0x200, 0x5AE1 + 0x200, 20);
+>>>>>>> Stashed changes
 		loadFonts(&file, 0xb785);
 		load8bitBinary(&file, 0x2530, 4);
 		_border = load8bitBinImage(&file, 0x210);
 		_border->setPalette((byte *)&kCGAPaletteRedGreen, 0, 4);
+<<<<<<< Updated upstream
 		loadAnkhCollectedMask();
 		loadHeartFramesDOS(&file, 0x5F52, 0x5F84);
+=======
+		// TODO: CGA heart palette changes per area, needs re-decoding on area change
+		// loadHeartFramesDOS(&file, 0x5F52, 0x5F84);
+>>>>>>> Stashed changes
 		swapPalette(_startArea);
 		updateHeartFrames(_gfx->_palette);
 
@@ -304,11 +331,15 @@ void EclipseEngine::drawDOSUI(Graphics::Surface *surface) {
 
     bool isCGAAltPalette = (_renderMode == Common::kRenderCGA && _currentArea && (_currentArea->_extraColor[0] & 0x01));
 
+<<<<<<< Updated upstream
     if (_renderMode == Common::kRenderHercG) {
         uint8 r, g, b;
         _gfx->readFromPalette(1, r, g, b);
         color1 = color2 = color3 = _gfx->_texturePixelFormat.ARGBToColor(0xFF, r, g, b);
     } else if (_renderMode == Common::kRenderEGA || isCGAAltPalette) {
+=======
+    if (_renderMode == Common::kRenderEGA || isCGAAltPalette) {
+>>>>>>> Stashed changes
         color1 = green;
         color2 = redish;
         color3 = yellow;
@@ -317,26 +348,40 @@ void EclipseEngine::drawDOSUI(Graphics::Surface *surface) {
         color2 = pink;
         color3 = white;
     }
+<<<<<<< Updated upstream
 
 	bool isHercules = _renderMode == Common::kRenderHercG;
 	int textRow = isHercules ? 243 : 135;
+=======
+>>>>>>> Stashed changes
 
 	Common::String message;
 	int deadline;
 	getLatestMessages(message, deadline);
 	if (deadline <= _countdown) {
+<<<<<<< Updated upstream
 		drawStringInSurface(message, isHercules ? 240 : 102, textRow, black, color3, surface);
 		_temporaryMessages.push_back(message);
 		_temporaryMessageDeadlines.push_back(deadline);
 	} else if (!_currentAreaMessages.empty())
 		drawStringInSurface(_currentArea->_name, isHercules ? 240 : 102, textRow, black, color3, surface);
+=======
+		drawStringInSurface(message, 102, 135, black, color3, surface);
+		_temporaryMessages.push_back(message);
+		_temporaryMessageDeadlines.push_back(deadline);
+	} else if (!_currentAreaMessages.empty())
+		drawStringInSurface(_currentArea->_name, 102, 135, black, color3, surface);
+>>>>>>> Stashed changes
 
 	if (_renderMode == Common::kRenderEGA)
 		drawScoreString(score, 136, 6, black, white, surface);
 	else if (_renderMode == Common::kRenderCGA)
 		drawScoreString(score, 136, 6, black, color2, surface);
+<<<<<<< Updated upstream
 	else if (isHercules)
 		drawScoreString(score, 304, 54, black, color2, surface);
+=======
+>>>>>>> Stashed changes
 
 	// The Hercules build does not print the shield percentage on the heart
 	if (!isHercules) {
@@ -346,6 +391,7 @@ void EclipseEngine::drawDOSUI(Graphics::Surface *surface) {
 		else if (shield < 100)
 			x = 175;
 
+<<<<<<< Updated upstream
 		Common::String shieldStr = Common::String::format("%d", shield);
 		drawStringInSurface(shieldStr, x, 162, black, color2, surface);
 	}
@@ -363,10 +409,25 @@ void EclipseEngine::drawDOSUI(Graphics::Surface *surface) {
 		drawAnalogClock(surface, 212, 280, black, black, color1);
 	else
 		drawAnalogClock(surface, 90, 172, black, redish, white);
+=======
+	Common::String shieldStr = Common::String::format("%d", shield);
+	drawStringInSurface(shieldStr, x, 162, black, color2, surface);
+
+	drawStringInSurface(shiftStr("0", 'Z' - '$' + 1 - _angleRotationIndex), 79, 135, black, color3, surface);
+	drawStringInSurface(shiftStr("3", 'Z' - '$' + 1 - _playerStepIndex), 63, 135, black, color3, surface);
+	drawStringInSurface(shiftStr("7", 'Z' - '$' + 1 - _playerHeightNumber), 240, 135, black, color3, surface);
+
+	if (_shootingFrames > 0) {
+		drawStringInSurface(shiftStr("4", 'Z' - '$' + 1), 232, 135, black, color3, surface);
+		drawStringInSurface(shiftStr("<", 'Z' - '$' + 1), 240, 135, black, color3, surface);
+	}
+	drawAnalogClock(surface, 90, 172, black, redish, white);
+>>>>>>> Stashed changes
 
 	Common::Rect jarBackground = isHercules ? Common::Rect(280, 273, 328, 301) : Common::Rect(124, 165, 148, 192);
 	surface->fillRect(jarBackground, black);
 
+<<<<<<< Updated upstream
 	Common::Rect jarWater = isHercules
 		? Common::Rect(280, 300 - _gameStateVars[k8bitVariableEnergy], 328, 301)
 		: Common::Rect(124, 192 - _gameStateVars[k8bitVariableEnergy], 148, 192);
@@ -378,6 +439,13 @@ void EclipseEngine::drawDOSUI(Graphics::Surface *surface) {
 	else
 		drawIndicator(surface, 41, 4, 16);
 	drawHeartIndicator(surface, isHercules ? 384 : 176, isHercules ? 276 : 168);
+=======
+	
+	Common::Rect jarWater(124, 192 - _gameStateVars[k8bitVariableEnergy], 148, 192);
+
+	drawIndicator(surface, 41, 4, 16);
+	drawHeartIndicator(surface, 176, 168);
+>>>>>>> Stashed changes
 	if (_renderMode == Common::kRenderEGA) {
 		surface->fillRect(jarWater, blue);
 		drawEclipseIndicator(surface, 228, 0, color3, color1);
@@ -388,6 +456,7 @@ void EclipseEngine::drawDOSUI(Graphics::Surface *surface) {
 		drawEclipseIndicator(surface, 228, 0, color3, color2, color1);
 		surface->fillRect(Common::Rect(225, 168, 235, 187), color3);
 	}
+<<<<<<< Updated upstream
 	else if (isHercules) {
 		// Hercules has no second ink, so the water level is a 50% stipple
 		for (int wy = jarWater.top; wy < jarWater.bottom; wy++)
@@ -397,6 +466,9 @@ void EclipseEngine::drawDOSUI(Graphics::Surface *surface) {
 		surface->fillRect(Common::Rect(482, 276, 502, 296), color3);
 	}
 	drawCompass(surface, isHercules ? 490 : 229, isHercules ? 286 : 177, _yaw, isHercules ? 20 : 10, black);
+=======
+	drawCompass(surface, 229, 177, _yaw, 10, black);
+>>>>>>> Stashed changes
 }
 
 void EclipseEngine::playSoundFx(int index, bool sync, Sound::Type type) {

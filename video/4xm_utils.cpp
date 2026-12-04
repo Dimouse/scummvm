@@ -22,11 +22,15 @@
 #include "video/4xm_utils.h"
 #include "common/bitstream.h"
 #include "common/debug.h"
+<<<<<<< Updated upstream
 #include "common/endian.h"
 #include "common/memstream.h"
 #include "common/textconsole.h"
 #include "graphics/pixelformat.h"
 #include <math.h>
+=======
+#include "common/memstream.h"
+>>>>>>> Stashed changes
 
 namespace Video {
 namespace FourXM {
@@ -38,6 +42,7 @@ namespace FourXM {
 
 #define MULTIPLY(var, const) ((int)((var) * (unsigned)(const)) >> 16)
 
+<<<<<<< Updated upstream
 namespace {
 
 struct RawTransform {
@@ -243,6 +248,8 @@ uint32 RawDeltaReader::readNibble() {
 	return result;
 }
 
+=======
+>>>>>>> Stashed changes
 void idct(int16_t block[64], int shift) {
 	int tmp0, tmp1, tmp2, tmp3, tmp4, tmp5, tmp6, tmp7;
 	int tmp10, tmp11, tmp12, tmp13;
@@ -327,6 +334,7 @@ void idct(int16_t block[64], int shift) {
 	}
 }
 
+<<<<<<< Updated upstream
 void buildRawMotionTables(int width, Common::Array<int> &fullOffsets, Common::Array<int> &expOffsets) {
 	Common::Array<int> sorted;
 	sorted.reserve(0x1000);
@@ -451,5 +459,7 @@ void writeRawDctBlock(const int yBlock[64], const int cbBlock[64], const int crB
 	}
 }
 
+=======
+>>>>>>> Stashed changes
 } // namespace FourXM
 } // namespace Video

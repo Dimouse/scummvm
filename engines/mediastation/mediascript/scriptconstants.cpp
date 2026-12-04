@@ -158,6 +158,7 @@ const char *builtInFunctionToStr(uint function) {
 		return "BeginTimedInterval";
 	case kEndTimedIntervalFunction:
 		return "EndTimedInterval";
+<<<<<<< Updated upstream
 	case kCheckersFunction:
 		return "Checkers";
 	case kDrawingFunction:
@@ -192,6 +193,40 @@ const char *builtInFunctionToStr(uint function) {
 		return "GetAudioVolume_Legacy";
 	case kLegacy_SystemLanguagePreferenceFunction:
 		return "SystemLanguagePreference_Legacy";
+=======
+	case kDrawingFunction:
+		return "Drawing";
+	case kLegacy_RandomFunction:
+		return "Legacy Random";
+	case kLegacy_TimeOfDayFunction:
+		return "Legacy TimeOfDay";
+	case kLegacy_EffectTransitionFunction:
+		return "Legacy EffectTransition";
+	case kLegacy_EffectTransitionOnSyncFunction:
+		return "Legacy EffectTransitionOnSync";
+	case kLegacy_PlatformFunction:
+		return "Legacy Platform";
+	case kLegacy_SquareRootFunction:
+		return "Legacy SquareRoot";
+	case kLegacy_GetUniqueRandomFunction:
+		return "Legacy GetUniqueRandom";
+	case kLegacy_GetCurrentRunTimeFunction:
+		return "Legacy GetCurrentRunTime";
+	case kLegacy_SetGammaCorrectionFunction:
+		return "Legacy SetGammaCorrection";
+	case kLegacy_GetDefaultGammaCorrectionFunction:
+		return "Legacy GetDefaultGammaCorrection";
+	case kLegacy_GetCurrentGammaCorrectionFunction:
+		return "Legacy GetCurrentGammaCorrection";
+	case kLegacy_DebugPrintFunction:
+		return "DebugPrint";
+	case kLegacy_SetAudioVolumeFunction:
+		return "Legacy SetAudioVolume";
+	case kLegacy_GetAudioVolumeFunction:
+		return "Legacy GetAudioVolume";
+	case kLegacy_SystemLanguagePreferenceFunction:
+		return "Legacy SystemLanguagePreference";
+>>>>>>> Stashed changes
 	default:
 		return "func";
 	}
@@ -269,6 +304,7 @@ const char *builtInMethodToStr(BuiltInMethod method) {
 		return "StartCaching";
 	case kIsCachingMethod:
 		return "IsCaching";
+<<<<<<< Updated upstream
 	case kIsPrinterReadyMethod:
 		return "IsPrinterReady";
 	case kPrintActorsMethod:
@@ -295,6 +331,12 @@ const char *builtInMethodToStr(BuiltInMethod method) {
 		return "GetRightPrintMargin";
 	case kGetBottomPrintMarginMethod:
 		return "GetBottomPrintMargin";
+=======
+	case kPauseMethod:
+		return "PauseWhileStarting";
+	case kResumeMethod:
+		return "ResumeStart";
+>>>>>>> Stashed changes
 	case kIsPausedMethod:
 		return "SetMultipleSounds/IsPaused";
 	case kSetMousePositionMethod:
@@ -374,8 +416,13 @@ const char *builtInMethodToStr(BuiltInMethod method) {
 		return "BranchToScreen";
 	case kDocumentQuitMethod:
 		return "Quit";
+<<<<<<< Updated upstream
 	case kIsLoadingMethod:
 		return "IsLoading";
+=======
+	case kDocumentContextLoadInProgressMethod:
+		return "ContextLoadInProgress";
+>>>>>>> Stashed changes
 	case kDocumentContextIsLoadedMethod:
 		return "IsLoaded";
 	case kPathSetDurationMethod:
@@ -468,6 +515,7 @@ const char *builtInMethodToStr(BuiltInMethod method) {
 		return "PrependList";
 	case kSortMethod:
 		return "Sort";
+<<<<<<< Updated upstream
 	case kPreloadMethod:
 		return "Preload";
 	case kPurgeMethod:
@@ -494,6 +542,8 @@ const char *builtInMethodToStr(BuiltInMethod method) {
 		return "StalkingEnableAudio";
 	case kStalkingDisableAudio:
 		return "StalkingDisableAudio";
+=======
+>>>>>>> Stashed changes
 	default:
 		return "UNKNOWN";
 	}
@@ -565,6 +615,35 @@ const char *eventTypeToStr(EventType type) {
 		return "MovieStopped";
 	case kMovieBeginEvent:
 		return "MovieBegin";
+<<<<<<< Updated upstream
+=======
+	case kSpriteMovieEndEvent:
+		return "SpriteMovieEnd";
+	case kScreenEntryEvent:
+		return "ScreenEntry";
+	case kScreenExitEvent:
+		return "ScreenExit";
+	case kContextLoadCompleteEvent:
+		return "ContextLoadComplete";
+	case kContextLoadCompleteEvent2:
+		return "ContextLoadComplete2";
+	case kContextLoadAbortEvent:
+		return "ContextLoadAbort";
+	case kContextLoadFailureEvent:
+		return "ContextLoadFailure";
+	case kTextInputEvent:
+		return "TextInput";
+	case kTextErrorEvent:
+		return "TextError";
+	case kCameraPanStepEvent:
+		return "CameraPanStep";
+	case kCameraPanAbortEvent:
+		return "CameraPanAbort";
+	case kCameraPanEndEvent:
+		return "CameraPanEnd";
+	case kPathStepEvent:
+		return "PathStep";
+>>>>>>> Stashed changes
 	case kPathStoppedEvent:
 		return "PathStopped";
 	case kCachingFailureEvent:

@@ -22,7 +22,11 @@
 #ifndef NANCY_ACTION_ARCADEPUZZLE_H
 #define NANCY_ACTION_ARCADEPUZZLE_H
 
+<<<<<<< Updated upstream
 #include "engines/nancy/action/puzzlerecord.h"
+=======
+#include "engines/nancy/action/actionrecord.h"
+>>>>>>> Stashed changes
 #include "engines/nancy/commontypes.h"
 
 #include "graphics/managed_surface.h"
@@ -36,9 +40,15 @@ namespace Action {
 // The player controls a paddle at the bottom of the screen, bouncing a ball
 // to destroy bricks. The player needs to beat 2 levels to get the full prize.
 // Data file is 0x4e8 (1256) bytes.
+<<<<<<< Updated upstream
 class ArcadePuzzle : public PuzzleRecord {
 public:
 	ArcadePuzzle() : PuzzleRecord(7) {}
+=======
+class ArcadePuzzle : public RenderActionRecord {
+public:
+	ArcadePuzzle() : RenderActionRecord(7) {}
+>>>>>>> Stashed changes
 	virtual ~ArcadePuzzle();
 
 	void init() override;
@@ -51,6 +61,10 @@ public:
 
 protected:
 	Common::String getRecordTypeName() const override { return "ArcadePuzzle"; }
+<<<<<<< Updated upstream
+=======
+	bool isViewportRelative() const override { return true; }
+>>>>>>> Stashed changes
 
 	// ---------- Inner types ----------
 
@@ -67,6 +81,7 @@ protected:
 		bool pendingExplosion = false;  // true while queued in explosion list (not yet erased)
 	};
 
+<<<<<<< Updated upstream
 	void paddleMovement();
 	void ballAndCollision();
 	void processExplosions();
@@ -86,6 +101,28 @@ protected:
 	void addToExplosionList(int brickIdx, uint32 delay);
 	void generateBricks();
 	void buildAngleTable();
+=======
+	// ---------- Subfunction translations ----------
+	void paddleMovement();              // FUN_0044b99b
+	void ballAndCollision();            // FUN_0044bca3
+	void processExplosions();           // FUN_0044f9dd
+	void updateTimer();                 // FUN_00450276
+	void updateScore();                 // FUN_00450354
+	int  getNextLevel() const;          // FUN_0044e1a8
+	void initSublevel();                // FUN_0044d3c7
+	void resetRound();                  // FUN_0044b78e
+	void wallAndPaddleCollision(int &ballLeft, int &ballTop, int &ballRight, int &ballBottom,
+	                             int &ballCenterX, int &ballCenterY);  // FUN_0044c378
+	bool brickCollision(int &ballLeft, int &ballTop, int &ballRight, int &ballBottom,
+	                     int &ballCenterX, int &ballCenterY);            // FUN_0044cad5
+	void applyCollision();              // FUN_0044ced2
+	bool ballExited(int ballLeft, int ballTop, int ballRight, int ballBottom,
+	                int &ballCenterX, int &ballCenterY);                 // FUN_0044d20e
+	void playBrickHitSound();           // FUN_0044fff5
+	void addToExplosionList(int brickIdx, uint32 delay);
+	void generateBricks();              // FUN_0044e0b5
+	void buildAngleTable();				// FUN_0044e1a8
+>>>>>>> Stashed changes
 	void drawBrick(int idx);
 	void eraseBrick(int idx);
 	void drawPaddle();
@@ -95,12 +132,18 @@ protected:
 	void drawDigit(const Common::Rect &destRect, int digit, bool useTimerRects);
 	void drawTimer();
 	void drawScore();
+<<<<<<< Updated upstream
 	// Blit a banner rect centred on the playfield (no-op if empty).
 	void drawBanner(const Common::Rect &srcRect);
 	void drawTryAgain();   // shown during the kLifeLost wait state
 	void drawYouWin();     // shown during the kLevelClear / kGameOverWin wait states
 
 	// ---------- Data (read from stream) ----------
+=======
+
+	// ---------- Data (read from stream) ----------
+	Common::Path _imageName;
+>>>>>>> Stashed changes
 
 	uint32 _numLevelsToWin = 0;
 
@@ -119,6 +162,7 @@ protected:
 	Common::Rect _scoreDigitSrc[10]; // 10-frame sprite sheet for score digits (0x125)
 	Common::Rect _timerDigitSrc[10]; // 10-frame sprite sheet for timer digits (0x1c5)
 
+<<<<<<< Updated upstream
 	// Source rect for the timer colon glyph (0x265).
 	Common::Rect _timerColonSrc;
 
@@ -127,6 +171,11 @@ protected:
 	//   _textSrc[1] — "YOU WIN!"   (shown after a level clear / final win)
 	//   _textSrc[2] — "TRY AGAIN!" (shown after losing a life)
 	Common::Rect _textSrc[3];
+=======
+	Common::Rect _timerDisplayDest; // destination on screen for timer (0x265)
+
+	Common::Rect _lifeSrc[3];       // life indicator source rects (0x275, 0x285, 0x295)
+>>>>>>> Stashed changes
 
 	uint32 _stateDelayMs = 0;       // wait-state duration in ms (0x2a5)
 
@@ -152,11 +201,17 @@ protected:
 	bool _wallBounceMode  = false; // true=ball bounces off bottom, false=dies (0x302)
 	bool _cumulativeScore = false; // true=score accumulates across levels (0x303)
 
+<<<<<<< Updated upstream
 	int32 _scoreStepSize  = 1;    // score-milestone interval used for the score-tick sound (0x305)
 	int32 _timeBonusMax   = 100;  // max time bonus (0x309)
 	int32 _timeLimitSec   = 60;   // time limit in seconds (0x30d)
 	// Points per brick before the time-bonus multiplier is applied (0x311)
 	int32 _pointsPerBrick = 1;
+=======
+	int32 _scoreStepSize  = 1;    // score per brick tier (0x305)
+	int32 _timeBonusMax   = 100;  // max time bonus (0x309)
+	int32 _timeLimitSec   = 60;   // time limit in seconds (0x30d)
+>>>>>>> Stashed changes
 
 	// Sounds: 6 permanent + 3 dynamic
 	SoundDescription _sounds[6];         // 0x315..0x43a (bounce, launch, brick hit A/B/C, wall)
@@ -164,6 +219,7 @@ protected:
 	SoundDescription _gameOverSound;     // 0x486
 	SoundDescription _lifeLostSound;     // 0x4b7
 
+<<<<<<< Updated upstream
 	// ---------- Runtime state ----------
 
 	// Note: this game has no lives — losing a ball just rewinds to a
@@ -177,6 +233,22 @@ protected:
 		kGameOverWin  = 4, // play game-over sound then wait
 		kFinish       = 5, // trigger win scene
 		kWaitTimer    = 6  // wait for _stateWaitUntil
+=======
+	// Win scene (0x46c, 25 bytes)
+	SceneChangeWithFlag _winScene;
+
+	// ---------- Runtime state ----------
+
+	enum GameSubState {
+		kPlaying      = 0, // normal gameplay loop
+		kLevelClear   = 1, // play level-clear sound then wait
+		kLifeLost     = 2, // decrement lives, play sound, then wait
+		kResetBoard   = 3, // init new sublevel
+		kGameOverWin  = 4, // play game-over sound then wait
+		kFinish       = 5, // trigger win/lose scene
+		kWaitTimer    = 6, // wait for _stateWaitUntil
+		kGameOverLose = 7  // wait then finish (no lives left)
+>>>>>>> Stashed changes
 	};
 
 	enum BallState {
@@ -194,8 +266,14 @@ protected:
 	bool _lifeLostBall = false;  // 0x24 (set by ball exit, used to stop paddle)
 	bool _gameHalted  = false;   // 0x28
 
+<<<<<<< Updated upstream
 	uint32 _stateWaitUntil = 0;  // absolute ms for wait-state expiry
 
+=======
+	int _livesLeft = 3;          // remaining lives (starts at 3)
+
+	uint32 _stateWaitUntil = 0;  // absolute ms for wait-state expiry
+>>>>>>> Stashed changes
 
 	// Level tracking
 	int  _currentLevel = 0;      // 0xb0
@@ -283,6 +361,10 @@ protected:
 	bool _launchBall = false;
 
 	// Surfaces
+<<<<<<< Updated upstream
+=======
+	Graphics::ManagedSurface _image;
+>>>>>>> Stashed changes
 	Graphics::ManagedSurface _backgroundCache; // copy of initial draw surface for erasing
 };
 

@@ -106,8 +106,12 @@ extern const char *getLanguageLocale(Language id);
 extern const char *getLanguageDescription(Language id);
 
 // TODO: Document this GUIO related function
+<<<<<<< Updated upstream
 const String getGameGUIOptionsDescriptionLanguage(Language lang);
 const String getGameGUIOptionsDescriptionLanguages(const List<Language> &languages);
+=======
+const String getGameGUIOptionsDescriptionLanguage(Common::Language lang);
+>>>>>>> Stashed changes
 List<Language> parseLanguagesFromGameGUIOptionsString(const String &optionsString);
 
 // TODO: Document this GUIO related function

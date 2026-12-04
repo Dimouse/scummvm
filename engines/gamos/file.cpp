@@ -24,10 +24,17 @@
 namespace Gamos {
 
 GameFile::GameFile() {
+<<<<<<< Updated upstream
 }
 
 GameFile::~GameFile() {
 }
+=======
+};
+
+GameFile::~GameFile() {
+};
+>>>>>>> Stashed changes
 
 bool GameFile::open(const Common::Path &name) {
 	bool res = File::open(name);

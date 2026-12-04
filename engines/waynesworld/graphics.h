@@ -54,12 +54,20 @@ public:
 	int getTextWidth(const char *text) const;
 	int getCharWidth(byte ch) const;
 protected:
+<<<<<<< Updated upstream
 	byte _firstChar = 0;
 	byte _lastChar = 0;
 	uint16 *_charTable = nullptr;
 	byte *_fontData = nullptr;
 	int16 _formWidth = 0;
 	int16 _formHeight = 0;
+=======
+	byte _firstChar;
+	byte _lastChar;
+	uint16 *_charTable;
+	byte *_fontData;
+	int16 _formWidth, _formHeight;
+>>>>>>> Stashed changes
 };
 
 class Screen {
@@ -100,10 +108,17 @@ protected:
 	int _blockCountW, _blockCountH;
 	int _blockCtr;
 	uint32 _timePerSlice;
+<<<<<<< Updated upstream
 	uint32 _totalSliceTicks = 0;
 	int _blocksPerSlice;
 	void drawBlock(int blockX, int blockY);
 	static uint getBitCount(int value);
+=======
+	uint32 _totalSliceTicks;
+	int _blocksPerSlice;
+	void drawBlock(int blockX, int blockY);
+	uint getBitCount(int value) const;
+>>>>>>> Stashed changes
 	uint getSeed(uint bitCount) const;
 };
 

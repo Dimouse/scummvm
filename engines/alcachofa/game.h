@@ -59,12 +59,18 @@ public:
 	virtual Common::Span<const ScriptKernelTask> getScriptKernelTaskMap() = 0;
 	virtual void updateScriptVariables() = 0;
 	virtual void drawScreenStates();
+<<<<<<< Updated upstream
 	virtual Common::String reencodePath(const Common::String &path);
+=======
+>>>>>>> Stashed changes
 	virtual const char *getDialogFileName() = 0;
 	virtual const char *getObjectFileName() = 0;
 	virtual char getTextFileKey() = 0;
 	virtual Common::Point getSubtitlePos() = 0;
+<<<<<<< Updated upstream
 	virtual Common::Point getObjectNameOffset() = 0;
+=======
+>>>>>>> Stashed changes
 	virtual const char *getMenuRoom() = 0;
 	virtual const char *getInitScriptName() = 0;
 	virtual int32 getKernelTaskArgCount(int32 kernelTaskI); // only necessary for V1
@@ -72,7 +78,10 @@ public:
 	virtual Common::String getSoundPath(const char *filename) = 0; ///< Without file-extension
 	virtual Common::String getMusicPath(int32 trackId) = 0; ///< Without file-extension
 	virtual int32 getCharacterJingle(MainCharacterKind kind) = 0;
+<<<<<<< Updated upstream
 	virtual bool shouldMusicLoop();
+=======
+>>>>>>> Stashed changes
 	virtual bool shouldFilterTexturesByDefault() = 0;
 	virtual bool shouldClipCamera() = 0;
 	virtual bool isAllowedToInteract() = 0;
@@ -132,11 +141,14 @@ public:
 	static Game *createForTerror(); // V1
 	static Game *createForVaqueros(); // V1
 	static Game *createForSecta(); // V2
+<<<<<<< Updated upstream
 	static Game *createForMoscu(); // V2
 	static Game *createForEscarabajo(); // V2
 	static Game *createForCorvino(); // V2
 	static Game *createForBalones(); // V2
 	static Game *createForMamelucos(); // V2
+=======
+>>>>>>> Stashed changes
 
 	const Message _message;
 };

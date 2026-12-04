@@ -36,7 +36,11 @@
 #include "graphics/pixelformat.h"
 
 
+<<<<<<< Updated upstream
 #define SCUMMVM_THEME_VERSION_STR "SCUMMVM_STX0.9.25"
+=======
+#define SCUMMVM_THEME_VERSION_STR "SCUMMVM_STX0.9.21"
+>>>>>>> Stashed changes
 
 class OSystem;
 

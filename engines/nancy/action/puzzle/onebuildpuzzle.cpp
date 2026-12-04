@@ -36,6 +36,7 @@
 namespace Nancy {
 namespace Action {
 
+<<<<<<< Updated upstream
 // Does `inner` sit inside `outer`, allowing `tolerance` of overhang per side?
 static bool rectFitsIn(const Common::Rect &inner, const Common::Rect &outer, int16 tolerance) {
 	return inner.left >= outer.left - tolerance && inner.top >= outer.top - tolerance &&
@@ -342,17 +343,77 @@ void OneBuildPuzzle::readData(Common::SeekableReadStream &stream) {
 
 	_numPieces = stream.readUint16LE();
 	_totalPieces = _numPieces;
+=======
+void OneBuildPuzzle::init() {
+	g_nancy->_resource->loadImage(_imageName, _image);
+	_image.setTransparentColor(_drawSurface.getTransparentColor());
+
+	for (uint i = 0; i < _pieces.size(); ++i) {
+		Piece &p = _pieces[i];
+		int w = p.srcRect.width();
+		int h = p.srcRect.height();
+
+		// Rotation 0: blit from source image
+		p.rotateSurfaces[0].create(w, h, _image.format);
+		p.rotateSurfaces[0].setTransparentColor(_drawSurface.getTransparentColor());
+		p.rotateSurfaces[0].blitFrom(_image, p.srcRect, Common::Point(0, 0));
+		p.hasSurface[0] = true;
+
+		// Rotations 1-3: only needed if pieces can rotate
+		if (_canRotateAll || p.isPreRotated) {
+			for (int r = 1; r < 4; ++r) {
+				rotateSurface90CW(p.rotateSurfaces[r - 1], p.rotateSurfaces[r]);
+				p.rotateSurfaces[r].setTransparentColor(_drawSurface.getTransparentColor());
+				p.hasSurface[r] = true;
+			}
+		}
+
+		// Initial position and rotation
+		if (p.isPreRotated) {
+			// Pre-rotated pieces start at their slot and are already placed
+			p.curRotation = 0;
+			p.gameRect = p.slotRect;
+			p.placed = true;
+		} else {
+			// Normal pieces start at home with defaultRotation
+			p.curRotation = p.defaultRotation;
+			p.gameRect = p.homeRect;
+			p.placed = false;
+		}
+
+		updatePieceRender(i);
+		p.setVisible(true);
+		p.setTransparent(true);
+		p.setZ(_z + (uint16)i + 1);
+	}
+}
+
+void OneBuildPuzzle::registerGraphics() {
+	for (uint i = 0; i < _pieces.size(); ++i)
+		_pieces[i].registerGraphics();
+}
+
+void OneBuildPuzzle::readData(Common::SeekableReadStream &stream) {
+	readFilename(stream, _imageName);
+
+	_numPieces = stream.readUint16LE();
+>>>>>>> Stashed changes
 	_freePlacement = stream.readByte();
 	_canRotateAll = stream.readByte();
 	stream.skip(6); // rotationMode, zoneHeight, zoneWidth, mouse-clamping flag
 	_slotTolerance = stream.readSint16LE();
+<<<<<<< Updated upstream
 
 	_orderedPlacement = stream.readByte() != 0;
+=======
+	_orderedPlacement = stream.readByte();
+>>>>>>> Stashed changes
 
 	_placementOrder.resize(20);
 	for (uint i = 0; i < 20; ++i)
 		_placementOrder[i] = stream.readSint16LE();
 
+<<<<<<< Updated upstream
 	if (isNancy10) {
 		stream.readByte(); // Set when the puzzle stacks its pre-placed pieces
 		_preplacedZOrder.resize(20);
@@ -442,6 +503,62 @@ void OneBuildPuzzle::readData(Common::SeekableReadStream &stream) {
 	_completionText = resolveSubtitleText(completionKey);
 
 	_exitScene.readData(stream);
+=======
+	_pieces.resize(_numPieces);
+	for (uint i = 0; i < 20; ++i) {
+		if (i < _numPieces) {
+			Piece &p = _pieces[i];
+			readRect(stream, p.srcRect);
+			readRect(stream, p.slotRect);
+			readRect(stream, p.homeRect);
+			p.defaultRotation = stream.readByte();
+			p.isPreRotated = stream.readByte();
+		} else {
+			stream.skip(50);
+		}
+	}
+
+	_pickupSound.readNormal(stream);  // +0x43e: played when rotating a placed piece
+	_rotateSound.readNormal(stream);  // +0x46f: played when picking up an unplaced piece
+	_dropSound.readNormal(stream);    // +0x4a0: played when dropping a piece
+	readFilename(stream, _dropAlt1Filename);
+	readFilename(stream, _dropAlt2Filename);
+
+	_goodPlacementSound.readNormal(stream); // +0x513
+	readFilename(stream, _goodAlt1Filename);
+	readFilename(stream, _goodAlt2Filename);
+
+	_goodTexts.resize(3);
+	Common::String unusedKey;
+	for (uint i = 0; i < 3; ++i)
+		readFilename(stream, unusedKey);
+	char textBuf[200];
+	for (uint i = 0; i < 3; ++i) {
+		stream.read(textBuf, 200);
+		assembleTextLine(textBuf, _goodTexts[i], 200);
+	}
+
+	_badPlacementSound.readNormal(stream);  // +0x841
+	readFilename(stream, _badAlt1Filename);
+	readFilename(stream, _badAlt2Filename);
+
+	_badTexts.resize(3);
+	for (uint i = 0; i < 3; ++i)
+		readFilename(stream, unusedKey);
+	for (uint i = 0; i < 3; ++i) {
+		stream.read(textBuf, 200);
+		assembleTextLine(textBuf, _badTexts[i], 200);
+	}
+
+	stream.skip(4); // unknown bytes at +0xb6f
+	_solveScene.readData(stream);
+	_completionSound.readNormal(stream);
+	readFilename(stream, unusedKey);
+	stream.read(textBuf, 200);
+	assembleTextLine(textBuf, _completionText, 200);
+
+	_cancelScene.readData(stream);
+>>>>>>> Stashed changes
 	readRect(stream, _exitHotspot);
 }
 
@@ -455,9 +572,13 @@ void OneBuildPuzzle::execute() {
 		g_nancy->_sound->loadSound(_dropSound);
 		g_nancy->_sound->loadSound(_goodPlacementSound);
 		g_nancy->_sound->loadSound(_badPlacementSound);
+<<<<<<< Updated upstream
 		g_nancy->_sound->loadSound(_solveSound);
 		if (g_nancy->getGameType() >= kGameTypeNancy13)
 			g_nancy->_sound->loadSound(_closeupSound);
+=======
+		g_nancy->_sound->loadSound(_completionSound);
+>>>>>>> Stashed changes
 		_state = kRun;
 		// fall through
 	case kRun:
@@ -473,12 +594,17 @@ void OneBuildPuzzle::execute() {
 					// Pickup/rotate sound finished; return to idle (piece still dragging)
 					_solveState = kIdle;
 				} else if (_correctlyPlaced) {
+<<<<<<< Updated upstream
 					// Crank puzzles never solve by placement alone; the player
 					// must turn the crank to finish (see finishCrankTurn()).
 					if (!_hasCrank)
 						checkAllPlaced();
 					if (!_isSolved)
 						playGoodPlacementSound();
+=======
+					playGoodPlacementSound();
+					checkAllPlaced();
+>>>>>>> Stashed changes
 				} else {
 					// Wrong drop: play bad placement feedback
 					playBadPlacementSound();
@@ -495,12 +621,17 @@ void OneBuildPuzzle::execute() {
 			break;
 		case kWaitCompletion:
 			// Waiting for completion sound to finish before scene change
+<<<<<<< Updated upstream
 			if (!isSolveSoundPlaying()) {
+=======
+			if (!g_nancy->_sound->isSoundPlaying(_completionSound)) {
+>>>>>>> Stashed changes
 				_state = kActionTrigger;
 			}
 			break;
 		case kTriggerCompletion:
 			// Play completion sound/text, then wait for it to finish
+<<<<<<< Updated upstream
 			playSolveSound();
 			showSubtitle(_completionText);
 			_solveState = kWaitCompletion;
@@ -510,13 +641,29 @@ void OneBuildPuzzle::execute() {
 			if (g_system->getMillis() >= _timerEnd)
 				stepFinalAnimation();
 			break;
+=======
+			g_nancy->_sound->playSound(_completionSound);
+			if (!_completionText.empty()) {
+				NancySceneState.getTextbox().clear();
+				NancySceneState.getTextbox().addTextLine(_completionText);
+			}
+			_solveState = kWaitCompletion;
+			break;
+>>>>>>> Stashed changes
 		}
 		break;
 	case kActionTrigger:
 		if (_isCancelled) {
+<<<<<<< Updated upstream
 			_exitScene.execute();
 		} else {
 			_solveScene.execute();
+=======
+			_cancelScene.execute();
+		} else {
+			NancySceneState.setEventFlag(_solveScene._flag);
+			NancySceneState.changeScene(_solveScene._sceneChange);
+>>>>>>> Stashed changes
 		}
 		break;
 	}
@@ -539,6 +686,7 @@ void OneBuildPuzzle::handleInput(NancyInput &input) {
 	if (_isDragging) {
 		// Always update drag position while carrying a piece
 		updateDragPosition(mouseVP);
+<<<<<<< Updated upstream
 
 		// The held fork shows the hotspot hand cursor while over the placement
 		// region, and the plain magnifying glass everywhere else.
@@ -546,6 +694,9 @@ void OneBuildPuzzle::handleInput(NancyInput &input) {
 			setPieceCursor(true);
 		else
 			g_nancy->_cursor->setCursorType(CursorManager::kNormal);
+=======
+		g_nancy->_cursor->setCursorType(CursorManager::kCustom1);
+>>>>>>> Stashed changes
 
 		if (_solveState != kIdle)
 			return;
@@ -562,6 +713,7 @@ void OneBuildPuzzle::handleInput(NancyInput &input) {
 
 		// Left click while dragging: attempt to place
 		if (input.input & NancyInput::kLeftMouseButtonUp) {
+<<<<<<< Updated upstream
 			// A fork can only be released inside the contraption region; a
 			// click outside it is ignored and the piece stays on the cursor.
 			if (!_placementZone.isEmpty() && !_placementZone.contains(mouseVP))
@@ -595,15 +747,34 @@ void OneBuildPuzzle::handleInput(NancyInput &input) {
 			// would accept an upside-down piece.
 			bool rotationOk = (piece.curRotation == piece.requiredRotation);
 
+=======
+			Piece &piece = _pieces[_pickedUpPiece];
+
+			Common::Rect slot = piece.slotRect;
+
+			// Correct placement: bounding-box must fit within slot +- tolerance
+			// (piece is rotation 0, same size as slot)
+			bool nearSlot = (piece.gameRect.left >= slot.left - _slotTolerance &&
+							 piece.gameRect.top  >= slot.top  - _slotTolerance &&
+							 piece.gameRect.right  <= slot.right  + _slotTolerance &&
+							 piece.gameRect.bottom <= slot.bottom + _slotTolerance);
+
+			bool correctRotation = (piece.curRotation == 0);
+>>>>>>> Stashed changes
 			bool orderOk = !_orderedPlacement ||
 				(_piecesPlaced < (uint16)_placementOrder.size() &&
 				 _placementOrder[_piecesPlaced] == (int16)(_pickedUpPiece + 1));
 
+<<<<<<< Updated upstream
 			if (nearSlot && rotationOk && orderOk) {
+=======
+			if (nearSlot && correctRotation && orderOk) {
+>>>>>>> Stashed changes
 				piece.gameRect = piece.slotRect;
 				piece.placed = true;
 				_correctlyPlaced = true;
 				++_piecesPlaced;
+<<<<<<< Updated upstream
 
 				// Skip pre-placed pieces
 				if (_piecesPlaced < _placementOrder.size() && (uint)(_placementOrder[_piecesPlaced] - 1) < _pieces.size())
@@ -686,10 +857,27 @@ void OneBuildPuzzle::handleInput(NancyInput &input) {
 				_isDragging = false;
 				_pickedUpPiece = -1;
 			}
+=======
+			} else {
+				_correctlyPlaced = false;
+				if (!_freePlacement) {
+					piece.gameRect = _prevDragGameRect;
+				} else {
+					piece.curRotation = piece.defaultRotation;
+					piece.gameRect = piece.homeRect;
+				}
+			}
+
+			updatePieceRender(_pickedUpPiece);
+			_isDragging = false;
+			_pickedUpPiece = -1;
+			playDropSound();
+>>>>>>> Stashed changes
 		}
 		return;
 	}
 
+<<<<<<< Updated upstream
 	// Crank hotspot: on puzzles solved by a crank it can be turned at any time
 	// before the puzzle is solved. Turning it plays the winding animation, then
 	// either solves the puzzle or (if the forks aren't all correctly placed)
@@ -722,6 +910,13 @@ void OneBuildPuzzle::handleInput(NancyInput &input) {
 	// Not dragging: find the topmost piece under the cursor. The hover cursor is
 	// refreshed even while a drop/placement sound plays (non-idle) so a piece put
 	// down off-target keeps the piece cursor; only clicks are gated on kIdle.
+=======
+	// Not dragging: only process when idle
+	if (_solveState != kIdle)
+		return;
+
+	// Find topmost piece under cursor (separately tracking unplaced vs any)
+>>>>>>> Stashed changes
 	int16 topmostUnplaced = -1;
 	int16 topmostAny = -1;
 
@@ -729,6 +924,7 @@ void OneBuildPuzzle::handleInput(NancyInput &input) {
 		Piece &p = _pieces[i];
 		if (!p.gameRect.contains(mouseVP))
 			continue;
+<<<<<<< Updated upstream
 
 		// A piece that has dropped into its slot in counter mode is gone for
 		// good, so it doesn't react to the cursor any more. Everywhere else a
@@ -736,6 +932,8 @@ void OneBuildPuzzle::handleInput(NancyInput &input) {
 		if (p.placed && _placementMode == kPlacementCounter)
 			continue;
 
+=======
+>>>>>>> Stashed changes
 		if (topmostAny == -1 || p.getZOrder() > _pieces[topmostAny].getZOrder())
 			topmostAny = (int16)i;
 		if (!p.placed) {
@@ -745,6 +943,7 @@ void OneBuildPuzzle::handleInput(NancyInput &input) {
 	}
 
 	if (topmostAny != -1) {
+<<<<<<< Updated upstream
 		if (topmostUnplaced != -1)
 			setPieceCursor();
 
@@ -764,16 +963,44 @@ void OneBuildPuzzle::handleInput(NancyInput &input) {
 				openCloseup(topmostUnplaced);
 			else
 				pickUpPiece(topmostUnplaced, rightClick);
+=======
+		g_nancy->_cursor->setCursorType(CursorManager::kHotspot);
+
+		// Right click: rotate topmost piece under cursor
+		if (input.input & NancyInput::kRightMouseButtonUp) {
+			rotatePiece(topmostAny);
+			playPickupSound();
+			return;
+		}
+
+		// Left click on an unplaced piece: pick it up
+		if ((input.input & NancyInput::kLeftMouseButtonUp) && topmostUnplaced != -1) {
+			Piece &pp = _pieces[topmostUnplaced];
+			_pickedUpPiece = topmostUnplaced;
+			_isDragging = true;
+			_pickedUpWidth  = pp.rotateSurfaces[pp.curRotation].w;
+			_pickedUpHeight = pp.rotateSurfaces[pp.curRotation].h;
+			pp.setZ((uint16)(_z + (int)_pieces.size() * 2));
+			pp.registerGraphics();
+			playRotateSoundAndStartTimer();
+>>>>>>> Stashed changes
 		}
 		return;
 	}
 
+<<<<<<< Updated upstream
 	// Nothing else is interactive while a drop/placement sound plays
 	if (_solveState != kIdle)
 		return;
 
 	// Check exit hotspot
 	if (hoverExitHotspot(input)) {
+=======
+	// Check exit hotspot
+	Common::Rect exitScreen = NancySceneState.getViewport().convertViewportToScreen(_exitHotspot);
+	if (exitScreen.contains(input.mousePos)) {
+		g_nancy->_cursor->setCursorType(g_nancy->_cursor->_puzzleExitCursor);
+>>>>>>> Stashed changes
 		if (input.input & NancyInput::kLeftMouseButtonUp) {
 			_isCancelled = true;
 			_state = kActionTrigger;
@@ -783,6 +1010,7 @@ void OneBuildPuzzle::handleInput(NancyInput &input) {
 
 // --- Internal helpers ---
 
+<<<<<<< Updated upstream
 void OneBuildPuzzle::readPlacementTexts(Common::SeekableReadStream &stream, Common::Array<Common::String> &out) {
 	Common::String keys[3];
 	for (uint i = 0; i < 3; ++i)
@@ -912,16 +1140,29 @@ void OneBuildPuzzle::updatePieceRender(int pieceIdx) {
 			return;
 		p._drawSurface.create(p.rotateSurfaces[rot], p.rotateSurfaces[rot].getBounds());
 	}
+=======
+void OneBuildPuzzle::updatePieceRender(int pieceIdx) {
+	Piece &p = _pieces[pieceIdx];
+	int rot = p.curRotation;
+	if (!p.hasSurface[rot])
+		rot = 0;
+	if (!p.hasSurface[rot])
+		return;
+	p._drawSurface.create(p.rotateSurfaces[rot], p.rotateSurfaces[rot].getBounds());
+>>>>>>> Stashed changes
 	p.setTransparent(true);
 	p.moveTo(p.gameRect);
 }
 
 void OneBuildPuzzle::rotatePiece(int pieceIdx) {
 	Piece &p = _pieces[pieceIdx];
+<<<<<<< Updated upstream
 
 	if (p.isPreRotated || (!_canRotateAll && p.defaultRotation == 0))
 		return;
 
+=======
+>>>>>>> Stashed changes
 	int oldRot = p.curRotation;
 	int oldW = p.rotateSurfaces[oldRot].w;
 	int oldH = p.rotateSurfaces[oldRot].h;
@@ -992,6 +1233,7 @@ void OneBuildPuzzle::clampRectToViewport(Common::Rect &rect) {
 	}
 }
 
+<<<<<<< Updated upstream
 void OneBuildPuzzle::scatterPiece(Piece &p) {
 	// Piece display size at its starting rotation. Fall back to rotation 0 when
 	// the rotated surface wasn't generated (non-rotatable pieces).
@@ -1103,6 +1345,13 @@ void OneBuildPuzzle::checkAllPlaced() {
 		}
 	}
 
+=======
+void OneBuildPuzzle::checkAllPlaced() {
+	for (uint i = 0; i < _pieces.size(); ++i) {
+		if (!_pieces[i].placed)
+			return;
+	}
+>>>>>>> Stashed changes
 	_isSolved = true;
 	_solveState = kTriggerCompletion;
 }
@@ -1149,7 +1398,14 @@ void OneBuildPuzzle::playGoodPlacementSound() {
 		idx = 0;
 	g_nancy->_sound->loadSound(_currentSound);
 	g_nancy->_sound->playSound(_currentSound);
+<<<<<<< Updated upstream
 	showSubtitle(_goodTexts[idx]);
+=======
+	if (!_goodTexts[idx].empty()) {
+		NancySceneState.getTextbox().clear();
+		NancySceneState.getTextbox().addTextLine(_goodTexts[idx]);
+	}
+>>>>>>> Stashed changes
 	_solveState = kWaitPlaceSound;
 	_timerEnd = g_system->getMillis() + 1000;
 }
@@ -1165,11 +1421,19 @@ void OneBuildPuzzle::playBadPlacementSound() {
 		idx = 0;
 	g_nancy->_sound->loadSound(_currentSound);
 	g_nancy->_sound->playSound(_currentSound);
+<<<<<<< Updated upstream
 	showSubtitle(_badTexts[idx]);
+=======
+	if (!_badTexts[idx].empty()) {
+		NancySceneState.getTextbox().clear();
+		NancySceneState.getTextbox().addTextLine(_badTexts[idx]);
+	}
+>>>>>>> Stashed changes
 	_solveState = kWaitPlaceSound;
 	_timerEnd = g_system->getMillis() + 1000;
 }
 
+<<<<<<< Updated upstream
 void OneBuildPuzzle::startFinalAnimation() {
 	_finalAnimDone = true;
 	_animFrameCounter = 0;
@@ -1265,6 +1529,8 @@ void OneBuildPuzzle::finishCrankTurn() {
 	_finalAnimDone = false;
 }
 
+=======
+>>>>>>> Stashed changes
 // static
 void OneBuildPuzzle::rotateSurface90CW(const Graphics::ManagedSurface &src, Graphics::ManagedSurface &dst) {
 	int srcW = src.w;

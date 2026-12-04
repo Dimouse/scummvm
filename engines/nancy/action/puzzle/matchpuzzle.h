@@ -22,7 +22,11 @@
 #ifndef NANCY_ACTION_MATCHPUZZLE_H
 #define NANCY_ACTION_MATCHPUZZLE_H
 
+<<<<<<< Updated upstream
 #include "engines/nancy/action/puzzlerecord.h"
+=======
+#include "engines/nancy/action/actionrecord.h"
+>>>>>>> Stashed changes
 #include "engines/nancy/commontypes.h"
 
 #include "graphics/managed_surface.h"
@@ -34,11 +38,19 @@
 namespace Nancy {
 namespace Action {
 
+<<<<<<< Updated upstream
 // Tile matching puzzle. Nancy 8 uses it for a maritime flag game, Nancy 14 for
 // "Model Match". The player swaps two neighbouring tiles to line up 3/4/5 of the
 // same type in a row or column, which scores points and extends the timer. The
 // matched tiles are then replaced with fresh random ones.
 class MatchPuzzle : public PuzzleRecord {
+=======
+// Maritime Flag matching puzzle in Nancy 8.
+// The player spots 3/4/5 flags of the same type in a row or column and clicks
+// one to score points and extend the timer.  After every match the board is
+// reshuffled.  The game ends when the score target is reached.
+class MatchPuzzle : public RenderActionRecord {
+>>>>>>> Stashed changes
 public:
 	MatchPuzzle() : PuzzleRecord(7) {}
 	virtual ~MatchPuzzle() {}
@@ -51,6 +63,7 @@ public:
 
 	bool isViewportRelative() const override { return true; }
 
+<<<<<<< Updated upstream
 protected:
 	Common::String getRecordTypeName() const override { return "MatchPuzzle"; }
 
@@ -95,6 +108,32 @@ protected:
 	void sortHighScores();
 	void insertHighScore();
 
+=======
+	// ---------- Inner types ----------
+
+	struct GridCell {
+		int16 flagType = 0;       // index into _flagSrcRects / _flagSoundNames
+		bool  visible  = false;   // true once the cell has been shuffled in
+		bool  matched  = false;   // true while cell is part of an active match
+		Common::Rect destRect;    // viewport-relative draw destination
+	};
+
+	// ---------- Helpers ----------
+
+	// Shuffle: if allCells=true all cells, otherwise only (col,row). FUN_0046421e
+	void shuffleGrid(bool allCells, int col = 0, int row = 0);
+	// Check cell (col,row) for a 3+ run; fills _match* fields. FUN_00464ba6
+	void checkForMatch(int col, int row);
+	// Compute the viewport-relative dest rect for cell (col,row). FUN_004643ef
+	void computeDestRect(int col, int row);
+
+	// Rendering helpers
+	void drawCell(int col, int row);
+	void eraseCell(int col, int row);
+	void redrawAllCells();
+	void drawScorePanel();  // FUN_004660ff
+
+>>>>>>> Stashed changes
 	// ---------- Data (read from stream) ----------
 
 	Common::Path _overlayName;            // main flag sprite sheet (CIFTREE)
@@ -102,11 +141,19 @@ protected:
 
 	int16 _rows         = 0;             // data+0x42
 	int16 _cols         = 0;             // data+0x44
+<<<<<<< Updated upstream
 	int16 _numTileTypes = 0;             // data+0x46  (rand % (_numTileTypes-1))
 
 	// data+0x48: source rect of the shuffle button within the sprite sheet
 	Common::Rect _shuffleButtonSrcRect;
 	Common::Array<Common::Rect> _tileSrcRects;   // 26 source rects in sprite sheet
+=======
+	int16 _numFlagTypes = 0;             // data+0x46  (rand % (_numFlagTypes-1))
+
+	// data+0x48: source rect of the shuffle button within the sprite sheet
+	Common::Rect _shuffleButtonSrcRect;
+	Common::Array<Common::Rect> _flagSrcRects;   // 26 source rects in sprite sheet
+>>>>>>> Stashed changes
 
 	// Script execution (data+0x238..0x23A); _execScript also gates flag-name display
 	bool  _execScript = false;
@@ -125,10 +172,17 @@ protected:
 	// Timing / scoring (from data+0x63E region)
 	int16 _timeLimitSecs     = 0;   // data+0x63E (0 = no timer)
 	int32 _scoreTarget       = 0;   // data+0x640
+<<<<<<< Updated upstream
 	int16 _scorePerTile      = 0;   // data+0x644 points per matched flag
 
 	// Source rect for highlighted (matched) flag overlay (data+0x646)
 	Common::Rect _matchedTileSrcRect;
+=======
+	int16 _scorePerFlag      = 0;   // data+0x644 points per matched flag
+
+	// Source rect for highlighted (matched) flag overlay (data+0x646)
+	Common::Rect _matchedFlagSrcRect;
+>>>>>>> Stashed changes
 
 	int16 _timeBonusFor3     = 0;   // data+0x656 extra seconds for 3-match
 	int16 _scoreBonusFor4    = 0;   // data+0x658 extra points  for 4-match
@@ -165,6 +219,7 @@ protected:
 	SoundDescription _cardPlaceSound;    // data+0x74C
 	SoundDescription _matchSuccessSound; // data+0x798 — played on win/time-up
 
+<<<<<<< Updated upstream
 	// ---------- Nancy14-only data ----------
 
 	// Second sprite sheet, holding the pressed-down graphics of the two buttons
@@ -205,6 +260,12 @@ protected:
 	RandomSoundBlock _goButtonSound;
 
 	SceneChangeWithFlag _doneSceneChange;   // leaving through the button next to the board
+=======
+	SceneChangeWithFlag _solveSceneChange; // data+0x77D  win  scene
+	SceneChangeWithFlag _exitSceneChange;  // data+0x7C9  quit scene
+
+	Common::Rect _exitHotspot;             // data+0x7E2  bottom-strip exit hotspot
+>>>>>>> Stashed changes
 
 	// ---------- Runtime state ----------
 
@@ -215,12 +276,16 @@ protected:
 		kShuffleDelay  = 3, // wait for _shuffleTimer before applying full shuffle
 		kWaitSound     = 4, // wait for win/time-up sound to finish, then go to kScoreDisplay
 		kWaitDelay     = 5, // wait for display-delay timer, then go to kWaitSound
+<<<<<<< Updated upstream
 		kScoreDisplay  = 6, // show scores, insert into high-score list, then exit or reset
 
 		// Nancy14 only
 		kButtonDown    = 7, // a button is held down; apply its action once the timer runs out
 		kEndDelay      = 8, // pause on the win/time-up message before the high score screen
 		kHighScores    = 9  // high score screen, waiting for the GO button
+=======
+		kScoreDisplay  = 6  // show scores, insert into high-score list, then exit or reset
+>>>>>>> Stashed changes
 	};
 
 	GameSubState _gameSubState = kPlaying;
@@ -260,6 +325,7 @@ protected:
 	int  _prevTimerSecs = -1;   // last rendered timer value (seconds), for change detection
 
 	// High scores (top 5, descending; stored in memory, not persisted)
+<<<<<<< Updated upstream
 	Common::Array<HighScore> _highScores;
 
 	// Nancy14 runtime state
@@ -268,13 +334,21 @@ protected:
 	bool _shuffleButtonDown = false;
 	bool _doneButtonDown = false;
 	bool _leftThroughButton = false;
+=======
+	int32 _highScores[5] = {0, 0, 0, 0, 0};
+>>>>>>> Stashed changes
 
 	// Rendering
 	Common::Array<Common::Array<GridCell>> _grid; // _grid[col][row]
 
+<<<<<<< Updated upstream
 	Graphics::ManagedSurface _scorePanelImage;  // score-panel background
 	Graphics::ManagedSurface _buttonsImage;     // Nancy14 pressed-button graphics
 	Graphics::ManagedSurface _highScoreImage;   // Nancy14 high score backdrop
+=======
+	Graphics::ManagedSurface _image;            // loaded sprite sheet
+	Graphics::ManagedSurface _scorePanelImage;  // score-panel background
+>>>>>>> Stashed changes
 };
 
 } // End of namespace Action

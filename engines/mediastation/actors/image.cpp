@@ -47,7 +47,11 @@ void ImageActor::readParameter(Chunk &chunk, ActorHeaderSectionType paramType) {
 		break;
 
 	case kActorHeaderLoadType:
+<<<<<<< Updated upstream
 		_decompressInPlace = chunk.readTypedByte();
+=======
+		_decompressImmediately = chunk.readTypedByte();
+>>>>>>> Stashed changes
 		break;
 
 	case kActorHeaderX:
@@ -60,7 +64,11 @@ void ImageActor::readParameter(Chunk &chunk, ActorHeaderSectionType paramType) {
 
 	case kActorHeaderActorReference: {
 		_actorReference = chunk.readTypedUint16();
+<<<<<<< Updated upstream
 		ImageActor *referencedImage = static_cast<ImageActor *>(g_engine->getImtGod()->getActorByIdAndType(_actorReference, kActorTypeImage));
+=======
+		ImageActor *referencedImage = static_cast<ImageActor *>(g_engine->getActorByIdAndType(_actorReference, kActorTypeImage));
+>>>>>>> Stashed changes
 		_asset = referencedImage->_asset;
 		break;
 	}
@@ -92,7 +100,11 @@ ScriptValue ImageActor::callMethod(BuiltInMethod methodId, Common::Array<ScriptV
 }
 
 void ImageActor::draw(DisplayContext &displayContext) {
+<<<<<<< Updated upstream
 	if (_asset != nullptr && _asset->bitmap != nullptr) {
+=======
+	if (_isVisible) {
+>>>>>>> Stashed changes
 		Common::Point origin = getBbox().origin();
 		g_engine->getDisplayManager()->imageBlit(origin, _asset->bitmap, _dissolveFactor, &displayContext);
 	}
@@ -116,7 +128,11 @@ Common::Rect ImageActor::getBbox() const {
 
 void ImageActor::readChunk(Chunk &chunk) {
 	ImageInfo bitmapHeader = ImageInfo(chunk);
+<<<<<<< Updated upstream
 	_asset->bitmap = new PixMapImage(chunk, bitmapHeader, _decompressInPlace);
+=======
+	_asset->bitmap = new PixMapImage(chunk, bitmapHeader);
+>>>>>>> Stashed changes
 }
 
 } // End of namespace MediaStation
